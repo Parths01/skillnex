@@ -3,7 +3,6 @@ package com.learnova.model;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Entity
 @Table(name = "subjects")
@@ -13,8 +12,8 @@ import java.util.UUID;
 @Builder
 public class Subject {
     @Id
-    @GeneratedValue
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(nullable = false)
     private String name;
@@ -22,10 +21,10 @@ public class Subject {
     private String description;
 
     @Column(name = "class_id")
-    private UUID classId;
+    private Long classId;
 
     @Column(name = "teacher_id")
-    private UUID teacherId;
+    private Long teacherId;
 
     @Column(name = "thumbnail_url")
     private String thumbnailUrl;

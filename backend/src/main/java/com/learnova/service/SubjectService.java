@@ -5,14 +5,11 @@ import com.learnova.model.Topic;
 import com.learnova.repository.SubjectRepository;
 import com.learnova.repository.TopicRepository;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @Service
 public class SubjectService {
-
     private final SubjectRepository subjectRepository;
     private final TopicRepository topicRepository;
 
@@ -21,24 +18,9 @@ public class SubjectService {
         this.topicRepository = topicRepository;
     }
 
-    public List<Subject> getAllSubjects() {
-        return subjectRepository.findAll();
-    }
-
-    public Optional<Subject> getSubject(UUID id) {
-        return subjectRepository.findById(id);
-    }
-
-    public Subject createSubject(Subject subject) {
-        return subjectRepository.save(subject);
-    }
-
-    public List<Topic> getTopics(UUID subjectId) {
-        return topicRepository.findBySubjectIdOrderByOrderIndex(subjectId);
-    }
-
-    public Topic addTopic(UUID subjectId, Topic topic) {
-        topic.setSubjectId(subjectId);
-        return topicRepository.save(topic);
-    }
+    public Subject create(Subject subject) { return subjectRepository.save(subject); }
+    public List<Subject> getAll() { return subjectRepository.findAll(); }
+    public Optional<Subject> getById(Long id) { return subjectRepository.findById(id); }
+    public List<Topic> getTopics(Long subjectId) { return topicRepository.findBySubjectIdOrderByOrderIndex(subjectId); }
+    public Topic addTopic(Long subjectId, Topic topic) { topic.setSubjectId(subjectId); return topicRepository.save(topic); }
 }

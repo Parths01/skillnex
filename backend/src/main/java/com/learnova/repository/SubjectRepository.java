@@ -4,10 +4,9 @@ import com.learnova.model.Subject;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import java.util.List;
-import java.util.UUID;
 
 @Repository
-public interface SubjectRepository extends JpaRepository<Subject, UUID> {
-    List<Subject> findByClassId(UUID classId);
-    List<Subject> findByTeacherId(UUID teacherId);
+public interface SubjectRepository extends JpaRepository<Subject, Long> {
+    List<Subject> findByClassId(Long classId);
+    List<Subject> findByTeacherId(Long teacherId);
 }

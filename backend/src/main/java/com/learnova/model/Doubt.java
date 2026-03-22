@@ -3,7 +3,6 @@ package com.learnova.model;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Entity
 @Table(name = "doubts")
@@ -13,16 +12,16 @@ import java.util.UUID;
 @Builder
 public class Doubt {
     @Id
-    @GeneratedValue
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(name = "student_id")
-    private UUID studentId;
+    private Long studentId;
 
     @Column(name = "subject_id")
-    private UUID subjectId;
+    private Long subjectId;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String question;
 
     @Column(name = "image_url")
@@ -34,8 +33,10 @@ public class Doubt {
     @Column(name = "teacher_answer", columnDefinition = "TEXT")
     private String teacherAnswer;
 
+    @Builder.Default
     private String status = "open"; // open, answered
 
+    @Builder.Default
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 }

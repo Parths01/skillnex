@@ -1,31 +1,23 @@
 package com.learnova.service;
 
 import org.springframework.stereotype.Service;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class ProgressService {
+    private final Map<String, Map<String, Object>> progressStore = new ConcurrentHashMap<>();
 
-    // In a full impl, this would use a ProgressTrackingRepository.
-    // For now, provides a simple in-memory stub that can be extended.
-    private final Map<String, Map<String, Object>> progressStore = new HashMap<>();
-
-    public List<Map<String, Object>> getStudentProgress(UUID studentId) {
+    public List<Map<String, Object>> getStudentProgress(Long studentId) {
         List<Map<String, Object>> result = new ArrayList<>();
         progressStore.forEach((key, value) -> {
-            if (key.startsWith(studentId.toString())) {
-                result.add(value);
-            }
+            if (key.startsWith(studentId.toString())) result.add(value);
         });
         return result;
     }
 
-    public void updateProgress(UUID studentId, UUID subjectId, int topicsCompleted, int totalTopics) {
-        String key = studentId.toString() + "_" + subjectId.toString();
+    public void updateProgress(Long studentId, Long subjectId, int topicsCompleted, int totalTopics) {
+        String key = studentId + "_" + subjectId;
         Map<String, Object> entry = new HashMap<>();
         entry.put("studentId", studentId);
         entry.put("subjectId", subjectId);

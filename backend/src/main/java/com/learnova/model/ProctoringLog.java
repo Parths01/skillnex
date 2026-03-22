@@ -3,7 +3,6 @@ package com.learnova.model;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Entity
 @Table(name = "proctoring_logs")
@@ -13,14 +12,14 @@ import java.util.UUID;
 @Builder
 public class ProctoringLog {
     @Id
-    @GeneratedValue
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(name = "exam_attempt_id")
-    private UUID examAttemptId;
+    private Long examAttemptId;
 
     @Column(name = "student_id")
-    private UUID studentId;
+    private Long studentId;
 
     @Column(name = "violation_type")
     private String violationType; // face_not_found, multiple_faces, tab_switch, fullscreen_exit
@@ -28,12 +27,14 @@ public class ProctoringLog {
     @Column(name = "violation_message")
     private String violationMessage;
 
+    @Builder.Default
     @Column(name = "warning_count")
-    private Integer warningCount = 0;
+    private Integer warningCount = 1;
 
-    @Column(name = "snapshot_url")
+    @Column(name = "snapshot_url", columnDefinition = "TEXT")
     private String snapshotUrl;
 
+    @Builder.Default
     @Column(name = "logged_at")
     private LocalDateTime loggedAt = LocalDateTime.now();
 }

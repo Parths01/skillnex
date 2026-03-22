@@ -1,52 +1,64 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { supabase } from '../services/supabaseClient'
+import api from '../services/apiService'
 
 const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
-  const [session, setSession] = useState(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session)
-      setUser(session?.user ?? null)
-      setLoading(false)
-    })
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session)
-      setUser(session?.user ?? null)
-      setLoading(false)
-    })
-
-    return () => subscription.unsubscribe()
+    // Restore session from localStorage on page reload
+    const token    = localStorage.getItem('skillnex_token')
+    const userData = localStorage.getItem('skillnex_user')
+    if (token && userData) {
+      try {
+        setUser(JSON.parse(userData))
+      } catch {
+        localStorage.removeItem('skillnex_token')
+        localStorage.removeItem('skillnex_user')
+      }
+    }
+    setLoading(false)
   }, [])
 
   const signUp = async (email, password, fullName, role) => {
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: { data: { full_name: fullName, role } },
-    })
-    return { data, error }
+    try {
+      const { data } = await api.post('/api/auth/register', { email, password, fullName, role })
+      localStorage.setItem('skillnex_token', data.token)
+      localStorage.setItem('skillnex_user', JSON.stringify(data))
+      setUser(data)
+      return { data, error: null }
+    } catch (err) {
+      const msg = err.response?.data?.error || 'Registration failed'
+      return { data: null, error: { message: msg } }
+    }
   }
 
   const signIn = async (email, password) => {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-    return { data, error }
+    try {
+      const { data } = await api.post('/api/auth/login', { email, password })
+      localStorage.setItem('skillnex_token', data.token)
+      localStorage.setItem('skillnex_user', JSON.stringify(data))
+      setUser(data)
+      return { data, error: null }
+    } catch (err) {
+      const msg = err.response?.data?.error || 'Login failed'
+      return { data: null, error: { message: msg } }
+    }
   }
 
-  const signOut = async () => {
-    await supabase.auth.signOut()
+  const signOut = () => {
+    localStorage.removeItem('skillnex_token')
+    localStorage.removeItem('skillnex_user')
+    setUser(null)
   }
 
-  const userRole = user?.user_metadata?.role || 'student_self'
-  const userFullName = user?.user_metadata?.full_name || user?.email
+  const userRole     = user?.role || 'student_self'
+  const userFullName = user?.fullName || user?.email || ''
 
   return (
-    <AuthContext.Provider value={{ user, session, loading, signUp, signIn, signOut, userRole, userFullName }}>
+    <AuthContext.Provider value={{ user, loading, signUp, signIn, signOut, userRole, userFullName }}>
       {children}
     </AuthContext.Provider>
   )

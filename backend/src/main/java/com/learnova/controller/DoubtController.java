@@ -5,32 +5,26 @@ import com.learnova.model.Doubt;
 import com.learnova.service.DoubtService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/doubts")
 public class DoubtController {
-
     private final DoubtService doubtService;
-
-    public DoubtController(DoubtService doubtService) {
-        this.doubtService = doubtService;
-    }
+    public DoubtController(DoubtService doubtService) { this.doubtService = doubtService; }
 
     @PostMapping
-    public ResponseEntity<Doubt> submitDoubt(@RequestBody DoubtRequest request) {
+    public ResponseEntity<Doubt> submit(@RequestBody DoubtRequest request) {
         return ResponseEntity.ok(doubtService.submitDoubt(request));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Doubt> getDoubt(@PathVariable UUID id) {
-        return ResponseEntity.ok(doubtService.getDoubt(id));
+    public ResponseEntity<Doubt> get(@PathVariable Long id) {
+        return doubtService.getDoubt(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/student/{studentId}")
-    public ResponseEntity<List<Doubt>> getDoubtsByStudent(@PathVariable UUID studentId) {
+    public ResponseEntity<List<Doubt>> getByStudent(@PathVariable Long studentId) {
         return ResponseEntity.ok(doubtService.getStudentDoubts(studentId));
     }
 }

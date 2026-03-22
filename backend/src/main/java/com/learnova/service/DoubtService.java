@@ -5,17 +5,17 @@ import com.learnova.model.Doubt;
 import com.learnova.repository.DoubtRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
-import java.util.UUID;
+import java.util.Optional;
 
 @Service
 public class DoubtService {
 
     private final DoubtRepository doubtRepository;
-    private final ClaudeService claudeService;
+    private final GeminiService geminiService;
 
-    public DoubtService(DoubtRepository doubtRepository, ClaudeService claudeService) {
+    public DoubtService(DoubtRepository doubtRepository, GeminiService geminiService) {
         this.doubtRepository = doubtRepository;
-        this.claudeService = claudeService;
+        this.geminiService = geminiService;
     }
 
     public Doubt submitDoubt(DoubtRequest request) {
@@ -33,11 +33,11 @@ public class DoubtService {
         return doubtRepository.save(doubt);
     }
 
-    public Doubt getDoubt(UUID id) {
-        return doubtRepository.findById(id).orElseThrow(() -> new RuntimeException("Doubt not found"));
+    public Optional<Doubt> getDoubt(Long id) {
+        return doubtRepository.findById(id);
     }
 
-    public List<Doubt> getStudentDoubts(UUID studentId) {
+    public List<Doubt> getStudentDoubts(Long studentId) {
         return doubtRepository.findByStudentId(studentId);
     }
 
@@ -48,6 +48,6 @@ public class DoubtService {
             "Use simple language and examples. If it's a math/science problem, show all working steps.",
             subjectName != null ? subjectName : "their subject", question
         );
-        return claudeService.chat(prompt);
+        return geminiService.chat(prompt);
     }
 }

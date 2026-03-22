@@ -10,16 +10,16 @@ import java.util.*;
 public class AIAssistantService {
 
     private static final String SYSTEM_PROMPT =
-        "You are Learnova AI, a helpful and friendly study assistant for students. " +
+        "You are Skillnex AI, a helpful and friendly study assistant for students. " +
         "Your role is to help students understand concepts clearly, solve problems step by step, " +
         "encourage curiosity, and make learning enjoyable. Always use simple, student-friendly language. " +
         "Keep answers concise yet complete. Use bullet points, numbered steps, or examples when helpful. " +
         "If a student seems frustrated, be encouraging and supportive.";
 
-    private final ClaudeService claudeService;
+    private final GeminiService geminiService;
 
-    public AIAssistantService(ClaudeService claudeService) {
-        this.claudeService = claudeService;
+    public AIAssistantService(GeminiService geminiService) {
+        this.geminiService = geminiService;
     }
 
     public ChatResponse chat(ChatRequest request) {
@@ -38,7 +38,7 @@ public class AIAssistantService {
             }
             messages.add(Map.of("role", "user", "content", userMessage));
 
-            String reply = claudeService.chatWithHistory(SYSTEM_PROMPT, messages);
+            String reply = geminiService.chatWithHistory(SYSTEM_PROMPT, messages);
             return new ChatResponse(reply, true, null);
         } catch (Exception e) {
             return new ChatResponse(null, false, "Failed to get AI response: " + e.getMessage());

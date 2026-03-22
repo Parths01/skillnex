@@ -1,753 +1,850 @@
-# 🎓 Skillnex – AI-Powered Learning Platform
+<div align="center">
 
-> A full-stack, AI-driven Learning Management System (LMS) built with **React.js + Spring Boot + Supabase + Claude AI**. Skillnex provides school management, AI-generated notes, a study assistant, online exams with AI proctoring, and a self-study platform — all in one.
+# 🎓 Skillnex — AI-Powered Learning Platform
+
+### A full-stack, production-ready EdTech platform with AI study tools, online exams with proctoring, and school management.
+
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2.0-6DB33F?style=flat-square&logo=springboot)](https://spring.io/projects/spring-boot)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docker.com)
+[![Gemini AI](https://img.shields.io/badge/Gemini-AI-4285F4?style=flat-square&logo=google)](https://aistudio.google.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+
+</div>
 
 ---
 
-## 📑 Table of Contents
+## 📋 Table of Contents
 
 1. [Project Overview](#1-project-overview)
 2. [Tech Stack](#2-tech-stack)
-3. [Project Structure](#3-project-structure)
-4. [Database Schema](#4-database-schema)
-5. [API Endpoints](#5-api-endpoints)
-6. [Frontend Pages](#6-frontend-pages)
-7. [AI Features](#7-ai-features)
-8. [AI Proctoring System](#8-ai-proctoring-system)
-9. [User Roles](#9-user-roles)
-10. [Environment Setup](#10-environment-setup)
-11. [Running the Project](#11-running-the-project)
-12. [Build & Deployment](#12-build--deployment)
+3. [System Architecture](#3-system-architecture)
+4. [Project Structure](#4-project-structure)
+5. [Features](#5-features)
+6. [Database Schema](#6-database-schema)
+7. [API Reference](#7-api-reference)
+8. [Local Development Setup](#8-local-development-setup)
+9. [Docker Setup (Recommended)](#9-docker-setup-recommended)
+10. [Production Deployment (AWS)](#10-production-deployment-aws)
+11. [CI/CD Pipeline](#11-cicd-pipeline)
+12. [Security](#12-security)
+13. [Monitoring & Logging](#13-monitoring--logging)
+14. [Backup & Recovery](#14-backup--recovery)
+15. [Environment Variables Reference](#15-environment-variables-reference)
+16. [Troubleshooting](#16-troubleshooting)
 
 ---
 
 ## 1. Project Overview
 
-**Skillnex** (codebase name: Learnova) is an AI-powered learning platform targeting school students, self-study learners, teachers, and school administrators.
+**Skillnex** is a production-grade AI-powered learning management system built for schools, colleges, and self-learners. It combines:
 
-### Core Capabilities
-| Feature | Description |
+- 📚 **LMS** — subjects, topics, teacher-managed content
+- 🤖 **Gemini AI** — generate notes, simplify content, solve student doubts
+- 🖊️ **Online Exams** — timed exam engine with AI proctoring (face detection, tab-switch detection)
+- 🏫 **School Management** — multi-school, multi-class, role-based access
+- 📊 **Progress Tracking** — per-student topic completion analytics
+
+### User Roles
+
+| Role | Description |
 |---|---|
-| **LMS** | Subject library, topic management, AI-generated notes |
-| **School Management** | School registration, class/teacher/student management |
-| **AI Study Assistant** | Real-time chat with Claude AI tutor |
-| **AI Doubt Solving** | Submit any question → instant AI answer |
-| **Online Exams** | Timed exams with question banks |
-| **AI Proctored Exams** | Face detection + tab-switch monitoring |
-| **Progress Tracking** | Per-subject completion tracking |
-| **Notifications** | In-app alerts for exams, results, reminders |
-
-### Build Phases
-- **Phase 1** – Auth, School & User Management
-- **Phase 2** – Subjects, Topics, Student Enrollment
-- **Phase 3** – AI Notes & Study Assistant
-- **Phase 4** – Online Exams & AI Proctoring
-- **Phase 5** – Analytics, Progress & Notifications
+| `platform_admin` | Manages all schools, users, system settings |
+| `school_admin` | Manages one school's classes, teachers, students |
+| `teacher` | Creates subjects, topics, exams, quizzes |
+| `student_school` | Enrolled in a school — takes exams, views content |
+| `student_self` | Self-learner — uses AI tools independently |
 
 ---
 
 ## 2. Tech Stack
 
-| Layer | Technology | Purpose |
+### Frontend
+| Technology | Version | Purpose |
 |---|---|---|
-| **Frontend** | React.js 19 + Vite | SPA, routing, UI components |
-| **Styling** | Vanilla CSS (custom design system) | Dark-mode, glassmorphism, animations |
-| **Backend** | Spring Boot 3.2 (Java 17) | REST APIs, business logic |
-| **Database** | Supabase (PostgreSQL) | Data storage, real-time |
-| **Auth** | Supabase Auth (JWT) | Login, signup, role-based access |
-| **File Storage** | Supabase Storage | Notes, assignments, images |
-| **AI** | Anthropic Claude API (`claude-3-5-sonnet`) | Notes, assistant, doubt solving |
-| **Proctoring** | WebRTC + face-api.js | Camera, face detection |
-| **HTTP Client** | Axios | Frontend → Backend requests |
-| **Notifications** | react-hot-toast | UI alerts / toasts |
-| **Icons** | lucide-react | UI icons |
+| React | 18 | UI framework |
+| Vite | 6 | Build tool & dev server |
+| React Router | 6 | Client-side routing |
+| Axios | 1.x | HTTP client |
+| Vanilla CSS | — | Styling |
+
+### Backend
+| Technology | Version | Purpose |
+|---|---|---|
+| Spring Boot | 3.2.0 | REST API framework |
+| Spring Security | 6 | JWT-based authentication |
+| Spring Data JPA | 3.2 | Database ORM |
+| Hibernate | 6.3 | JPA implementation |
+| JJWT | 0.11.5 | JWT token generation |
+| Lombok | Latest | Boilerplate reduction |
+| Spring Actuator | — | Health, metrics endpoints |
+| Micrometer | — | Prometheus metrics export |
+
+### Database
+| Technology | Version | Purpose |
+|---|---|---|
+| MySQL | 8.0 | Primary relational database |
+| HikariCP | — | Connection pooling |
+
+### AI / APIs
+| Service | Purpose |
+|---|---|
+| Google Gemini 2.0 Flash | Note generation, doubt solving, quiz creation |
+
+### Infrastructure
+| Tool | Purpose |
+|---|---|
+| Docker & Docker Compose | Containerization |
+| nginx | Reverse proxy, CDN, TLS termination |
+| Terraform | AWS infrastructure as code |
+| GitHub Actions | CI/CD pipeline |
+| AWS EC2 | Application server |
+| AWS RDS MySQL | Managed database |
+| AWS S3 | Backup storage |
+| AWS CloudFront | CDN |
+| AWS CloudWatch | Metrics, alarms |
+| Prometheus + Grafana | Self-hosted monitoring |
 
 ---
 
-## 3. Project Structure
+## 3. System Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        USER BROWSER                             │
+└──────────────────────────┬──────────────────────────────────────┘
+                           │ HTTPS
+                           ▼
+┌──────────────────────────────────────────────────────────────────┐
+│               AWS CloudFront (CDN)                               │
+│   Caches: /assets/* (JS/CSS/fonts) — 1 year TTL                 │
+└──────────────────────────┬───────────────────────────────────────┘
+                           │
+                           ▼
+┌──────────────────────────────────────────────────────────────────┐
+│           nginx Reverse Proxy (EC2 port 80/443)                  │
+│   • HTTP → HTTPS redirect                                        │
+│   • /api/*  → Spring Boot :8080  (30 req/min rate limit)         │
+│   • /*      → React SPA :80      (100 req/min)                   │
+│   • /api/auth/* → 10 req/min (brute-force protection)            │
+│   • Security headers: HSTS, CSP, X-Frame-Options, etc.           │
+└────────────┬────────────────────────────────┬────────────────────┘
+             │                                │
+             ▼                                ▼
+┌────────────────────────┐       ┌─────────────────────────┐
+│  Spring Boot :8080     │       │  React/Vite (nginx) :80  │
+│  • JWT Auth            │       │  • SPA (React Router)    │
+│  • REST APIs           │       │  • Axios → /api/*        │
+│  • Gemini AI           │       │  • localStorage JWT       │
+│  • Rate Limiter Filter │       └─────────────────────────┘
+│  • Actuator :8081      │
+└────────────┬───────────┘
+             │
+             ▼
+┌────────────────────────┐       ┌──────────────────────────┐
+│  MySQL 8.0 (RDS)       │       │  Google Gemini API        │
+│  15 tables             │       │  (gemini-2.0-flash)       │
+│  IDs: 1001, 2001...    │       │  AI notes, doubts, quiz  │
+└────────────────────────┘       └──────────────────────────┘
+             │
+             ▼
+┌────────────────────────┐       ┌──────────────────────────┐
+│  Prometheus :9090       │       │  S3 Bucket               │
+│  Grafana :3000          │       │  MySQL backups (daily)   │
+│  AlertManager :9093     │       │  AES-256 encrypted       │
+│  Node Exporter :9100    │       │  30-day retention        │
+└────────────────────────┘       └──────────────────────────┘
+```
+
+---
+
+## 4. Project Structure
 
 ```
 Skillnex/
-├── frontend/                          ← React + Vite App
-│   ├── src/
-│   │   ├── App.jsx                    ← Router + layout shell
-│   │   ├── index.css                  ← Full design system CSS
-│   │   ├── main.jsx                   ← Entry point
-│   │   ├── context/
-│   │   │   └── AuthContext.jsx        ← Supabase auth state + role
-│   │   ├── services/
-│   │   │   ├── supabaseClient.js      ← Supabase client init
-│   │   │   └── apiService.js          ← Axios + API call functions
-│   │   ├── components/
-│   │   │   └── layout/
-│   │   │       ├── Navbar.jsx         ← Top nav bar
-│   │   │       ├── Sidebar.jsx        ← Role-aware side nav
-│   │   │       └── ProtectedRoute.jsx ← Auth guard
-│   │   └── pages/
-│   │       ├── LandingPage.jsx        ← Public homepage
-│   │       ├── LoginPage.jsx          ← Supabase login
-│   │       ├── SignupPage.jsx         ← Signup + role selection
-│   │       ├── DashboardPage.jsx      ← Role-based dashboard
-│   │       ├── AssistantPage.jsx      ← AI chat interface
-│   │       ├── DoubtsPage.jsx         ← Submit doubt + AI answer
-│   │       ├── SubjectsPage.jsx       ← Browse subjects
-│   │       └── SubjectPage.jsx        ← Topics + AI Notes viewer
-│   ├── .env                           ← Frontend env vars
+├── 📁 backend/                        # Spring Boot REST API
+│   ├── Dockerfile                     # Multi-stage build (Maven → JRE 21)
+│   ├── pom.xml                        # Maven dependencies
+│   └── src/main/java/com/learnova/
+│       ├── LearnovaApplication.java   # App entry point
+│       ├── config/
+│       │   ├── CorsConfig.java        # CORS (allowed origins)
+│       │   ├── GeminiApiConfig.java   # Gemini REST client config
+│       │   ├── JwtFilter.java         # JWT validation filter
+│       │   ├── JwtUtil.java           # JWT generation & parsing
+│       │   ├── RateLimitFilter.java   # Per-IP rate limiting
+│       │   └── SecurityConfig.java    # Spring Security rules
+│       ├── controller/
+│       │   ├── AIAssistantController.java
+│       │   ├── AINotesController.java
+│       │   ├── AuthController.java    # POST /api/auth/register, /login
+│       │   ├── DoubtController.java
+│       │   ├── ExamController.java
+│       │   ├── NotificationController.java
+│       │   ├── ProctoringController.java
+│       │   ├── ProgressController.java
+│       │   ├── QuizController.java
+│       │   ├── SchoolController.java
+│       │   └── SubjectController.java
+│       ├── model/
+│       │   ├── User.java              # ID starts at 1001
+│       │   ├── School.java            # ID starts at 2001
+│       │   ├── Subject.java           # ID starts at 4001
+│       │   ├── Topic.java             # ID starts at 5001
+│       │   ├── Doubt.java             # ID starts at 13001
+│       │   ├── Quiz.java              # ID starts at 8001
+│       │   ├── Exam.java              # ID starts at 10001
+│       │   ├── ExamAttempt.java       # ID starts at 11001
+│       │   └── ProctoringLog.java     # ID starts at 12001
+│       ├── repository/                # JpaRepository interfaces (all use Long)
+│       ├── service/
+│       │   ├── GeminiService.java     # Google Gemini AI client
+│       │   ├── AINotesService.java
+│       │   ├── AIAssistantService.java
+│       │   ├── DoubtService.java
+│       │   ├── ExamService.java
+│       │   ├── SchoolService.java
+│       │   ├── SubjectService.java
+│       │   ├── QuizService.java
+│       │   ├── ProctoringService.java
+│       │   ├── ProgressService.java
+│       │   └── NotificationService.java
+│       └── src/main/resources/
+│           ├── application.properties      # Dev config
+│           ├── application-prod.properties # Prod config (env vars)
+│           └── logback-spring.xml          # JSON logs in prod
+│
+├── 📁 frontend/                       # React + Vite SPA
+│   ├── Dockerfile                     # Multi-stage (Node 20 → nginx)
+│   ├── nginx.spa.conf                 # SPA routing config (inside container)
 │   ├── package.json
-│   └── vite.config.js
+│   ├── .env                           # VITE_API_BASE_URL
+│   └── src/
+│       ├── context/AuthContext.jsx    # JWT auth (localStorage)
+│       ├── services/
+│       │   └── apiService.js          # Axios client + JWT interceptor
+│       └── pages/ …
 │
-├── backend/                           ← Spring Boot App
-│   ├── src/main/java/com/learnova/
-│   │   ├── LearnovaApplication.java   ← Main entry point
-│   │   ├── config/
-│   │   │   ├── SecurityConfig.java    ← JWT + Spring Security
-│   │   │   ├── CorsConfig.java        ← CORS setup
-│   │   │   └── ClaudeApiConfig.java   ← Claude API credentials
-│   │   ├── controller/                ← REST Controllers (10 total)
-│   │   │   ├── AINotesController.java
-│   │   │   ├── AIAssistantController.java
-│   │   │   ├── DoubtController.java
-│   │   │   ├── SubjectController.java
-│   │   │   ├── SchoolController.java
-│   │   │   ├── QuizController.java
-│   │   │   ├── ExamController.java
-│   │   │   ├── ProctoringController.java
-│   │   │   ├── ProgressController.java
-│   │   │   └── NotificationController.java
-│   │   ├── service/                   ← Business logic (8 services)
-│   │   │   ├── ClaudeService.java     ← Core Claude API integration
-│   │   │   ├── AINotesService.java
-│   │   │   ├── AIAssistantService.java
-│   │   │   ├── DoubtService.java
-│   │   │   ├── SchoolService.java
-│   │   │   ├── SubjectService.java
-│   │   │   ├── QuizService.java
-│   │   │   ├── ExamService.java
-│   │   │   ├── ProctoringService.java
-│   │   │   ├── ProgressService.java
-│   │   │   └── NotificationService.java
-│   │   ├── repository/                ← JPA Repositories (9 total)
-│   │   │   ├── UserRepository.java
-│   │   │   ├── SchoolRepository.java
-│   │   │   ├── SubjectRepository.java
-│   │   │   ├── TopicRepository.java
-│   │   │   ├── QuizRepository.java
-│   │   │   ├── ExamRepository.java
-│   │   │   ├── ExamAttemptRepository.java
-│   │   │   ├── ProctoringLogRepository.java
-│   │   │   └── DoubtRepository.java
-│   │   ├── model/                     ← JPA Entities (10 total)
-│   │   │   ├── User.java
-│   │   │   ├── School.java
-│   │   │   ├── Subject.java
-│   │   │   ├── Topic.java
-│   │   │   ├── Quiz.java
-│   │   │   ├── Question.java
-│   │   │   ├── Exam.java
-│   │   │   ├── ExamAttempt.java
-│   │   │   ├── ProctoringLog.java
-│   │   │   └── Doubt.java
-│   │   └── dto/                       ← Request/Response DTOs
-│   │       ├── AINotesRequest.java
-│   │       ├── AINotesResponse.java
-│   │       ├── ChatRequest.java
-│   │       ├── ChatResponse.java
-│   │       ├── DoubtRequest.java
-│   │       └── ProctoringLogRequest.java
-│   ├── src/main/resources/
-│   │   └── application.properties     ← App config
-│   └── pom.xml
+├── 📁 database/
+│   └── schema.sql                     # 15 CREATE TABLE statements
+│                                      # with per-table AUTO_INCREMENT starts
 │
-└── database/
-    └── schema.sql                     ← Full PostgreSQL schema
+├── 📁 nginx/
+│   ├── nginx.conf                     # Reverse proxy, rate limit, security headers
+│   └── ssl.conf                       # TLS 1.2+1.3, Let's Encrypt, OCSP
+│
+├── 📁 terraform/
+│   ├── main.tf                        # VPC, EC2, RDS, S3, CloudFront, IAM, CloudWatch
+│   ├── variables.tf
+│   ├── outputs.tf
+│   └── userdata.sh                    # EC2 bootstrap script
+│
+├── 📁 monitoring/
+│   ├── docker-compose.monitoring.yml  # Prometheus+Grafana+AlertManager+Exporters
+│   ├── prometheus.yml                 # Scrape config
+│   └── alertmanager.yml               # Email alert routing
+│
+├── 📁 scripts/
+│   ├── backup.sh                      # MySQL → gzip → S3 (cron-ready)
+│   ├── restore.sh                     # S3 → MySQL restore
+│   └── healthcheck.sh                 # API health probe
+│
+├── 📁 .github/workflows/
+│   └── ci-cd.yml                      # GitHub Actions pipeline
+│
+├── docker-compose.yml                 # Local development
+├── docker-compose.prod.yml            # Production
+├── .env.example                       # All required env vars template
+├── .gitignore
+└── README.md                          # This file
 ```
 
 ---
 
-## 4. Database Schema
+## 5. Features
 
-All tables use `UUID` primary keys. Run `database/schema.sql` in your Supabase SQL editor.
+### ✅ Authentication (No Supabase — Pure JWT)
+- Register with email + password (BCrypt hashed)
+- Login returns JWT (24-hour expiry, signed HS256)
+- Token stored in `localStorage`, sent as `Authorization: Bearer <token>`
+- Role embedded in JWT claims — no extra DB query per request
+- Auto-redirect to `/login` on 401
 
-### `users`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | auto-generated |
-| email | VARCHAR(255) UNIQUE | |
-| full_name | VARCHAR(255) | |
-| role | VARCHAR(50) | `platform_admin`, `school_admin`, `teacher`, `student_school`, `student_self` |
-| phone | VARCHAR(20) | optional |
-| avatar_url | TEXT | optional |
-| is_active | BOOLEAN | default `true` |
-| created_at | TIMESTAMP | |
-| updated_at | TIMESTAMP | |
+### ✅ Gemini AI Features
+- **AI Notes** — generate notes from topic name + grade level
+- **Simplify/Expand/Summarize** — transform existing notes
+- **Practice Questions** — generate MCQ questions from content
+- **AI Study Assistant** — context-aware chat for students
+- **Doubt Solver** — submit a question, get an immediate AI answer (saved to DB)
 
-### `schools`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| name | VARCHAR(255) | |
-| address | TEXT | |
-| email | VARCHAR(255) | |
-| phone | VARCHAR(20) | |
-| logo_url | TEXT | |
-| admin_id | UUID → users | school admin |
-| is_active | BOOLEAN | default `true` |
-| created_at | TIMESTAMP | |
+### ✅ Exam Engine
+- Create exams linked to subjects, set duration and marks
+- Schedule exams (`status: draft → scheduled → active → completed`)
+- Students take timed exams, answers stored in `exam_attempts`
 
-### `classes`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| school_id | UUID → schools | |
-| name | VARCHAR(100) | e.g. "Class 10", "MCA Sem 1" |
-| grade_level | VARCHAR(50) | |
-| academic_year | VARCHAR(20) | |
-| created_at | TIMESTAMP | |
+### ✅ AI Proctoring
+- Logs violations: `face_not_found`, `multiple_faces`, `tab_switch`, `fullscreen_exit`
+- Warning counter per session
+- Auto-terminate exam on too many violations
 
-### `subjects`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| name | VARCHAR(255) | |
-| description | TEXT | |
-| class_id | UUID → classes | |
-| teacher_id | UUID → users | |
-| thumbnail_url | TEXT | |
-| created_at | TIMESTAMP | |
-
-### `topics`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| subject_id | UUID → subjects | |
-| title | VARCHAR(255) | |
-| description | TEXT | |
-| order_index | INTEGER | ordering within subject |
-| created_at | TIMESTAMP | |
-
-### `enrollments`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| student_id | UUID → users | |
-| class_id | UUID → classes | |
-| school_id | UUID → schools | |
-| enrolled_at | TIMESTAMP | |
-| UNIQUE | (student_id, class_id) | no duplicate enrollment |
-
-### `ai_notes`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| topic_id | UUID → topics | |
-| generated_by | UUID → users | |
-| content | TEXT | AI-generated content |
-| grade_level | VARCHAR(50) | |
-| note_type | VARCHAR(50) | `summary`, `explanation`, `key_points`, `examples` |
-| created_at | TIMESTAMP | |
-
-### `quizzes`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| topic_id | UUID → topics | |
-| title | VARCHAR(255) | |
-| duration_minutes | INTEGER | |
-| total_marks | INTEGER | |
-| created_by | UUID → users | |
-| is_active | BOOLEAN | |
-| created_at | TIMESTAMP | |
-
-### `questions`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| quiz_id | UUID → quizzes | |
-| question_text | TEXT | |
-| option_a | TEXT | |
-| option_b | TEXT | |
-| option_c | TEXT | |
-| option_d | TEXT | |
-| correct_option | CHAR(1) | A, B, C, or D |
-| marks | INTEGER | default 1 |
-| created_at | TIMESTAMP | |
-
-### `exams`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| subject_id | UUID → subjects | |
-| title | VARCHAR(255) | |
-| description | TEXT | |
-| duration_minutes | INTEGER | |
-| total_marks | INTEGER | |
-| scheduled_at | TIMESTAMP | |
-| is_proctored | BOOLEAN | enables face detection |
-| created_by | UUID → users | |
-| status | VARCHAR(50) | `draft`, `scheduled`, `active`, `completed` |
-| created_at | TIMESTAMP | |
-
-### `exam_attempts`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| exam_id | UUID → exams | |
-| student_id | UUID → users | |
-| score | INTEGER | |
-| started_at | TIMESTAMP | |
-| completed_at | TIMESTAMP | |
-| status | VARCHAR(50) | `in_progress`, `completed`, `terminated` |
-| termination_reason | TEXT | if terminated by proctoring |
-| created_at | TIMESTAMP | |
-
-### `proctoring_logs`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| exam_attempt_id | UUID → exam_attempts | |
-| student_id | UUID → users | |
-| violation_type | VARCHAR(100) | `face_not_found`, `multiple_faces`, `tab_switch`, `fullscreen_exit` |
-| violation_message | TEXT | |
-| warning_count | INTEGER | |
-| snapshot_url | TEXT | base64 or storage URL |
-| logged_at | TIMESTAMP | |
-
-### `doubts`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| student_id | UUID → users | |
-| subject_id | UUID → subjects | optional |
-| question | TEXT | |
-| image_url | TEXT | optional image |
-| ai_answer | TEXT | Claude-generated answer |
-| teacher_answer | TEXT | optional manual answer |
-| status | VARCHAR(50) | `open`, `answered` |
-| created_at | TIMESTAMP | |
-
-### `notifications`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| user_id | UUID → users | |
-| title | VARCHAR(255) | |
-| message | TEXT | |
-| type | VARCHAR(50) | `exam`, `assignment`, `result`, `reminder` |
-| is_read | BOOLEAN | default `false` |
-| created_at | TIMESTAMP | |
-
-### `progress_tracking`
-| Column | Type | Notes |
-|---|---|---|
-| id | UUID PK | |
-| student_id | UUID → users | |
-| subject_id | UUID → subjects | |
-| topics_completed | INTEGER | |
-| total_topics | INTEGER | |
-| completion_percentage | DECIMAL(5,2) | |
-| last_studied_at | TIMESTAMP | |
-| updated_at | TIMESTAMP | |
+### ✅ School & Class Management
+- Multi-school support, each with its own admin
+- Schools → Classes → Subjects → Topics hierarchy
+- Teacher assigns subjects and creates content
 
 ---
 
-## 5. API Endpoints
+## 6. Database Schema
 
-> All protected endpoints require `Authorization: Bearer <supabase_jwt>`
+All tables use **`BIGINT AUTO_INCREMENT`** primary keys with per-table starting values. No UUIDs.
 
-### AI Notes — `/api/ai/notes`
-| Method | Path | Body | Description |
+| # | Table | AUTO_INCREMENT starts at | Description |
 |---|---|---|---|
-| POST | `/generate` | `{topicName, gradeLevel, noteType, topicId}` | Generate AI notes |
-| POST | `/simplify` | `{content, gradeLevel}` | Simplify existing notes |
-| POST | `/expand` | `{content, gradeLevel}` | Expand with more detail |
-| POST | `/summarize` | `{content}` | Bullet-point summary |
-| POST | `/questions` | `{topicName, gradeLevel, count}` | Generate practice questions |
+| 1 | `users` | **1001** | All user types (all roles) |
+| 2 | `schools` | **2001** | School entities |
+| 3 | `classes` | **3001** | Academic classes |
+| 4 | `subjects` | **4001** | Subject linked to class |
+| 5 | `topics` | **5001** | Topic within subject |
+| 6 | `enrollments` | **6001** | Student ↔ Class link |
+| 7 | `ai_notes` | **7001** | AI-generated notes |
+| 8 | `quizzes` | **8001** | Quiz linked to topic |
+| 9 | `questions` | **9001** | MCQ questions in quiz |
+| 10 | `exams` | **10001** | Full exams |
+| 11 | `exam_attempts` | **11001** | Student exam sessions |
+| 12 | `proctoring_logs` | **12001** | Proctoring violations |
+| 13 | `doubts` | **13001** | Student doubts + AI answers |
+| 14 | `notifications` | **14001** | User notifications |
+| 15 | `progress_tracking` | **15001** | Per-student per-subject progress |
 
-### AI Assistant — `/api/ai/assistant`
-| Method | Path | Body | Description |
-|---|---|---|---|
-| POST | `/chat` | `{message, history[], subjectContext}` | Chat with AI tutor |
-
-### Doubts — `/api/doubts`
-| Method | Path | Description |
-|---|---|---|
-| POST | `/` | Submit a doubt (triggers AI answer) |
-| GET | `/{id}` | Get doubt with AI answer |
-| GET | `/student/{studentId}` | Get all doubts by student |
-
-### Subjects — `/api/subjects`
-| Method | Path | Description |
-|---|---|---|
-| GET | `/` | List all subjects |
-| POST | `/` | Create subject |
-| GET | `/{id}` | Get subject by ID |
-| GET | `/{id}/topics` | Get topics for a subject |
-| POST | `/{id}/topics` | Add topic to subject |
-
-### Schools — `/api/schools`
-| Method | Path | Description |
-|---|---|---|
-| POST | `/` | Register school |
-| GET | `/` | List all schools |
-| GET | `/{id}` | Get school |
-| PUT | `/{id}` | Update school |
-
-### Quizzes — `/api/quizzes`
-| Method | Path | Description |
-|---|---|---|
-| POST | `/` | Create quiz |
-| GET | `/{id}` | Get quiz |
-| GET | `/topic/{topicId}` | Get quizzes for topic |
-
-### Exams — `/api/exams`
-| Method | Path | Description |
-|---|---|---|
-| POST | `/` | Create exam |
-| GET | `/{id}` | Get exam |
-| GET | `/subject/{subjectId}` | Get exams for subject |
-| PUT | `/{id}/schedule` | Schedule exam (status → scheduled) |
-
-### Proctoring — `/api/proctor`
-| Method | Path | Description |
-|---|---|---|
-| POST | `/log` | Log a violation |
-| POST | `/terminate` | Terminate exam attempt |
-| GET | `/logs/{attemptId}` | Get all violation logs |
-
-### Progress — `/api/progress`
-| Method | Path | Description |
-|---|---|---|
-| GET | `/{studentId}` | Get student progress |
-| PUT | `/update` | Update progress entry |
-
-### Notifications — `/api/notifications`
-| Method | Path | Description |
-|---|---|---|
-| GET | `/{userId}` | Get notifications for user |
-| PUT | `/{id}/read` | Mark as read |
-
----
-
-## 6. Frontend Pages
-
-### 🌐 Landing Page — `/`
-- Hero section with animated gradient background
-- Feature cards: AI Notes, Study Assistant, Proctored Exams, Doubt Solving
-- Stats bar: students, sessions, schools, satisfaction rate
-- CTA section → Sign Up
-- Fully public (no auth required)
-
-### 🔐 Login Page — `/login`
-- Email + password form
-- Supabase `signInWithPassword`
-- On success → redirects to `/dashboard`
-- Shows toast on error
-
-### 📝 Signup Page — `/signup`
-- Full name, email, password fields
-- **Role selection grid**: School Student / Self-Study Student / Teacher / School Admin
-- Supabase `signUp` with `user_metadata: { full_name, role }`
-- Redirects to `/login` after confirmation
-
-### 📊 Dashboard Page — `/dashboard` *(Protected)*
-- **Students** see: quick links to Subjects, AI Assistant, Doubts + a learning tip
-- **Teachers** see: My Subjects link + AI Assistant link
-- Role determined from `AuthContext.userRole`
-
-### 💬 AI Assistant Page — `/assistant` *(Protected)*
-- Chat window with message bubbles (AI vs User styled differently)
-- Optional subject context input (prepended to each message)
-- Calls `POST /api/ai/assistant/chat` with message history
-- Enter key to send, Shift+Enter for new line
-- Loading indicator while AI is responding
-
-### ❓ Doubts Page — `/doubts` *(Protected)*
-- Subject field (optional) + question textarea
-- On submit → calls `POST /api/doubts` → AI answers inline
-- Shows AI answer below the form on success
-
-### 📚 Subjects Page — `/subjects` *(Protected)*
-- Fetches all subjects from backend
-- Search/filter box (client-side filtering)
-- Subject cards grid → click to navigate to `/subjects/:id`
-- Empty state shown when no subjects exist
-
-### 📖 Subject Detail Page — `/subjects/:id` *(Protected)*
-- **Left sidebar**: Topic list for the subject (clickable)
-- **Main area**:
-  - Note type selector (Explanation / Summary / Key Points / Examples)
-  - Grade level input (e.g. "Class 10")
-  - **Generate AI Notes** button → calls `/api/ai/notes/generate`
-  - Three transform tools: **Simplify** / **Expand** / **Summarize** (active after notes generated)
-  - Notes rendered as formatted text
-
----
-
-## 7. AI Features
-
-All AI features are powered by **Anthropic Claude API** (`claude-3-5-sonnet-20241022`), integrated via the `ClaudeService` Spring Boot service.
-
-### AI Notes Generation
-Supports 4 note types with tailored prompts:
-- **Explanation** — detailed breakdown with real-world examples
-- **Summary** — concise overview with key idea and bullet recap
-- **Key Points** — numbered facts, formulas, and definitions
-- **Examples** — diverse solved examples and visual descriptions
-
-Plus 3 transform tools on any existing notes:
-- **Simplify** — rewrite for lower comprehension level
-- **Expand** — add depth, more examples and detail
-- **Summarize** — condense to bullet points
-
-### AI Study Assistant
-- System prompt positions Claude as "Learnova AI" — a friendly, encouraging tutor
-- Sends full conversation history with each request
-- Optional subject context prepended to message
-- Handles errors gracefully (shows fallback message)
-
-### AI Doubt Solver
-- On doubt submission, backend immediately calls Claude with the question + subject context
-- Prompt instructs Claude to provide step-by-step explanations suitable for students
-- Answer stored in `doubts.ai_answer` and returned to frontend
-
----
-
-## 8. AI Proctoring System
-
-For exams with `is_proctored = true`, the frontend activates:
-
-### Detection (face-api.js)
-- Camera permission requested on exam start
-- `TinyFaceDetector` model runs every **3 seconds**
-- **0 faces** → `face_not_found` violation
-- **2+ faces** → `multiple_faces` violation
-
-### Tab / Fullscreen Detection
-```javascript
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) logViolation('tab_switch')
-})
-document.addEventListener('fullscreenchange', () => {
-  if (!document.fullscreenElement) logViolation('fullscreen_exit')
-})
+**Create all tables:**
+```bash
+mysql -u root -p skillnex < database/schema.sql
 ```
 
-### Violation Thresholds
-| Violation | Max Warnings Before Termination |
-|---|---|
-| `face_not_found` | 3 |
-| `multiple_faces` | 2 |
-| `tab_switch` | 2 |
-| `fullscreen_exit` | 2 |
-
-### API Flow
-1. Frontend detects violation → `POST /api/proctor/log`
-2. Warning count reaches threshold → `POST /api/proctor/terminate`
-3. Exam attempt status set to `terminated` + reason logged
-
 ---
 
-## 9. User Roles
+## 7. API Reference
 
-| Role | Value in DB | Access |
+All APIs are at base URL: `http://localhost:8080` (dev) or `https://skillnex.com` (prod)
+
+### Authentication (Public — No Token Required)
+
+| Method | Endpoint | Body | Response |
+|---|---|---|---|
+| `POST` | `/api/auth/register` | `{email, password, fullName, role}` | `{token, userId, email, role}` |
+| `POST` | `/api/auth/login` | `{email, password}` | `{token, userId, email, role}` |
+
+### AI (Public)
+
+| Method | Endpoint | Body |
 |---|---|---|
-| Platform Admin | `platform_admin` | Full platform access, all schools |
-| School Admin | `school_admin` | Manage own school, classes, teachers |
-| Teacher | `teacher` | Create subjects/topics/exams, view students |
-| School Student | `student_school` | Enrolled classes, AI tools, exams |
-| Self-Study Student | `student_self` | Independent AI tools, no school enrollment |
+| `POST` | `/api/ai/notes/generate` | `{topicName, gradeLevel, subject}` |
+| `POST` | `/api/ai/notes/simplify` | `{content}` |
+| `POST` | `/api/ai/notes/expand` | `{content}` |
+| `POST` | `/api/ai/notes/summarize` | `{content}` |
+| `POST` | `/api/ai/assistant/chat` | `{message, conversationHistory[]}` |
+| `POST` | `/api/doubts` | `{studentId, question, subjectName}` |
 
-Role is stored in `users.role` and in Supabase `user_metadata.role` (JWT claim).
+### Protected (Requires JWT Header)
 
-Frontend sidebar and dashboard are filtered based on role from `AuthContext.userRole`.
+```
+Authorization: Bearer <your-jwt-token>
+```
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/subjects` | List all subjects |
+| `POST` | `/api/subjects` | Create subject |
+| `GET` | `/api/subjects/{id}/topics` | List topics |
+| `POST` | `/api/exams` | Create exam |
+| `PUT` | `/api/exams/{id}/schedule` | Schedule exam |
+| `GET` | `/api/exams/subject/{id}` | Exams by subject |
+| `GET` | `/api/schools` | List schools |
+| `GET` | `/api/progress/{studentId}` | Student progress |
+| `GET` | `/api/notifications/{userId}` | User notifications |
+| `POST` | `/api/proctor/log` | Log proctoring violation |
+| `POST` | `/api/proctor/terminate` | Terminate exam attempt |
+
+### Health / Ops (Internal — Port 8081)
+```
+GET http://localhost:8081/actuator/health       → {"status":"UP"}
+GET http://localhost:8081/actuator/prometheus   → Prometheus metrics
+GET http://localhost:8081/actuator/info         → App info
+```
 
 ---
 
-## 10. Environment Setup
+## 8. Local Development Setup
 
 ### Prerequisites
-- Java 17+
-- Maven 3.8+
-- Node.js 18+
-- Supabase account (free tier is fine)
-- Anthropic API key
 
-### Supabase Setup
-1. Go to [supabase.com](https://supabase.com) → create a project
-2. In **SQL Editor**, run `database/schema.sql` to create all tables
-3. Go to **Settings → API**:
-   - Copy **Project URL** → `VITE_SUPABASE_URL` + `supabase.url`
-   - Copy **anon public key** → `VITE_SUPABASE_ANON_KEY`
-   - Copy **JWT Secret** → `supabase.jwt.secret`
-4. Enable **Email Auth** in Authentication → Providers
+| Tool | Version | Install |
+|---|---|---|
+| Java JDK | 21 | [adoptium.net](https://adoptium.net) |
+| Maven | 3.9+ | `sudo apt install maven` |
+| Node.js | 20 | [nodejs.org](https://nodejs.org) |
+| MySQL | 8.0 | `sudo apt install mysql-server` |
+| Git | Any | `sudo apt install git` |
 
-### Frontend `.env`
+### Step 1 — Clone the Repository
+```bash
+git clone https://github.com/YOUR_ORG/skillnex.git
+cd skillnex
+```
+
+### Step 2 — Setup MySQL Database
+```bash
+# Start MySQL
+sudo systemctl start mysql
+
+# Login and create the database
+mysql -u root -p
+```
+```sql
+CREATE DATABASE skillnex CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE skillnex;
+```
+```bash
+# Import all 15 tables with correct AUTO_INCREMENT starting values
+mysql -u root -p skillnex < database/schema.sql
+```
+
+### Step 3 — Configure Backend
+```bash
+# Edit the config file
+nano backend/src/main/resources/application.properties
+```
+
+Update these lines:
+```properties
+spring.datasource.password=YOUR_MYSQL_ROOT_PASSWORD
+gemini.api.key=YOUR_GEMINI_API_KEY
+jwt.secret=any-long-random-string-minimum-32-chars
+```
+
+Get a Gemini API key free at: https://aistudio.google.com/app/apikey
+
+### Step 4 — Start the Backend
+```bash
+cd backend
+mvn spring-boot:run
+```
+✅ Look for: `Started LearnovaApplication in X.XXX seconds`
+
+### Step 5 — Configure Frontend
+```bash
+cd frontend
+nano .env
+```
 ```env
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key
 VITE_API_BASE_URL=http://localhost:8080
 ```
 
-### Backend `application.properties`
-```properties
-server.port=8080
-
-# Database (H2 in-memory for local dev)
-spring.datasource.url=jdbc:h2:mem:testdb
-spring.datasource.username=sa
-spring.datasource.password=
-spring.datasource.driver-class-name=org.h2.Driver
-spring.h2.console.enabled=true
-spring.h2.console.path=/h2-console
-spring.jpa.hibernate.ddl-auto=create-drop
-spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
-
-# Claude AI
-claude.api.key=sk-ant-...your-key...
-claude.api.url=https://api.anthropic.com/v1/messages
-claude.model=claude-3-5-sonnet-20241022
-
-# Supabase JWT
-supabase.jwt.secret=your-jwt-secret
-supabase.url=https://your-project.supabase.co
-
-# CORS
-cors.allowed.origins=http://localhost:5173
-
-# Logging
-logging.level.com.learnova=DEBUG
-```
-
-> **For production** with Supabase PostgreSQL, replace the H2 config with:
-> ```properties
-> spring.datasource.url=jdbc:postgresql://db.<ref>.supabase.co:5432/postgres
-> spring.datasource.username=postgres
-> spring.datasource.password=your-db-password
-> spring.datasource.driver-class-name=org.postgresql.Driver
-> spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
-> spring.jpa.hibernate.ddl-auto=update
-> ```
-
-### Get Your Anthropic API Key
-1. Go to [console.anthropic.com](https://console.anthropic.com)
-2. API Keys → Create Key
-3. Paste into `claude.api.key` in `application.properties`
-
----
-
-## 11. Running the Project
-
-### Backend (Spring Boot)
+### Step 6 — Start the Frontend
 ```bash
-cd backend
-
-# First time: install dependencies & build
-mvn clean package -DskipTests
-
-# Run the server
-mvn spring-boot:run
-# → Available at: http://localhost:8080
-# → H2 Console: http://localhost:8080/h2-console
-```
-
-### Frontend (React + Vite)
-```bash
-cd frontend
-
-# Install dependencies
 npm install
-
-# Start dev server
 npm run dev
-# → Available at: http://localhost:5173
 ```
+✅ Open: http://localhost:5173
 
-### Running Both Together
-Open two terminals and run backend and frontend simultaneously. The frontend proxies API calls to `http://localhost:8080` via `VITE_API_BASE_URL`.
-
----
-
-## 12. Build & Deployment
-
-### Frontend Production Build
+### Step 7 — Test Registration
 ```bash
-cd frontend
-npm run build
-# → Output in frontend/dist/
+curl -X POST http://localhost:8080/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"you@test.com","password":"Test1234","fullName":"Your Name","role":"student_self"}'
 ```
 
-Deploy `dist/` to **Vercel** or **Netlify** (drag and drop or git integration).
-
-### Backend Production JAR
-```bash
-cd backend
-mvn clean package -DskipTests
-# → JAR at backend/target/learnova-backend-1.0.0.jar
-java -jar target/learnova-backend-1.0.0.jar
-```
-
-Deploy to **Railway** or **Render** (free tier supports Spring Boot).
-
-### Environment Variables for Production
-Set these in your hosting provider's dashboard (never commit real secrets):
-
-**Frontend (Vercel/Netlify):**
-```
-VITE_SUPABASE_URL
-VITE_SUPABASE_ANON_KEY
-VITE_API_BASE_URL      ← your deployed backend URL
-```
-
-**Backend (Railway/Render):**
-```
-SPRING_DATASOURCE_URL
-SPRING_DATASOURCE_USERNAME
-SPRING_DATASOURCE_PASSWORD
-CLAUDE_API_KEY
-SUPABASE_JWT_SECRET
-SUPABASE_URL
-CORS_ALLOWED_ORIGINS   ← your deployed frontend URL
+Expected response:
+```json
+{
+  "token": "eyJhbGci...",
+  "userId": 1002,
+  "email": "you@test.com",
+  "role": "student_self"
+}
 ```
 
 ---
 
-## 📌 Key Dependencies
+## 9. Docker Setup (Recommended)
 
-### Frontend (`package.json`)
-| Package | Version | Purpose |
-|---|---|---|
-| react | ^19.2.4 | UI framework |
-| react-dom | ^19.2.4 | DOM rendering |
-| react-router-dom | ^7.13.1 | Client-side routing |
-| @supabase/supabase-js | ^2.99.3 | Auth + database client |
-| axios | ^1.13.6 | HTTP requests to backend |
-| face-api.js | ^0.22.2 | AI proctoring face detection |
-| lucide-react | ^0.577.0 | Icons |
-| react-hot-toast | ^2.6.0 | Toast notifications |
+### Prerequisites
+- Docker Engine 24+
+- Docker Compose plugin
 
-### Backend (`pom.xml`)
-| Dependency | Purpose |
+### One-Command Start (Dev)
+```bash
+cp .env.example .env
+# Edit .env with your Gemini API key
+nano .env
+
+docker compose up --build
+```
+
+| Service | URL |
 |---|---|
-| spring-boot-starter-web | REST API |
-| spring-boot-starter-data-jpa | Database ORM |
-| spring-boot-starter-security | JWT auth |
-| spring-boot-starter-validation | Request validation |
-| postgresql | PostgreSQL JDBC driver |
-| h2 | In-memory DB for local dev |
-| lombok | Reduce boilerplate |
-| jackson-databind | JSON serialization |
+| Frontend (React) | http://localhost |
+| Backend API | http://localhost/api |
+| MySQL | localhost:3306 |
+
+> MySQL schema is **auto-imported** from `database/schema.sql` on first run via `docker-entrypoint-initdb.d`.
+
+### Useful Docker Commands
+```bash
+# View logs
+docker compose logs -f backend
+docker compose logs -f frontend
+
+# Rebuild a single service
+docker compose up --build backend
+
+# Stop all
+docker compose down
+
+# Stop + delete database volume (full reset)
+docker compose down -v
+```
 
 ---
 
-## ⚠️ Important Notes
+## 10. Production Deployment (AWS)
 
-- **H2 database** is used for local development only — data resets on every restart
-- Switch to **PostgreSQL** (Supabase) for persistent data in production
-- The `supabase.jwt.secret` must match your Supabase project's JWT secret exactly
-- The Anthropic API key has usage costs — monitor at [console.anthropic.com](https://console.anthropic.com)
-- `face-api.js` requires **camera permission** and works only over `https://` in production (not `http://`)
-- CORS is configured to allow only `cors.allowed.origins` — update for production frontend URL
+### What Gets Provisioned (via Terraform)
+
+| AWS Service | Config | Cost Estimate |
+|---|---|---|
+| EC2 `t3.small` | 2 vCPU, 2GB RAM, 30GB gp3 EBS | ~$15/month |
+| RDS MySQL `db.t3.micro` | 20GB gp3, auto-scaling to 100GB | ~$15/month |
+| S3 Bucket | Backups, AES-256 encrypted, 30-day lifecycle | ~$0.50/month |
+| CloudFront CDN | Global edge caching for static assets | ~$1/month |
+| CloudWatch | CPU + RDS alarms → SNS email | Free tier |
+| Elastic IP | Static IP for EC2 | ~$3/month if unattached |
+
+> **Estimated total: ~$30–40/month** for small production load
+
+### Step-by-Step Production Deployment
+
+#### Prerequisites
+- AWS account with programmatic access (create an IAM user)
+- Terraform CLI: https://developer.hashicorp.com/terraform/install
+- Domain name pointing to AWS nameservers (Route53)
+- ACM certificate for your domain (must be in `us-east-1` for CloudFront)
+
+#### Step 1 — Configure AWS CLI
+```bash
+aws configure
+# AWS Access Key ID: AKIA...
+# AWS Secret Access Key: ...
+# Default region name: ap-south-1
+# Default output format: json
+```
+
+#### Step 2 — Provision Infrastructure
+```bash
+cd terraform
+
+# Initialize Terraform
+terraform init
+
+# Preview what will be created
+terraform plan \
+  -var="db_password=YourStrongDBPassword123!" \
+  -var="ec2_public_key=$(cat ~/.ssh/id_rsa.pub)" \
+  -var="acm_certificate_arn=arn:aws:acm:us-east-1:..." \
+  -var="alert_email=admin@skillnex.com" \
+  -var="domain_name=skillnex.com"
+
+# Apply (takes ~10 minutes)
+terraform apply
+```
+
+After apply, note the outputs:
+```
+ec2_public_ip    = "x.x.x.x"
+cloudfront_domain = "abc123.cloudfront.net"
+rds_endpoint     = "skillnex-mysql.xxx.ap-south-1.rds.amazonaws.com"
+s3_backup_bucket = "skillnex-backups-production"
+```
+
+#### Step 3 — Point DNS to CloudFront
+In your domain registrar (or Route53), add:
+```
+CNAME  skillnex.com     → abc123.cloudfront.net
+CNAME  www.skillnex.com → abc123.cloudfront.net
+```
+
+#### Step 4 — SSH into EC2 and Set Up SSL
+```bash
+ssh -i ~/.ssh/id_rsa ubuntu@x.x.x.x
+
+# Install Certbot
+sudo snap install certbot --classic
+
+# Get Let's Encrypt certificate
+sudo certbot certonly --standalone \
+  -d skillnex.com \
+  -d www.skillnex.com \
+  --email admin@skillnex.com \
+  --agree-tos
+
+# Generate DH parameters
+sudo openssl dhparam -out /etc/ssl/dhparam.pem 2048
+```
+
+#### Step 5 — Configure Environment on EC2
+```bash
+cd /opt/skillnex
+sudo nano .env.prod
+```
+Fill in all values from `.env.example`:
+```env
+MYSQL_ROOT_PASSWORD=YourStrongDBPassword123!
+JWT_SECRET=<64-char random string from: openssl rand -base64 64>
+GEMINI_API_KEY=AIzaSy...
+CORS_ALLOWED_ORIGINS=https://skillnex.com,https://www.skillnex.com
+DOCKER_REGISTRY=ghcr.io/YOUR_GITHUB_USERNAME
+IMAGE_TAG=latest
+```
+
+#### Step 6 — Import Database Schema into RDS
+```bash
+# On EC2, connected to RDS
+mysql -h YOUR_RDS_ENDPOINT -u skillnex_admin -p skillnex < database/schema.sql
+```
+
+#### Step 7 — Start Production Services
+```bash
+# Pull images from GHCR (after first CI/CD run)
+docker compose -f docker-compose.prod.yml pull
+docker compose -f docker-compose.prod.yml up -d
+
+# Verify all running
+docker compose -f docker-compose.prod.yml ps
+```
+
+#### Step 8 — Schedule Daily Backups
+```bash
+# Add to crontab
+crontab -e
+```
+```cron
+# Daily backup at 2:00 AM IST
+0 20 * * * DB_PASS=YourPassword S3_BUCKET=skillnex-backups-production /opt/skillnex/scripts/backup.sh >> /var/log/skillnex/backup.log 2>&1
+```
 
 ---
 
-*Built with ❤️ using Spring Boot, React, Supabase & Anthropic Claude*
+## 11. CI/CD Pipeline
+
+Every push to `main` branch triggers a 4-stage GitHub Actions pipeline:
+
+```
+┌──────────────┐    ┌──────────────┐    ┌──────────────────────┐    ┌──────────────────┐
+│  1. Backend  │    │ 2. Frontend  │    │ 3. Docker Build+Push │    │ 4. Deploy to EC2 │
+│  mvn test    ├───►│  npm run     ├───►│  Build backend image │───►│ SSH + rolling     │
+│  (-parallel-)│    │  build       │    │  Build frontend img  │    │ restart + health  │
+└──────────────┘    └──────────────┘    │  Push to GHCR        │    │ check + rollback  │
+                                        └──────────────────────┘    └──────────────────┘
+```
+
+### Required GitHub Secrets (Settings → Secrets → Actions)
+
+| Secret | Value |
+|---|---|
+| `EC2_HOST` | Your EC2 Elastic IP address |
+| `EC2_USER` | `ubuntu` |
+| `EC2_SSH_KEY` | Contents of your private SSH key (`~/.ssh/id_rsa`) |
+| `GEMINI_API_KEY` | Your Google Gemini API key |
+| `JWT_SECRET` | 64-char random string |
+| `MYSQL_ROOT_PASSWORD` | Your MySQL password |
+| `CORS_ALLOWED_ORIGINS` | `https://skillnex.com` |
+
+### Deployment Strategy
+- **Rolling restart** — backend updates first, waits 15s, then frontend
+- **Health check** — hits `/actuator/health` after deploy
+- **Auto-rollback** — if health check fails, reverts to `latest` image
+
+---
+
+## 12. Security
+
+### Authentication
+- Passwords hashed with **BCrypt** (cost factor 10)
+- JWT signed with **HMAC-SHA256**, 24h expiry
+- Token includes: `email`, `role`, `userId` — no DB lookup needed per request
+
+### API Security
+- **Rate limiting** — 60 req/min per IP (backend filter), stricter via nginx (30rpm API, 10rpm auth)
+- **CORS** — configured via `cors.allowed.origins` property, strict allowlist
+- **CSRF** disabled — stateless JWT, no session cookies
+
+### Infrastructure Security
+- MySQL on **private subnet** (not publicly accessible), only backend EC2 can reach it
+- **Actuator** runs on port 8081, blocked at nginx from public access
+- **TLS 1.2+1.3** only — TLS 1.0 and 1.1 disabled
+- **nginx security headers** on every response:
+  - `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`
+  - `Content-Security-Policy: default-src 'self'...`
+  - `X-Frame-Options: SAMEORIGIN`
+  - `X-Content-Type-Options: nosniff`
+  - `Referrer-Policy: strict-origin-when-cross-origin`
+- S3 backups **AES-256 encrypted**, no public access
+- RDS storage **encrypted at rest**
+- EC2 IAM role scoped to S3 backup bucket only
+
+---
+
+## 13. Monitoring & Logging
+
+### Start Monitoring Stack
+```bash
+cd monitoring
+docker compose -f docker-compose.monitoring.yml up -d
+```
+
+| Dashboard | URL | Login |
+|---|---|---|
+| Grafana | http://localhost:3000 | admin / `GRAFANA_PASSWORD` |
+| Prometheus | http://localhost:9090 | — |
+| AlertManager | http://localhost:9093 | — |
+
+### What's Monitored
+- **Spring Boot JVM** — heap usage, GC pauses, thread count, HTTP response times
+- **API metrics** — request rate, error rate, latency per endpoint
+- **MySQL** — connection pool usage (HikariCP metrics via Actuator)
+- **Server** — CPU, memory, disk, network (Node Exporter)
+- **Docker containers** — per-container CPU/memory (cAdvisor)
+
+### Alerts (CloudWatch + AlertManager)
+| Alert | Threshold |
+|---|---|
+| EC2 CPU High | > 80% for 4 minutes → SNS email |
+| RDS Connections High | > 80 connections → SNS email |
+| JVM Heap High | > 85% heap → Grafana alert |
+| API Error Rate High | > 5% 5xx errors → Grafana alert |
+
+### Logging
+- **Development** — Colorful console output with class name and level
+- **Production** — JSON structured logs via Logstash Encoder:
+  ```json
+  {"@timestamp":"2026-03-22T18:00:00.000Z","level":"INFO","app":"skillnex","env":"production","message":"User registered: parth@skillnex.com"}
+  ```
+- Log files: `/var/log/skillnex/app.log`
+- Rolling: daily, max 100MB per file, 30 days retention, 3GB max total
+
+---
+
+## 14. Backup & Recovery
+
+### Automated Backup
+```bash
+# Manual run
+export DB_PASS="YourPassword"
+export S3_BUCKET="skillnex-backups-production"
+./scripts/backup.sh
+```
+
+What it does:
+1. `mysqldump --single-transaction` (no table locks during backup)
+2. Gzip compress (level 9)
+3. Upload to S3 with AES-256 server-side encryption
+4. Auto-delete S3 objects older than 30 days
+
+### Restore a Backup
+```bash
+# List available backups
+./scripts/restore.sh
+
+# Restore a specific backup
+./scripts/restore.sh backups/skillnex/20260322_020000/skillnex_20260322_020000.sql.gz
+```
+
+> ⚠️ **WARNING:** Restore drops and recreates the database. Always take a fresh backup before restoring.
+
+### RDS Automated Backups
+RDS is configured with `backup_retention_period = 7` days. To restore from RDS snapshot:
+```bash
+# Via AWS Console → RDS → your DB → Maintenance & backups → Restore to point in time
+# OR via AWS CLI:
+aws rds restore-db-instance-to-point-in-time \
+  --source-db-instance-identifier skillnex-mysql \
+  --target-db-instance-identifier skillnex-mysql-restored \
+  --restore-time "2026-03-20T02:00:00Z"
+```
+
+---
+
+## 15. Environment Variables Reference
+
+Copy `.env.example` to `.env` and fill all values.
+
+| Variable | Required | Example | Description |
+|---|---|---|---|
+| `MYSQL_ROOT_PASSWORD` | ✅ | `StrongPass123!` | MySQL root password |
+| `JWT_SECRET` | ✅ | `<64 chars>` | JWT signing key — run `openssl rand -base64 64` |
+| `GEMINI_API_KEY` | ✅ | `AIzaSy...` | Google AI Studio API key |
+| `CORS_ALLOWED_ORIGINS` | ✅ | `https://skillnex.com` | Comma-separated allowed origins |
+| `DOCKER_REGISTRY` | Prod | `ghcr.io/your-org` | Container registry path |
+| `IMAGE_TAG` | Prod | `latest` or git SHA | Docker image tag to deploy |
+| `GRAFANA_PASSWORD` | Monitoring | `changeme!` | Grafana admin password |
+| `AWS_ACCESS_KEY_ID` | AWS | `AKIA...` | AWS IAM user key |
+| `AWS_SECRET_ACCESS_KEY` | AWS | `...` | AWS IAM user secret |
+| `AWS_DEFAULT_REGION` | AWS | `ap-south-1` | AWS region |
+| `S3_BUCKET` | Backup | `skillnex-backups-production` | S3 bucket for backups |
+
+---
+
+## 16. Troubleshooting
+
+### Backend won't start — Port 8080 in use
+```bash
+fuser -k 8080/tcp   # Kill whatever is using port 8080
+```
+
+### `Column 'created_at' cannot be null`
+This means a model field has a default value but the `@Builder` annotation ignores it. Ensure the field has `@Builder.Default`:
+```java
+@Builder.Default
+@Column(name = "created_at")
+private LocalDateTime createdAt = LocalDateTime.now();
+```
+
+### `Cannot find symbol: ClaudeApiConfig`
+The old Claude service files were removed. Delete any remaining Claude references:
+```bash
+rm backend/src/main/java/com/learnova/service/ClaudeService.java
+rm backend/src/main/java/com/learnova/config/ClaudeApiConfig.java
+mvn clean package
+```
+
+### Gemini API returns 429
+Your free tier daily quota is exhausted. It resets at midnight UTC (5:30 AM IST). To check: https://ai.dev/rate-limit
+
+### MySQL access denied
+Test connectivity:
+```bash
+mysql -u root -pYourPassword skillnex -e "SHOW TABLES;"
+```
+
+### Docker Compose — MySQL not ready before backend starts
+The `depends_on` with `condition: service_healthy` handles this. If it still fails, increase the `start_period` in the backend healthcheck.
+
+### Check all services are up
+```bash
+./scripts/healthcheck.sh
+```
+
+---
+
+## License
+
+MIT License — use freely, attribute appreciated.
+
+---
+
+<div align="center">
+  Built with ❤️ by <strong>Parth Suryawanshi</strong>
+  <br/>
+  <sub>Skillnex — Powering the next generation of learners</sub>
+</div>

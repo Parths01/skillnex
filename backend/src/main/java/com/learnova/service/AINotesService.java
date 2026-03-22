@@ -7,15 +7,15 @@ import org.springframework.stereotype.Service;
 @Service
 public class AINotesService {
 
-    private final ClaudeService claudeService;
+    private final GeminiService geminiService;
 
-    public AINotesService(ClaudeService claudeService) {
-        this.claudeService = claudeService;
+    public AINotesService(GeminiService geminiService) {
+        this.geminiService = geminiService;
     }
 
     public AINotesResponse generateNotes(AINotesRequest request) {
         String prompt = buildNotesPrompt(request);
-        String content = claudeService.chat(prompt);
+        String content = geminiService.chat(prompt);
         return new AINotesResponse(content, request.getNoteType(), request.getTopicId(), true, null);
     }
 
@@ -25,7 +25,7 @@ public class AINotesService {
             "Use very simple language, short sentences, and relatable examples:\n\n%s",
             gradeLevel, content
         );
-        String result = claudeService.chat(prompt);
+        String result = geminiService.chat(prompt);
         return new AINotesResponse(result, "simplified", null, true, null);
     }
 
@@ -35,7 +35,7 @@ public class AINotesService {
             "and additional examples suitable for %s level students:\n\n%s",
             gradeLevel, content
         );
-        String result = claudeService.chat(prompt);
+        String result = geminiService.chat(prompt);
         return new AINotesResponse(result, "expanded", null, true, null);
     }
 
@@ -45,7 +45,7 @@ public class AINotesService {
             "highlighting only the most important key concepts:\n\n%s",
             content
         );
-        String result = claudeService.chat(prompt);
+        String result = geminiService.chat(prompt);
         return new AINotesResponse(result, "summary", null, true, null);
     }
 
@@ -56,7 +56,7 @@ public class AINotesService {
             "Format each question clearly and provide answers at the end.",
             count, topicName, gradeLevel
         );
-        String result = claudeService.chat(prompt);
+        String result = geminiService.chat(prompt);
         return new AINotesResponse(result, "practice_questions", null, true, null);
     }
 

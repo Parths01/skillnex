@@ -3,7 +3,6 @@ package com.learnova.model;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Entity
 @Table(name = "exams")
@@ -13,32 +12,34 @@ import java.util.UUID;
 @Builder
 public class Exam {
     @Id
-    @GeneratedValue
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(name = "subject_id")
-    private UUID subjectId;
+    private Long subjectId;
 
     @Column(nullable = false)
     private String title;
 
     private String description;
 
-    @Column(name = "duration_minutes", nullable = false)
+    @Column(name = "duration_minutes")
     private Integer durationMinutes;
 
-    @Column(name = "total_marks", nullable = false)
+    @Column(name = "total_marks")
     private Integer totalMarks;
 
     @Column(name = "scheduled_at")
     private LocalDateTime scheduledAt;
 
     @Column(name = "is_proctored")
+    @Builder.Default
     private Boolean isProctored = false;
 
     @Column(name = "created_by")
-    private UUID createdBy;
+    private Long createdBy;
 
+    @Builder.Default
     private String status = "draft"; // draft, scheduled, active, completed
 
     @Column(name = "created_at")

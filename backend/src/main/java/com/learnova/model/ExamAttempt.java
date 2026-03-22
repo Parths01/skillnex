@@ -3,7 +3,6 @@ package com.learnova.model;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Entity
 @Table(name = "exam_attempts")
@@ -13,14 +12,14 @@ import java.util.UUID;
 @Builder
 public class ExamAttempt {
     @Id
-    @GeneratedValue
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(name = "exam_id")
-    private UUID examId;
+    private Long examId;
 
     @Column(name = "student_id")
-    private UUID studentId;
+    private Long studentId;
 
     private Integer score;
 
@@ -30,6 +29,7 @@ public class ExamAttempt {
     @Column(name = "completed_at")
     private LocalDateTime completedAt;
 
+    @Builder.Default
     private String status = "in_progress"; // in_progress, completed, terminated
 
     @Column(name = "termination_reason")

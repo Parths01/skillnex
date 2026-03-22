@@ -4,10 +4,9 @@ import com.learnova.model.School;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import java.util.List;
-import java.util.UUID;
 
 @Repository
-public interface SchoolRepository extends JpaRepository<School, UUID> {
+public interface SchoolRepository extends JpaRepository<School, Long> {
     List<School> findByIsActiveTrue();
-    List<School> findByAdminId(UUID adminId);
+    List<School> findByAdminId(Long adminId);
 }

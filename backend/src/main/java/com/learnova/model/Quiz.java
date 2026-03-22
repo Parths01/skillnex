@@ -3,7 +3,7 @@ package com.learnova.model;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
-import java.util.UUID;
+import java.util.List;
 
 @Entity
 @Table(name = "quizzes")
@@ -13,23 +13,23 @@ import java.util.UUID;
 @Builder
 public class Quiz {
     @Id
-    @GeneratedValue
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(name = "topic_id")
-    private UUID topicId;
+    private Long topicId;
 
     @Column(nullable = false)
     private String title;
 
     @Column(name = "duration_minutes")
-    private Integer durationMinutes = 15;
+    private Integer durationMinutes;
 
     @Column(name = "total_marks")
-    private Integer totalMarks = 10;
+    private Integer totalMarks;
 
     @Column(name = "created_by")
-    private UUID createdBy;
+    private Long createdBy;
 
     @Column(name = "is_active")
     private Boolean isActive = true;
