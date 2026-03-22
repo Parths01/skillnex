@@ -1,0 +1,53 @@
+package com.learnova.service;
+
+import com.learnova.dto.DoubtRequest;
+import com.learnova.model.Doubt;
+import com.learnova.repository.DoubtRepository;
+import org.springframework.stereotype.Service;
+import java.util.List;
+import java.util.UUID;
+
+@Service
+public class DoubtService {
+
+    private final DoubtRepository doubtRepository;
+    private final ClaudeService claudeService;
+
+    public DoubtService(DoubtRepository doubtRepository, ClaudeService claudeService) {
+        this.doubtRepository = doubtRepository;
+        this.claudeService = claudeService;
+    }
+
+    public Doubt submitDoubt(DoubtRequest request) {
+        String aiAnswer = solveWithAI(request.getQuestion(), request.getSubjectName());
+
+        Doubt doubt = Doubt.builder()
+            .studentId(request.getStudentId())
+            .subjectId(request.getSubjectId())
+            .question(request.getQuestion())
+            .imageUrl(request.getImageUrl())
+            .aiAnswer(aiAnswer)
+            .status(aiAnswer != null ? "answered" : "open")
+            .build();
+
+        return doubtRepository.save(doubt);
+    }
+
+    public Doubt getDoubt(UUID id) {
+        return doubtRepository.findById(id).orElseThrow(() -> new RuntimeException("Doubt not found"));
+    }
+
+    public List<Doubt> getStudentDoubts(UUID studentId) {
+        return doubtRepository.findByStudentId(studentId);
+    }
+
+    private String solveWithAI(String question, String subjectName) {
+        String prompt = String.format(
+            "A student has a doubt in %s: \"%s\". " +
+            "Provide a clear, step-by-step explanation suitable for a student. " +
+            "Use simple language and examples. If it's a math/science problem, show all working steps.",
+            subjectName != null ? subjectName : "their subject", question
+        );
+        return claudeService.chat(prompt);
+    }
+}

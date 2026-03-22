@@ -1,0 +1,7 @@
+/.vscode
+
+# Java / Maven
+backend/target/
+
+# Frontend build artifacts
+frontend/dist/
