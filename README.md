@@ -1,103 +1,177 @@
-<div align="center">
-
 # 🎓 Skillnex — AI-Powered Learning Platform
 
-### A full-stack, production-ready EdTech platform with AI study tools, online exams with proctoring, and school management.
+**Skillnex** is an AI-powered learning management system with online exams, AI study tools, and school management. Built with Spring Boot, React, and Google Gemini AI.
 
-[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2.0-6DB33F?style=flat-square&logo=springboot)](https://spring.io/projects/spring-boot)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docker.com)
-[![Gemini AI](https://img.shields.io/badge/Gemini-AI-4285F4?style=flat-square&logo=google)](https://aistudio.google.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2-6DB33F?style=flat&logo=springboot)](https://spring.io/projects/spring-boot)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react)](https://react.dev)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-managed-4479A1?style=flat&logo=postgresql)](https://www.postgresql.org)
+[![Render](https://img.shields.io/badge/Deploy-Render-46E3B7?style=flat&logo=render)](https://render.com)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat&logo=docker)](https://docker.com)
 
-</div>
+## 🚀 Quick Start
 
----
+### Deploy to Render (Production)
 
-## 📋 Table of Contents
+1. Push code to GitHub: `git push origin main`
+2. Go to [Render.com](https://render.com) → "New" → "Blueprint"
+3. Connect the repository (Parths01/Skillnex)
+4. Set environment variables:
+   - `DB_PASSWORD` (generate: `openssl rand -base64 24`)
+   - `JWT_SECRET` (generate: `openssl rand -base64 32`)
+   - `GEMINI_API_KEY` (from [Google AI Studio](https://aistudio.google.com))
+5. Click "Create Blueprint" → Done! ✅
 
-1. [Project Overview](#1-project-overview)
-2. [Tech Stack](#2-tech-stack)
-3. [System Architecture](#3-system-architecture)
-4. [Project Structure](#4-project-structure)
-5. [Features](#5-features)
-6. [Database Schema](#6-database-schema)
-7. [API Reference](#7-api-reference)
-8. [Local Development Setup](#8-local-development-setup)
-9. [Docker Setup (Recommended)](#9-docker-setup-recommended)
-10. [Production Deployment (AWS)](#10-production-deployment-aws)
-11. [CI/CD Pipeline](#11-cicd-pipeline)
-12. [Security](#12-security)
-13. [Monitoring & Logging](#13-monitoring--logging)
-14. [Backup & Recovery](#14-backup--recovery)
-15. [Environment Variables Reference](#15-environment-variables-reference)
-16. [Troubleshooting](#16-troubleshooting)
+### Local Development
 
----
+**Prerequisites:** Node.js 20+, Java 17+, MySQL 8.0
 
-## 1. Project Overview
+```bash
+# Install dependencies
+npm install --prefix frontend
+cd backend && mvn clean install
 
-**Skillnex** is a production-grade AI-powered learning management system built for schools, colleges, and self-learners. It combines:
+# Create database
+mysql -u root -p < database/schema.sql
 
-- 📚 **LMS** — subjects, topics, teacher-managed content
-- 🤖 **Gemini AI** — generate notes, simplify content, solve student doubts
-- 🖊️ **Online Exams** — timed exam engine with AI proctoring (face detection, tab-switch detection)
-- 🏫 **School Management** — multi-school, multi-class, role-based access
-- 📊 **Progress Tracking** — per-student topic completion analytics
+# Set environment (.env.local or export)
+export JWT_SECRET=dev-secret
+export GEMINI_API_KEY=your-key
+export CORS_ALLOWED_ORIGINS=http://localhost:5173
 
-### User Roles
+# Run services
+java -jar backend/target/learnova-backend-1.0.0.jar &
+npm run dev --prefix frontend
+```
 
-| Role | Description |
-|---|---|
-| `platform_admin` | Manages all schools, users, system settings |
-| `school_admin` | Manages one school's classes, teachers, students |
-| `teacher` | Creates subjects, topics, exams, quizzes |
-| `student_school` | Enrolled in a school — takes exams, views content |
-| `student_self` | Self-learner — uses AI tools independently |
+## Features
 
----
+- 📚 **Learning Management** — Topics, content, progress tracking
+- 🤖 **AI-Powered Tools** — Generate notes, solve doubts, create quizzes
+- 🖊️ **Online Exams** — Timed tests with AI proctoring  
+- 🏫 **School Management** — Multi-school, multi-class, role-based access
+- 📊 **Analytics** — Student progress and performance tracking
 
-## 2. Tech Stack
+## Tech Stack
 
-### Frontend
-| Technology | Version | Purpose |
-|---|---|---|
-| React | 18 | UI framework |
-| Vite | 6 | Build tool & dev server |
-| React Router | 6 | Client-side routing |
-| Axios | 1.x | HTTP client |
-| Vanilla CSS | — | Styling |
+| Component | Technology |
+|-----------|-----------|
+| **Frontend** | React 19 + Vite + Nginx |
+| **Backend** | Spring Boot 3.2 + Java 17 |
+| **Database** | PostgreSQL 15+ (Render managed) |
+| **Auth** | JWT (JJWT 0.11.5) |
+| **AI** | Google Gemini 2.0 Flash API |
+| **Deploy** | Docker + Render |
 
-### Backend
-| Technology | Version | Purpose |
-|---|---|---|
-| Spring Boot | 3.2.0 | REST API framework |
-| Spring Security | 6 | JWT-based authentication |
-| Spring Data JPA | 3.2 | Database ORM |
-| Hibernate | 6.3 | JPA implementation |
-| JJWT | 0.11.5 | JWT token generation |
-| Lombok | Latest | Boilerplate reduction |
-| Spring Actuator | — | Health, metrics endpoints |
-| Micrometer | — | Prometheus metrics export |
+## Project Structure
 
-### Database
-| Technology | Version | Purpose |
-|---|---|---|
-| MySQL | 8.0 | Primary relational database |
-| HikariCP | — | Connection pooling |
+```
+.
+├── backend/              # Spring Boot API
+│   ├── src/main/java/
+│   ├── pom.xml
+│   └── Dockerfile
+├── frontend/            # React SPA
+│   ├── src/
+│   ├── package.json
+│   └── Dockerfile
+├── database/
+│   ├── schema.sql       # MySQL (local dev)
+│   └── schema-postgres.sql  # PostgreSQL (Render)
+├── render.yaml          # Render deployment config
+└── .env.example         # Environment variables template
+```
 
-### AI / APIs
-| Service | Purpose |
-|---|---|
-| Google Gemini 2.0 Flash | Note generation, doubt solving, quiz creation |
+## Configuration
 
-### Infrastructure
-| Tool | Purpose |
-|---|---|
-| Docker & Docker Compose | Containerization |
-| nginx | Reverse proxy, CDN, TLS termination |
-| Terraform | AWS infrastructure as code |
+All sensitive data uses environment variables. See `.env.example` for required variables.
+
+**Production (Render):** Environment variables set in Render Dashboard
+**Local Dev:** Create `.env.local` or use shell exports
+
+## Environment Variables
+
+```bash
+# Database (auto-set by Render)
+DATABASE_URL                # PostgreSQL connection string
+DB_PASSWORD                 # Database password
+
+# Authentication
+JWT_SECRET                  # JWT signing secret (min 32 chars)
+JWT_EXPIRATION             # Token expiration (default: 86400000 ms)
+
+# AI API
+GEMINI_API_KEY             # Google Gemini API key
+GEMINI_MODEL               # Model name (default: gemini-2.0-flash)
+
+# CORS
+CORS_ALLOWED_ORIGINS       # Comma-separated allowed domains
+
+# Server
+PORT                       # Server port (default: 8080)
+SPRING_PROFILES_ACTIVE     # Profile: dev or prod
+```
+
+## Database
+
+**Local Development:** MySQL 8.0 via `docker-compose.yml`
+**Production (Render):** PostgreSQL managed by Render
+
+Initialize database:
+```bash
+# Local (MySQL)
+mysql -u root -p skillnex < database/schema.sql
+
+# Production (PostgreSQL, auto-initialized by Render)
+# Or manually: psql $DATABASE_URL < database/schema-postgres.sql
+```
+
+## API Endpoints
+
+Backend runs on `PORT` (8080 default)
+
+- `POST /api/auth/login` — User authentication
+- `POST /api/auth/signup` — User registration
+- `GET /api/subjects` — List subjects
+- `POST /api/ai/generate-notes` — Generate AI notes
+- `GET /api/actuator/health` — Health check
+
+## Docker
+
+**Local Development:**
+```bash
+docker compose up --build
+# Frontend: http://localhost:5173
+# Backend: http://localhost:8080
+```
+
+**Production:** Handled by Render (see render.yaml)
+
+## Deployment
+
+### render.yaml
+
+Blueprint configuration for Render deployment:
+- `skillnex-db` — PostgreSQL database
+- `skillnex-backend` — Spring Boot API service
+- `skillnex-frontend` — React SPA with Nginx
+
+Services auto-initialize with environment variables from Dashboard.
+
+## Security
+
+- ✅ JWT-based authentication (no hardcoded credentials)
+- ✅ All secrets via environment variables
+- ✅ HTTPS/SSL auto-provisioned by Render
+- ✅ CORS protection
+- ✅ SQL injection prevention via JPA
+- ✅ Rate limiting on critical endpoints
+
+## Support & Issues
+
+- **Render Docs:** https://render.com/docs
+- **Spring Boot:** https://spring.io/projects/spring-boot
+- **React:** https://react.dev
+- **Issues:** https://github.com/Parths01/Skillnex/issues
 | GitHub Actions | CI/CD pipeline |
 | AWS EC2 | Application server |
 | AWS RDS MySQL | Managed database |

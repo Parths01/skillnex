@@ -1,0 +1,69 @@
+# Version control
+.git
+.github
+.gitignore
+
+# IDE and
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build artifacts
+target
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+
+# Dependencies
+node_modules
+package-lock.json
+yarn.lock
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Maven and build
+.m2
+.maven
+*.pom
+pom.xml.tag
+pom.xml.releaseBackup
+
+# Testing
+coverage
+.nyc_output
+
+# Temporary files
+*.tmp
+*.temp
+.cache
+
+# Other service directories
+frontend
+database
+monitoring
+nginx
+scripts
+terraform
+docker-compose*.yml
+Dockerfile.prod
+*.md
