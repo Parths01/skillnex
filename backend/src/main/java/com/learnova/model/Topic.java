@@ -23,9 +23,11 @@ public class Topic {
 
     private String description;
 
+    @Builder.Default
     @Column(name = "order_index")
     private Integer orderIndex = 0;
 
+    @Builder.Default
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 }

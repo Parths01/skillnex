@@ -31,9 +31,11 @@ public class School {
     @Column(name = "admin_id")
     private Long adminId;
 
+    @Builder.Default
     @Column(name = "is_active")
     private Boolean isActive = true;
 
+    @Builder.Default
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 }

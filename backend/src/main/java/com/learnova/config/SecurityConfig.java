@@ -4,6 +4,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -28,14 +29,27 @@ public class SecurityConfig {
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource))
             .csrf(csrf -> csrf.disable())
+            .headers(headers -> headers.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable))
             .formLogin(form -> form.disable())
             .httpBasic(basic -> basic.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                     "/api/auth/**",
+                    "/api/subjects/**",
+                    "/api/topics/**",
+                    "/api/quizzes/**",
+                    "/api/exams/**",
                     "/api/doubts/**",
-                    "/api/ai/**"
+                    "/api/ai/**",
+                    "/api/progress/**",
+                    "/api/schools/**",
+                    "/api/classes/**",
+                    "/api/proctor/**",
+                    "/api/notifications/**",
+                    "/actuator/**",
+                    "/h2-console/**",
+                    "/error"
                 ).permitAll()
                 .anyRequest().authenticated()
             )

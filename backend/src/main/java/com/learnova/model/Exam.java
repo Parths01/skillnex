@@ -42,6 +42,7 @@ public class Exam {
     @Builder.Default
     private String status = "draft"; // draft, scheduled, active, completed
 
+    @Builder.Default
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 }

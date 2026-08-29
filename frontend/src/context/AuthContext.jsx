@@ -25,10 +25,11 @@ export function AuthProvider({ children }) {
   const signUp = async (email, password, fullName, role) => {
     try {
       const { data } = await api.post('/api/auth/register', { email, password, fullName, role })
-      localStorage.setItem('skillnex_token', data.token)
-      localStorage.setItem('skillnex_user', JSON.stringify(data))
-      setUser(data)
-      return { data, error: null }
+      const normalized = { ...data, id: data.id || data.userId }
+      localStorage.setItem('skillnex_token', normalized.token)
+      localStorage.setItem('skillnex_user', JSON.stringify(normalized))
+      setUser(normalized)
+      return { data: normalized, error: null }
     } catch (err) {
       const msg = err.response?.data?.error || 'Registration failed'
       return { data: null, error: { message: msg } }
@@ -38,10 +39,11 @@ export function AuthProvider({ children }) {
   const signIn = async (email, password) => {
     try {
       const { data } = await api.post('/api/auth/login', { email, password })
-      localStorage.setItem('skillnex_token', data.token)
-      localStorage.setItem('skillnex_user', JSON.stringify(data))
-      setUser(data)
-      return { data, error: null }
+      const normalized = { ...data, id: data.id || data.userId }
+      localStorage.setItem('skillnex_token', normalized.token)
+      localStorage.setItem('skillnex_user', JSON.stringify(normalized))
+      setUser(normalized)
+      return { data: normalized, error: null }
     } catch (err) {
       const msg = err.response?.data?.error || 'Login failed'
       return { data: null, error: { message: msg } }

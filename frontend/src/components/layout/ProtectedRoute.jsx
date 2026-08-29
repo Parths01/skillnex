@@ -1,4 +1,4 @@
-import { Navigate } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 
 export default function ProtectedRoute({ children }) {
@@ -13,5 +13,9 @@ export default function ProtectedRoute({ children }) {
     )
   }
 
-  return user ? children : <Navigate to="/login" replace />
+  if (!user) return <Navigate to="/login" replace />
+
+  // If children are passed (e.g. wrapping AppLayout), render them
+  // Otherwise render <Outlet /> for nested routes
+  return children ? children : <Outlet />
 }

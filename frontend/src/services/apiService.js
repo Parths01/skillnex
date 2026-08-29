@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080',
   headers: { 'Content-Type': 'application/json' },
 })
 
@@ -30,11 +30,11 @@ api.interceptors.response.use(
 export default api
 
 // ─── AI Notes ──────────────────────────────────────────────
-export const generateNotes      = (data) => api.post('/api/ai/notes/generate', data)
-export const simplifyNotes      = (data) => api.post('/api/ai/notes/simplify', data)
-export const expandNotes        = (data) => api.post('/api/ai/notes/expand', data)
-export const summarizeNotes     = (data) => api.post('/api/ai/notes/summarize', data)
-export const practiceQuestions  = (data) => api.post('/api/ai/notes/questions', data)
+export const generateNotes     = (data) => api.post('/api/ai/notes/generate', data)
+export const simplifyNotes     = (data) => api.post('/api/ai/notes/simplify', data)
+export const expandNotes       = (data) => api.post('/api/ai/notes/expand', data)
+export const summarizeNotes    = (data) => api.post('/api/ai/notes/summarize', data)
+export const practiceQuestions = (data) => api.post('/api/ai/notes/questions', data)
 
 // ─── AI Assistant ───────────────────────────────────────────
 export const sendChat = (data) => api.post('/api/ai/assistant/chat', data)
@@ -53,6 +53,35 @@ export const getTopics   = (id) => api.get(`/api/subjects/${id}/topics`)
 export const getSchools     = ()     => api.get('/api/schools')
 export const registerSchool = (data) => api.post('/api/schools', data)
 
-// ─── Exams & Quizzes ───────────────────────────────────────
-export const getExams   = (sid) => api.get(`/api/exams/subject/${sid}`)
-export const getQuizzes = (tid) => api.get(`/api/quizzes/topic/${tid}`)
+// ─── Exams ─────────────────────────────────────────────────
+export const getExams           = ()          => api.get('/api/exams')
+export const getExamsBySubject  = (sid)       => api.get(`/api/exams/subject/${sid}`)
+export const getExamQuestions   = (examId)    => api.get(`/api/exams/${examId}/questions`)
+export const startExamAttempt   = (examId, studentId) => api.post(`/api/exams/${examId}/start`, { studentId })
+export const submitExamAttempt  = (attemptId, answers) => api.post(`/api/exams/attempts/${attemptId}/submit`, answers)
+export const getExamAttemptResult = (attemptId) => api.get(`/api/exams/attempts/${attemptId}/result`)
+export const getMyExamAttempts  = (studentId)   => api.get(`/api/exams/student/${studentId}/attempts`)
+
+// ─── Quizzes ───────────────────────────────────────────────
+export const getQuizzes         = (tid)        => api.get(`/api/quizzes/topic/${tid}`)
+export const getQuizQuestions   = (quizId)     => api.get(`/api/quizzes/${quizId}/questions`)
+export const submitQuiz         = (quizId, data) => api.post(`/api/quizzes/${quizId}/submit`, data)
+
+// ─── Notifications ─────────────────────────────────────────
+export const getNotifications   = (userId)    => api.get(`/api/notifications/user/${userId}`)
+export const getUnreadCount     = (userId)    => api.get(`/api/notifications/user/${userId}/unread-count`)
+export const markNotificationRead    = (id)   => api.put(`/api/notifications/${id}/read`)
+export const markAllNotificationsRead = (userId) => api.put(`/api/notifications/user/${userId}/read-all`)
+
+// ─── Progress ──────────────────────────────────────────────
+export const getProgressOverview = (studentId) => api.get(`/api/progress/student/${studentId}/overview`)
+export const markTopicComplete   = (topicId, data) => api.post(`/api/progress/topic/${topicId}/complete`, data)
+
+// ─── Classes ───────────────────────────────────────────────
+export const getClasses     = (schoolId)  => api.get(`/api/classes/school/${schoolId}`)
+export const createClass    = (data)      => api.post('/api/classes', data)
+export const enrollStudent  = (classId, data) => api.post(`/api/classes/${classId}/enroll`, data)
+export const getClassStudents = (classId) => api.get(`/api/classes/${classId}/students`)
+
+// ─── Proctoring ────────────────────────────────────────────
+export const logProctoringEvent = (data) => api.post('/api/proctor/event', data)

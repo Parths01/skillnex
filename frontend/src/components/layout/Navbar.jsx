@@ -1,12 +1,29 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { BookOpen, Bell, LogOut, Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { useTheme } from '../../context/ThemeContext'
+import { BookOpen, Bell, LogOut, Menu, X, Sun, Moon } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
+import { getUnreadCount } from '../../services/apiService'
 
 export default function Navbar({ onMenuToggle, menuOpen }) {
   const { user, userFullName, signOut } = useAuth()
+  const { theme, toggleTheme } = useTheme()
   const navigate = useNavigate()
+  const [unread, setUnread] = useState(0)
+
+  useEffect(() => {
+    if (!user?.id) return
+    getUnreadCount(user.id)
+      .then(r => setUnread(r.data?.count || 0))
+      .catch(() => {})
+    const interval = setInterval(() => {
+      getUnreadCount(user.id)
+        .then(r => setUnread(r.data?.count || 0))
+        .catch(() => {})
+    }, 30000)
+    return () => clearInterval(interval)
+  }, [user])
 
   const handleSignOut = async () => {
     await signOut()
@@ -27,11 +44,24 @@ export default function Navbar({ onMenuToggle, menuOpen }) {
       </div>
 
       <div className="navbar-right">
+        {/* ── Dark / Light mode toggle ── */}
+        <button
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+        >
+          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+
         {user ? (
           <>
-            <button className="icon-btn" aria-label="Notifications">
+            <Link to="/notifications" className="icon-btn" aria-label="Notifications" style={{ position: 'relative' }}>
               <Bell size={20} />
-            </button>
+              {unread > 0 && (
+                <span className="notif-dot">{unread > 9 ? '9+' : unread}</span>
+              )}
+            </Link>
             <div className="user-avatar-chip">
               <div className="avatar-circle">{(userFullName || 'U')[0].toUpperCase()}</div>
               <span className="user-name">{userFullName}</span>

@@ -54,7 +54,7 @@ export default function LoginPage() {
               required
             />
           </div>
-          <button type="submit" className="btn-primary btn-block" disabled={loading}>
+          <button type="submit" className="btn-primary btn-block btn-lg" disabled={loading}>
             {loading ? 'Signing in…' : <><LogIn size={18} /> Sign In</>}
           </button>
         </form>

@@ -13,11 +13,14 @@ import java.util.UUID;
 @Builder
 public class Question {
     @Id
-    @GeneratedValue
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(name = "quiz_id")
-    private UUID quizId;
+    private Long quizId;
+
+    @Column(name = "exam_id")
+    private Long examId;
 
     @Column(name = "question_text", nullable = false)
     private String questionText;
@@ -37,8 +40,10 @@ public class Question {
     @Column(name = "correct_option", nullable = false)
     private String correctOption; // A, B, C, or D
 
+    @Builder.Default
     private Integer marks = 1;
 
+    @Builder.Default
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 }

@@ -2,20 +2,39 @@ package com.learnova.service;
 
 import com.learnova.dto.AINotesRequest;
 import com.learnova.dto.AINotesResponse;
+import com.learnova.model.AINote;
+import com.learnova.repository.AINoteRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class AINotesService {
 
     private final GeminiService geminiService;
+    private final AINoteRepository aiNoteRepository;
 
-    public AINotesService(GeminiService geminiService) {
+    public AINotesService(GeminiService geminiService, AINoteRepository aiNoteRepository) {
         this.geminiService = geminiService;
+        this.aiNoteRepository = aiNoteRepository;
     }
 
     public AINotesResponse generateNotes(AINotesRequest request) {
         String prompt = buildNotesPrompt(request);
         String content = geminiService.chat(prompt);
+
+        if (request.getTopicId() != null) {
+            try {
+                Long tid = Long.valueOf(request.getTopicId());
+                aiNoteRepository.save(AINote.builder()
+                        .topicId(tid)
+                        .noteType(request.getNoteType())
+                        .gradeLevel(request.getGradeLevel())
+                        .content(content)
+                        .build());
+            } catch (Exception ignored) {}
+        }
+
         return new AINotesResponse(content, request.getNoteType(), request.getTopicId(), true, null);
     }
 
@@ -53,11 +72,19 @@ public class AINotesService {
         String prompt = String.format(
             "Generate %d practice questions for the topic '%s' suitable for %s level students. " +
             "Include a mix of multiple choice and short answer questions. " +
-            "Format each question clearly and provide answers at the end.",
+            "Format each question clearly and provide answers with explanations at the end.",
             count, topicName, gradeLevel
         );
         String result = geminiService.chat(prompt);
         return new AINotesResponse(result, "practice_questions", null, true, null);
+    }
+
+    public List<AINote> getNotesForTopic(Long topicId) {
+        return aiNoteRepository.findByTopicId(topicId);
+    }
+
+    public List<AINote> getStudentNotes(Long studentId) {
+        return aiNoteRepository.findByGeneratedBy(studentId);
     }
 
     private String buildNotesPrompt(AINotesRequest req) {

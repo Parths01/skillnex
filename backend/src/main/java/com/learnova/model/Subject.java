@@ -29,6 +29,7 @@ public class Subject {
     @Column(name = "thumbnail_url")
     private String thumbnailUrl;
 
+    @Builder.Default
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 }

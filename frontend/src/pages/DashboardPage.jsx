@@ -1,67 +1,170 @@
-import { useAuth } from '../context/AuthContext'
-import { BookOpen, MessageSquare, HelpCircle, TrendingUp, ArrowRight } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import { getProgressOverview, getExams, getNotifications } from '../services/apiService'
+import {
+  LayoutDashboard, BookOpen, ClipboardList, Bell,
+  TrendingUp, Award, Flame, ChevronRight, Clock,
+  CheckCircle2, Target, BarChart2, Sparkles
+} from 'lucide-react'
 
-function StudentDashboard({ name }) {
-  const quickLinks = [
-    { to: '/subjects',   icon: BookOpen,      label: 'Browse Subjects', color: '#7c3aed' },
-    { to: '/assistant',  icon: MessageSquare, label: 'AI Assistant',   color: '#0ea5e9' },
-    { to: '/doubts',     icon: HelpCircle,    label: 'Ask a Doubt',    color: '#10b981' },
+export default function DashboardPage() {
+  const { user, userFullName, userRole } = useAuth()
+  const [overview, setOverview] = useState(null)
+  const [exams, setExams] = useState([])
+  const [unread, setUnread] = useState(0)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    if (!user?.id) return
+    Promise.all([
+      getProgressOverview(user.id),
+      getExams(),
+      getNotifications(user.id),
+    ])
+      .then(([prog, examsRes, notifsRes]) => {
+        setOverview(prog.data)
+        setExams(examsRes.data || [])
+        setUnread((notifsRes.data || []).filter(n => !n.isRead).length)
+      })
+      .catch(() => {})
+      .finally(() => setLoading(false))
+  }, [user])
+
+  const greeting = () => {
+    const h = new Date().getHours()
+    if (h < 12) return 'Good morning'
+    if (h < 17) return 'Good afternoon'
+    return 'Good evening'
+  }
+
+  const stats = [
+    {
+      label: 'Subjects Enrolled',
+      value: overview?.subjectsEnrolled ?? '–',
+      icon: BookOpen,
+      color: '#4F46E5',
+      sub: 'Active learning tracks',
+    },
+    {
+      label: 'Overall Progress',
+      value: overview ? `${Math.round(overview.overallProgress || 0)}%` : '–',
+      icon: TrendingUp,
+      color: '#16A34A',
+      sub: 'Topics completed',
+    },
+    {
+      label: 'Study Streak',
+      value: overview?.studyStreakDays ?? '0',
+      icon: Flame,
+      color: '#D97706',
+      sub: 'consecutive days',
+    },
+    {
+      label: 'Upcoming Exams',
+      value: exams.filter(e => e.status === 'active').length,
+      icon: ClipboardList,
+      color: '#0EA5E9',
+      sub: 'Ready to take',
+    },
   ]
+
   return (
-    <div className="dashboard-content">
+    <div className="page-container">
+      {/* Welcome banner */}
       <div className="dashboard-hero">
-        <h1>Hello, {name?.split(' ')[0]} 👋</h1>
-        <p>What would you like to learn today?</p>
+        <div className="dashboard-hero-content">
+          <div className="dashboard-greeting">
+            <Sparkles size={16} />
+            <span>{greeting()}</span>
+          </div>
+          <h1 className="dashboard-hero-title">Welcome back, {(userFullName || 'Student').split(' ')[0]}!</h1>
+          <p className="dashboard-hero-sub">
+            {loading ? 'Loading your progress…' :
+              overview ? `You've completed ${overview.overallCompletionPercentage?.toFixed(0) || 0}% of your courses. Keep it up!`
+                : 'Start learning and track your progress here.'}
+          </p>
+          <div style={{ display: 'flex', gap: '12px', marginTop: '18px', flexWrap: 'wrap' }}>
+            <Link to="/subjects" className="btn-primary">
+              <BookOpen size={16} /> Continue Learning
+            </Link>
+            <Link to="/exams" className="btn-secondary">
+              <ClipboardList size={16} /> View Exams
+            </Link>
+          </div>
+        </div>
+        <div className="dashboard-hero-art">
+          <Award size={48} color="var(--primary)" />
+        </div>
       </div>
-      <div className="quick-links">
-        {quickLinks.map(({ to, icon: Icon, label, color }) => (
-          <Link key={to} to={to} className="quick-card" style={{ '--card-color': color }}>
-            <Icon size={28} />
-            <span>{label}</span>
-            <ArrowRight size={16} className="quick-arrow" />
-          </Link>
+
+      {/* Stats row */}
+      <div className="stats-grid">
+        {stats.map(({ label, value, icon: Icon, color, sub }) => (
+          <div key={label} className="stat-card">
+            <div className="stat-icon-wrap" style={{ backgroundColor: 'var(--bg-section)', color }}>
+              <Icon size={22} />
+            </div>
+            <div className="stat-body">
+              <div className="stat-value">{loading ? '…' : value}</div>
+              <div className="stat-label">{label}</div>
+              <div className="stat-sub">{sub}</div>
+            </div>
+          </div>
         ))}
       </div>
-      <div className="dashboard-tips">
-        <div className="tip-card">
-          <TrendingUp size={20} />
-          <div>
-            <h4>Tip of the day</h4>
-            <p>Use the AI Assistant to quiz yourself on topics you've studied — active recall boosts retention by 50%!</p>
+
+      {/* Subject progress bars */}
+      {overview?.subjectProgress && overview.subjectProgress.length > 0 && (
+        <div className="dashboard-section">
+          <div className="section-header">
+            <h2 className="section-heading"><BarChart2 size={18} /> Subject Progress</h2>
+            <Link to="/subjects" className="section-link">View all <ChevronRight size={14} /></Link>
           </div>
+          <div className="progress-list">
+            {overview.subjectProgress.map(s => (
+              <div key={s.subjectId} className="progress-item">
+                <div className="progress-item-header">
+                  <span className="progress-subject-name">Subject #{s.subjectId}</span>
+                  <span className="progress-pct">{s.completionPercentage?.toFixed(0)}%</span>
+                </div>
+                <div className="progress-track">
+                  <div
+                    className="progress-fill"
+                    style={{ width: `${s.completionPercentage || 0}%` }}
+                  />
+                </div>
+                <div className="progress-meta">
+                  <CheckCircle2 size={12} color="var(--success)" />
+                  <span>{s.topicsCompleted}/{s.totalTopics} topics</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Quick actions */}
+      <div className="dashboard-section">
+        <h2 className="section-heading"><Target size={18} /> Quick Actions</h2>
+        <div className="quick-actions-grid">
+          {[
+            { to: '/subjects',       icon: BookOpen,      label: 'Browse Subjects',   color: '#4F46E5' },
+            { to: '/exams',          icon: ClipboardList, label: 'Take an Exam',      color: '#16A34A' },
+            { to: '/assistant',      icon: Sparkles,      label: 'AI Assistant',      color: '#0EA5E9' },
+            { to: '/doubts',         icon: Clock,         label: 'Ask a Doubt',       color: '#14B8A6' },
+            { to: '/notifications',  icon: Bell,          label: `Notifications${unread > 0 ? ` (${unread})` : ''}`, color: '#DC2626' },
+          ].map(({ to, icon: Icon, label, color }) => (
+            <Link key={to} to={to} className="quick-action-card">
+              <div className="qa-icon" style={{ backgroundColor: 'var(--bg-section)', color }}>
+                <Icon size={20} />
+              </div>
+              <span className="qa-label">{label}</span>
+              <ChevronRight size={14} color="var(--text-subtle)" />
+            </Link>
+          ))}
         </div>
       </div>
     </div>
   )
-}
-
-function TeacherDashboard({ name }) {
-  return (
-    <div className="dashboard-content">
-      <div className="dashboard-hero">
-        <h1>Welcome, {name?.split(' ')[0]} 👋</h1>
-        <p>Manage your subjects and help students learn.</p>
-      </div>
-      <div className="quick-links">
-        <Link to="/subjects" className="quick-card" style={{ '--card-color': '#7c3aed' }}>
-          <BookOpen size={28} />
-          <span>My Subjects</span>
-          <ArrowRight size={16} className="quick-arrow" />
-        </Link>
-        <Link to="/assistant" className="quick-card" style={{ '--card-color': '#0ea5e9' }}>
-          <MessageSquare size={28} />
-          <span>AI Assistant</span>
-          <ArrowRight size={16} className="quick-arrow" />
-        </Link>
-      </div>
-    </div>
-  )
-}
-
-export default function DashboardPage() {
-  const { userRole, userFullName } = useAuth()
-
-  if (userRole === 'teacher') return <TeacherDashboard name={userFullName} />
-  return <StudentDashboard name={userFullName} />
 }

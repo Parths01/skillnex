@@ -1,30 +1,31 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, Brain, Shield, Zap, Star, ArrowRight, GraduationCap } from 'lucide-react'
+import { BookOpen, Brain, Shield, Zap, Star, ArrowRight, GraduationCap, Sun, Moon } from 'lucide-react'
+import { useTheme } from '../context/ThemeContext'
 
 const features = [
   {
     icon: Brain,
     title: 'AI Study Assistant',
     desc: 'Chat with Skillnex AI — your personal tutor available 24/7 to explain concepts and answer doubts step by step.',
-    color: '#7c3aed',
+    color: '#4F46E5',
   },
   {
     icon: BookOpen,
     title: 'AI-Generated Notes',
     desc: 'Generate summaries, key points, examples, or full explanations for any topic in seconds using Claude AI.',
-    color: '#0ea5e9',
+    color: '#0EA5E9',
   },
   {
     icon: Shield,
     title: 'AI Proctored Exams',
     desc: 'Take fair exams monitored by face detection and tab-switch tracking, ensuring academic integrity.',
-    color: '#10b981',
+    color: '#14B8A6',
   },
   {
     icon: Zap,
     title: 'Instant Doubt Solving',
     desc: 'Submit any question — AI provides clear, step-by-step answers, and teachers can add detailed follow-ups.',
-    color: '#f59e0b',
+    color: '#F59E0B',
   },
 ]
 
@@ -36,21 +37,32 @@ const stats = [
 ]
 
 export default function LandingPage() {
+  const { theme, toggleTheme } = useTheme()
+
   return (
     <div className="landing">
-      {/* Hero */}
-      <header className="landing-header">
-        <nav className="landing-nav">
-          <div className="landing-brand">
-            <BookOpen size={26} />
-            <span>Skillnex</span>
-          </div>
-          <div className="landing-nav-actions">
-            <Link to="/login" className="btn-ghost">Sign In</Link>
-            <Link to="/signup" className="btn-primary">Get Started</Link>
-          </div>
-        </nav>
+      {/* Top Navigation */}
+      <nav className="landing-nav">
+        <div className="landing-brand">
+          <BookOpen size={24} />
+          <span>Skillnex</span>
+        </div>
+        <div className="landing-nav-actions">
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <Link to="/login" className="btn-ghost">Sign In</Link>
+          <Link to="/signup" className="btn-primary">Get Started</Link>
+        </div>
+      </nav>
 
+      {/* Hero Header */}
+      <header className="landing-header">
         <div className="hero-content">
           <div className="hero-badge">
             <Star size={14} />
@@ -61,8 +73,8 @@ export default function LandingPage() {
             <span className="gradient-text"> AI by Your Side</span>
           </h1>
           <p className="hero-subtitle">
-            Skillnex combines Claude AI, smart note generation, personalized study assistance,
-            and AI-proctored exams — all in one platform for students and schools.
+            Skillnex combines intelligent note generation, personalized study assistance,
+            and AI-proctored exams — all in one clean platform for students and schools.
           </p>
           <div className="hero-cta">
             <Link to="/signup" className="btn-primary btn-lg">
@@ -73,8 +85,6 @@ export default function LandingPage() {
             </Link>
           </div>
         </div>
-
-        <div className="hero-glow" />
       </header>
 
       {/* Stats */}
@@ -94,8 +104,8 @@ export default function LandingPage() {
         <div className="features-grid">
           {features.map(({ icon: Icon, title, desc, color }) => (
             <div key={title} className="feature-card">
-              <div className="feature-icon" style={{ background: color + '22', color }}>
-                <Icon size={28} />
+              <div className="feature-icon" style={{ backgroundColor: 'var(--bg-section)', color }}>
+                <Icon size={26} />
               </div>
               <h3>{title}</h3>
               <p>{desc}</p>

@@ -23,6 +23,7 @@ public class ExamAttempt {
 
     private Integer score;
 
+    @Builder.Default
     @Column(name = "started_at")
     private LocalDateTime startedAt = LocalDateTime.now();
 
@@ -35,6 +36,7 @@ public class ExamAttempt {
     @Column(name = "termination_reason")
     private String terminationReason;
 
+    @Builder.Default
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 }

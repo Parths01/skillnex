@@ -7,5 +7,6 @@ import java.util.List;
 
 @Repository
 public interface TopicRepository extends JpaRepository<Topic, Long> {
+    List<Topic> findBySubjectId(Long subjectId);
     List<Topic> findBySubjectIdOrderByOrderIndex(Long subjectId);
 }

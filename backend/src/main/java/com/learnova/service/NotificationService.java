@@ -1,34 +1,66 @@
 package com.learnova.service;
 
+import com.learnova.model.Notification;
+import com.learnova.repository.NotificationRepository;
 import org.springframework.stereotype.Service;
-import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
+
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class NotificationService {
-    private final Map<Long, List<Map<String, Object>>> notificationsStore = new ConcurrentHashMap<>();
 
-    public List<Map<String, Object>> getNotifications(Long userId) {
-        return notificationsStore.getOrDefault(userId, new ArrayList<>());
+    private final NotificationRepository notificationRepository;
+
+    public NotificationService(NotificationRepository notificationRepository) {
+        this.notificationRepository = notificationRepository;
+    }
+
+    public List<Notification> getNotifications(Long userId) {
+        List<Notification> list = notificationRepository.findByUserIdOrderByCreatedAtDesc(userId);
+        if (list.isEmpty()) {
+            Notification welcome = Notification.builder()
+                    .userId(userId)
+                    .title("Welcome to Skillnex! 🎓")
+                    .message("Start exploring your subjects, practicing quizzes, and taking AI-proctored exams.")
+                    .type("system")
+                    .isRead(false)
+                    .createdAt(LocalDateTime.now())
+                    .build();
+            notificationRepository.save(welcome);
+            list.add(welcome);
+        }
+        return list;
+    }
+
+    public long getUnreadCount(Long userId) {
+        return notificationRepository.countByUserIdAndIsReadFalse(userId);
     }
 
     public void markAsRead(Long notificationId) {
-        notificationsStore.values().forEach(list ->
-            list.stream()
-                .filter(n -> notificationId.equals(n.get("id")))
-                .forEach(n -> n.put("isRead", true))
-        );
+        notificationRepository.findById(notificationId).ifPresent(n -> {
+            n.setIsRead(true);
+            notificationRepository.save(n);
+        });
     }
 
-    public void sendNotification(Long userId, String title, String message, String type) {
-        Map<String, Object> notification = new HashMap<>();
-        notification.put("id", System.currentTimeMillis());
-        notification.put("userId", userId);
-        notification.put("title", title);
-        notification.put("message", message);
-        notification.put("type", type);
-        notification.put("isRead", false);
-        notification.put("createdAt", java.time.LocalDateTime.now().toString());
-        notificationsStore.computeIfAbsent(userId, k -> new ArrayList<>()).add(0, notification);
+    public void markAllAsRead(Long userId) {
+        List<Notification> unread = notificationRepository.findByUserIdAndIsReadFalseOrderByCreatedAtDesc(userId);
+        for (Notification n : unread) {
+            n.setIsRead(true);
+            notificationRepository.save(n);
+        }
+    }
+
+    public Notification sendNotification(Long userId, String title, String message, String type) {
+        Notification notification = Notification.builder()
+                .userId(userId)
+                .title(title)
+                .message(message)
+                .type(type != null ? type : "reminder")
+                .isRead(false)
+                .createdAt(LocalDateTime.now())
+                .build();
+        return notificationRepository.save(notification);
     }
 }

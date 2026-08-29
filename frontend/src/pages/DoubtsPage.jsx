@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { submitDoubt, getMyDoubts } from '../services/apiService'
 import { useAuth } from '../context/AuthContext'
 import toast from 'react-hot-toast'
-import { HelpCircle, Send, CheckCircle, Clock } from 'lucide-react'
+import { HelpCircle, Send, CheckCircle2, Clock, MessageSquareQuote, History } from 'lucide-react'
 
 export default function DoubtsPage() {
   const { user } = useAuth()
@@ -10,6 +10,21 @@ export default function DoubtsPage() {
   const [subjectName, setSubjectName] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(null)
+  const [pastDoubts, setPastDoubts] = useState([])
+  const [loadingHistory, setLoadingHistory] = useState(false)
+
+  const fetchHistory = () => {
+    if (!user?.id) return
+    setLoadingHistory(true)
+    getMyDoubts(user.id)
+      .then(res => setPastDoubts(res.data || []))
+      .catch(() => {})
+      .finally(() => setLoadingHistory(false))
+  }
+
+  useEffect(() => {
+    fetchHistory()
+  }, [user])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -19,14 +34,14 @@ export default function DoubtsPage() {
       const { data } = await submitDoubt({
         studentId: user?.id,
         question,
-        subjectName,
+        subjectName: subjectName || 'General',
         subjectId: null,
         imageUrl: null,
       })
       setSubmitted(data)
+      setPastDoubts(prev => [data, ...prev])
       setQuestion('')
-      setSubjectName('')
-      toast.success('Doubt submitted! AI is answering…')
+      toast.success('Doubt submitted! AI answered.')
     } catch {
       toast.error('Failed to submit doubt')
     } finally {
@@ -35,60 +50,102 @@ export default function DoubtsPage() {
   }
 
   return (
-    <div className="doubts-page">
+    <div className="doubts-page page-container" style={{ maxWidth: '800px', margin: '0 auto' }}>
       <div className="page-header">
-        <HelpCircle size={24} />
         <div>
-          <h2>Ask a Doubt</h2>
-          <p>Submit your question and get an instant AI-powered explanation.</p>
+          <h1 className="page-title">
+            <HelpCircle size={26} />
+            Instant AI Doubt Solver
+          </h1>
+          <p className="page-subtitle">Submit your question and get a step-by-step AI explanation in seconds.</p>
         </div>
       </div>
 
       <div className="doubt-form-card">
         <form onSubmit={handleSubmit}>
-          <div className="form-group">
+          <div className="form-group" style={{ marginBottom: '1rem' }}>
             <label>Subject (optional)</label>
             <input
               type="text"
-              placeholder="e.g. Mathematics, Physics…"
+              placeholder="e.g. Mathematics, Physics, Chemistry…"
               value={subjectName}
               onChange={e => setSubjectName(e.target.value)}
+              className="form-input"
             />
           </div>
-          <div className="form-group">
+          <div className="form-group" style={{ marginBottom: '1.2rem' }}>
             <label>Your Question *</label>
             <textarea
               rows={4}
-              placeholder="Describe your doubt clearly. E.g. 'How does photosynthesis work?' or 'Solve: 2x + 5 = 15'"
+              placeholder="Describe your doubt clearly. E.g. 'How do I solve 2x² - 4x + 2 = 0?' or 'Explain Snell\'s law of refraction.'"
               value={question}
               onChange={e => setQuestion(e.target.value)}
+              className="form-input"
+              style={{ resize: 'vertical' }}
               required
             />
           </div>
           <button type="submit" className="btn-primary" disabled={submitting || !question.trim()}>
-            {submitting ? 'Getting AI Answer…' : <><Send size={16} /> Ask AI</>}
+            {submitting ? 'Getting AI Answer…' : <><Send size={16} /> Solve Doubt with AI</>}
           </button>
         </form>
       </div>
 
       {submitted && (
         <div className="doubt-result-card">
-          <div className="doubt-question">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--primary)', fontWeight: 700, marginBottom: '8px' }}>
             <Clock size={16} />
-            <strong>Your question:</strong>
-            <p>{submitted.question}</p>
+            <span>Just Asked</span>
+            {submitted.subjectName && (
+              <span style={{ background: 'var(--primary-subtle)', color: 'var(--primary)', padding: '2px 8px', borderRadius: 'var(--radius-sm)', fontSize: '11px' }}>
+                {submitted.subjectName}
+              </span>
+            )}
           </div>
+          <p style={{ fontSize: '15px', color: 'var(--text-main)', fontWeight: 600, marginBottom: '1rem' }}>{submitted.question}</p>
           {submitted.aiAnswer && (
-            <div className="doubt-answer">
-              <div className="answer-header">
-                <CheckCircle size={16} />
-                <strong>AI Answer</strong>
+            <div className="doubt-answer-box">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--success)', fontWeight: 700, fontSize: '13px', marginBottom: '8px' }}>
+                <CheckCircle2 size={16} />
+                <span>AI Step-by-Step Answer</span>
               </div>
-              <p className="answer-text">{submitted.aiAnswer}</p>
+              <p style={{ color: 'var(--text-main)', whiteSpace: 'pre-line', lineHeight: 1.6, fontSize: '14px' }}>{submitted.aiAnswer}</p>
             </div>
           )}
         </div>
       )}
+
+      {/* Past Doubts */}
+      <div className="past-doubts-section">
+        <div className="section-header">
+          <h2 className="section-heading"><History size={18} /> Previous Inquiries ({pastDoubts.length})</h2>
+        </div>
+        {loadingHistory ? (
+          <p style={{ color: 'var(--text-muted)', fontSize: '13px' }}>Loading past doubts…</p>
+        ) : pastDoubts.length === 0 && !submitted ? (
+          <div className="empty-state">
+            <MessageSquareQuote size={40} />
+            <p>No doubts asked yet. Submit your first question above!</p>
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            {pastDoubts.map(d => (
+              <div key={d.id} className="card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                  <span style={{ fontSize: '12px', color: 'var(--primary)', fontWeight: 600 }}>{d.subjectName || 'General'}</span>
+                  <span style={{ fontSize: '11px', color: 'var(--text-subtle)' }}>{d.createdAt ? new Date(d.createdAt).toLocaleDateString() : ''}</span>
+                </div>
+                <h4 style={{ color: 'var(--text-main)', fontSize: '14px', marginBottom: '8px' }}>{d.question}</h4>
+                {d.aiAnswer && (
+                  <div className="doubt-answer-box">
+                    <p style={{ color: 'var(--text-main)', fontSize: '13px', whiteSpace: 'pre-line', lineHeight: 1.5 }}>{d.aiAnswer}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

@@ -29,8 +29,8 @@ export default function SignupPage() {
     if (error) {
       toast.error(error.message)
     } else {
-      toast.success('Account created! Check your email to confirm.')
-      navigate('/login')
+      toast.success('Welcome to Skillnex!')
+      navigate('/dashboard')
     }
   }
 

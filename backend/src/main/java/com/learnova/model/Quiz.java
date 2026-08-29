@@ -31,9 +31,11 @@ public class Quiz {
     @Column(name = "created_by")
     private Long createdBy;
 
+    @Builder.Default
     @Column(name = "is_active")
     private Boolean isActive = true;
 
+    @Builder.Default
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 }

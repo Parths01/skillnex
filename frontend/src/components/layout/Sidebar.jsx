@@ -1,28 +1,36 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import {
   LayoutDashboard, BookOpen, MessageSquare, HelpCircle,
-  GraduationCap, ChevronRight
+  GraduationCap, ChevronRight, ClipboardList, Bell,
+  Building2, LogOut
 } from 'lucide-react'
 
 const studentLinks = [
-  { to: '/dashboard',  label: 'Dashboard',  icon: LayoutDashboard },
-  { to: '/subjects',   label: 'Subjects',   icon: BookOpen },
-  { to: '/assistant',  label: 'AI Assistant', icon: MessageSquare },
-  { to: '/doubts',     label: 'My Doubts',  icon: HelpCircle },
+  { to: '/dashboard',      label: 'Dashboard',    icon: LayoutDashboard },
+  { to: '/subjects',       label: 'Subjects',     icon: BookOpen },
+  { to: '/exams',          label: 'Exams',        icon: ClipboardList },
+  { to: '/assistant',      label: 'AI Assistant', icon: MessageSquare },
+  { to: '/doubts',         label: 'My Doubts',    icon: HelpCircle },
+  { to: '/notifications',  label: 'Notifications',icon: Bell },
 ]
 
 const teacherLinks = [
-  { to: '/dashboard',  label: 'Dashboard',  icon: LayoutDashboard },
-  { to: '/subjects',   label: 'Subjects',   icon: BookOpen },
-  { to: '/assistant',  label: 'AI Assistant', icon: MessageSquare },
+  { to: '/dashboard',      label: 'Dashboard',    icon: LayoutDashboard },
+  { to: '/subjects',       label: 'Subjects',     icon: BookOpen },
+  { to: '/exams',          label: 'Exams',        icon: ClipboardList },
+  { to: '/assistant',      label: 'AI Assistant', icon: MessageSquare },
+  { to: '/notifications',  label: 'Notifications',icon: Bell },
 ]
 
 const adminLinks = [
-  { to: '/dashboard',  label: 'Dashboard',  icon: LayoutDashboard },
-  { to: '/subjects',   label: 'Subjects',   icon: BookOpen },
-  { to: '/assistant',  label: 'AI Assistant', icon: MessageSquare },
-  { to: '/doubts',     label: 'Doubts',     icon: HelpCircle },
+  { to: '/dashboard',      label: 'Dashboard',    icon: LayoutDashboard },
+  { to: '/subjects',       label: 'Subjects',     icon: BookOpen },
+  { to: '/exams',          label: 'Exams',        icon: ClipboardList },
+  { to: '/assistant',      label: 'AI Assistant', icon: MessageSquare },
+  { to: '/doubts',         label: 'Doubts',       icon: HelpCircle },
+  { to: '/school-admin',   label: 'School Admin', icon: Building2 },
+  { to: '/notifications',  label: 'Notifications',icon: Bell },
 ]
 
 function getLinks(role) {
@@ -32,14 +40,20 @@ function getLinks(role) {
 }
 
 export default function Sidebar({ open }) {
-  const { userRole } = useAuth()
+  const { userRole, userFullName, signOut } = useAuth()
+  const navigate = useNavigate()
   const links = getLinks(userRole)
 
+  const handleSignOut = async () => {
+    await signOut()
+    navigate('/')
+  }
+
   return (
-    <aside className={`sidebar ${open ? 'sidebar-open' : ''}`}>
+    <aside className={`sidebar ${open ? 'sidebar-open' : ''}`} onClick={e => e.stopPropagation()}>
       <div className="sidebar-role-badge">
         <GraduationCap size={16} />
-        <span>{userRole.replace('_', ' ')}</span>
+        <span>{(userRole || 'student').replace(/_/g, ' ')}</span>
       </div>
 
       <nav className="sidebar-nav">
@@ -55,6 +69,14 @@ export default function Sidebar({ open }) {
           </NavLink>
         ))}
       </nav>
+
+      <div className="sidebar-footer">
+        <div className="sidebar-user-name">{userFullName}</div>
+        <button className="sidebar-signout" onClick={handleSignOut}>
+          <LogOut size={15} />
+          <span>Sign Out</span>
+        </button>
+      </div>
     </aside>
   )
 }

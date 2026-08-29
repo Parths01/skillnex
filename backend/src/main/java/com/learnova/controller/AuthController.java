@@ -54,6 +54,7 @@ public class AuthController {
 
         return ResponseEntity.ok(Map.of(
             "token", token,
+            "id", saved.getId(),
             "userId", saved.getId(),
             "email", saved.getEmail(),
             "fullName", saved.getFullName(),
@@ -88,6 +89,7 @@ public class AuthController {
 
         return ResponseEntity.ok(Map.of(
             "token", token,
+            "id", user.getId(),
             "userId", user.getId(),
             "email", user.getEmail(),
             "fullName", user.getFullName() != null ? user.getFullName() : "",

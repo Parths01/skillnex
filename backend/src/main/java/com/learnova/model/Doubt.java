@@ -21,6 +21,9 @@ public class Doubt {
     @Column(name = "subject_id")
     private Long subjectId;
 
+    @Column(name = "subject_name")
+    private String subjectName;
+
     @Column(nullable = false, columnDefinition = "TEXT")
     private String question;
 
