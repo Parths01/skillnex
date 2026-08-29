@@ -1,0 +1,167 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
+import { getSubjects, getMyDoubts } from '../../services/apiService'
+import {
+  HelpCircle, CheckCircle2, Clock, MessageSquare,
+  ChevronRight, Filter, Search, Send
+} from 'lucide-react'
+import EmptyState from '../../components/ui/EmptyState'
+import toast from 'react-hot-toast'
+import api from '../../services/apiService'
+
+export default function TeacherDoubts() {
+  const { user } = useAuth()
+  const [doubts, setDoubts]         = useState([])
+  const [filter, setFilter]         = useState('all') // all | open | answered
+  const [search, setSearch]         = useState('')
+  const [selected, setSelected]     = useState(null)
+  const [answer, setAnswer]         = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [loading, setLoading]       = useState(true)
+
+  // Teachers see all doubts from all students for their subjects
+  useEffect(() => {
+    api.get('/api/doubts')
+      .then(r => setDoubts(r.data || []))
+      .catch(() => {})
+      .finally(() => setLoading(false))
+  }, [])
+
+  const filtered = doubts.filter(d => {
+    const matchFilter = filter === 'all' || d.status === filter
+    const matchSearch = !search || d.question?.toLowerCase().includes(search.toLowerCase())
+    return matchFilter && matchSearch
+  })
+
+  const handleAnswer = async () => {
+    if (!answer.trim() || !selected) return
+    setSubmitting(true)
+    try {
+      await api.put(`/api/doubts/${selected.id}/answer`, { teacherAnswer: answer, teacherId: user?.id })
+      setDoubts(prev => prev.map(d => d.id === selected.id ? { ...d, teacherAnswer: answer, status: 'answered' } : d))
+      setSelected(prev => ({ ...prev, teacherAnswer: answer, status: 'answered' }))
+      setAnswer('')
+      toast.success('Answer submitted!')
+    } catch {
+      toast.error('Failed to submit answer.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  if (loading) return <div className="page-loading"><div className="spinner" /><p>Loading doubts…</p></div>
+
+  const open     = doubts.filter(d => d.status !== 'answered').length
+  const answered = doubts.filter(d => d.status === 'answered').length
+
+  return (
+    <div className="page-container">
+      <div className="page-header">
+        <div>
+          <h1 className="page-title"><HelpCircle size={24} /> Student Doubts</h1>
+          <p className="page-subtitle">Review, answer, and manage student questions.</p>
+        </div>
+        <div style={{ display: 'flex', gap: '10px' }}>
+          <div className="stats-chip"><Clock size={14} /><span>{open} Pending</span></div>
+          <div className="stats-chip" style={{ background: 'rgba(5,150,105,0.12)', color: '#059669' }}>
+            <CheckCircle2 size={14} /><span>{answered} Answered</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Filter + Search */}
+      <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
+        {['all', 'open', 'answered'].map(f => (
+          <button key={f} className={filter === f ? 'btn-primary' : 'btn-secondary'} style={{ padding: '6px 16px', fontSize: '13px' }} onClick={() => setFilter(f)}>
+            {f.charAt(0).toUpperCase() + f.slice(1)}
+          </button>
+        ))}
+        <div style={{ flex: 1, position: 'relative', minWidth: '200px' }}>
+          <Search size={15} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-subtle)' }} />
+          <input
+            className="form-input" placeholder="Search doubts…" value={search}
+            onChange={e => setSearch(e.target.value)}
+            style={{ paddingLeft: '34px', height: '38px', fontSize: '13px' }}
+          />
+        </div>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: selected ? '1fr 1.3fr' : '1fr', gap: '20px' }}>
+        {/* Doubts List */}
+        <div>
+          {filtered.length === 0 ? (
+            <EmptyState icon={HelpCircle} title={filter === 'open' ? 'No pending doubts!' : 'No doubts found'} message="All student questions will appear here." />
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {filtered.map(d => (
+                <div
+                  key={d.id}
+                  className={`card doubt-card ${selected?.id === d.id ? 'doubt-card-active' : ''}`}
+                  onClick={() => { setSelected(d); setAnswer('') }}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--primary)', background: 'var(--primary-subtle)', padding: '2px 8px', borderRadius: '99px' }}>
+                      {d.subjectName || 'General'}
+                    </span>
+                    <span className={`status-badge ${d.status === 'answered' ? 'success' : 'warning'}`}>
+                      {d.status === 'answered' ? '✓ Answered' : 'Pending'}
+                    </span>
+                  </div>
+                  <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '4px' }}>
+                    {d.question?.substring(0, 100)}{d.question?.length > 100 ? '…' : ''}
+                  </p>
+                  <div style={{ fontSize: '11px', color: 'var(--text-subtle)' }}>
+                    Student #{d.studentId} · {d.createdAt ? new Date(d.createdAt).toLocaleDateString() : '—'}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Detail & Answer Panel */}
+        {selected && (
+          <div className="card">
+            <div style={{ marginBottom: '16px', padding: '12px', background: 'var(--bg-section)', borderRadius: 'var(--radius-sm)' }}>
+              <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--primary)', marginBottom: '6px' }}>
+                {selected.subjectName || 'General'} — Student Doubt
+              </div>
+              <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '8px' }}>{selected.question}</p>
+            </div>
+
+            {selected.aiAnswer && (
+              <div style={{ marginBottom: '16px', padding: '12px', background: 'rgba(5,150,105,0.08)', borderRadius: 'var(--radius-sm)', borderLeft: '3px solid #059669' }}>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#059669', marginBottom: '6px' }}>AI Answer</div>
+                <p style={{ fontSize: '13px', color: 'var(--text-main)', whiteSpace: 'pre-line' }}>{selected.aiAnswer}</p>
+              </div>
+            )}
+
+            {selected.teacherAnswer ? (
+              <div style={{ padding: '12px', background: 'rgba(8,145,178,0.08)', borderRadius: 'var(--radius-sm)', borderLeft: '3px solid #0891B2' }}>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#0891B2', marginBottom: '6px' }}>Your Answer</div>
+                <p style={{ fontSize: '13px', color: 'var(--text-main)' }}>{selected.teacherAnswer}</p>
+              </div>
+            ) : (
+              <div>
+                <label style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', display: 'block', marginBottom: '8px' }}>
+                  Add Your Expert Answer
+                </label>
+                <textarea
+                  className="form-input" rows={5} value={answer}
+                  onChange={e => setAnswer(e.target.value)}
+                  placeholder="Write a clear, helpful answer for the student…"
+                  style={{ resize: 'vertical', marginBottom: '12px' }}
+                />
+                <button className="btn-primary" onClick={handleAnswer} disabled={submitting || !answer.trim()}>
+                  <Send size={15} /> {submitting ? 'Submitting…' : 'Submit Answer'}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

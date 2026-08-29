@@ -7,30 +7,31 @@ import {
 } from 'lucide-react'
 
 const studentLinks = [
-  { to: '/dashboard',      label: 'Dashboard',    icon: LayoutDashboard },
-  { to: '/subjects',       label: 'Subjects',     icon: BookOpen },
-  { to: '/exams',          label: 'Exams',        icon: ClipboardList },
-  { to: '/assistant',      label: 'AI Assistant', icon: MessageSquare },
-  { to: '/doubts',         label: 'My Doubts',    icon: HelpCircle },
-  { to: '/notifications',  label: 'Notifications',icon: Bell },
+  { to: '/dashboard',      label: 'Dashboard',      icon: LayoutDashboard },
+  { to: '/subjects',       label: 'Subjects',       icon: BookOpen },
+  { to: '/exams',          label: 'Exams',          icon: ClipboardList },
+  { to: '/assistant',      label: 'AI Assistant',   icon: MessageSquare },
+  { to: '/doubts',         label: 'My Doubts',      icon: HelpCircle },
+  { to: '/notifications',  label: 'Notifications',  icon: Bell },
 ]
 
 const teacherLinks = [
-  { to: '/dashboard',      label: 'Dashboard',    icon: LayoutDashboard },
-  { to: '/subjects',       label: 'Subjects',     icon: BookOpen },
-  { to: '/exams',          label: 'Exams',        icon: ClipboardList },
-  { to: '/assistant',      label: 'AI Assistant', icon: MessageSquare },
-  { to: '/notifications',  label: 'Notifications',icon: Bell },
+  { to: '/dashboard',      label: 'Dashboard',      icon: LayoutDashboard },
+  { to: '/subjects',       label: 'Assigned Courses', icon: BookOpen },
+  { to: '/exams',          label: 'Examinations',   icon: ClipboardList },
+  { to: '/doubts',         label: 'Student Doubts', icon: HelpCircle },
+  { to: '/assistant',      label: 'AI Assistant',   icon: MessageSquare },
+  { to: '/notifications',  label: 'Notifications',  icon: Bell },
 ]
 
 const adminLinks = [
-  { to: '/dashboard',      label: 'Dashboard',    icon: LayoutDashboard },
-  { to: '/subjects',       label: 'Subjects',     icon: BookOpen },
-  { to: '/exams',          label: 'Exams',        icon: ClipboardList },
-  { to: '/assistant',      label: 'AI Assistant', icon: MessageSquare },
-  { to: '/doubts',         label: 'Doubts',       icon: HelpCircle },
-  { to: '/school-admin',   label: 'School Admin', icon: Building2 },
-  { to: '/notifications',  label: 'Notifications',icon: Bell },
+  { to: '/dashboard',      label: 'Dashboard',      icon: LayoutDashboard },
+  { to: '/school-admin',   label: 'School Admin',   icon: Building2 },
+  { to: '/subjects',       label: 'Curriculum',     icon: BookOpen },
+  { to: '/exams',          label: 'Examinations',   icon: ClipboardList },
+  { to: '/doubts',         label: 'Doubt Hub',      icon: HelpCircle },
+  { to: '/assistant',      label: 'AI Assistant',   icon: MessageSquare },
+  { to: '/notifications',  label: 'Notifications',  icon: Bell },
 ]
 
 function getLinks(role) {

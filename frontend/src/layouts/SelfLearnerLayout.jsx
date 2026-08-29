@@ -1,0 +1,128 @@
+import { useState } from 'react'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import { useTheme } from '../context/ThemeContext'
+import Navbar from '../components/layout/Navbar'
+import {
+  LayoutDashboard, BookOpen, Brain, Dumbbell, ClipboardList,
+  HelpCircle, TrendingUp, Bell, User, ChevronRight, GraduationCap,
+  Sparkles, MessageSquare, LogOut, Sun, Moon, Menu, X
+} from 'lucide-react'
+
+const NAV_GROUPS = [
+  {
+    label: 'OVERVIEW',
+    items: [
+      { to: '/dashboard',   label: 'Dashboard',     icon: LayoutDashboard },
+    ]
+  },
+  {
+    label: 'MY LEARNING',
+    items: [
+      { to: '/my-learning', label: 'Subjects & Topics', icon: BookOpen },
+      { to: '/progress',    label: 'My Progress',    icon: TrendingUp },
+    ]
+  },
+  {
+    label: 'AI TOOLS',
+    items: [
+      { to: '/subjects',    label: 'AI Notes',       icon: Brain },
+      { to: '/assistant',   label: 'AI Chat',        icon: Sparkles },
+    ]
+  },
+  {
+    label: 'PRACTICE & ASSESS',
+    items: [
+      { to: '/exams',       label: 'Exams',          icon: ClipboardList },
+      { to: '/doubts',      label: 'Doubt Solver',   icon: HelpCircle },
+    ]
+  },
+  {
+    label: 'ACCOUNT',
+    items: [
+      { to: '/notifications', label: 'Notifications', icon: Bell },
+    ]
+  },
+]
+
+export default function SelfLearnerLayout({ children }) {
+  const { userFullName, userRole, signOut } = useAuth()
+  const { theme, toggleTheme } = useTheme()
+  const navigate = useNavigate()
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  const handleSignOut = () => { signOut(); navigate('/') }
+
+  return (
+    <div className="role-layout layout-self" data-sidebar={sidebarOpen ? 'open' : 'closed'}>
+      {/* ── Top Navbar ── */}
+      <header className="role-navbar">
+        <div className="role-navbar-left">
+          <button className="role-menu-btn" onClick={() => setSidebarOpen(o => !o)}>
+            {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+          <div className="role-brand">
+            <GraduationCap size={22} />
+            <span>Skillnex</span>
+            <span className="role-badge self">Self Learner</span>
+          </div>
+        </div>
+        <div className="role-navbar-right">
+          <button className="role-icon-btn" onClick={toggleTheme} title="Toggle theme">
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <NavLink to="/notifications" className="role-icon-btn">
+            <Bell size={18} />
+          </NavLink>
+          <div className="role-avatar">{(userFullName || 'S')[0].toUpperCase()}</div>
+        </div>
+      </header>
+
+      <div className="role-body">
+        {/* ── Sidebar ── */}
+        <aside className={`role-sidebar sidebar-self ${sidebarOpen ? 'open' : ''}`}>
+          <div className="sidebar-profile">
+            <div className="sidebar-avatar-lg">{(userFullName || 'S')[0].toUpperCase()}</div>
+            <div>
+              <div className="sidebar-user-name">{userFullName}</div>
+              <div className="sidebar-user-role">Self Learner</div>
+            </div>
+          </div>
+
+          <nav className="role-nav">
+            {NAV_GROUPS.map(group => (
+              <div key={group.label} className="nav-group">
+                <div className="nav-group-label">{group.label}</div>
+                {group.items.map(({ to, label, icon: Icon }) => (
+                  <NavLink
+                    key={to} to={to} end={to === '/dashboard'}
+                    className={({ isActive }) => `role-nav-link ${isActive ? 'active' : ''}`}
+                    onClick={() => setSidebarOpen(false)}
+                  >
+                    <Icon size={17} />
+                    <span>{label}</span>
+                    <ChevronRight size={13} className="nav-chevron" />
+                  </NavLink>
+                ))}
+              </div>
+            ))}
+          </nav>
+
+          <div className="sidebar-footer-actions">
+            <button className="sidebar-signout-btn" onClick={handleSignOut}>
+              <LogOut size={16} /> Sign Out
+            </button>
+          </div>
+        </aside>
+
+        {/* ── Overlay for mobile ── */}
+        {sidebarOpen && <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />}
+
+        {/* ── Main content ── */}
+        <main className="role-main">
+          {children || <Outlet />}
+        </main>
+      </div>
+    </div>
+  )
+}
