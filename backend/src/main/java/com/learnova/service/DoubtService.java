@@ -33,12 +33,24 @@ public class DoubtService {
         return doubtRepository.save(doubt);
     }
 
+    public List<Doubt> getAllDoubts() {
+        return doubtRepository.findAll();
+    }
+
     public Optional<Doubt> getDoubt(Long id) {
         return doubtRepository.findById(id);
     }
 
     public List<Doubt> getStudentDoubts(Long studentId) {
         return doubtRepository.findByStudentId(studentId);
+    }
+
+    public Optional<Doubt> answerDoubt(Long id, String teacherAnswer) {
+        return doubtRepository.findById(id).map(doubt -> {
+            doubt.setTeacherAnswer(teacherAnswer);
+            doubt.setStatus("answered");
+            return doubtRepository.save(doubt);
+        });
     }
 
     private String solveWithAI(String question, String subjectName) {

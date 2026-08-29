@@ -1,15 +1,10 @@
 package com.learnova.model;
 
 import jakarta.persistence.*;
-import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "notifications")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class Notification {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,11 +22,68 @@ public class Notification {
     @Column(length = 50)
     private String type; // exam, quiz, doubt, reminder, system
 
-    @Builder.Default
     @Column(name = "is_read")
     private Boolean isRead = false;
 
-    @Builder.Default
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
+
+    public Notification() {}
+
+    public Notification(Long id, Long userId, String title, String message, String type, Boolean isRead, LocalDateTime createdAt) {
+        this.id = id;
+        this.userId = userId;
+        this.title = title;
+        this.message = message;
+        this.type = type;
+        this.isRead = isRead != null ? isRead : false;
+        this.createdAt = createdAt != null ? createdAt : LocalDateTime.now();
+    }
+
+    public static NotificationBuilder builder() {
+        return new NotificationBuilder();
+    }
+
+    public static class NotificationBuilder {
+        private Long id;
+        private Long userId;
+        private String title;
+        private String message;
+        private String type;
+        private Boolean isRead = false;
+        private LocalDateTime createdAt = LocalDateTime.now();
+
+        public NotificationBuilder id(Long id) { this.id = id; return this; }
+        public NotificationBuilder userId(Long userId) { this.userId = userId; return this; }
+        public NotificationBuilder title(String title) { this.title = title; return this; }
+        public NotificationBuilder message(String message) { this.message = message; return this; }
+        public NotificationBuilder type(String type) { this.type = type; return this; }
+        public NotificationBuilder isRead(Boolean isRead) { this.isRead = isRead; return this; }
+        public NotificationBuilder createdAt(LocalDateTime createdAt) { this.createdAt = createdAt; return this; }
+
+        public Notification build() {
+            return new Notification(id, userId, title, message, type, isRead, createdAt);
+        }
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public Long getUserId() { return userId; }
+    public void setUserId(Long userId) { this.userId = userId; }
+
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+
+    public String getMessage() { return message; }
+    public void setMessage(String message) { this.message = message; }
+
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
+
+    public Boolean getIsRead() { return isRead; }
+    public void setIsRead(Boolean isRead) { this.isRead = isRead; }
+
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

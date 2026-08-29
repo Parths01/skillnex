@@ -13,6 +13,11 @@ public class DoubtController {
     private final DoubtService doubtService;
     public DoubtController(DoubtService doubtService) { this.doubtService = doubtService; }
 
+    @GetMapping
+    public ResponseEntity<List<Doubt>> getAll() {
+        return ResponseEntity.ok(doubtService.getAllDoubts());
+    }
+
     @PostMapping
     public ResponseEntity<Doubt> submit(@RequestBody DoubtRequest request) {
         return ResponseEntity.ok(doubtService.submitDoubt(request));
@@ -26,5 +31,13 @@ public class DoubtController {
     @GetMapping("/student/{studentId}")
     public ResponseEntity<List<Doubt>> getByStudent(@PathVariable Long studentId) {
         return ResponseEntity.ok(doubtService.getStudentDoubts(studentId));
+    }
+
+    @PutMapping("/{id}/answer")
+    public ResponseEntity<Doubt> answer(@PathVariable Long id, @RequestBody java.util.Map<String, String> body) {
+        String teacherAnswer = body.get("teacherAnswer");
+        return doubtService.answerDoubt(id, teacherAnswer)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 }

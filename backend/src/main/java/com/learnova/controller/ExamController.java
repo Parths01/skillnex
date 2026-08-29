@@ -81,7 +81,7 @@ public class ExamController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/attempts/student/{studentId}")
+    @GetMapping({"/attempts/student/{studentId}", "/student/{studentId}/attempts"})
     public ResponseEntity<List<ExamAttempt>> getStudentAttempts(@PathVariable Long studentId) {
         return ResponseEntity.ok(examService.getStudentAttempts(studentId));
     }
