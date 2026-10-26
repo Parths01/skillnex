@@ -92,6 +92,13 @@
             <artifactId>jackson-databind</artifactId>
         </dependency>
 
+        <!-- PDF text extraction for teacher-provided learning material -->
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>3.0.3</version>
+        </dependency>
+
         <!-- Spring Boot Actuator (health, metrics, /actuator/prometheus) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

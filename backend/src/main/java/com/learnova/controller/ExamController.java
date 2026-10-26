@@ -39,13 +39,18 @@ public class ExamController {
     }
 
     @GetMapping("/{id}/questions")
-    public ResponseEntity<List<Question>> getQuestions(@PathVariable Long id) {
+    public ResponseEntity<List<Map<String, Object>>> getQuestions(@PathVariable Long id) {
         return ResponseEntity.ok(examService.getQuestionsForExam(id));
     }
 
     @GetMapping("/subject/{subjectId}")
     public ResponseEntity<List<Exam>> getBySubject(@PathVariable Long subjectId) {
         return ResponseEntity.ok(examService.getBySubjectId(subjectId));
+    }
+
+    @GetMapping("/teacher/{teacherId}/results")
+    public ResponseEntity<List<Map<String, Object>>> getTeacherResults(@PathVariable Long teacherId) {
+        return ResponseEntity.ok(examService.getTeacherResults(teacherId));
     }
 
     @PostMapping("/{id}/start")

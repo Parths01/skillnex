@@ -40,4 +40,11 @@ public class DoubtController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @PutMapping("/{id}/ai-solve")
+    public ResponseEntity<Doubt> solveWithAI(@PathVariable Long id) {
+        return doubtService.solveWithAI(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
 }

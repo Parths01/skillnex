@@ -16,6 +16,9 @@ public class Question {
     @Column(name = "exam_id")
     private Long examId;
 
+    @Column(name = "subject_id")
+    private Long subjectId;
+
     @Column(name = "question_text", nullable = false)
     private String questionText;
 
@@ -97,6 +100,9 @@ public class Question {
 
     public Long getExamId() { return examId; }
     public void setExamId(Long examId) { this.examId = examId; }
+
+    public Long getSubjectId() { return subjectId; }
+    public void setSubjectId(Long subjectId) { this.subjectId = subjectId; }
 
     public String getQuestionText() { return questionText; }
     public void setQuestionText(String questionText) { this.questionText = questionText; }

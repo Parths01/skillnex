@@ -5,16 +5,13 @@ import toast from 'react-hot-toast'
 import { BookOpen, UserPlus } from 'lucide-react'
 
 const ROLES = [
-  { value: 'student_school', label: '🎒 School Student' },
-  { value: 'student_self',   label: '📚 Self-Study Student' },
-  { value: 'teacher',        label: '👩‍🏫 Teacher' },
-  { value: 'school_admin',   label: '🏫 School Admin' },
+  { value: 'student', label: '🎓 Student' },
 ]
 
 export default function SignupPage() {
   const { signUp } = useAuth()
   const navigate = useNavigate()
-  const [form, setForm] = useState({ email: '', password: '', fullName: '', role: 'student_self' })
+  const [form, setForm] = useState({ email: '', password: '', fullName: '', role: 'student' })
   const [loading, setLoading] = useState(false)
 
   const handleSubmit = async (e) => {

@@ -29,21 +29,20 @@ public class ClassService {
         return classRepository.save(classEntity);
     }
 
-    public List<ClassEntity> getBySchoolId(Long schoolId) {
-        return classRepository.findBySchoolId(schoolId);
+    public List<ClassEntity> getAll() {
+        return classRepository.findAll();
     }
 
     public Optional<ClassEntity> getById(Long id) {
         return classRepository.findById(id);
     }
 
-    public Enrollment enrollStudent(Long studentId, Long classId, Long schoolId) {
+    public Enrollment enrollStudent(Long studentId, Long classId) {
         return enrollmentRepository.findByStudentIdAndClassId(studentId, classId)
                 .orElseGet(() -> enrollmentRepository.save(
                         Enrollment.builder()
                                 .studentId(studentId)
                                 .classId(classId)
-                                .schoolId(schoolId)
                                 .build()
                 ));
     }

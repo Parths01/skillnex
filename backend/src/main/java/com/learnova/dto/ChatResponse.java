@@ -4,6 +4,7 @@ public class ChatResponse {
     private String reply;
     private boolean success;
     private String error;
+    private String sourceMode;
 
     public ChatResponse() {}
 
@@ -11,6 +12,7 @@ public class ChatResponse {
         this.reply = reply;
         this.success = success;
         this.error = error;
+        this.sourceMode = "ai";
     }
 
     public String getReply() { return reply; }
@@ -21,4 +23,7 @@ public class ChatResponse {
 
     public String getError() { return error; }
     public void setError(String error) { this.error = error; }
+
+    public String getSourceMode() { return sourceMode; }
+    public void setSourceMode(String sourceMode) { this.sourceMode = sourceMode; }
 }

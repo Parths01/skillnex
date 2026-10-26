@@ -47,7 +47,9 @@ public class AINotesController {
     public ResponseEntity<AINotesResponse> practiceQuestions(@RequestBody Map<String, Object> body) {
         String topicName = (String) body.get("topicName");
         String gradeLevel = (String) body.getOrDefault("gradeLevel", "general");
-        int count = body.containsKey("count") ? (Integer) body.get("count") : 5;
-        return ResponseEntity.ok(aiNotesService.generatePracticeQuestions(topicName, gradeLevel, count));
+        String difficulty = (String) body.getOrDefault("difficulty", "mixed");
+        String instructions = (String) body.getOrDefault("instructions", "");
+        int count = body.containsKey("count") ? Integer.parseInt(body.get("count").toString()) : 5;
+        return ResponseEntity.ok(aiNotesService.generatePracticeQuestions(topicName, gradeLevel, count, difficulty, instructions));
     }
 }

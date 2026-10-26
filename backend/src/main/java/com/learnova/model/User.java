@@ -17,7 +17,7 @@ public class User {
     private String fullName;
 
     @Column(nullable = false)
-    private String role; // platform_admin, school_admin, teacher, student_school, student_self
+    private String role; // admin, teacher, student
 
     private String phone;
 
@@ -92,7 +92,11 @@ public class User {
     public String getFullName() { return fullName; }
     public void setFullName(String fullName) { this.fullName = fullName; }
 
-    public String getRole() { return role; }
+    public String getRole() {
+        if ("platform_admin".equals(role) || "school_admin".equals(role)) return "admin";
+        if ("student_self".equals(role) || "student_school".equals(role)) return "student";
+        return role;
+    }
     public void setRole(String role) { this.role = role; }
 
     public String getPhone() { return phone; }

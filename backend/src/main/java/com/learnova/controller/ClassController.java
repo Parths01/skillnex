@@ -24,9 +24,9 @@ public class ClassController {
         return ResponseEntity.ok(classService.create(classEntity));
     }
 
-    @GetMapping("/school/{schoolId}")
-    public ResponseEntity<List<ClassEntity>> getBySchool(@PathVariable Long schoolId) {
-        return ResponseEntity.ok(classService.getBySchoolId(schoolId));
+    @GetMapping
+    public ResponseEntity<List<ClassEntity>> getAll() {
+        return ResponseEntity.ok(classService.getAll());
     }
 
     @GetMapping("/{id}")
@@ -40,8 +40,7 @@ public class ClassController {
     public ResponseEntity<Enrollment> enroll(@RequestBody Map<String, Object> body) {
         Long studentId = Long.valueOf(body.get("studentId").toString());
         Long classId = Long.valueOf(body.get("classId").toString());
-        Long schoolId = Long.valueOf(body.get("schoolId").toString());
-        return ResponseEntity.ok(classService.enrollStudent(studentId, classId, schoolId));
+        return ResponseEntity.ok(classService.enrollStudent(studentId, classId));
     }
 
     @GetMapping("/{id}/students")

@@ -35,7 +35,11 @@ public class AuthController {
         String email    = body.get("email");
         String password = body.get("password");
         String fullName = body.get("fullName");
-        String role     = body.getOrDefault("role", "student_self");
+        String role     = body.getOrDefault("role", "student");
+
+        if (!"student".equals(role)) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Public registration is limited to student accounts"));
+        }
 
         if (userRepository.existsByEmail(email)) {
             return ResponseEntity.badRequest().body(Map.of("error", "Email already registered"));
@@ -50,7 +54,7 @@ public class AuthController {
                 .build();
 
         User saved = userRepository.save(user);
-        String token = jwtUtil.generateToken(saved.getEmail(), saved.getRole(), saved.getId());
+        String token = jwtUtil.generateToken(saved.getEmail(), "student", saved.getId());
 
         return ResponseEntity.ok(Map.of(
             "token", token,
@@ -58,7 +62,7 @@ public class AuthController {
             "userId", saved.getId(),
             "email", saved.getEmail(),
             "fullName", saved.getFullName(),
-            "role", saved.getRole()
+            "role", "student"
         ));
     }
 
@@ -85,7 +89,8 @@ public class AuthController {
             return ResponseEntity.status(403).body(Map.of("error", "Account is deactivated"));
         }
 
-        String token = jwtUtil.generateToken(user.getEmail(), user.getRole(), user.getId());
+        String role = normalizeRole(user.getRole());
+        String token = jwtUtil.generateToken(user.getEmail(), role, user.getId());
 
         return ResponseEntity.ok(Map.of(
             "token", token,
@@ -93,8 +98,14 @@ public class AuthController {
             "userId", user.getId(),
             "email", user.getEmail(),
             "fullName", user.getFullName() != null ? user.getFullName() : "",
-            "role", user.getRole()
+            "role", role
         ));
+    }
+
+    private String normalizeRole(String role) {
+        if ("platform_admin".equals(role) || "school_admin".equals(role) || "admin".equals(role)) return "admin";
+        if ("student_self".equals(role) || "student_school".equals(role) || "student".equals(role)) return "student";
+        return role;
     }
 
     /**

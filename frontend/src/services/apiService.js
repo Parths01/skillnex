@@ -43,24 +43,28 @@ export const sendChat = (data) => api.post('/api/ai/assistant/chat', data)
 export const submitDoubt = (data) => api.post('/api/doubts', data)
 export const getDoubt    = (id)   => api.get(`/api/doubts/${id}`)
 export const getMyDoubts = (uid)  => api.get(`/api/doubts/student/${uid}`)
+export const solveDoubtWithAI = (id) => api.put(`/api/doubts/${id}/ai-solve`)
 
 // ─── Subjects ──────────────────────────────────────────────
 export const getSubjects = ()   => api.get('/api/subjects')
 export const getSubject  = (id) => api.get(`/api/subjects/${id}`)
 export const getTopics   = (id) => api.get(`/api/subjects/${id}/topics`)
-
-// ─── Schools ───────────────────────────────────────────────
-export const getSchools     = ()     => api.get('/api/schools')
-export const registerSchool = (data) => api.post('/api/schools', data)
+export const getSubjectMaterials = (id) => api.get(`/api/subjects/${id}/materials`)
+export const getSubjectMaterialContent = (subjectId, materialId) => api.get(`/api/subjects/${subjectId}/materials/${materialId}/content`)
+export const uploadSubjectMaterial = (id, formData) => api.post(`/api/subjects/${id}/materials`, formData, {
+  headers: { 'Content-Type': 'multipart/form-data' },
+})
 
 // ─── Exams ─────────────────────────────────────────────────
 export const getExams           = ()          => api.get('/api/exams')
 export const getExamsBySubject  = (sid)       => api.get(`/api/exams/subject/${sid}`)
 export const getExamQuestions   = (examId)    => api.get(`/api/exams/${examId}/questions`)
+export const getPracticeQuestions = (subjectId) => api.get(`/api/questions/subject/${subjectId}/practice`)
 export const startExamAttempt   = (examId, studentId) => api.post(`/api/exams/${examId}/start`, { studentId })
 export const submitExamAttempt  = (attemptId, answers) => api.post(`/api/exams/attempts/${attemptId}/submit`, answers)
 export const getExamAttemptResult = (attemptId) => api.get(`/api/exams/attempts/${attemptId}/result`)
 export const getMyExamAttempts  = (studentId)   => api.get(`/api/exams/student/${studentId}/attempts`)
+export const getTeacherExamResults = (teacherId) => api.get(`/api/exams/teacher/${teacherId}/results`)
 
 // ─── Quizzes ───────────────────────────────────────────────
 export const getQuizzes         = (tid)        => api.get(`/api/quizzes/topic/${tid}`)
@@ -68,17 +72,19 @@ export const getQuizQuestions   = (quizId)     => api.get(`/api/quizzes/${quizId
 export const submitQuiz         = (quizId, data) => api.post(`/api/quizzes/${quizId}/submit`, data)
 
 // ─── Notifications ─────────────────────────────────────────
-export const getNotifications   = (userId)    => api.get(`/api/notifications/user/${userId}`)
-export const getUnreadCount     = (userId)    => api.get(`/api/notifications/user/${userId}/unread-count`)
+export const getNotifications   = (userId)    => api.get(`/api/notifications/${userId}`)
+export const getUnreadCount     = (userId)    => api.get(`/api/notifications/${userId}/unread-count`)
 export const markNotificationRead    = (id)   => api.put(`/api/notifications/${id}/read`)
 export const markAllNotificationsRead = (userId) => api.put(`/api/notifications/user/${userId}/read-all`)
+export const getNotificationRecipients = () => api.get('/api/notifications/recipients')
+export const createNotification = (data) => api.post('/api/notifications', data)
 
 // ─── Progress ──────────────────────────────────────────────
 export const getProgressOverview = (studentId) => api.get(`/api/progress/student/${studentId}/overview`)
 export const markTopicComplete   = (topicId, data) => api.post(`/api/progress/topic/${topicId}/complete`, data)
 
 // ─── Classes ───────────────────────────────────────────────
-export const getClasses     = (schoolId)  => api.get(`/api/classes/school/${schoolId}`)
+export const getClasses     = ()         => api.get('/api/classes')
 export const createClass    = (data)      => api.post('/api/classes', data)
 export const enrollStudent  = (classId, data) => api.post(`/api/classes/${classId}/enroll`, data)
 export const getClassStudents = (classId) => api.get(`/api/classes/${classId}/students`)

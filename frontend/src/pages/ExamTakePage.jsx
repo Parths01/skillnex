@@ -76,7 +76,7 @@ export default function ExamTakePage() {
       const res = await submitExamAttempt(attemptId, answers)
       setSubmitted(true)
       toast.success('Exam submitted!')
-      navigate(`/exams/result/${attemptId}`)
+      navigate(`/exams/result/${attemptId}`, { state: { result: res.data } })
     } catch (e) {
       toast.error('Submission failed. Please try again.')
       setSubmitting(false)

@@ -4,10 +4,14 @@ import com.learnova.model.Exam;
 import com.learnova.model.ExamAttempt;
 import com.learnova.model.Question;
 import com.learnova.model.ProctoringLog;
+import com.learnova.model.Subject;
+import com.learnova.model.User;
 import com.learnova.repository.ExamAttemptRepository;
 import com.learnova.repository.ExamRepository;
 import com.learnova.repository.QuestionRepository;
 import com.learnova.repository.ProctoringLogRepository;
+import com.learnova.repository.SubjectRepository;
+import com.learnova.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -20,15 +24,21 @@ public class ExamService {
     private final ExamAttemptRepository attemptRepository;
     private final QuestionRepository questionRepository;
     private final ProctoringLogRepository proctoringLogRepository;
+    private final SubjectRepository subjectRepository;
+    private final UserRepository userRepository;
 
     public ExamService(ExamRepository examRepository,
                        ExamAttemptRepository attemptRepository,
                        QuestionRepository questionRepository,
-                       ProctoringLogRepository proctoringLogRepository) {
+                       ProctoringLogRepository proctoringLogRepository,
+                       SubjectRepository subjectRepository,
+                       UserRepository userRepository) {
         this.examRepository = examRepository;
         this.attemptRepository = attemptRepository;
         this.questionRepository = questionRepository;
         this.proctoringLogRepository = proctoringLogRepository;
+        this.subjectRepository = subjectRepository;
+        this.userRepository = userRepository;
     }
 
     public List<Exam> getAll() {
@@ -50,8 +60,19 @@ public class ExamService {
         return examRepository.findBySubjectId(subjectId);
     }
 
-    public List<Question> getQuestionsForExam(Long examId) {
-        return questionRepository.findByExamId(examId);
+    public List<Map<String, Object>> getQuestionsForExam(Long examId) {
+        return questionRepository.findByExamId(examId).stream().map(q -> {
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("id", q.getId());
+            item.put("examId", q.getExamId());
+            item.put("questionText", q.getQuestionText());
+            item.put("optionA", q.getOptionA());
+            item.put("optionB", q.getOptionB());
+            item.put("optionC", q.getOptionC());
+            item.put("optionD", q.getOptionD());
+            item.put("marks", q.getMarks());
+            return item;
+        }).toList();
     }
 
     public Optional<Exam> schedule(Long id) {
@@ -93,7 +114,8 @@ public class ExamService {
             maxPossible += qMarks;
 
             String studentAns = answers != null ? answers.get(String.valueOf(q.getId())) : null;
-            boolean isCorrect = studentAns != null && studentAns.trim().equalsIgnoreCase(q.getCorrectOption().trim());
+            boolean isCorrect = studentAns != null && q.getCorrectOption() != null
+                    && studentAns.trim().equalsIgnoreCase(q.getCorrectOption().trim());
 
             if (isCorrect) {
                 totalScore += qMarks;
@@ -134,6 +156,13 @@ public class ExamService {
         result.put("startedAt", attempt.getStartedAt());
         result.put("completedAt", attempt.getCompletedAt());
         result.put("review", reviewList);
+        result.put("reviewItems", reviewList.stream().map(item -> {
+            Map<String, Object> review = new HashMap<>(item);
+            review.put("correctAnswer", review.remove("correctOption"));
+            return review;
+        }).toList());
+        result.put("correctAnswers", reviewList.stream().filter(item -> Boolean.TRUE.equals(item.get("isCorrect"))).count());
+        result.put("wrongAnswers", reviewList.stream().filter(item -> !Boolean.TRUE.equals(item.get("isCorrect"))).count());
         result.put("proctoringLogs", logs);
 
         return Optional.of(result);
@@ -174,5 +203,40 @@ public class ExamService {
 
     public List<ExamAttempt> getStudentAttempts(Long studentId) {
         return attemptRepository.findByStudentId(studentId);
+    }
+
+    public List<Map<String, Object>> getTeacherResults(Long teacherId) {
+        Map<Long, String> subjectNames = new HashMap<>();
+        for (Subject subject : subjectRepository.findByTeacherId(teacherId)) {
+            subjectNames.put(subject.getId(), subject.getName());
+        }
+
+        List<Map<String, Object>> results = new ArrayList<>();
+        for (Exam exam : examRepository.findByCreatedBy(teacherId)) {
+            String subjectName = subjectNames.getOrDefault(exam.getSubjectId(), "Unknown subject");
+            List<Question> questions = questionRepository.findByExamId(exam.getId());
+            int totalMarks = questions.stream().mapToInt(q -> q.getMarks() != null ? q.getMarks() : 1).sum();
+            if (totalMarks == 0 && exam.getTotalMarks() != null) totalMarks = exam.getTotalMarks();
+
+            for (ExamAttempt attempt : attemptRepository.findByExamId(exam.getId())) {
+                User student = attempt.getStudentId() == null ? null : userRepository.findById(attempt.getStudentId()).orElse(null);
+                int score = attempt.getScore() != null ? attempt.getScore() : 0;
+                Map<String, Object> row = new LinkedHashMap<>();
+                row.put("attemptId", attempt.getId());
+                row.put("examId", exam.getId());
+                row.put("examTitle", exam.getTitle());
+                row.put("subjectId", exam.getSubjectId());
+                row.put("subjectName", subjectName);
+                row.put("studentId", attempt.getStudentId());
+                row.put("studentName", student != null && student.getFullName() != null ? student.getFullName() : "Student " + attempt.getStudentId());
+                row.put("score", score);
+                row.put("totalMarks", totalMarks);
+                row.put("percentage", totalMarks > 0 ? Math.round(score * 10000.0 / totalMarks) / 100.0 : 0);
+                row.put("status", attempt.getStatus());
+                row.put("completedAt", attempt.getCompletedAt());
+                results.add(row);
+            }
+        }
+        return results;
     }
 }

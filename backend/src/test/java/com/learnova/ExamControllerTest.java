@@ -7,6 +7,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.security.test.context.support.WithMockUser;
 
 import java.util.Map;
 
@@ -25,6 +26,7 @@ public class ExamControllerTest {
     private ObjectMapper objectMapper;
 
     @Test
+    @WithMockUser(roles = "STUDENT")
     public void testGetExams() throws Exception {
         mockMvc.perform(get("/api/exams")
                         .contentType(MediaType.APPLICATION_JSON))
@@ -33,6 +35,17 @@ public class ExamControllerTest {
     }
 
     @Test
+    @WithMockUser(roles = "ADMIN")
+    public void testAdminCannotCreateExamOrQuiz() throws Exception {
+        mockMvc.perform(post("/api/exams"))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/api/quizzes"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(roles = "STUDENT")
     public void testStartAndSubmitExamAttempt() throws Exception {
         // Start attempt for Exam 1
         String startResponse = mockMvc.perform(post("/api/exams/1/start")

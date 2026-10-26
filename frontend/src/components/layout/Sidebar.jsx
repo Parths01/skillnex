@@ -3,7 +3,7 @@ import { useAuth } from '../../context/AuthContext'
 import {
   LayoutDashboard, BookOpen, MessageSquare, HelpCircle,
   GraduationCap, ChevronRight, ClipboardList, Bell,
-  Building2, LogOut
+  LogOut
 } from 'lucide-react'
 
 const studentLinks = [
@@ -26,7 +26,6 @@ const teacherLinks = [
 
 const adminLinks = [
   { to: '/dashboard',      label: 'Dashboard',      icon: LayoutDashboard },
-  { to: '/school-admin',   label: 'School Admin',   icon: Building2 },
   { to: '/subjects',       label: 'Curriculum',     icon: BookOpen },
   { to: '/exams',          label: 'Examinations',   icon: ClipboardList },
   { to: '/doubts',         label: 'Doubt Hub',      icon: HelpCircle },
@@ -36,7 +35,7 @@ const adminLinks = [
 
 function getLinks(role) {
   if (role === 'teacher') return teacherLinks
-  if (role === 'school_admin' || role === 'platform_admin') return adminLinks
+  if (role === 'admin') return adminLinks
   return studentLinks
 }
 
@@ -58,17 +57,20 @@ export default function Sidebar({ open }) {
       </div>
 
       <nav className="sidebar-nav">
-        {links.map(({ to, label, icon: Icon }) => (
+        {links.map(item => {
+          const NavIcon = item.icon
+          return (
           <NavLink
-            key={to}
-            to={to}
+            key={item.to}
+            to={item.to}
             className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
           >
-            <Icon size={18} />
-            <span>{label}</span>
+            <NavIcon size={18} />
+            <span>{item.label}</span>
             <ChevronRight size={14} className="chevron" />
           </NavLink>
-        ))}
+          )
+        })}
       </nav>
 
       <div className="sidebar-footer">

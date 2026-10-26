@@ -29,7 +29,7 @@ public class AuthControllerTest {
                 "email", "test.user." + System.currentTimeMillis() + "@skillnex.com",
                 "password", "Password123!",
                 "fullName", "Test Student",
-                "role", "student_self"
+                "role", "student"
         );
 
         mockMvc.perform(post("/api/auth/register")
@@ -38,7 +38,23 @@ public class AuthControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.token").exists())
                 .andExpect(jsonPath("$.fullName").value("Test Student"))
-                .andExpect(jsonPath("$.role").value("student_self"));
+                .andExpect(jsonPath("$.role").value("student"));
+    }
+
+    @Test
+    public void testPublicRegistrationCannotAssignPrivilegedRole() throws Exception {
+        Map<String, String> body = Map.of(
+                "email", "privileged.user." + System.currentTimeMillis() + "@skillnex.com",
+                "password", "Password123!",
+                "fullName", "Unexpected Admin",
+                "role", "admin"
+        );
+
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(body)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").exists());
     }
 
     @Test

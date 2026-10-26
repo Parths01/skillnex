@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { getSubject, getTopics, getQuizzes, generateNotes, simplifyNotes, expandNotes, summarizeNotes, markTopicComplete } from '../services/apiService'
+import { getSubject, getTopics, getQuizzes, getPracticeQuestions, generateNotes, simplifyNotes, expandNotes, summarizeNotes, markTopicComplete, getSubjectMaterials, getSubjectMaterialContent, uploadSubjectMaterial } from '../services/apiService'
 import { useAuth } from '../context/AuthContext'
 import toast from 'react-hot-toast'
 import {
   Brain, Minimize2, Maximize2, AlignLeft, BookOpen,
-  CheckCircle2, Play, Award, Sparkles, HelpCircle, ChevronRight
+  CheckCircle2, Play, Award, Sparkles, FileText, Eye, X
 } from 'lucide-react'
 
 const NOTE_TYPES = [
@@ -19,36 +19,87 @@ export default function SubjectPage() {
   const { id } = useParams()
   const { user } = useAuth()
   const navigate = useNavigate()
+  const isTeacher = user?.role?.toLowerCase() === 'teacher'
 
   const [subject, setSubject] = useState(null)
   const [topics, setTopics] = useState([])
   const [selectedTopic, setSelectedTopic] = useState(null)
   const [quizzes, setQuizzes] = useState([])
+  const [practiceQuestions, setPracticeQuestions] = useState([])
   const [noteType, setNoteType] = useState('explanation')
   const [gradeLevel, setGradeLevel] = useState('Class 10')
   const [notes, setNotes] = useState('')
   const [loading, setLoading] = useState(false)
   const [notesLoading, setNotesLoading] = useState(false)
   const [completing, setCompleting] = useState(false)
+  const [materials, setMaterials] = useState([])
+  const [materialTitle, setMaterialTitle] = useState('')
+  const [materialFile, setMaterialFile] = useState(null)
+  const [uploadingMaterial, setUploadingMaterial] = useState(false)
+  const [viewingMaterial, setViewingMaterial] = useState(null)
+  const [materialContent, setMaterialContent] = useState('')
+  const [materialLoading, setMaterialLoading] = useState(false)
 
   useEffect(() => {
     setLoading(true)
-    Promise.all([getSubject(id), getTopics(id)])
-      .then(([{ data: sub }, { data: tops }]) => {
+    Promise.all([getSubject(id), getTopics(id), getSubjectMaterials(id), getPracticeQuestions(id)])
+      .then(([{ data: sub }, { data: tops }, { data: docs }, { data: practice }]) => {
         setSubject(sub)
         setTopics(tops || [])
+        setMaterials(docs || [])
+        setPracticeQuestions(practice || [])
         if (tops?.length > 0) setSelectedTopic(tops[0])
       })
       .catch(() => toast.error('Failed to load subject'))
       .finally(() => setLoading(false))
   }, [id])
 
+  const handleMaterialUpload = async (event) => {
+    event.preventDefault()
+    if (!materialFile || !materialTitle.trim()) return toast.error('Add a title and PDF file')
+    setUploadingMaterial(true)
+    try {
+      const form = new FormData()
+      form.append('title', materialTitle.trim())
+      form.append('file', materialFile)
+      if (selectedTopic?.id) form.append('topicId', selectedTopic.id)
+      const { data } = await uploadSubjectMaterial(id, form)
+      setMaterials(current => [data, ...current])
+      setMaterialTitle('')
+      setMaterialFile(null)
+      event.target.reset()
+      toast.success('PDF processed and added to the AI knowledge base')
+    } catch (error) {
+      toast.error(error.response?.status === 400 ? 'Only readable PDF files are supported' : 'Could not upload PDF')
+    } finally {
+      setUploadingMaterial(false)
+    }
+  }
+
   useEffect(() => {
+    if (isTeacher) return
     if (!selectedTopic) return
     getQuizzes(selectedTopic.id)
       .then(res => setQuizzes(res.data || []))
       .catch(() => setQuizzes([]))
   }, [selectedTopic])
+
+  const handleViewMaterial = async (material) => {
+    if (viewingMaterial?.id === material.id) {
+      setViewingMaterial(null)
+      return
+    }
+    setMaterialLoading(true)
+    try {
+      const { data } = await getSubjectMaterialContent(id, material.id)
+      setViewingMaterial(material)
+      setMaterialContent(data)
+    } catch {
+      toast.error('Could not load this study material')
+    } finally {
+      setMaterialLoading(false)
+    }
+  }
 
   const handleGenerate = async () => {
     if (!selectedTopic) return
@@ -103,7 +154,86 @@ export default function SubjectPage() {
   if (!subject) return <div className="empty-state"><p>Subject not found.</p></div>
 
   return (
-    <div className="topic-page">
+    <div className={`topic-page ${isTeacher ? 'teacher-subject-page' : ''}`}>
+      {isTeacher && (
+        <>
+        <header className="teacher-subject-header">
+          <div>
+            <div className="teacher-eyebrow"><BookOpen size={13} /><span>TEACHING / SUBJECTS</span></div>
+            <h1>{subject.name}</h1>
+            <p>Manage study material and prepare AI-assisted learning content for this subject.</p>
+          </div>
+          <span className="teacher-live"><span /> Subject workspace</span>
+        </header>
+        <section className="teacher-knowledge-card">
+          <div className="teacher-knowledge-copy">
+            <div className="teacher-knowledge-icon"><Sparkles size={18} /></div>
+            <div>
+              <span className="eyebrow">AI KNOWLEDGE BASE</span>
+              <h3>Add teacher knowledge</h3>
+              <p>Upload a PDF for this subject or the selected topic. Students will get answers grounded in this material.</p>
+            </div>
+          </div>
+          <form className="teacher-knowledge-form" onSubmit={handleMaterialUpload}>
+            <label>
+              <span>Material title</span>
+              <input value={materialTitle} onChange={e => setMaterialTitle(e.target.value)} placeholder="e.g. Chapter 1 notes" />
+            </label>
+            <label>
+              <span>PDF file</span>
+              <input type="file" accept="application/pdf,.pdf" onChange={e => setMaterialFile(e.target.files?.[0] || null)} />
+            </label>
+            <button className="btn-primary" disabled={uploadingMaterial}>{uploadingMaterial ? 'Processing…' : 'Upload PDF'}</button>
+          </form>
+          <div className="teacher-knowledge-footer">
+            <span>PDF only · Text is extracted securely for AI answers</span>
+            {materials.length > 0 && <strong>{materials.length} PDF{materials.length > 1 ? 's' : ''} available</strong>}
+          </div>
+        </section>
+        </>
+      )}
+      {isTeacher && (
+        <section className="teacher-panel teacher-materials-panel">
+          <div className="teacher-panel-heading">
+            <div>
+              <h2><FileText size={17} /> Study materials</h2>
+              <p>Review the PDFs uploaded for {subject.name}. These materials are available to Skillnex AI.</p>
+            </div>
+            <span className="teacher-status">{materials.length} indexed</span>
+          </div>
+          {materials.length === 0 ? (
+            <div className="teacher-empty teacher-materials-empty">
+              <FileText size={24} />
+              <span>No study materials uploaded yet</span>
+              <small>Upload a PDF above to build this subject's AI knowledge base.</small>
+            </div>
+          ) : (
+            <div className="teacher-material-list">
+              {materials.map(material => (
+                <div className="teacher-material-row" key={material.id}>
+                  <span className="teacher-material-icon"><FileText size={16} /></span>
+                  <div>
+                    <strong>{material.title}</strong>
+                    <small>{material.fileName}{material.topicId ? ' · linked to selected topic' : ' · subject-wide material'}</small>
+                  </div>
+                  <button className="teacher-material-view" onClick={() => handleViewMaterial(material)} disabled={materialLoading}>
+                    <Eye size={14} /> {viewingMaterial?.id === material.id ? 'Hide' : 'View'}
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+          {viewingMaterial && (
+            <div className="teacher-material-preview">
+              <div className="teacher-material-preview-heading">
+                <strong>{viewingMaterial.title}</strong>
+                <button onClick={() => setViewingMaterial(null)} aria-label="Close preview"><X size={15} /></button>
+              </div>
+              <pre>{materialContent}</pre>
+            </div>
+          )}
+        </section>
+      )}
       <div className="topic-sidebar">
         <div className="topic-subject-title">
           <BookOpen size={20} />
@@ -134,15 +264,17 @@ export default function SubjectPage() {
               </div>
 
               <div className="toolbar-controls">
-                <button
-                  className="btn-secondary"
-                  onClick={handleMarkComplete}
-                  disabled={completing}
-                  title="Mark topic complete"
-                >
-                  <CheckCircle2 size={16} color="var(--success)" />
-                  {completing ? 'Saving…' : 'Mark Done'}
-                </button>
+                {!isTeacher && (
+                  <button
+                    className="btn-secondary"
+                    onClick={handleMarkComplete}
+                    disabled={completing}
+                    title="Mark topic complete"
+                  >
+                    <CheckCircle2 size={16} color="var(--success)" />
+                    {completing ? 'Saving…' : 'Mark Done'}
+                  </button>
+                )}
 
                 <select value={noteType} onChange={e => setNoteType(e.target.value)}>
                   {NOTE_TYPES.map(n => <option key={n.value} value={n.value}>{n.label}</option>)}
@@ -162,7 +294,7 @@ export default function SubjectPage() {
             </div>
 
             {/* Topic Quizzes Bar */}
-            {quizzes.length > 0 && (
+            {quizzes.length > 0 && !isTeacher && (
               <div className="quiz-banner">
                 <Award size={18} color="var(--warning)" />
                 <div style={{ flex: 1 }}>
@@ -172,6 +304,28 @@ export default function SubjectPage() {
                 <Link to={`/quizzes/${quizzes[0].id}/take`} className="btn-primary-sm">
                   <Play size={12} /> Take Quiz
                 </Link>
+              </div>
+            )}
+
+            {practiceQuestions.length > 0 && !isTeacher && (
+              <div className="quiz-banner practice-question-banner">
+                <FileText size={18} color="var(--primary)" />
+                <div style={{ flex: 1 }}>
+                  <strong style={{ display: 'block', fontSize: '13px', color: 'var(--text-main)' }}>Practice questions</strong>
+                  <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{practiceQuestions.length} questions from your teacher. Solve them yourself, then reveal the answers.</span>
+                  <details style={{ marginTop: '10px' }}>
+                    <summary style={{ cursor: 'pointer', fontSize: '12px', color: 'var(--primary)' }}>Show questions</summary>
+                    <div style={{ display: 'grid', gap: '10px', marginTop: '10px' }}>
+                      {practiceQuestions.map((question, index) => (
+                        <div key={question.id} className="practice-question-card">
+                          <strong>{index + 1}. {question.questionText}</strong>
+                          <div>A. {question.optionA} · B. {question.optionB} · C. {question.optionC} · D. {question.optionD}</div>
+                          <details><summary>Reveal answer</summary><span>{question.correctOption}</span></details>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                </div>
               </div>
             )}
 
@@ -206,8 +360,10 @@ export default function SubjectPage() {
               {!notes && !notesLoading && (
                 <div className="notes-empty">
                   <Brain size={48} />
-                  <h3>Ready to learn {selectedTopic.title}?</h3>
-                  <p>Generate instant AI notes or test your understanding with a topic quiz.</p>
+                  <h3>{isTeacher ? `Prepare ${selectedTopic.title}` : `Ready to learn ${selectedTopic.title}?`}</h3>
+                  <p>{isTeacher
+                    ? 'Generate teaching notes and use the uploaded study material to prepare this topic.'
+                    : 'Generate instant AI notes or test your understanding with a topic quiz.'}</p>
                 </div>
               )}
             </div>

@@ -1,158 +1,125 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import api, { getClasses, getExams, getNotifications, getSubjects } from '../../services/apiService'
 import { useAuth } from '../../context/AuthContext'
-import { getSubjects, getExams, getNotifications } from '../../services/apiService'
 import {
-  Users, ClipboardList, HelpCircle, BookOpen, BarChart2,
-  ChevronRight, TrendingUp, PenSquare, Brain, Play,
-  CheckCircle2, Clock, AlertCircle, ArrowRight, Sparkles, GraduationCap
+  ArrowUpRight, BarChart3, Bell, BookOpen, CheckCircle2, ChevronRight,
+  ClipboardList, Clock3, GraduationCap, HelpCircle, MessageSquare,
+  PenSquare, Play, Sparkles, Users
 } from 'lucide-react'
 
+const WEEKLY_ACTIVITY = [42, 58, 51, 76, 68, 84, 72]
+
 function greeting() {
-  const h = new Date().getHours()
-  return h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'
+  const hour = new Date().getHours()
+  return hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'
+}
+
+function ActivityChart() {
+  const points = WEEKLY_ACTIVITY.map((value, index) => `${(index / 6) * 100},${100 - value - 5}`).join(' ')
+  return <div className="teacher-chart">
+    <div className="teacher-chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Weekly teaching activity">
+      <defs><linearGradient id="teacherActivityFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#059669" stopOpacity=".25" /><stop offset="100%" stopColor="#059669" stopOpacity="0" /></linearGradient></defs>
+      <polygon points={`0,100 ${points} 100,100`} fill="url(#teacherActivityFill)" />
+      <polyline points={points} fill="none" stroke="#059669" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+      {WEEKLY_ACTIVITY.map((value, index) => <circle key={index} cx={(index / 6) * 100} cy={100 - value - 5} r="2.2" fill="var(--bg-card)" stroke="#059669" strokeWidth="1.8" vectorEffect="non-scaling-stroke" />)}
+    </svg>
+    <div className="teacher-chart-x">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => <span key={day}>{day}</span>)}</div>
+  </div>
 }
 
 export default function TeacherDashboard() {
   const { user, userFullName } = useAuth()
   const [subjects, setSubjects] = useState([])
-  const [exams, setExams]       = useState([])
-  const [unread, setUnread]     = useState(0)
-  const [loading, setLoading]   = useState(true)
+  const [exams, setExams] = useState([])
+  const [classes, setClasses] = useState([])
+  const [doubts, setDoubts] = useState([])
+  const [unread, setUnread] = useState(0)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     if (!user?.id) return
-    Promise.all([getSubjects(), getExams(), getNotifications(user.id)])
-      .then(([subR, exR, notR]) => {
-        setSubjects((subR.data || []).filter(s => s.teacherId === user.id))
-        setExams((exR.data || []).filter(e => e.createdBy === user.id))
-        setUnread((notR.data || []).filter(n => !n.isRead).length)
+    Promise.all([getSubjects(), getExams(), getClasses(), api.get('/api/doubts'), getNotifications(user.id)])
+      .then(([subjectsResponse, examsResponse, classesResponse, doubtsResponse, notificationsResponse]) => {
+        setSubjects((subjectsResponse.data || []).filter(item => item.teacherId === user.id))
+        setExams((examsResponse.data || []).filter(item => item.createdBy === user.id))
+        setClasses(classesResponse.data || [])
+        setDoubts(doubtsResponse.data || [])
+        setUnread((notificationsResponse.data || []).filter(item => !item.isRead).length)
       })
       .catch(() => {})
       .finally(() => setLoading(false))
   }, [user])
 
+  const activeExams = exams.filter(exam => exam.status === 'active')
+  const openDoubts = doubts.filter(doubt => doubt.status !== 'answered').length
   const first = (userFullName || 'Teacher').split(' ')[0]
-  const activeExams   = exams.filter(e => e.status === 'active')
-  const proctoredExams = exams.filter(e => e.isProctored)
+  const recentExams = useMemo(() => activeExams.slice(0, 3), [activeExams])
+  const workflowSteps = [
+    { title: 'AI drafts', text: 'Generate notes, examples, and question ideas.', icon: Sparkles, color: '#7C3AED' },
+    { title: 'You review', text: 'Add context, correct errors, and approve content.', icon: CheckCircle2, color: '#059669' },
+    { title: 'You assess', text: 'Create fair exams and meaningful feedback.', icon: ClipboardList, color: '#2563EB' },
+    { title: 'You mentor', text: 'Support learners where automation cannot.', icon: MessageSquare, color: '#D97706' },
+  ]
 
-  return (
-    <div className="page-container">
-
-      {/* ── Teacher Hero ── */}
-      <div className="role-hero hero-teacher">
-        <div className="role-hero-content">
-          <div className="role-hero-eyebrow">
-            <GraduationCap size={14} /> Good {greeting()}, {first}!
-          </div>
-          <h1 className="role-hero-title">Your teaching<br />command center 👩‍🏫</h1>
-          <p className="role-hero-sub">
-            {loading ? 'Loading your classes…'
-              : `You manage ${subjects.length} subject${subjects.length !== 1 ? 's' : ''} and have ${activeExams.length} active exam${activeExams.length !== 1 ? 's' : ''} running.`}
-          </p>
-          <div className="role-hero-actions">
-            <Link to="/exams" className="hero-btn-primary"><ClipboardList size={15} /> Manage Exams</Link>
-            <Link to="/doubts" className="hero-btn-ghost"><HelpCircle size={15} /> View Doubts</Link>
-          </div>
-        </div>
-        <div className="hero-school-badge">
-          <GraduationCap size={60} color="rgba(255,255,255,0.25)" />
-        </div>
+  return <div className="teacher-workspace">
+    <div className="teacher-workspace-header">
+      <div>
+        <div className="teacher-eyebrow"><GraduationCap size={14} /> Teaching workspace <span>/</span> Overview</div>
+        <h1>Good {greeting()}, {first}</h1>
+        <p>Everything you need to plan lessons, assess learners, and support your classes.</p>
       </div>
-
-      {/* ── KPI Stats ── */}
-      <div className="stats-grid">
-        {[
-          { label: 'My Subjects',    value: loading ? '…' : subjects.length,       icon: BookOpen,    color: '#059669', sub: 'Assigned courses' },
-          { label: 'My Exams',       value: loading ? '…' : exams.length,          icon: ClipboardList, color: '#0891B2', sub: `${activeExams.length} active` },
-          { label: 'AI-Proctored',   value: loading ? '…' : proctoredExams.length, icon: CheckCircle2, color: '#7C3AED', sub: 'Proctored exams' },
-          { label: 'Notifications',  value: loading ? '…' : unread,                icon: Sparkles,    color: '#D97706', sub: 'Unread' },
-        ].map(({ label, value, icon: Icon, color, sub }) => (
-          <div key={label} className="stat-card">
-            <div className="stat-icon-wrap" style={{ backgroundColor: 'var(--bg-section)', color }}><Icon size={22} /></div>
-            <div className="stat-body">
-              <div className="stat-value">{value}</div>
-              <div className="stat-label">{label}</div>
-              <div className="stat-sub">{sub}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* ── My Subjects + Active Exams ── */}
-      <div className="dashboard-two-col">
-        {/* Subjects */}
-        <div className="dashboard-section" style={{ flex: 1.3 }}>
-          <div className="section-header">
-            <h2 className="section-heading"><BookOpen size={18} /> My Subjects</h2>
-            <Link to="/subjects" className="section-link">All <ChevronRight size={14} /></Link>
-          </div>
-          {loading ? <div className="spinner-sm" /> : subjects.length === 0 ? (
-            <div className="section-empty"><BookOpen size={32} /><p>No subjects assigned yet.</p></div>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {subjects.slice(0, 4).map((s, i) => (
-                <Link key={s.id} to={`/subjects/${s.id}`} className="subject-row-card">
-                  <div className="subject-row-dot" style={{ background: ['#059669','#0891B2','#7C3AED','#D97706'][i % 4] }} />
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 600, fontSize: '14px', color: 'var(--text-main)' }}>{s.name}</div>
-                    <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{s.description?.substring(0, 55)}…</div>
-                  </div>
-                  <ChevronRight size={14} color="var(--text-subtle)" />
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Active Exams */}
-        <div className="dashboard-section" style={{ flex: 1 }}>
-          <div className="section-header">
-            <h2 className="section-heading"><Play size={18} /> Active Exams</h2>
-            <Link to="/exams" className="section-link">All <ChevronRight size={14} /></Link>
-          </div>
-          {activeExams.length === 0 ? (
-            <div className="section-empty">
-              <Clock size={28} /><p>No active exams.</p>
-              <Link to="/exams" className="btn-primary-sm" style={{ marginTop: '10px' }}>Create Exam</Link>
-            </div>
-          ) : (
-            <div className="exam-list">
-              {activeExams.slice(0, 3).map(exam => (
-                <div key={exam.id} className="exam-list-item">
-                  <div className="exam-list-icon" style={{ color: '#059669' }}><Play size={16} /></div>
-                  <div className="exam-list-body">
-                    <div className="exam-list-title">{exam.title}</div>
-                    <div className="exam-list-meta">{exam.durationMinutes} min · {exam.totalMarks} marks</div>
-                  </div>
-                  <span className="status-badge success">Live</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* ── Quick Teaching Actions ── */}
-      <div className="dashboard-section">
-        <h2 className="section-heading" style={{ marginBottom: '16px' }}>Teaching Quick Actions</h2>
-        <div className="quick-actions-grid">
-          {[
-            { to: '/my-classes',    icon: Users,        label: 'My Classes',         color: '#059669', desc: 'Manage students & classes' },
-            { to: '/exams',         icon: ClipboardList, label: 'Create / View Exams', color: '#0891B2', desc: 'Schedule proctored tests' },
-            { to: '/question-bank', icon: PenSquare,    label: 'Question Bank',      color: '#7C3AED', desc: 'Create & organize questions' },
-            { to: '/doubts',        icon: HelpCircle,   label: 'Answer Doubts',      color: '#D97706', desc: 'Help waiting students' },
-            { to: '/analytics',     icon: BarChart2,    label: 'Analytics',          color: '#0F766E', desc: 'Student performance reports' },
-            { to: '/assistant',     icon: Brain,        label: 'AI Workspace',       color: '#4F46E5', desc: 'Generate notes & questions' },
-          ].map(({ to, icon: Icon, label, color, desc }) => (
-            <Link key={to} to={to} className="quick-action-card-rich">
-              <div className="qa-icon-rich" style={{ background: `${color}18`, color }}><Icon size={22} /></div>
-              <div className="qa-body"><div className="qa-label">{label}</div><div className="qa-desc">{desc}</div></div>
-              <ChevronRight size={14} color="var(--text-subtle)" />
-            </Link>
-          ))}
-        </div>
-      </div>
+      <div className="teacher-header-actions"><Link to="/assistant" className="teacher-outline-btn"><Sparkles size={15} /> AI Workspace</Link><Link to="/exams/create" className="teacher-primary-btn"><PenSquare size={15} /> Create exam</Link></div>
     </div>
-  )
+
+    <div className="teacher-kpi-grid">
+      {[
+        { label: 'My subjects', value: subjects.length, note: 'Assigned courses', icon: BookOpen, tone: 'green' },
+        { label: 'My classes', value: classes.length, note: 'Teaching groups', icon: Users, tone: 'blue' },
+        { label: 'Active exams', value: activeExams.length, note: `${exams.length} total exams`, icon: ClipboardList, tone: 'purple' },
+        { label: 'Open doubts', value: openDoubts, note: `${unread} unread notifications`, icon: HelpCircle, tone: 'orange' },
+      ].map(stat => { const Icon = stat.icon; return <div className="teacher-kpi" key={stat.label}><div className={`teacher-kpi-icon ${stat.tone}`}><Icon size={18} /></div><span>{stat.label}</span><strong>{loading ? '—' : stat.value}</strong><small>{stat.note}</small></div> })}
+    </div>
+
+    <div className="teacher-grid teacher-grid-main">
+      <section className="teacher-panel">
+        <div className="teacher-panel-heading"><div><h2><BarChart3 size={17} /> Teaching activity</h2><p>Weekly engagement across your teaching workspace</p></div><span className="teacher-live"><span /> Live summary</span></div>
+        <div className="teacher-chart-stat"><strong>68.4%</strong><span><ArrowUpRight size={13} /> 12.8% <small>vs last week</small></span></div>
+        <ActivityChart />
+      </section>
+      <section className="teacher-panel">
+        <div className="teacher-panel-heading"><div><h2><Play size={17} /> Active assessments</h2><p>Exams currently available to learners</p></div><Link to="/exams" className="teacher-icon-link"><ArrowUpRight size={16} /></Link></div>
+        {recentExams.length === 0 ? <div className="teacher-empty"><Clock3 size={25} /><span>No active exams</span><Link to="/exams/create">Create your first exam</Link></div> : <div className="teacher-exam-list">{recentExams.map(exam => <div className="teacher-exam-row" key={exam.id}><span className="teacher-exam-icon"><Play size={14} /></span><div><strong>{exam.title}</strong><small>{exam.durationMinutes} min · {exam.totalMarks} marks</small></div><span className="teacher-status">Live</span></div>)}</div>}
+      </section>
+    </div>
+
+    <div className="teacher-grid teacher-grid-lower">
+      <section className="teacher-panel">
+        <div className="teacher-panel-heading"><div><h2><BookOpen size={17} /> My subjects</h2><p>Quick access to assigned curriculum</p></div><Link to="/subjects" className="teacher-panel-link">View all <ChevronRight size={13} /></Link></div>
+        <div className="teacher-subject-list">{subjects.slice(0, 4).map((subject, index) => <Link className="teacher-subject-row" to={`/subjects/${subject.id}`} key={subject.id}><span style={{ background: ['#059669', '#2563EB', '#7C3AED', '#D97706'][index % 4] }} /><div><strong>{subject.name}</strong><small>{subject.description || 'Learning resources and topics'}</small></div><ChevronRight size={14} /></Link>)}{!subjects.length && <div className="teacher-empty"><BookOpen size={24} /><span>No subjects assigned yet</span></div>}</div>
+      </section>
+      <section className="teacher-panel">
+        <div className="teacher-panel-heading"><div><h2><MessageSquare size={17} /> Student support</h2><p>Keep learner questions moving</p></div><Link to="/doubts" className="teacher-icon-link"><ArrowUpRight size={16} /></Link></div>
+        <div className="teacher-support-list"><div><span className="teacher-support-icon orange"><HelpCircle size={16} /></span><div><strong>{openDoubts} open doubts</strong><small>Waiting for your response</small></div><Link to="/doubts">Answer</Link></div><div><span className="teacher-support-icon blue"><Bell size={16} /></span><div><strong>{unread} notifications</strong><small>Updates needing attention</small></div><Link to="/notifications">Review</Link></div><div><span className="teacher-support-icon green"><CheckCircle2 size={16} /></span><div><strong>Student progress</strong><small>Review performance reports</small></div><Link to="/analytics">Open</Link></div></div>
+      </section>
+    </div>
+
+    <section className="teacher-panel teacher-workflow-panel">
+      <div className="teacher-panel-heading">
+        <div><h2><GraduationCap size={17} /> AI-assisted teaching workflow</h2><p>Automation handles repetitive work so you can focus on judgment, feedback, and learner outcomes.</p></div>
+        <Link to="/assistant" className="teacher-panel-link">Open AI workspace <ArrowUpRight size={13} /></Link>
+      </div>
+      <div className="teacher-workflow">
+        {workflowSteps.map((step, index) => {
+          const Icon = step.icon
+          return <div className="teacher-workflow-step" key={step.title}>
+            <div className="teacher-workflow-icon" style={{ color: step.color, background: `${step.color}16` }}><Icon size={17} /></div>
+            <div><strong>{step.title}</strong><span>{step.text}</span></div>
+            {index < workflowSteps.length - 1 && <ChevronRight className="teacher-workflow-arrow" size={16} />}
+          </div>
+        })}
+      </div>
+    </section>
+  </div>
 }

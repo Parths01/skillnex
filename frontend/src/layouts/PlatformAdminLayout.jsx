@@ -3,7 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 import {
-  LayoutDashboard, Building2, Users, BookOpen, ClipboardList,
+  LayoutDashboard, Users, BookOpen,
   BarChart2, Bell, LogOut, Menu, X, ChevronRight, Sun, Moon,
   Shield, Activity, Settings, FileText, Cpu, Zap
 } from 'lucide-react'
@@ -17,12 +17,6 @@ const NAV_GROUPS = [
     ]
   },
   {
-    label: 'INSTITUTIONS',
-    items: [
-      { to: '/all-schools',      label: 'Schools',            icon: Building2 },
-    ]
-  },
-  {
     label: 'USERS',
     items: [
       { to: '/all-users',        label: 'All Users',          icon: Users },
@@ -32,7 +26,6 @@ const NAV_GROUPS = [
     label: 'ACADEMICS',
     items: [
       { to: '/subjects',         label: 'Subjects',           icon: BookOpen },
-      { to: '/exams',            label: 'Exams',              icon: ClipboardList },
     ]
   },
   {
@@ -69,7 +62,7 @@ export default function PlatformAdminLayout({ children }) {
           <div className="role-brand">
             <Shield size={22} />
             <span>Skillnex</span>
-            <span className="role-badge platform">Platform Admin</span>
+            <span className="role-badge platform">Admin</span>
           </div>
         </div>
         <div className="role-navbar-right">
@@ -87,7 +80,7 @@ export default function PlatformAdminLayout({ children }) {
             <div className="sidebar-avatar-lg platform">{(userFullName || 'P')[0].toUpperCase()}</div>
             <div>
               <div className="sidebar-user-name">{userFullName}</div>
-              <div className="sidebar-user-role">Platform Administrator</div>
+              <div className="sidebar-user-role">Administrator</div>
             </div>
           </div>
 
@@ -95,17 +88,20 @@ export default function PlatformAdminLayout({ children }) {
             {NAV_GROUPS.map(group => (
               <div key={group.label} className="nav-group">
                 <div className="nav-group-label">{group.label}</div>
-                {group.items.map(({ to, label, icon: Icon }) => (
+                {group.items.map(item => {
+                  const NavIcon = item.icon
+                  return (
                   <NavLink
-                    key={to} to={to} end={to === '/dashboard'}
+                    key={item.to} to={item.to} end={item.to === '/dashboard'}
                     className={({ isActive }) => `role-nav-link ${isActive ? 'active' : ''}`}
                     onClick={() => setSidebarOpen(false)}
                   >
-                    <Icon size={17} />
-                    <span>{label}</span>
+                    <NavIcon size={17} />
+                    <span>{item.label}</span>
                     <ChevronRight size={13} className="nav-chevron" />
                   </NavLink>
-                ))}
+                  )
+                })}
               </div>
             ))}
           </nav>

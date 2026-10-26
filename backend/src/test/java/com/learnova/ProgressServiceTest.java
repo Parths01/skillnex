@@ -7,6 +7,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.security.test.context.support.WithMockUser;
 
 import java.util.Map;
 
@@ -25,6 +26,7 @@ public class ProgressServiceTest {
     private ObjectMapper objectMapper;
 
     @Test
+    @WithMockUser(roles = "STUDENT")
     public void testGetProgressOverview() throws Exception {
         mockMvc.perform(get("/api/progress/student/1/overview")
                         .contentType(MediaType.APPLICATION_JSON))
@@ -34,6 +36,7 @@ public class ProgressServiceTest {
     }
 
     @Test
+    @WithMockUser(roles = "STUDENT")
     public void testMarkTopicComplete() throws Exception {
         Map<String, Object> body = Map.of("subjectId", 1);
         mockMvc.perform(post("/api/progress/student/1/complete-topic")

@@ -53,6 +53,20 @@ public class DoubtService {
         });
     }
 
+    public Optional<Doubt> solveWithAI(Long id) {
+        return doubtRepository.findById(id).map(doubt -> {
+            String aiAnswer = solveWithAI(doubt.getQuestion(), doubt.getSubjectName());
+            if (aiAnswer == null || aiAnswer.isBlank()) {
+                throw new IllegalStateException("AI could not generate an answer");
+            }
+            doubt.setAiAnswer(aiAnswer);
+            if (doubt.getTeacherAnswer() == null || doubt.getTeacherAnswer().isBlank()) {
+                doubt.setStatus("open");
+            }
+            return doubtRepository.save(doubt);
+        });
+    }
+
     private String solveWithAI(String question, String subjectName) {
         String prompt = String.format(
             "A student has a doubt in %s: \"%s\". " +

@@ -1,120 +1,136 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { getSubjects, getExams } from '../../services/apiService'
-import { BarChart2, TrendingUp, Users, ClipboardList, BookOpen, Award } from 'lucide-react'
-import EmptyState from '../../components/ui/EmptyState'
+import { getSubjects, getExams, getTeacherExamResults } from '../../services/apiService'
+import {
+  ArrowUpRight, BarChart3, BookOpen, CheckCircle2, ClipboardList,
+  Download, FileQuestion, Users
+} from 'lucide-react'
+import * as XLSX from 'xlsx'
 
-const SUBJECT_COLORS = ['#059669', '#0891B2', '#7C3AED', '#D97706', '#F43F5E']
+const SUBJECT_COLORS = ['#059669', '#2563EB', '#7C3AED', '#D97706', '#F43F5E']
+
+function percentage(value) {
+  return `${Number(value || 0).toFixed(1)}%`
+}
 
 export default function StudentAnalytics() {
   const { user } = useAuth()
   const [subjects, setSubjects] = useState([])
-  const [exams, setExams]       = useState([])
-  const [loading, setLoading]   = useState(true)
+  const [exams, setExams] = useState([])
+  const [results, setResults] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     if (!user?.id) return
-    Promise.all([getSubjects(), getExams()])
-      .then(([subR, exR]) => {
-        setSubjects((subR.data || []).filter(s => s.teacherId === user.id))
-        setExams((exR.data || []).filter(e => e.createdBy === user.id))
+    Promise.all([getSubjects(), getExams(), getTeacherExamResults(user.id)])
+      .then(([subjectsResponse, examsResponse, resultsResponse]) => {
+        setSubjects((subjectsResponse.data || []).filter(subject => subject.teacherId === user.id))
+        setExams((examsResponse.data || []).filter(exam => exam.createdBy === user.id))
+        setResults(resultsResponse.data || [])
       })
-      .catch(() => {})
+      .catch(() => setError('Analytics could not be loaded. Please try again.'))
       .finally(() => setLoading(false))
   }, [user])
 
+  const subjectStats = useMemo(() => subjects.map((subject, index) => {
+    const subjectResults = results.filter(result => String(result.subjectId) === String(subject.id))
+    const average = subjectResults.length
+      ? subjectResults.reduce((sum, result) => sum + Number(result.percentage || 0), 0) / subjectResults.length
+      : 0
+    const passed = subjectResults.filter(result => Number(result.percentage || 0) >= 50).length
+    return {
+      ...subject,
+      submissions: subjectResults.length,
+      students: new Set(subjectResults.map(result => result.studentId)).size,
+      average,
+      passRate: subjectResults.length ? (passed * 100) / subjectResults.length : 0,
+      color: SUBJECT_COLORS[index % SUBJECT_COLORS.length],
+    }
+  }), [subjects, results])
+
+  const average = results.length
+    ? results.reduce((sum, result) => sum + Number(result.percentage || 0), 0) / results.length
+    : 0
+  const passRate = results.length
+    ? results.filter(result => Number(result.percentage || 0) >= 50).length * 100 / results.length
+    : 0
+  const students = new Set(results.map(result => result.studentId)).size
+
+  const exportResults = () => {
+    const rows = results.map(result => ({
+      Student: result.studentName,
+      Subject: result.subjectName,
+      Exam: result.examTitle,
+      Score: result.score,
+      'Total Marks': result.totalMarks,
+      'Percentage (%)': result.percentage,
+      Status: result.status,
+    }))
+    const worksheet = XLSX.utils.json_to_sheet(rows.length ? rows : [{ Message: 'No student submissions yet' }])
+    const workbook = XLSX.utils.book_new()
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Analytics')
+    XLSX.writeFile(workbook, `skillnex-teacher-analytics-${new Date().toISOString().slice(0, 10)}.xlsx`)
+  }
+
   if (loading) return <div className="page-loading"><div className="spinner" /><p>Loading analytics…</p></div>
 
-  // Simulated per-subject performance data
-  const subjectStats = subjects.map((s, i) => ({
-    ...s,
-    avgScore: [78, 82, 65, 91, 73][i % 5],
-    students: [32, 28, 35, 30, 25][i % 5],
-    passRate: [88, 92, 75, 97, 80][i % 5],
-  }))
-
   return (
-    <div className="page-container">
-      <div className="page-header">
+    <div className="teacher-workspace teacher-analytics-page">
+      <div className="teacher-workspace-header">
         <div>
-          <h1 className="page-title"><BarChart2 size={24} /> Analytics</h1>
-          <p className="page-subtitle">Student performance, exam results, and class insights.</p>
+          <div className="teacher-eyebrow"><BarChart3 size={14} /> Teaching workspace <span>/</span> Analytics</div>
+          <h1>Student analytics</h1>
+          <p>Track learner performance across your subjects and assessments.</p>
+        </div>
+        <div className="teacher-header-actions">
+          <button className="teacher-outline-btn" onClick={exportResults}><Download size={15} /> Export results</button>
+          <Link to="/exams" className="teacher-primary-btn"><ClipboardList size={15} /> View exams</Link>
         </div>
       </div>
 
-      <div className="stats-grid">
+      {error && <div className="teacher-analytics-error" role="alert">{error}</div>}
+
+      <div className="teacher-kpi-grid">
         {[
-          { label: 'My Subjects',  value: subjects.length, icon: BookOpen,    color: '#059669' },
-          { label: 'My Exams',     value: exams.length,    icon: ClipboardList, color: '#0891B2' },
-          { label: 'Active Exams', value: exams.filter(e => e.status === 'active').length, icon: TrendingUp, color: '#D97706' },
-          { label: 'Proctored',    value: exams.filter(e => e.isProctored).length, icon: Award, color: '#7C3AED' },
-        ].map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="stat-card">
-            <div className="stat-icon-wrap" style={{ backgroundColor: 'var(--bg-section)', color }}><Icon size={22} /></div>
-            <div className="stat-body"><div className="stat-value">{value}</div><div className="stat-label">{label}</div></div>
-          </div>
-        ))}
+          { label: 'Submissions', value: results.length, note: 'Completed attempts', icon: ClipboardList, tone: 'green' },
+          { label: 'Average score', value: percentage(average), note: 'Across all subjects', icon: BarChart3, tone: 'blue' },
+          { label: 'Pass rate', value: percentage(passRate), note: '50% or above', icon: CheckCircle2, tone: 'purple' },
+          { label: 'Students reached', value: students, note: 'Unique learners', icon: Users, tone: 'orange' },
+        ].map(stat => {
+          const Icon = stat.icon
+          return <div className="teacher-kpi" key={stat.label}><div className={`teacher-kpi-icon ${stat.tone}`}><Icon size={18} /></div><span>{stat.label}</span><strong>{stat.value}</strong><small>{stat.note}</small></div>
+        })}
       </div>
 
-      {/* Subject performance bars */}
-      {subjects.length === 0 ? (
-        <EmptyState icon={BarChart2} title="No analytics data" message="Analytics will appear once you have assigned subjects and exams." />
-      ) : (
-        <>
-          <div className="dashboard-section">
-            <h2 className="section-heading"><BarChart2 size={18} /> Subject Performance Overview</h2>
-            <div className="data-table-wrap">
-              <table className="data-table">
-                <thead>
-                  <tr><th>Subject</th><th>Students</th><th>Avg Score</th><th>Pass Rate</th><th>Trend</th></tr>
-                </thead>
-                <tbody>
-                  {subjectStats.map((s, i) => (
-                    <tr key={s.id}>
-                      <td style={{ fontWeight: 600, color: SUBJECT_COLORS[i % SUBJECT_COLORS.length] }}>{s.name}</td>
-                      <td>{s.students}</td>
-                      <td><strong>{s.avgScore}%</strong></td>
-                      <td>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <div style={{ flex: 1, height: '6px', background: 'var(--bg-section)', borderRadius: '99px', overflow: 'hidden' }}>
-                            <div style={{ width: `${s.passRate}%`, height: '100%', background: SUBJECT_COLORS[i % SUBJECT_COLORS.length], borderRadius: '99px' }} />
-                          </div>
-                          <span style={{ fontSize: '12px', fontWeight: 600, minWidth: '36px' }}>{s.passRate}%</span>
-                        </div>
-                      </td>
-                      <td><span className="status-badge success">↑ Improving</span></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+      <div className="teacher-grid teacher-grid-main">
+        <section className="teacher-panel">
+          <div className="teacher-panel-heading"><div><h2><BarChart3 size={17} /> Subject performance</h2><p>Average scores and pass rates from student submissions.</p></div></div>
+          {subjectStats.length ? <div className="teacher-analytics-subject-list">{subjectStats.map(subject => (
+            <div className="teacher-analytics-subject" key={subject.id}>
+              <div className="teacher-analytics-subject-heading"><span className="teacher-analytics-dot" style={{ background: subject.color }} /><strong>{subject.name}</strong><small>{subject.submissions} submissions · {subject.students} students</small><b>{percentage(subject.average)}</b></div>
+              <div className="teacher-analytics-bar"><span style={{ width: `${Math.min(subject.average, 100)}%`, background: subject.color }} /></div>
+              <small className="teacher-analytics-pass">{percentage(subject.passRate)} pass rate</small>
             </div>
-          </div>
+          ))}</div> : <div className="teacher-empty"><BookOpen size={25} /><span>No subjects assigned yet</span><Link to="/subjects">Open subjects</Link></div>}
+        </section>
 
-          <div className="dashboard-section">
-            <h2 className="section-heading"><ClipboardList size={18} /> Exam Summary</h2>
-            {exams.length === 0 ? (
-              <EmptyState icon={ClipboardList} title="No exams created yet" message="Create exams to see results here." />
-            ) : (
-              <div className="data-table-wrap">
-                <table className="data-table">
-                  <thead><tr><th>Exam</th><th>Duration</th><th>Marks</th><th>Proctored</th><th>Status</th></tr></thead>
-                  <tbody>
-                    {exams.map(e => (
-                      <tr key={e.id}>
-                        <td style={{ fontWeight: 600 }}>{e.title}</td>
-                        <td>{e.durationMinutes} min</td>
-                        <td>{e.totalMarks}</td>
-                        <td>{e.isProctored ? <span className="status-badge" style={{ background: 'rgba(124,58,237,0.12)', color: '#7C3AED' }}>AI Proctored</span> : '—'}</td>
-                        <td><span className={`status-badge ${e.status === 'active' ? 'success' : 'warning'}`}>{e.status}</span></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+        <section className="teacher-panel">
+          <div className="teacher-panel-heading"><div><h2><FileQuestion size={17} /> Assessment snapshot</h2><p>Current teacher-owned assessment activity.</p></div></div>
+          <div className="teacher-analytics-snapshot">
+            <div><span>My exams</span><strong>{exams.length}</strong></div>
+            <div><span>Active exams</span><strong>{exams.filter(exam => exam.status === 'active').length}</strong></div>
+            <div><span>Subjects covered</span><strong>{new Set(exams.map(exam => exam.subjectId)).size}</strong></div>
           </div>
-        </>
-      )}
+          {!exams.length && <div className="teacher-empty"><ClipboardList size={25} /><span>Create an exam to start collecting results.</span><Link to="/exams/create">Create exam</Link></div>}
+        </section>
+      </div>
+
+      <section className="teacher-panel">
+        <div className="teacher-panel-heading"><div><h2><Users size={17} /> Recent student results</h2><p>Latest submissions across your assessments.</p></div><Link to="/exams" className="teacher-panel-link">View all <ArrowUpRight size={13} /></Link></div>
+        {results.length ? <div className="teacher-results-table-wrap"><table className="teacher-results-table"><thead><tr><th>Student</th><th>Subject</th><th>Exam</th><th>Score</th><th>Percentage</th><th>Status</th></tr></thead><tbody>{results.slice(0, 8).map(result => <tr key={result.attemptId}><td><strong>{result.studentName}</strong></td><td>{result.subjectName}</td><td>{result.examTitle}</td><td>{result.score}/{result.totalMarks}</td><td><strong>{percentage(result.percentage)}</strong></td><td><span className="status-badge success">{result.status || 'completed'}</span></td></tr>)}</tbody></table></div> : <div className="teacher-empty"><BarChart3 size={25} /><span>Analytics will appear after students submit an exam.</span><Link to="/exams/create">Create your first exam</Link></div>}
+      </section>
     </div>
   )
 }

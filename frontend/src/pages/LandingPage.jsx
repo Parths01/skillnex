@@ -32,7 +32,7 @@ const features = [
 const stats = [
   { value: '10K+', label: 'Students Learning' },
   { value: '500+', label: 'AI Sessions/Day' },
-  { value: '50+', label: 'Schools Onboard' },
+  { value: '50+', label: 'Classes Supported' },
   { value: '98%', label: 'Satisfaction Rate' },
 ]
 
@@ -74,7 +74,7 @@ export default function LandingPage() {
           </h1>
           <p className="hero-subtitle">
             Skillnex combines intelligent note generation, personalized study assistance,
-            and AI-proctored exams — all in one clean platform for students and schools.
+            and AI-proctored exams — all in one clean learning platform for students and teachers.
           </p>
           <div className="hero-cta">
             <Link to="/signup" className="btn-primary btn-lg">
@@ -102,15 +102,18 @@ export default function LandingPage() {
         <h2 className="section-title">Everything You Need to Excel</h2>
         <p className="section-subtitle">AI-powered tools designed to make learning efficient, engaging, and personalized.</p>
         <div className="features-grid">
-          {features.map(({ icon: Icon, title, desc, color }) => (
-            <div key={title} className="feature-card">
-              <div className="feature-icon" style={{ backgroundColor: 'var(--bg-section)', color }}>
-                <Icon size={26} />
+          {features.map(feature => {
+            const FeatureIcon = feature.icon
+            return (
+            <div key={feature.title} className="feature-card">
+              <div className="feature-icon" style={{ backgroundColor: 'var(--bg-section)', color: feature.color }}>
+                <FeatureIcon size={26} />
               </div>
-              <h3>{title}</h3>
-              <p>{desc}</p>
+              <h3>{feature.title}</h3>
+              <p>{feature.desc}</p>
             </div>
-          ))}
+            )
+          })}
         </div>
       </section>
 

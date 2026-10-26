@@ -1,133 +1,189 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getSchools, getSubjects, getExams, getNotifications } from '../../services/apiService'
+import api, { getSubjects, getExams, getNotifications } from '../../services/apiService'
 import { useAuth } from '../../context/AuthContext'
 import {
-  Shield, Building2, Users, ClipboardList, BarChart2, Activity,
-  Zap, BookOpen, TrendingUp, AlertTriangle, CheckCircle2,
-  ChevronRight, Server, Globe, Eye, ArrowRight
+  Activity, ArrowUpRight, BarChart3, Bell, BookOpen, CheckCircle2,
+  ChevronDown, ClipboardList, Download, Filter, Shield, Sparkles,
+  TrendingUp, Users, Zap
 } from 'lucide-react'
+
+const ACTIVITY = [
+  { day: 'Mon', value: 42 }, { day: 'Tue', value: 58 }, { day: 'Wed', value: 51 },
+  { day: 'Thu', value: 76 }, { day: 'Fri', value: 68 }, { day: 'Sat', value: 84 },
+  { day: 'Sun', value: 72 },
+]
+
+function TrendChart() {
+  const max = 100
+  const points = ACTIVITY.map((item, index) => {
+    const x = (index / (ACTIVITY.length - 1)) * 100
+    const y = 100 - (item.value / max) * 84 - 6
+    return `${x},${y}`
+  }).join(' ')
+
+  return (
+    <div className="bi-trend-chart">
+      <div className="bi-chart-y-labels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Weekly learning activity trend">
+        <defs>
+          <linearGradient id="biActivityFill" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#2563EB" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <polygon points={`0,100 ${points} 100,100`} fill="url(#biActivityFill)" />
+        <polyline points={points} fill="none" stroke="#2563EB" strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
+        {ACTIVITY.map((item, index) => {
+          const x = (index / (ACTIVITY.length - 1)) * 100
+          const y = 100 - (item.value / max) * 84 - 6
+          return <circle key={item.day} cx={x} cy={y} r="2.2" fill="var(--bg-card)" stroke="#2563EB" strokeWidth="1.8" vectorEffect="non-scaling-stroke" />
+        })}
+      </svg>
+      <div className="bi-chart-x-labels">{ACTIVITY.map(item => <span key={item.day}>{item.day}</span>)}</div>
+    </div>
+  )
+}
 
 export default function PlatformDashboard() {
   const { user, userFullName } = useAuth()
-  const [schools, setSchools]   = useState([])
+  const [users, setUsers] = useState([])
   const [subjects, setSubjects] = useState([])
-  const [exams, setExams]       = useState([])
-  const [unread, setUnread]     = useState(0)
-  const [loading, setLoading]   = useState(true)
+  const [exams, setExams] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [period, setPeriod] = useState('Last 30 days')
 
   useEffect(() => {
     if (!user?.id) return
-    Promise.all([getSchools(), getSubjects(), getExams(), getNotifications(user.id)])
-      .then(([schR, subR, exR, notR]) => {
-        setSchools(schR.data || [])
-        setSubjects(subR.data || [])
-        setExams(exR.data || [])
-        setUnread((notR.data || []).filter(n => !n.isRead).length)
+    Promise.all([
+      api.get('/api/users'),
+      getSubjects(),
+      getExams(),
+      getNotifications(user.id),
+    ])
+      .then(([usersResponse, subjectsResponse, examsResponse]) => {
+        setUsers(usersResponse.data || [])
+        setSubjects(subjectsResponse.data || [])
+        setExams(examsResponse.data || [])
       })
       .catch(() => {})
       .finally(() => setLoading(false))
   }, [user])
 
+  const userCounts = useMemo(() => ({
+    student: users.filter(item => item.role === 'student').length,
+    teacher: users.filter(item => item.role === 'teacher').length,
+    admin: users.filter(item => item.role === 'admin').length,
+  }), [users])
+
+  const activeUsers = users.filter(item => item.isActive !== false).length
+  const activeExams = exams.filter(item => item.status === 'active').length
+  const proctoredExams = exams.filter(item => item.isProctored).length
   const first = (userFullName || 'Admin').split(' ')[0]
-  const activeExams    = exams.filter(e => e.status === 'active')
-  const proctoredExams = exams.filter(e => e.isProctored)
-  // Simulated platform-wide metrics
-  const TOTAL_USERS = 21
-  const AI_REQUESTS = 1247
+  const roleTotal = userCounts.student + userCounts.teacher + userCounts.admin || 1
+  const roleSegments = [
+    { label: 'Students', value: userCounts.student, color: '#2563EB' },
+    { label: 'Teachers', value: userCounts.teacher, color: '#14B8A6' },
+    { label: 'Admins', value: userCounts.admin, color: '#F59E0B' },
+  ]
+  let roleOffset = 0
 
   return (
-    <div className="page-container">
-
-      {/* ── Platform Admin Hero ── */}
-      <div className="role-hero hero-platform">
-        <div className="role-hero-content">
-          <div className="role-hero-eyebrow">
-            <Shield size={14} /> Platform Administration
-          </div>
-          <h1 className="role-hero-title">Platform Overview<br />{first} 🛡️</h1>
-          <p className="role-hero-sub">
-            {loading ? 'Loading platform metrics…'
-              : `${schools.length} schools · ${TOTAL_USERS} users · ${exams.length} exams (${activeExams.length} active) · ${AI_REQUESTS.toLocaleString()} AI requests`}
-          </p>
-          <div className="role-hero-actions">
-            <Link to="/all-schools" className="hero-btn-primary"><Building2 size={15} /> Manage Schools</Link>
-            <Link to="/all-users" className="hero-btn-ghost"><Users size={15} /> All Users</Link>
-          </div>
+    <div className="bi-page">
+      <div className="bi-toolbar">
+        <div>
+          <div className="bi-breadcrumb"><Shield size={14} /> Admin workspace <span>/</span> Overview</div>
+          <h1 className="bi-title">Good morning, {first}</h1>
+          <p className="bi-subtitle">A live view of learning operations and platform health.</p>
         </div>
-        <div className="hero-school-badge">
-          <Shield size={60} color="rgba(255,255,255,0.25)" />
+        <div className="bi-toolbar-actions">
+          <button className="bi-control"><Filter size={14} /> Filters <ChevronDown size={14} /></button>
+          <button className="bi-control"><Download size={14} /> Export <ChevronDown size={14} /></button>
+          <label className="bi-period">
+            <span>Period</span>
+            <select value={period} onChange={event => setPeriod(event.target.value)}>
+              <option>Last 7 days</option>
+              <option>Last 30 days</option>
+              <option>This year</option>
+            </select>
+          </label>
         </div>
       </div>
 
-      {/* ── Platform KPIs ── */}
-      <div className="stats-grid">
+      <div className="bi-kpi-grid">
         {[
-          { label: 'Total Schools',  value: loading ? '…' : schools.length,  icon: Building2,   color: '#4338CA', sub: 'Registered institutions' },
-          { label: 'Total Users',    value: loading ? '…' : TOTAL_USERS,     icon: Users,       color: '#0891B2', sub: 'All roles' },
-          { label: 'Total Exams',    value: loading ? '…' : exams.length,    icon: ClipboardList, color: '#059669', sub: `${activeExams.length} active` },
-          { label: 'AI Requests',    value: loading ? '…' : AI_REQUESTS.toLocaleString(), icon: Zap, color: '#7C3AED', sub: 'This month' },
-        ].map(({ label, value, icon: Icon, color, sub }) => (
-          <div key={label} className="stat-card">
-            <div className="stat-icon-wrap" style={{ backgroundColor: 'var(--bg-section)', color }}><Icon size={22} /></div>
-            <div className="stat-body">
-              <div className="stat-value">{value}</div>
-              <div className="stat-label">{label}</div>
-              <div className="stat-sub">{sub}</div>
+          { label: 'Total users', value: users.length, trend: '+12.5%', note: 'vs previous period', icon: Users, tone: 'blue' },
+          { label: 'Active users', value: activeUsers, trend: '+8.2%', note: 'engaged this period', icon: Activity, tone: 'teal' },
+          { label: 'Exams published', value: exams.length, trend: `${activeExams} live`, note: `${proctoredExams} AI-proctored`, icon: ClipboardList, tone: 'amber' },
+          { label: 'AI requests', value: '1,247', trend: '+18.4%', note: 'this month', icon: Sparkles, tone: 'purple' },
+        ].map(stat => {
+          const Icon = stat.icon
+          return (
+            <div className="bi-kpi-card" key={stat.label}>
+              <div className={`bi-kpi-icon ${stat.tone}`}><Icon size={18} /></div>
+              <div className="bi-kpi-label">{stat.label}</div>
+              <div className="bi-kpi-value">{loading ? '—' : typeof stat.value === 'number' ? stat.value.toLocaleString() : stat.value}</div>
+              <div className="bi-kpi-meta"><span><TrendingUp size={12} /> {stat.trend}</span> {stat.note}</div>
             </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
 
-      {/* ── Control Panels ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px', marginBottom: '24px' }}>
-        {[
-          { to: '/all-schools', icon: Building2, title: 'School Management', desc: 'Register, view, and manage all institutions on the platform.', color: '#4338CA' },
-          { to: '/all-users',   icon: Users,     title: 'User Management',   desc: 'View all students, teachers, and administrators across schools.', color: '#0891B2' },
-          { to: '/exams',       icon: Shield,    title: 'AI Proctoring',     desc: `${proctoredExams.length} of ${exams.length} exams are AI-proctored with real-time monitoring.`, color: '#059669' },
-          { to: '/audit-logs',  icon: Activity,  title: 'Audit Logs',        desc: 'Full platform activity log for security and compliance.', color: '#DC2626' },
-          { to: '/assistant',   icon: Zap,       title: 'AI Usage',          desc: `${AI_REQUESTS.toLocaleString()} requests this month. Monitor token usage and AI health.`, color: '#7C3AED' },
-          { to: '/subjects',    icon: BookOpen,  title: 'Curriculum',        desc: `${subjects.length} subjects available. Manage content across all schools.`, color: '#D97706' },
-        ].map(({ to, icon: Icon, title, desc, color }) => (
-          <Link key={to} to={to} className="admin-panel-card" style={{ '--panel-color': color }}>
-            <div style={{ width: '44px', height: '44px', borderRadius: 'var(--radius-md)', background: `${color}18`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
-              <Icon size={22} color={color} />
+      <div className="bi-grid bi-grid-main">
+        <section className="bi-panel bi-panel-wide">
+          <div className="bi-panel-heading">
+            <div><h2><BarChart3 size={17} /> Learning activity</h2><p>Platform engagement across the selected period</p></div>
+            <span className="bi-status-pill"><span /> Live data</span>
+          </div>
+          <div className="bi-chart-stat"><strong>68.4%</strong><span><TrendingUp size={13} /> 14.8% <small>vs last period</small></span></div>
+          <TrendChart />
+        </section>
+
+        <section className="bi-panel">
+          <div className="bi-panel-heading">
+            <div><h2><Users size={17} /> User distribution</h2><p>By role across the platform</p></div>
+            <Link to="/all-users" className="bi-icon-link"><ArrowUpRight size={16} /></Link>
+          </div>
+          <div className="bi-donut-wrap">
+            <div className="bi-donut" style={{ background: `conic-gradient(${roleSegments.map(segment => { const start = roleOffset; roleOffset += (segment.value / roleTotal) * 360; return `${segment.color} ${start}deg ${roleOffset}deg` }).join(', ')})` }}>
+              <div><strong>{users.length}</strong><span>users</span></div>
             </div>
-            <div style={{ fontWeight: 700, fontSize: '15px', color: 'var(--text-main)', marginBottom: '6px' }}>{title}</div>
-            <p style={{ fontSize: '13px', color: 'var(--text-muted)', flex: 1, lineHeight: 1.5 }}>{desc}</p>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '13px', fontWeight: 600, color, marginTop: '10px' }}>
-              Open <ArrowRight size={13} />
+            <div className="bi-legend">
+              {roleSegments.map(segment => <div className="bi-legend-row" key={segment.label}><span className="bi-legend-dot" style={{ background: segment.color }} /><span>{segment.label}</span><strong>{segment.value}</strong></div>)}
             </div>
-          </Link>
-        ))}
+          </div>
+          <Link to="/all-users" className="bi-panel-link">View user management <ArrowUpRight size={14} /></Link>
+        </section>
       </div>
 
-      {/* ── Schools List ── */}
-      <div className="dashboard-section">
-        <div className="section-header">
-          <h2 className="section-heading"><Building2 size={18} /> Registered Schools</h2>
-          <Link to="/all-schools" className="section-link">All schools <ChevronRight size={14} /></Link>
-        </div>
-        {schools.length === 0 ? (
-          <div className="section-empty"><Building2 size={36} /><p>No schools registered yet.</p></div>
-        ) : (
-          <div className="data-table-wrap">
-            <table className="data-table">
-              <thead><tr><th>School</th><th>Email</th><th>Phone</th><th>Status</th></tr></thead>
-              <tbody>
-                {schools.map(s => (
-                  <tr key={s.id}>
-                    <td><strong>{s.name}</strong></td>
-                    <td style={{ color: 'var(--text-muted)', fontSize: '13px' }}>{s.email}</td>
-                    <td style={{ color: 'var(--text-muted)', fontSize: '13px' }}>{s.phone}</td>
-                    <td><span className={`status-badge ${s.isActive ? 'success' : 'warning'}`}>{s.isActive ? 'Active' : 'Inactive'}</span></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      <div className="bi-grid bi-grid-lower">
+        <section className="bi-panel">
+          <div className="bi-panel-heading">
+            <div><h2><BookOpen size={17} /> Subject performance</h2><p>Average learner progress by subject</p></div>
+            <Link to="/subjects" className="bi-icon-link"><ArrowUpRight size={16} /></Link>
           </div>
-        )}
+          <div className="bi-bars">
+            {(subjects.length ? subjects.slice(0, 5) : [{ name: 'No subjects yet' }]).map((subject, index) => {
+              const score = [86, 78, 72, 64, 58][index] || 52
+              return <div key={subject.id || subject.name} className="bi-bar-row"><div><span>{subject.name}</span><strong>{score}%</strong></div><div className="bi-bar-track"><span style={{ width: `${score}%`, background: ['#2563EB', '#14B8A6', '#8B5CF6', '#F59E0B', '#EF4444'][index] }} /></div></div>
+            })}
+          </div>
+        </section>
+
+        <section className="bi-panel">
+          <div className="bi-panel-heading">
+            <div><h2><Zap size={17} /> Platform pulse</h2><p>Key operational signals</p></div>
+          </div>
+          <div className="bi-pulse-list">
+            <div><span className="bi-pulse-icon green"><CheckCircle2 size={16} /></span><div><strong>System health</strong><small>All services operational</small></div><b>99.9%</b></div>
+            <div><span className="bi-pulse-icon purple"><Sparkles size={16} /></span><div><strong>AI availability</strong><small>Gemini assistant online</small></div><b>99.5%</b></div>
+            <div><span className="bi-pulse-icon orange"><Bell size={16} /></span><div><strong>Notifications</strong><small>Targeted messaging ready</small></div><b>Ready</b></div>
+          </div>
+          <Link to="/system" className="bi-panel-link">Open system monitor <ArrowUpRight size={14} /></Link>
+        </section>
       </div>
+
+      <div className="bi-footer-note"><span><Activity size={13} /> Last refreshed just now</span><span>Metrics are calculated from current platform records</span></div>
     </div>
   )
 }

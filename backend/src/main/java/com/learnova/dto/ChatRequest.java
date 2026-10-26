@@ -7,6 +7,7 @@ public class ChatRequest {
     private String message;
     private List<Map<String, String>> history;
     private String subjectContext;
+    private Long subjectId;
 
     public ChatRequest() {}
 
@@ -24,4 +25,7 @@ public class ChatRequest {
 
     public String getSubjectContext() { return subjectContext; }
     public void setSubjectContext(String subjectContext) { this.subjectContext = subjectContext; }
+
+    public Long getSubjectId() { return subjectId; }
+    public void setSubjectId(Long subjectId) { this.subjectId = subjectId; }
 }

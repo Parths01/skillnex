@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext'
 import { getSubjects, getMyDoubts } from '../../services/apiService'
 import {
   HelpCircle, CheckCircle2, Clock, MessageSquare,
-  ChevronRight, Filter, Search, Send
+  ChevronRight, Filter, Search, Send, Sparkles
 } from 'lucide-react'
 import EmptyState from '../../components/ui/EmptyState'
 import toast from 'react-hot-toast'
@@ -18,15 +18,23 @@ export default function TeacherDoubts() {
   const [selected, setSelected]     = useState(null)
   const [answer, setAnswer]         = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [solvingWithAI, setSolvingWithAI] = useState(false)
   const [loading, setLoading]       = useState(true)
 
   // Teachers see all doubts from all students for their subjects
   useEffect(() => {
-    api.get('/api/doubts')
-      .then(r => setDoubts(r.data || []))
+    Promise.all([api.get('/api/doubts'), getSubjects()])
+      .then(([doubtsResponse, subjectsResponse]) => {
+        const subjectIds = new Set(
+          (subjectsResponse.data || [])
+            .filter(subject => subject.teacherId === user?.id)
+            .map(subject => subject.id)
+        )
+        setDoubts((doubtsResponse.data || []).filter(doubt => subjectIds.has(doubt.subjectId)))
+      })
       .catch(() => {})
       .finally(() => setLoading(false))
-  }, [])
+  }, [user?.id])
 
   const filtered = doubts.filter(d => {
     const matchFilter = filter === 'all' || d.status === filter
@@ -50,17 +58,32 @@ export default function TeacherDoubts() {
     }
   }
 
+  const handleSolveWithAI = async () => {
+    if (!selected) return
+    setSolvingWithAI(true)
+    try {
+      const { data } = await api.put(`/api/doubts/${selected.id}/ai-solve`)
+      setDoubts(prev => prev.map(d => d.id === selected.id ? data : d))
+      setSelected(data)
+      toast.success('AI answer generated for your review.')
+    } catch {
+      toast.error('Could not generate an AI answer.')
+    } finally {
+      setSolvingWithAI(false)
+    }
+  }
+
   if (loading) return <div className="page-loading"><div className="spinner" /><p>Loading doubts…</p></div>
 
   const open     = doubts.filter(d => d.status !== 'answered').length
   const answered = doubts.filter(d => d.status === 'answered').length
 
   return (
-    <div className="page-container">
+    <div className="page-container teacher-doubts-page">
       <div className="page-header">
         <div>
           <h1 className="page-title"><HelpCircle size={24} /> Student Doubts</h1>
-          <p className="page-subtitle">Review, answer, and manage student questions.</p>
+          <p className="page-subtitle">Review AI-assisted suggestions, then add the human context each learner needs.</p>
         </div>
         <div style={{ display: 'flex', gap: '10px' }}>
           <div className="stats-chip"><Clock size={14} /><span>{open} Pending</span></div>
@@ -71,7 +94,7 @@ export default function TeacherDoubts() {
       </div>
 
       {/* Filter + Search */}
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
+      <div className="teacher-panel teacher-doubts-toolbar">
         {['all', 'open', 'answered'].map(f => (
           <button key={f} className={filter === f ? 'btn-primary' : 'btn-secondary'} style={{ padding: '6px 16px', fontSize: '13px' }} onClick={() => setFilter(f)}>
             {f.charAt(0).toUpperCase() + f.slice(1)}
@@ -87,13 +110,13 @@ export default function TeacherDoubts() {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: selected ? '1fr 1.3fr' : '1fr', gap: '20px' }}>
+      <div className={`teacher-doubts-layout ${selected ? 'has-selection' : ''}`}>
         {/* Doubts List */}
-        <div>
+        <div className="teacher-panel teacher-doubts-list">
           {filtered.length === 0 ? (
             <EmptyState icon={HelpCircle} title={filter === 'open' ? 'No pending doubts!' : 'No doubts found'} message="All student questions will appear here." />
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div className="teacher-doubt-cards">
               {filtered.map(d => (
                 <div
                   key={d.id}
@@ -123,8 +146,8 @@ export default function TeacherDoubts() {
 
         {/* Detail & Answer Panel */}
         {selected && (
-          <div className="card">
-            <div style={{ marginBottom: '16px', padding: '12px', background: 'var(--bg-section)', borderRadius: 'var(--radius-sm)' }}>
+          <div className="teacher-panel teacher-doubt-detail">
+            <div className="teacher-doubt-question">
               <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--primary)', marginBottom: '6px' }}>
                 {selected.subjectName || 'General'} — Student Doubt
               </div>
@@ -132,14 +155,18 @@ export default function TeacherDoubts() {
             </div>
 
             {selected.aiAnswer && (
-              <div style={{ marginBottom: '16px', padding: '12px', background: 'rgba(5,150,105,0.08)', borderRadius: 'var(--radius-sm)', borderLeft: '3px solid #059669' }}>
+              <div className="teacher-doubt-ai-answer">
                 <div style={{ fontSize: '11px', fontWeight: 700, color: '#059669', marginBottom: '6px' }}>AI Answer</div>
                 <p style={{ fontSize: '13px', color: 'var(--text-main)', whiteSpace: 'pre-line' }}>{selected.aiAnswer}</p>
               </div>
             )}
 
+            <button className="teacher-outline-btn teacher-doubt-ai-btn" onClick={handleSolveWithAI} disabled={solvingWithAI}>
+              <Sparkles size={15} /> {solvingWithAI ? 'Solving with AI…' : selected.aiAnswer ? 'Regenerate AI answer' : 'Solve with AI'}
+            </button>
+
             {selected.teacherAnswer ? (
-              <div style={{ padding: '12px', background: 'rgba(8,145,178,0.08)', borderRadius: 'var(--radius-sm)', borderLeft: '3px solid #0891B2' }}>
+              <div className="teacher-doubt-teacher-answer">
                 <div style={{ fontSize: '11px', fontWeight: 700, color: '#0891B2', marginBottom: '6px' }}>Your Answer</div>
                 <p style={{ fontSize: '13px', color: 'var(--text-main)' }}>{selected.teacherAnswer}</p>
               </div>

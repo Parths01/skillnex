@@ -9,4 +9,5 @@ import java.util.List;
 public interface QuestionRepository extends JpaRepository<Question, Long> {
     List<Question> findByQuizId(Long quizId);
     List<Question> findByExamId(Long examId);
+    List<Question> findBySubjectIdAndExamIdIsNull(Long subjectId);
 }

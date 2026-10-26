@@ -1,78 +1,89 @@
-import { useState } from 'react'
-import { FileText, Shield, AlertTriangle, CheckCircle2, Activity, User } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import {
+  Activity, AlertTriangle, CheckCircle2, FileText, Info, Search,
+  Shield, User, XCircle
+} from 'lucide-react'
 
-// Static demo audit log data
 const AUDIT_LOGS = [
-  { id: 1, action: 'User Login',          actor: 'admin@skillnex.com',        role: 'platform_admin', detail: 'Successful login from 192.168.1.1', level: 'info',    ts: '2026-08-29 23:12:01' },
-  { id: 2, action: 'School Registered',   actor: 'admin@skillnex.com',        role: 'platform_admin', detail: 'Registered: Sunrise International School', level: 'success', ts: '2026-08-29 22:45:00' },
-  { id: 3, action: 'Exam Created',        actor: 'amit.teacher@skillnex.com', role: 'teacher',        detail: 'Created: Mathematics Mid-Term Exam', level: 'info',    ts: '2026-08-29 21:30:15' },
-  { id: 4, action: 'Proctoring Violation',actor: 'student1@gmail.com',        role: 'student_school', detail: 'Tab switch detected during exam #1', level: 'warning', ts: '2026-08-29 21:15:44' },
-  { id: 5, action: 'Doubt Answered',      actor: 'rohit.teacher@skillnex.com',role: 'teacher',        detail: 'Answered doubt #3 for student', level: 'info',    ts: '2026-08-29 20:55:12' },
-  { id: 6, action: 'Exam Submitted',      actor: 'student@skillnex.com',      role: 'student_self',   detail: 'Submitted: Mathematics Mid-Term. Score: 47', level: 'success', ts: '2026-08-29 20:30:00' },
-  { id: 7, action: 'User Registered',     actor: 'system',                    role: 'system',         detail: 'New student_school account created', level: 'info', ts: '2026-08-29 19:00:00' },
-  { id: 8, action: 'AI Note Generated',   actor: 'student@skillnex.com',      role: 'student_self',   detail: 'AI notes generated for: Quadratic Equations', level: 'info', ts: '2026-08-29 18:45:33' },
-  { id: 9, action: 'Login Failed',        actor: 'unknown@example.com',       role: 'unknown',        detail: 'Invalid credentials. Attempt blocked.', level: 'danger', ts: '2026-08-29 17:30:00' },
-  { id: 10, action: 'Class Created',      actor: 'admin@sunrise.edu',         role: 'school_admin',   detail: 'Created: Class 10 - A in Sunrise International School', level: 'info', ts: '2026-08-28 15:00:00' },
+  { id: 1, action: 'User Login', actor: 'admin@skillnex.com', role: 'admin', detail: 'Successful login from 192.168.1.1', level: 'info', ts: '2026-08-29 23:12:01' },
+  { id: 2, action: 'Platform Updated', actor: 'admin@skillnex.com', role: 'admin', detail: 'Updated learning platform settings', level: 'success', ts: '2026-08-29 22:45:00' },
+  { id: 3, action: 'Exam Created', actor: 'amit.teacher@skillnex.com', role: 'teacher', detail: 'Created: Mathematics Mid-Term Exam', level: 'info', ts: '2026-08-29 21:30:15' },
+  { id: 4, action: 'Proctoring Violation', actor: 'student1@gmail.com', role: 'student', detail: 'Tab switch detected during exam #1', level: 'warning', ts: '2026-08-29 21:15:44' },
+  { id: 5, action: 'Doubt Answered', actor: 'rohit.teacher@skillnex.com', role: 'teacher', detail: 'Answered doubt #3 for student', level: 'info', ts: '2026-08-29 20:55:12' },
+  { id: 6, action: 'Exam Submitted', actor: 'student@skillnex.com', role: 'student', detail: 'Submitted: Mathematics Mid-Term. Score: 47', level: 'success', ts: '2026-08-29 20:30:00' },
+  { id: 7, action: 'User Registered', actor: 'system', role: 'system', detail: 'New student account created', level: 'info', ts: '2026-08-29 19:00:00' },
+  { id: 8, action: 'AI Note Generated', actor: 'student@skillnex.com', role: 'student', detail: 'AI notes generated for: Quadratic Equations', level: 'info', ts: '2026-08-29 18:45:33' },
+  { id: 9, action: 'Login Failed', actor: 'unknown@example.com', role: 'unknown', detail: 'Invalid credentials. Attempt blocked.', level: 'danger', ts: '2026-08-29 17:30:00' },
+  { id: 10, action: 'Class Created', actor: 'admin@college.edu', role: 'admin', detail: 'Created: Class 10 - A', level: 'info', ts: '2026-08-28 15:00:00' },
 ]
 
 const LEVEL_CONFIG = {
-  success: { bg: 'rgba(5,150,105,0.1)',  color: '#059669', icon: CheckCircle2 },
-  info:    { bg: 'rgba(8,145,178,0.1)',  color: '#0891B2', icon: Activity },
-  warning: { bg: 'rgba(217,119,6,0.1)', color: '#D97706', icon: AlertTriangle },
-  danger:  { bg: 'rgba(220,38,38,0.1)', color: '#DC2626', icon: Shield },
+  success: { label: 'Success', color: '#059669', icon: CheckCircle2 },
+  info: { label: 'Info', color: '#2563EB', icon: Info },
+  warning: { label: 'Warning', color: '#D97706', icon: AlertTriangle },
+  danger: { label: 'Critical', color: '#DC2626', icon: XCircle },
 }
 
 export default function AuditLogs() {
   const [filter, setFilter] = useState('all')
+  const [search, setSearch] = useState('')
 
-  const filtered = filter === 'all' ? AUDIT_LOGS : AUDIT_LOGS.filter(l => l.level === filter)
+  const counts = useMemo(() => ({
+    total: AUDIT_LOGS.length,
+    success: AUDIT_LOGS.filter(log => log.level === 'success').length,
+    info: AUDIT_LOGS.filter(log => log.level === 'info').length,
+    warning: AUDIT_LOGS.filter(log => log.level === 'warning').length,
+    danger: AUDIT_LOGS.filter(log => log.level === 'danger').length,
+  }), [])
+
+  const filtered = AUDIT_LOGS.filter(log => {
+    const query = search.trim().toLowerCase()
+    const matchesFilter = filter === 'all' || log.level === filter
+    const matchesSearch = !query || [log.action, log.actor, log.detail, log.role].some(value => value.toLowerCase().includes(query))
+    return matchesFilter && matchesSearch
+  })
 
   return (
-    <div className="page-container">
-      <div className="page-header">
+    <div className="audit-page">
+      <div className="audit-header">
         <div>
-          <h1 className="page-title"><FileText size={24} /> Audit Logs</h1>
-          <p className="page-subtitle">Platform-wide activity log for security and compliance monitoring.</p>
+          <div className="audit-eyebrow"><Shield size={14} /> System <span>/</span> Security & compliance</div>
+          <h1 className="page-title">Audit Logs</h1>
+          <p className="page-subtitle">Review platform activity, security events, and administrative actions.</p>
         </div>
+        <span className="audit-secure-badge"><Shield size={13} /> Protected activity log</span>
       </div>
 
-      {/* Level filters */}
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
-        {['all', 'success', 'info', 'warning', 'danger'].map(lvl => (
-          <button key={lvl} className={filter === lvl ? 'btn-primary' : 'btn-secondary'}
-            style={{ padding: '6px 16px', fontSize: '13px' }} onClick={() => setFilter(lvl)}>
-            {lvl.charAt(0).toUpperCase() + lvl.slice(1)} {lvl !== 'all' && `(${AUDIT_LOGS.filter(l => l.level === lvl).length})`}
-          </button>
-        ))}
+      <div className="audit-summary-grid">
+        <div><span className="audit-summary-icon blue"><Activity size={17} /></span><div><small>Total events</small><strong>{counts.total}</strong><em>Recorded activities</em></div></div>
+        <div><span className="audit-summary-icon green"><CheckCircle2 size={17} /></span><div><small>Successful</small><strong>{counts.success}</strong><em>Completed actions</em></div></div>
+        <div><span className="audit-summary-icon orange"><AlertTriangle size={17} /></span><div><small>Warnings</small><strong>{counts.warning}</strong><em>Need review</em></div></div>
+        <div><span className="audit-summary-icon red"><XCircle size={17} /></span><div><small>Critical events</small><strong>{counts.danger}</strong><em>Security exceptions</em></div></div>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        {filtered.map(log => {
-          const cfg = LEVEL_CONFIG[log.level] || LEVEL_CONFIG.info
-          const LvlIcon = cfg.icon
-          return (
-            <div key={log.id} className="card" style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', padding: '14px 18px' }}>
-              <div style={{ width: '36px', height: '36px', borderRadius: 'var(--radius-sm)', background: cfg.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
-                <LvlIcon size={18} color={cfg.color} />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px', flexWrap: 'wrap' }}>
-                  <span style={{ fontWeight: 700, fontSize: '14px', color: 'var(--text-main)' }}>{log.action}</span>
-                  <span style={{ padding: '2px 8px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, background: cfg.bg, color: cfg.color }}>
-                    {log.level.toUpperCase()}
-                  </span>
-                </div>
-                <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '6px' }}>{log.detail}</p>
-                <div style={{ display: 'flex', gap: '14px', fontSize: '12px', color: 'var(--text-subtle)', flexWrap: 'wrap' }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><User size={12} /> {log.actor}</span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><Activity size={12} /> {log.role}</span>
-                  <span>{log.ts}</span>
-                </div>
-              </div>
-            </div>
-          )
-        })}
-      </div>
+      <section className="audit-panel">
+        <div className="audit-panel-heading">
+          <div><h2><FileText size={17} /> Activity stream</h2><p>Latest platform events and security signals</p></div>
+          <span className="audit-stream-status"><span /> Monitoring</span>
+        </div>
+        <div className="audit-toolbar">
+          <div className="audit-search"><Search size={15} /><input placeholder="Search events, actors, or details…" value={search} onChange={event => setSearch(event.target.value)} /></div>
+          <div className="audit-filters">
+            {['all', 'success', 'info', 'warning', 'danger'].map(level => <button key={level} className={filter === level ? 'active' : ''} onClick={() => setFilter(level)}>{level === 'all' ? 'All events' : LEVEL_CONFIG[level].label} <span>{level === 'all' ? counts.total : counts[level]}</span></button>)}
+          </div>
+        </div>
+        <div className="audit-list">
+          {filtered.map(log => {
+            const config = LEVEL_CONFIG[log.level]
+            const LogIcon = config.icon
+            return <article className="audit-event" key={log.id}>
+              <div className="audit-event-line"><span className={`audit-event-icon ${log.level}`}><LogIcon size={16} /></span></div>
+              <div className="audit-event-body"><div className="audit-event-title"><strong>{log.action}</strong><span className={`audit-level ${log.level}`}>{config.label}</span></div><p>{log.detail}</p><div className="audit-event-meta"><span><User size={12} /> {log.actor}</span><span>{log.role}</span><time>{log.ts}</time></div></div>
+            </article>
+          })}
+          {filtered.length === 0 && <div className="audit-empty"><Search size={24} /><strong>No matching events</strong><span>Try another search or severity filter.</span></div>}
+        </div>
+      </section>
     </div>
   )
 }

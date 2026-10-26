@@ -17,7 +17,6 @@ public class DataInitializer implements CommandLineRunner {
     private static final Logger log = LoggerFactory.getLogger(DataInitializer.class);
 
     private final UserRepository userRepository;
-    private final SchoolRepository schoolRepository;
     private final ClassRepository classRepository;
     private final SubjectRepository subjectRepository;
     private final TopicRepository topicRepository;
@@ -32,7 +31,6 @@ public class DataInitializer implements CommandLineRunner {
     private final PasswordEncoder passwordEncoder;
 
     public DataInitializer(UserRepository userRepository,
-                           SchoolRepository schoolRepository,
                            ClassRepository classRepository,
                            SubjectRepository subjectRepository,
                            TopicRepository topicRepository,
@@ -46,7 +44,6 @@ public class DataInitializer implements CommandLineRunner {
                            ProgressTrackingRepository progressRepository,
                            PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
-        this.schoolRepository = schoolRepository;
         this.classRepository = classRepository;
         this.subjectRepository = subjectRepository;
         this.topicRepository = topicRepository;
@@ -72,17 +69,13 @@ public class DataInitializer implements CommandLineRunner {
         String encodedPass = passwordEncoder.encode("Parth123");
 
         // 1. USERS
-        User platformAdmin = userRepository.save(User.builder()
+        userRepository.save(User.builder()
                 .email("admin@skillnex.com").fullName("Skillnex Platform Admin")
-                .role("platform_admin").phone("9876543201").passwordHash(encodedPass).isActive(true).build());
+                .role("admin").phone("9876543201").passwordHash(encodedPass).isActive(true).build());
 
-        User schoolAdmin1 = userRepository.save(User.builder()
-                .email("admin@sunrise.edu").fullName("Rajesh Sharma")
-                .role("school_admin").phone("9876543202").passwordHash(encodedPass).isActive(true).build());
-
-        User schoolAdmin2 = userRepository.save(User.builder()
-                .email("admin@greenwood.edu").fullName("Priya Mehta")
-                .role("school_admin").phone("9876543203").passwordHash(encodedPass).isActive(true).build());
+        userRepository.save(User.builder()
+                .email("admin@college.edu").fullName("College Administrator")
+                .role("admin").phone("9876543202").passwordHash(encodedPass).isActive(true).build());
 
         User teacherAmit = userRepository.save(User.builder()
                 .email("amit.teacher@skillnex.com").fullName("Amit Patil")
@@ -107,83 +100,58 @@ public class DataInitializer implements CommandLineRunner {
 
         User student1 = userRepository.save(User.builder()
                 .email("student1@gmail.com").fullName("Aarav Shah")
-                .role("student_school").phone("9876543208").passwordHash(encodedPass).isActive(true).build());
+                .role("student").phone("9876543208").passwordHash(encodedPass).isActive(true).build());
 
         User student2 = userRepository.save(User.builder()
                 .email("student2@gmail.com").fullName("Ishita Patil")
-                .role("student_school").phone("9876543209").passwordHash(encodedPass).isActive(true).build());
+                .role("student").phone("9876543209").passwordHash(encodedPass).isActive(true).build());
 
         User student3 = userRepository.save(User.builder()
                 .email("student3@gmail.com").fullName("Vihaan Joshi")
-                .role("student_school").phone("9876543210").passwordHash(encodedPass).isActive(true).build());
+                .role("student").phone("9876543210").passwordHash(encodedPass).isActive(true).build());
 
         User student4 = userRepository.save(User.builder()
                 .email("student4@gmail.com").fullName("Ananya Kulkarni")
-                .role("student_school").phone("9876543211").passwordHash(encodedPass).isActive(true).build());
+                .role("student").phone("9876543211").passwordHash(encodedPass).isActive(true).build());
 
         User student5 = userRepository.save(User.builder()
                 .email("student5@gmail.com").fullName("Aditya Deshmukh")
-                .role("student_school").phone("9876543212").passwordHash(encodedPass).isActive(true).build());
+                .role("student").phone("9876543212").passwordHash(encodedPass).isActive(true).build());
 
         User student6 = userRepository.save(User.builder()
                 .email("student6@gmail.com").fullName("Sara Khan")
-                .role("student_school").phone("9876543213").passwordHash(encodedPass).isActive(true).build());
+                .role("student").phone("9876543213").passwordHash(encodedPass).isActive(true).build());
 
         User student7 = userRepository.save(User.builder()
                 .email("student7@gmail.com").fullName("Kabir Joshi")
-                .role("student_school").phone("9876543214").passwordHash(encodedPass).isActive(true).build());
+                .role("student").phone("9876543214").passwordHash(encodedPass).isActive(true).build());
 
         User student8 = userRepository.save(User.builder()
                 .email("student8@gmail.com").fullName("Myra Sharma")
-                .role("student_school").phone("9876543215").passwordHash(encodedPass).isActive(true).build());
+                .role("student").phone("9876543215").passwordHash(encodedPass).isActive(true).build());
 
         User studentSelf1 = userRepository.save(User.builder()
                 .email("student9@gmail.com").fullName("Arjun Patil")
-                .role("student_self").phone("9876543216").passwordHash(encodedPass).isActive(true).build());
+                .role("student").phone("9876543216").passwordHash(encodedPass).isActive(true).build());
 
         User studentSelf2 = userRepository.save(User.builder()
                 .email("student10@gmail.com").fullName("Riya Mehta")
-                .role("student_self").phone("9876543217").passwordHash(encodedPass).isActive(true).build());
+                .role("student").phone("9876543217").passwordHash(encodedPass).isActive(true).build());
 
         // Alias for easy testing
         User studentDemo = userRepository.save(User.builder()
                 .email("student@skillnex.com").fullName("Alex Rivera")
-                .role("student_self").phone("9876543299").passwordHash(encodedPass).isActive(true).build());
+                .role("student").phone("9876543299").passwordHash(encodedPass).isActive(true).build());
 
-        // 2. SCHOOLS
-        School schoolSunrise = schoolRepository.save(School.builder()
-                .name("Sunrise International School")
-                .address("Pimpri, Pune, Maharashtra")
-                .email("admin@sunrise.edu")
-                .phone("02040001001")
-                .adminId(schoolAdmin1.getId())
-                .isActive(true)
-                .build());
-
-        School schoolGreenwood = schoolRepository.save(School.builder()
-                .name("Greenwood Public School")
-                .address("Wakad, Pune, Maharashtra")
-                .email("admin@greenwood.edu")
-                .phone("02040001002")
-                .adminId(schoolAdmin2.getId())
-                .isActive(true)
-                .build());
-
-        // 3. CLASSES
+        // 2. CLASSES
         ClassEntity class10A = classRepository.save(ClassEntity.builder()
-                .schoolId(schoolSunrise.getId()).name("Class 10 - A").gradeLevel("10").academicYear("2026-27").build());
+                .name("Class 10 - A").gradeLevel("10").academicYear("2026-27").build());
 
         ClassEntity class10B = classRepository.save(ClassEntity.builder()
-                .schoolId(schoolSunrise.getId()).name("Class 10 - B").gradeLevel("10").academicYear("2026-27").build());
+                .name("Class 10 - B").gradeLevel("10").academicYear("2026-27").build());
 
         ClassEntity class9A = classRepository.save(ClassEntity.builder()
-                .schoolId(schoolSunrise.getId()).name("Class 9 - A").gradeLevel("9").academicYear("2026-27").build());
-
-        ClassEntity gwClass10A = classRepository.save(ClassEntity.builder()
-                .schoolId(schoolGreenwood.getId()).name("Class 10 - A").gradeLevel("10").academicYear("2026-27").build());
-
-        ClassEntity gwClass9A = classRepository.save(ClassEntity.builder()
-                .schoolId(schoolGreenwood.getId()).name("Class 9 - A").gradeLevel("9").academicYear("2026-27").build());
+                .name("Class 9 - A").gradeLevel("9").academicYear("2026-27").build());
 
         // 4. SUBJECTS
         Subject math = subjectRepository.save(Subject.builder()
@@ -218,6 +186,54 @@ public class DataInitializer implements CommandLineRunner {
                 .thumbnailUrl("https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80")
                 .build());
 
+        Subject socialStudies = subjectRepository.save(Subject.builder()
+                .name("Social Studies")
+                .description("History, geography, civics, and economics through an applied learning approach.")
+                .classId(class10A.getId())
+                .teacherId(teacherSneha.getId())
+                .thumbnailUrl("https://images.unsplash.com/photo-1461360228754-6e81c478b882?auto=format&fit=crop&w=600&q=80")
+                .build());
+
+        Subject hindi = subjectRepository.save(Subject.builder()
+                .name("Hindi")
+                .description("Hindi language, grammar, creative writing, and literary appreciation.")
+                .classId(class10B.getId())
+                .teacherId(teacherSneha.getId())
+                .thumbnailUrl("https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=600&q=80")
+                .build());
+
+        Subject economics = subjectRepository.save(Subject.builder()
+                .name("Economics")
+                .description("Foundations of markets, money, trade, public finance, and financial literacy.")
+                .classId(class10B.getId())
+                .teacherId(teacherNeha.getId())
+                .thumbnailUrl("https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=600&q=80")
+                .build());
+
+        Subject physics = subjectRepository.save(Subject.builder()
+                .name("Physics")
+                .description("Motion, force, energy, electricity, and practical problem-solving.")
+                .classId(class10B.getId())
+                .teacherId(teacherRohit.getId())
+                .thumbnailUrl("https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=600&q=80")
+                .build());
+
+        Subject environmentalScience = subjectRepository.save(Subject.builder()
+                .name("Environmental Science")
+                .description("Climate, ecosystems, sustainability, conservation, and responsible citizenship.")
+                .classId(class9A.getId())
+                .teacherId(teacherNeha.getId())
+                .thumbnailUrl("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80")
+                .build());
+
+        Subject artAndDesign = subjectRepository.save(Subject.builder()
+                .name("Art & Design")
+                .description("Visual communication, design principles, creative practice, and portfolio building.")
+                .classId(class9A.getId())
+                .teacherId(teacherSneha.getId())
+                .thumbnailUrl("https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=600&q=80")
+                .build());
+
         // 5. TOPICS
         Topic tReal = topicRepository.save(Topic.builder().subjectId(math.getId())
                 .title("Real Numbers").description("Euclid division algorithm and fundamental theorem of arithmetic.").orderIndex(1).build());
@@ -246,6 +262,19 @@ public class DataInitializer implements CommandLineRunner {
                 .title("Database Basics & SQL").description("Introduction to relational databases, tables, queries, and CRUD.").orderIndex(2).build());
         Topic tNet = topicRepository.save(Topic.builder().subjectId(cs.getId())
                 .title("Computer Networks").description("OSI model, IP addressing, routers, and client-server architectures.").orderIndex(3).build());
+
+        topicRepository.save(Topic.builder().subjectId(socialStudies.getId())
+                .title("Civics and Governance").description("Institutions, democracy, rights, and responsibilities in society.").orderIndex(1).build());
+        topicRepository.save(Topic.builder().subjectId(hindi.getId())
+                .title("Language and Expression").description("Grammar, vocabulary, reading comprehension, and written expression.").orderIndex(1).build());
+        topicRepository.save(Topic.builder().subjectId(economics.getId())
+                .title("Markets and Money").description("Demand, supply, money, banking, and everyday financial decisions.").orderIndex(1).build());
+        topicRepository.save(Topic.builder().subjectId(physics.getId())
+                .title("Motion and Energy").description("Speed, acceleration, force, work, power, and conservation of energy.").orderIndex(1).build());
+        topicRepository.save(Topic.builder().subjectId(environmentalScience.getId())
+                .title("Ecosystems and Sustainability").description("Food webs, natural resources, climate change, and sustainable development.").orderIndex(1).build());
+        topicRepository.save(Topic.builder().subjectId(artAndDesign.getId())
+                .title("Design Principles").description("Color, composition, typography, visual hierarchy, and creative process.").orderIndex(1).build());
 
         // 6. QUIZZES & QUESTIONS
         Quiz quizQuad = quizRepository.save(Quiz.builder()

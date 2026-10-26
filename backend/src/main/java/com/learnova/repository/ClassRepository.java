@@ -7,5 +7,4 @@ import java.util.List;
 
 @Repository
 public interface ClassRepository extends JpaRepository<ClassEntity, Long> {
-    List<ClassEntity> findBySchoolId(Long schoolId);
 }

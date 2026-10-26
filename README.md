@@ -33,18 +33,18 @@ Modern educational environments and online learning platforms face critical chal
 * **One-Size-Fits-All Content:** Students have varied learning paces. Traditional static textbooks lack dynamic explanations, simplified summaries, or targeted examples adapted to individual grade levels.
 * **Delayed Doubt Resolution:** Outside classroom hours, students often stall on complex problems with no immediate assistance or step-by-step guidance available.
 * **Remote Assessment Integrity Risks:** Online tests and remote assessments suffer from high rates of unauthorized tab-switching, unauthorized assistance, and identity verification loopholes.
-* **Fragmented School Administration:** Institutions struggle with disconnected tools for managing student enrollments, subject curriculum planning, question banks, and student performance tracking.
+* **Fragmented Learning Administration:** Colleges and learning teams struggle with disconnected tools for managing enrollments, curriculum planning, question banks, and student performance tracking.
 
 ---
 
 ## 💡 Our Solution
 
-**Skillnex** delivers a unified, intelligent ecosystem tailored for students, teachers, and school administrators:
+**Skillnex** delivers a unified, intelligent college-level learning platform for students, teachers, and administrators:
 
-* 🤖 **AI Study Workspace (Gemini 2.0 Flash):** Generates curriculum-aligned structured notes (comprehensive explanations, summaries, key takeaways, and practice examples) on demand with customizable grade-level context.
+* 🤖 **AI Study Workspace (Gemini 2.5 Flash):** Generates curriculum-aligned structured notes (comprehensive explanations, summaries, key takeaways, and practice examples) on demand with customizable grade-level context.
 * 💬 **24/7 Interactive Doubt Solver:** An AI tutor capable of dissecting multi-step academic questions instantly, with optional teacher review and escalation.
 * 🛡️ **Intelligent Proctored Exams:** An online test engine featuring real-time violation logging (fullscreen exit detection, tab switches, and webcam anomaly tracking) with automated grading and instant result analytics.
-* 🏫 **Multi-Tenant Institutional Management:** Complete organizational hierarchy supporting Platform Admins, School Admins, Teachers, School Enrolled Students, and Independent Self Learners.
+* 🏛️ **College Learning Management:** A single-college workspace for administrators, teachers, classes, curriculum, assessments, and students.
 * 🎨 **Modern EdTech Design System:** Smooth glassmorphic UI with responsive dual Light and Dark modes designed for low glare during night study.
 
 ---
@@ -52,12 +52,12 @@ Modern educational environments and online learning platforms face critical chal
 ## ✨ Key Features
 
 ### 1. 📚 Smart Learning & Curriculum Browser
-* Hierarchical organization: **School ➔ Classes ➔ Subjects ➔ Topics**.
+* Hierarchical organization: **College ➔ Classes ➔ Subjects ➔ Topics**.
 * Interactive topic syllabus with live completion tracking and visual progress bars.
 * Topic-level quizzes to reinforce comprehension before advancing.
 
 ### 2. ⚡ AI Study Note Generation
-* Generates rich markdown study material using **Google Gemini 2.0 Flash**.
+* Generates rich markdown study material using **Google Gemini 2.5 Flash**.
 * Supports multiple generation modes: `Comprehensive Explanation`, `Quick Summary`, `Key Bullet Points`, and `Practice Examples`.
 * Grade-tailored outputs ensuring age-appropriate depth and readability.
 
@@ -70,9 +70,9 @@ Modern educational environments and online learning platforms face critical chal
 * Instant academic Q&A with clear markdown explanations and step-by-step derivations.
 * Filterable doubt repository allowing students to track unresolved vs. answered queries.
 
-### 5. 🏢 School Administration Hub
-* Self-service portal for School Admins to register classes, assign subject educators, and enroll students.
-* Live overview of active classes, student counts, and institutional performance metrics.
+### 5. 🏢 College Administration Hub
+* Central administration workspace for managing classes, assigning subject educators, and enrolling students.
+* Live overview of active classes, student counts, and college learning performance metrics.
 
 ---
 
@@ -97,7 +97,7 @@ flowchart TD
     end
 
     subgraph External["External Integrations"]
-        Gemini["Google Gemini AI API\n(gemini-2.0-flash)"]
+        Gemini["Google Gemini AI API\n(gemini-2.5-flash)"]
         DB[(MySQL 8.x / H2 Database\n15 Normalized Tables)]
     end
 
@@ -117,7 +117,7 @@ sequenceDiagram
     actor Student as Student / Teacher
     participant UI as React UI (Workspace)
     participant API as Spring Boot (AI Controller)
-    participant AI as Gemini 2.0 Flash
+    participant AI as Gemini 2.5 Flash
     participant DB as Database (ai_notes)
 
     Student->>UI: Select Topic & Click "Generate Notes"
@@ -168,7 +168,7 @@ sequenceDiagram
 | **Backend Framework** | **Spring Boot 3.2.0** (Java 17+) | High-performance enterprise REST API backend |
 | **Security & Auth** | **Spring Security** + **JWT (JJWT)** | Stateless authentication with Bearer Token role enforcement |
 | **Database & ORM** | **MySQL 8.x / MariaDB / H2** | Spring Data JPA with Hibernate ORM |
-| **Artificial Intelligence** | **Google Gemini 2.0 Flash API** | Fast curriculum note synthesis and academic doubt answering |
+| **Artificial Intelligence** | **Google Gemini 2.5 Flash API** | Fast curriculum note synthesis and academic doubt answering |
 | **Build Tools** | **Maven** (Backend) & **npm / Vite** (Frontend) | Standardized build and packaging systems |
 
 ---
@@ -179,11 +179,10 @@ The database structure is defined in [`database/schema.sql`](file:///c:/Users/pa
 
 ```
 ├── 1. users               (User profiles, password hashes, RBAC roles)
-├── 2. schools             (Registered institutions and associated admin)
-├── 3. classes             (Grade levels, cohorts, and academic years)
-├── 4. subjects            (Courses mapped to classes and assigned teachers)
-├── 5. topics              (Syllabus topics / chapters in ordered sequence)
-├── 6. enrollments         (Student-to-Class mappings with uniqueness constraints)
+├── 2. classes             (Grade levels, cohorts, and academic years)
+├── 3. subjects            (Courses mapped to classes and assigned teachers)
+├── 4. topics              (Syllabus topics / chapters in ordered sequence)
+├── 5. enrollments         (Student-to-Class mappings with uniqueness constraints)
 ├── 7. ai_notes            (AI-generated study material & markdown notes)
 ├── 8. quizzes             (Topic-level practice assessments)
 ├── 9. questions           (Multiple-choice quiz items with answer keys)
@@ -228,11 +227,10 @@ The database structure is defined in [`database/schema.sql`](file:///c:/Users/pa
 * `POST /api/doubts` — Submit a question for automated AI step-by-step solving.
 * `POST /api/doubts/{id}/answer` — Provide a teacher-verified answer *(Teacher)*.
 
-### 6. Institutional Administration
-* `GET /api/schools` — List registered institutions.
-* `POST /api/schools` — Register a new school *(Platform Admin)*.
-* `POST /api/classes` — Create a class cohort *(School Admin)*.
-* `POST /api/classes/{id}/enroll` — Enroll a student into a class *(School Admin)*.
+### 6. Learning Administration
+* `GET /api/classes` — List classes in the learning platform.
+* `POST /api/classes` — Create a class cohort *(Admin)*.
+* `POST /api/classes/{id}/enroll` — Enroll a student into a class *(Admin)*.
 
 ---
 
@@ -240,11 +238,9 @@ The database structure is defined in [`database/schema.sql`](file:///c:/Users/pa
 
 | Role | Study & AI Notes | Take Exams | Ask Doubts | Create Exams / Subjects | Manage Classes & Students | System Settings |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **`student_self`** | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| **`student_school`**| ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| **`student`** | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | **`teacher`** | ✅ | ❌ | ✅ (Answer) | ✅ | ❌ | ❌ |
-| **`school_admin`** | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ |
-| **`platform_admin`**| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **`admin`** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ---
 
@@ -281,10 +277,11 @@ mysql -u root -p skillnex < database/schema.sql
    ```bash
    cd backend
    ```
-2. Configure your Google Gemini API Key in `src/main/resources/application.properties` or set the environment variable:
-   ```properties
-   gemini.api.key=YOUR_GEMINI_API_KEY
+2. Configure your Google Gemini API key in a root `.env` file (this file is ignored by Git):
+   ```dotenv
+   GEMINI_API_KEY=your-google-gemini-api-key
    ```
+   The Windows `.\start.ps1` launcher loads this file. Docker Compose also reads it automatically. When starting the backend directly, set `GEMINI_API_KEY` in the shell environment first.
 3. Run the Spring Boot application:
    ```bash
    # On Windows PowerShell:
@@ -325,8 +322,8 @@ mysql -u root -p skillnex < database/schema.sql
 | `DB_PASSWORD` | *(empty)* | Database authentication password |
 | `JWT_SECRET` | `skillnex-super-secret-key...` | Cryptographic secret for signing JWT tokens |
 | `JWT_EXPIRATION` | `86400000` *(24 hours)* | Token expiration in milliseconds |
-| `GEMINI_API_KEY` | *(Configured in properties)* | Google Gemini AI API Key |
-| `GEMINI_MODEL` | `gemini-2.0-flash` | Gemini model variant |
+| `GEMINI_API_KEY` | *(unset)* | Google Gemini AI API Key; AI routes use offline fallback when missing |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model variant |
 | `CORS_ALLOWED_ORIGINS`| `http://localhost:5173,...` | Comma-separated CORS allowed client origins |
 
 ---

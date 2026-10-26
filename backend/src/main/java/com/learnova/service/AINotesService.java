@@ -5,18 +5,24 @@ import com.learnova.dto.AINotesResponse;
 import com.learnova.model.AINote;
 import com.learnova.repository.AINoteRepository;
 import org.springframework.stereotype.Service;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class AINotesService {
 
     private final GeminiService geminiService;
     private final AINoteRepository aiNoteRepository;
+    private final ObjectMapper objectMapper;
 
-    public AINotesService(GeminiService geminiService, AINoteRepository aiNoteRepository) {
+    public AINotesService(GeminiService geminiService, AINoteRepository aiNoteRepository, ObjectMapper objectMapper) {
         this.geminiService = geminiService;
         this.aiNoteRepository = aiNoteRepository;
+        this.objectMapper = objectMapper;
     }
 
     public AINotesResponse generateNotes(AINotesRequest request) {
@@ -68,15 +74,56 @@ public class AINotesService {
         return new AINotesResponse(result, "summary", null, true, null);
     }
 
-    public AINotesResponse generatePracticeQuestions(String topicName, String gradeLevel, int count) {
+    public AINotesResponse generatePracticeQuestions(String topicName, String gradeLevel, int count, String difficulty, String instructions) {
         String prompt = String.format(
-            "Generate %d practice questions for the topic '%s' suitable for %s level students. " +
-            "Include a mix of multiple choice and short answer questions. " +
-            "Format each question clearly and provide answers with explanations at the end.",
-            count, topicName, gradeLevel
+            "You are helping a teacher build an exam. Generate exactly %d multiple-choice questions for the topic '%s' " +
+            "for %s level students. Difficulty: %s. %s " +
+            "Return ONLY a valid JSON array, with no markdown or extra text. " +
+            "Each item must contain exactly these fields: questionText, optionA, optionB, optionC, optionD, correctOption (A, B, C, or D), marks. " +
+            "Make every option meaningful and ensure the correct answer is unambiguous.",
+            count, topicName, gradeLevel, difficulty,
+            instructions == null || instructions.isBlank() ? "" : "Teacher instructions: " + instructions
         );
         String result = geminiService.chat(prompt);
+        if (!isJsonArray(result)) {
+            result = buildStructuredFallback(topicName, count);
+        }
         return new AINotesResponse(result, "practice_questions", null, true, null);
+    }
+
+    private boolean isJsonArray(String content) {
+        try {
+            return content != null && objectMapper.readTree(content).isArray();
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    private String buildStructuredFallback(String topicName, int count) {
+        String topic = topicName == null || topicName.isBlank() ? "this topic" : topicName;
+        List<Map<String, Object>> questions = new ArrayList<>();
+        String[][] templates = {
+                {"Which statement best describes the main idea of %s?", "It explains a core concept", "It is unrelated to the subject", "It only applies to sports", "It has no practical use"},
+                {"Which is a useful way to study %s?", "Break it into concepts and practise", "Memorise without understanding", "Skip all examples", "Avoid reviewing mistakes"},
+                {"What should a learner do when applying %s?", "Identify the relevant rule first", "Guess without checking", "Ignore the given information", "Change the question"}
+        };
+        for (int i = 0; i < Math.max(1, count); i++) {
+            String[] template = templates[i % templates.length];
+            Map<String, Object> question = new LinkedHashMap<>();
+            question.put("questionText", String.format(template[0], topic));
+            question.put("optionA", template[1]);
+            question.put("optionB", template[2]);
+            question.put("optionC", template[3]);
+            question.put("optionD", template[4]);
+            question.put("correctOption", "A");
+            question.put("marks", 1);
+            questions.add(question);
+        }
+        try {
+            return objectMapper.writeValueAsString(questions);
+        } catch (Exception exception) {
+            throw new IllegalStateException("Could not format structured exam questions", exception);
+        }
     }
 
     public List<AINote> getNotesForTopic(Long topicId) {

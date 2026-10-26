@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useParams, useNavigate, Link } from 'react-router-dom'
+import { useParams, useNavigate, Link, useLocation } from 'react-router-dom'
 import { getExamAttemptResult } from '../services/apiService'
 import {
   Award, Clock, CheckCircle2, XCircle, RotateCcw,
@@ -9,15 +9,20 @@ import {
 export default function ExamResultPage() {
   const { attemptId } = useParams()
   const navigate = useNavigate()
-  const [result, setResult] = useState(null)
+  const location = useLocation()
+  const [result, setResult] = useState(location.state?.result || null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    if (location.state?.result) {
+      setLoading(false)
+      return
+    }
     getExamAttemptResult(attemptId)
       .then(r => setResult(r.data))
       .catch(() => {})
       .finally(() => setLoading(false))
-  }, [attemptId])
+  }, [attemptId, location.state])
 
   if (loading) return (
     <div className="page-loading">

@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import {
-  getExams, getExamsBySubject, getMyExamAttempts
+  getExams, getMyExamAttempts, getTeacherExamResults, getSubjects
 } from '../services/apiService'
 import {
   ClipboardList, Clock, Award, Play, ChevronRight,
-  Shield, AlertCircle, CheckCircle2, Lock
+  Shield, CheckCircle2, Lock, Download, BarChart3, Wand2
 } from 'lucide-react'
+import * as XLSX from 'xlsx'
 
 const statusBadge = {
   completed: { bg: 'var(--success-bg)', text: 'var(--success-text)', icon: CheckCircle2, label: 'Completed' },
@@ -21,14 +22,25 @@ export default function ExamsPage() {
   const navigate = useNavigate()
   const [exams, setExams] = useState([])
   const [attempts, setAttempts] = useState({})
+  const [teacherResults, setTeacherResults] = useState([])
+  const [teacherSubjects, setTeacherSubjects] = useState([])
+  const [selectedSubjectId, setSelectedSubjectId] = useState('all')
   const [loading, setLoading] = useState(true)
+  const isTeacher = user?.role === 'teacher'
 
   useEffect(() => {
-    Promise.all([
-      getExams(),
-      user?.id ? getMyExamAttempts(user.id) : Promise.resolve({ data: [] })
-    ])
-      .then(([examsRes, attemptsRes]) => {
+    const request = isTeacher
+      ? Promise.all([getTeacherExamResults(user.id), getSubjects()])
+      : Promise.all([getExams(), user?.id ? getMyExamAttempts(user.id) : Promise.resolve({ data: [] })])
+    request
+      .then(([firstRes, secondRes]) => {
+        if (isTeacher) {
+          setTeacherResults(firstRes.data || [])
+          setTeacherSubjects((secondRes.data || []).filter(subject => subject.teacherId === user.id))
+          return
+        }
+        const examsRes = firstRes
+        const attemptsRes = secondRes
         setExams(examsRes.data || [])
         const map = {}
         ;(attemptsRes.data || []).forEach(a => {
@@ -40,7 +52,28 @@ export default function ExamsPage() {
       })
       .catch(() => {})
       .finally(() => setLoading(false))
-  }, [user])
+  }, [user, isTeacher])
+
+  const visibleTeacherResults = teacherResults.filter(result =>
+    selectedSubjectId === 'all' || String(result.subjectId) === selectedSubjectId
+  )
+
+  const downloadTeacherResults = () => {
+    const rows = visibleTeacherResults.map(result => ({
+      Student: result.studentName,
+      Subject: result.subjectName,
+      Exam: result.examTitle,
+      Score: result.score,
+      'Total Marks': result.totalMarks,
+      'Percentage (%)': result.percentage,
+      Status: result.status,
+      'Completed At': result.completedAt ? new Date(result.completedAt).toLocaleString() : '',
+    }))
+    const worksheet = XLSX.utils.json_to_sheet(rows.length ? rows : [{ Message: 'No results for the selected subject' }])
+    const workbook = XLSX.utils.book_new()
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Exam Results')
+    XLSX.writeFile(workbook, `skillnex-exam-results-${new Date().toISOString().slice(0, 10)}.xlsx`)
+  }
 
   const getExamStatus = (exam) => {
     const attempt = attempts[exam.id]
@@ -55,6 +88,53 @@ export default function ExamsPage() {
       <p>Loading exams…</p>
     </div>
   )
+
+  if (isTeacher) {
+    const average = visibleTeacherResults.length
+      ? visibleTeacherResults.reduce((sum, result) => sum + Number(result.percentage || 0), 0) / visibleTeacherResults.length
+      : 0
+    return (
+      <div className="teacher-question-bank page-container teacher-exam-results-page">
+        <div className="page-header">
+          <div>
+            <div className="teacher-eyebrow"><BarChart3 size={13} /><span>TEACHING / ASSESSMENT</span></div>
+            <h1 className="page-title">Exam Results</h1>
+            <p className="page-subtitle">Create AI-powered exams, automatically check answers, and review student scores.</p>
+          </div>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <button className="teacher-outline-btn" onClick={() => navigate('/exams/create')}><Wand2 size={15} /> Create AI exam</button>
+            <button className="teacher-primary-btn" onClick={downloadTeacherResults}><Download size={15} /> Export Excel</button>
+          </div>
+        </div>
+        <div className="teacher-results-summary">
+          <div className="teacher-panel"><span>Submissions</span><strong>{visibleTeacherResults.length}</strong></div>
+          <div className="teacher-panel"><span>Average score</span><strong>{average.toFixed(1)}%</strong></div>
+          <div className="teacher-panel"><span>Subjects covered</span><strong>{new Set(visibleTeacherResults.map(result => result.subjectId)).size}</strong></div>
+        </div>
+        <section className="teacher-panel teacher-results-panel">
+          <div className="teacher-panel-heading">
+            <div><h2><ClipboardList size={17} /> Student scores</h2><p>Filter results by subject to review performance.</p></div>
+            <select className="form-input teacher-results-filter" value={selectedSubjectId} onChange={event => setSelectedSubjectId(event.target.value)}>
+              <option value="all">All subjects</option>
+              {teacherSubjects.map(subject => <option key={subject.id} value={subject.id}>{subject.name}</option>)}
+            </select>
+          </div>
+          {visibleTeacherResults.length ? (
+            <div className="teacher-results-table-wrap">
+              <table className="teacher-results-table">
+                <thead><tr><th>Student</th><th>Subject</th><th>Exam</th><th>Score</th><th>Percentage</th><th>Status</th></tr></thead>
+                <tbody>{visibleTeacherResults.map(result => <tr key={result.attemptId}>
+                  <td><strong>{result.studentName}</strong></td><td>{result.subjectName}</td><td>{result.examTitle}</td>
+                  <td>{result.score}/{result.totalMarks}</td><td><strong>{Number(result.percentage || 0).toFixed(1)}%</strong></td>
+                  <td><span className="status-badge success">{result.status || 'completed'}</span></td>
+                </tr>)}</tbody>
+              </table>
+            </div>
+          ) : <div className="teacher-empty"><ClipboardList size={25} /><span>No student submissions found for this subject.</span></div>}
+        </section>
+      </div>
+    )
+  }
 
   const grouped = {
     active: exams.filter(e => ['active', 'in_progress'].includes(getExamStatus(e))),

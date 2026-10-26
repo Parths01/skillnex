@@ -7,6 +7,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.security.test.context.support.WithMockUser;
 
 import java.util.Map;
 
@@ -25,6 +26,7 @@ public class DoubtControllerTest {
     private ObjectMapper objectMapper;
 
     @Test
+    @WithMockUser(roles = "STUDENT_SELF")
     public void testGetDoubts() throws Exception {
         mockMvc.perform(get("/api/doubts/student/1")
                         .contentType(MediaType.APPLICATION_JSON))
@@ -33,6 +35,7 @@ public class DoubtControllerTest {
     }
 
     @Test
+    @WithMockUser(roles = "STUDENT_SELF")
     public void testSubmitDoubt() throws Exception {
         Map<String, Object> body = Map.of(
                 "studentId", 1,
@@ -46,5 +49,12 @@ public class DoubtControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.question").value("How does the quadratic formula work?"));
+    }
+
+    @Test
+    @WithMockUser(roles = "STUDENT_SELF")
+    public void testStudentsCannotReadAllDoubts() throws Exception {
+        mockMvc.perform(get("/api/doubts"))
+                .andExpect(status().isForbidden());
     }
 }

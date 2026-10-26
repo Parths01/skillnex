@@ -38,6 +38,13 @@ public class GeminiService {
      * Multi-turn conversation with system instruction.
      */
     public String chatWithHistory(String systemPrompt, List<Map<String, String>> history) {
+        return chatWithHistory(systemPrompt, history, false);
+    }
+
+    /**
+     * Multi-turn conversation with optional Google Search grounding.
+     */
+    public String chatWithHistory(String systemPrompt, List<Map<String, String>> history, boolean useWebSearch) {
         if (!hasValidApiKey()) {
             String lastMessage = history.isEmpty() ? "Hello" : history.get(history.size() - 1).getOrDefault("content", "Hello");
             return generateOfflineFallback(lastMessage);
@@ -51,7 +58,7 @@ public class GeminiService {
             ));
         }
         String lastMsg = history.isEmpty() ? "" : history.get(history.size() - 1).getOrDefault("content", "");
-        return callGemini(systemPrompt, contents, lastMsg);
+        return callGemini(systemPrompt, contents, lastMsg, useWebSearch);
     }
 
     private boolean hasValidApiKey() {
@@ -61,6 +68,11 @@ public class GeminiService {
 
     @SuppressWarnings("unchecked")
     private String callGemini(String systemInstruction, List<Map<String, Object>> contents, String fallbackPrompt) {
+        return callGemini(systemInstruction, contents, fallbackPrompt, false);
+    }
+
+    @SuppressWarnings("unchecked")
+    private String callGemini(String systemInstruction, List<Map<String, Object>> contents, String fallbackPrompt, boolean useWebSearch) {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -71,6 +83,10 @@ public class GeminiService {
             body.put("systemInstruction", Map.of(
                 "parts", List.of(Map.of("text", systemInstruction))
             ));
+        }
+
+        if (useWebSearch) {
+            body.put("tools", List.of(Map.of("google_search", Map.of())));
         }
 
         body.put("safetySettings", List.of(
@@ -144,6 +160,6 @@ public class GeminiService {
                "- **Core Concept:** Breakdown of foundational definitions and key principles.\n" +
                "- **Practical Application:** Real-world examples and step-by-step problem-solving.\n" +
                "- **Key Takeaway:** Memorization tips and active recall points.\n\n" +
-               "*(💡 Live AI is ready! Set `GEMINI_API_KEY` in environment variables or `.env` to enable full Google Gemini 2.0 Flash generation.)*";
+               "*(💡 Live AI is ready! Set `GEMINI_API_KEY` in environment variables or `.env` to enable full Google Gemini 2.5 Flash generation.)*";
     }
 }

@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
     id            BIGINT          NOT NULL AUTO_INCREMENT,
     email         VARCHAR(255)    NOT NULL UNIQUE,
     full_name     VARCHAR(255),
-    role          VARCHAR(50)     NOT NULL COMMENT 'platform_admin | school_admin | teacher | student_school | student_self',
+    role          VARCHAR(50)     NOT NULL COMMENT 'admin | teacher | student',
     phone         VARCHAR(20),
     avatar_url    TEXT,
     password_hash VARCHAR(512),
@@ -26,36 +26,16 @@ CREATE TABLE IF NOT EXISTS users (
 ) ENGINE=InnoDB AUTO_INCREMENT=1001 DEFAULT CHARSET=utf8mb4;
 
 -- ---------------------------------------------------------------------
--- TABLE 2: schools (Registered Educational Institutions)
 -- ---------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS schools (
-    id         BIGINT        NOT NULL AUTO_INCREMENT,
-    name       VARCHAR(255)  NOT NULL,
-    address    TEXT,
-    email      VARCHAR(255)  UNIQUE,
-    phone      VARCHAR(20),
-    logo_url   TEXT,
-    admin_id   BIGINT,
-    is_active  TINYINT(1)    NOT NULL DEFAULT 1,
-    created_at DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id),
-    CONSTRAINT fk_schools_admin FOREIGN KEY (admin_id) REFERENCES users(id) ON DELETE SET NULL,
-    INDEX idx_schools_admin_id (admin_id)
-) ENGINE=InnoDB AUTO_INCREMENT=2001 DEFAULT CHARSET=utf8mb4;
-
--- ---------------------------------------------------------------------
--- TABLE 3: classes (Grades & Class Cohorts)
+-- TABLE 2: classes (Grades & Class Cohorts)
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS classes (
     id            BIGINT       NOT NULL AUTO_INCREMENT,
-    school_id     BIGINT       NOT NULL,
     name          VARCHAR(100) NOT NULL COMMENT 'e.g. Class 10-A, MCA Sem 1',
     grade_level   VARCHAR(50),
     academic_year VARCHAR(20),
     created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
-    CONSTRAINT fk_classes_school FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE,
-    INDEX idx_classes_school_id (school_id)
 ) ENGINE=InnoDB AUTO_INCREMENT=3001 DEFAULT CHARSET=utf8mb4;
 
 -- ---------------------------------------------------------------------
@@ -98,16 +78,13 @@ CREATE TABLE IF NOT EXISTS enrollments (
     id          BIGINT   NOT NULL AUTO_INCREMENT,
     student_id  BIGINT   NOT NULL,
     class_id    BIGINT   NOT NULL,
-    school_id   BIGINT   NOT NULL,
     enrolled_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     UNIQUE KEY uq_enrollment (student_id, class_id),
     CONSTRAINT fk_enrollments_student FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE,
     CONSTRAINT fk_enrollments_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE,
-    CONSTRAINT fk_enrollments_school FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE,
     INDEX idx_enrollments_student_id (student_id),
     INDEX idx_enrollments_class_id (class_id),
-    INDEX idx_enrollments_school_id (school_id)
 ) ENGINE=InnoDB AUTO_INCREMENT=6001 DEFAULT CHARSET=utf8mb4;
 
 -- ---------------------------------------------------------------------
@@ -290,46 +267,33 @@ CREATE TABLE IF NOT EXISTS progress_tracking (
 INSERT INTO users
 (id, email, full_name, role, phone, password_hash, is_active)
 VALUES
-(1001, 'admin@skillnex.com', 'Skillnex Platform Admin', 'platform_admin', '9876543201', '$2b$10$demo_admin_hash', 1),
-(1002, 'admin@sunrise.edu', 'Rajesh Sharma', 'school_admin', '9876543202', '$2b$10$demo_hash_1002', 1),
-(1003, 'admin@greenwood.edu', 'Priya Mehta', 'school_admin', '9876543203', '$2b$10$demo_hash_1003', 1),
+(1001, 'admin@skillnex.com', 'Skillnex Administrator', 'admin', '9876543201', '$2b$10$demo_admin_hash', 1),
+(1002, 'admin@college.edu', 'College Administrator', 'admin', '9876543202', '$2b$10$demo_hash_1002', 1),
 (1004, 'amit.teacher@skillnex.com', 'Amit Patil', 'teacher', '9876543204', '$2b$10$demo_hash_1004', 1),
 (1005, 'neha.teacher@skillnex.com', 'Neha Joshi', 'teacher', '9876543205', '$2b$10$demo_hash_1005', 1),
 (1006, 'rohit.teacher@skillnex.com', 'Rohit Kulkarni', 'teacher', '9876543206', '$2b$10$demo_hash_1006', 1),
 (1007, 'sneha.teacher@skillnex.com', 'Sneha Deshmukh', 'teacher', '9876543207', '$2b$10$demo_hash_1007', 1),
-(1008, 'student1@gmail.com', 'Aarav Shah', 'student_school', '9876543208', '$2b$10$demo_hash_1008', 1),
-(1009, 'student2@gmail.com', 'Ishita Patil', 'student_school', '9876543209', '$2b$10$demo_hash_1009', 1),
-(1010, 'student3@gmail.com', 'Vihaan Joshi', 'student_school', '9876543210', '$2b$10$demo_hash_1010', 1),
-(1011, 'student4@gmail.com', 'Ananya Kulkarni', 'student_school', '9876543211', '$2b$10$demo_hash_1011', 1),
-(1012, 'student5@gmail.com', 'Aditya Deshmukh', 'student_school', '9876543212', '$2b$10$demo_hash_1012', 1),
-(1013, 'student6@gmail.com', 'Sara Khan', 'student_school', '9876543213', '$2b$10$demo_hash_1013', 1),
-(1014, 'student7@gmail.com', 'Kabir Joshi', 'student_school', '9876543214', '$2b$10$demo_hash_1014', 1),
-(1015, 'student8@gmail.com', 'Myra Sharma', 'student_school', '9876543215', '$2b$10$demo_hash_1015', 1),
-(1016, 'student9@gmail.com', 'Arjun Patil', 'student_self', '9876543216', '$2b$10$demo_hash_1016', 1),
-(1017, 'student10@gmail.com', 'Riya Mehta', 'student_self', '9876543217', '$2b$10$demo_hash_1017', 1)
+(1008, 'student1@gmail.com', 'Aarav Shah', 'student', '9876543208', '$2b$10$demo_hash_1008', 1),
+(1009, 'student2@gmail.com', 'Ishita Patil', 'student', '9876543209', '$2b$10$demo_hash_1009', 1),
+(1010, 'student3@gmail.com', 'Vihaan Joshi', 'student', '9876543210', '$2b$10$demo_hash_1010', 1),
+(1011, 'student4@gmail.com', 'Ananya Kulkarni', 'student', '9876543211', '$2b$10$demo_hash_1011', 1),
+(1012, 'student5@gmail.com', 'Aditya Deshmukh', 'student', '9876543212', '$2b$10$demo_hash_1012', 1),
+(1013, 'student6@gmail.com', 'Sara Khan', 'student', '9876543213', '$2b$10$demo_hash_1013', 1),
+(1014, 'student7@gmail.com', 'Kabir Joshi', 'student', '9876543214', '$2b$10$demo_hash_1014', 1),
+(1015, 'student8@gmail.com', 'Myra Sharma', 'student', '9876543215', '$2b$10$demo_hash_1015', 1),
+(1016, 'student9@gmail.com', 'Arjun Patil', 'student', '9876543216', '$2b$10$demo_hash_1016', 1),
+(1017, 'student10@gmail.com', 'Riya Mehta', 'student', '9876543217', '$2b$10$demo_hash_1017', 1)
 ON DUPLICATE KEY UPDATE email=email;
 
 -- =========================================================
--- 2. SCHOOLS (IDs: 2001+)
--- =========================================================
-INSERT INTO schools
-(id, name, address, email, phone, admin_id, is_active)
-VALUES
-(2001, 'Sunrise International School', 'Pimpri, Pune, Maharashtra', 'admin@sunrise.edu', '02040001001', 1002, 1),
-(2002, 'Greenwood Public School', 'Wakad, Pune, Maharashtra', 'admin@greenwood.edu', '02040001002', 1003, 1)
-ON DUPLICATE KEY UPDATE email=email;
-
--- =========================================================
--- 3. CLASSES (IDs: 3001+)
+-- 2. CLASSES (IDs: 3001+)
 -- =========================================================
 INSERT INTO classes
-(id, school_id, name, grade_level, academic_year)
+(id, name, grade_level, academic_year)
 VALUES
-(3001, 2001, 'Class 10 - A', '10', '2026-27'),
-(3002, 2001, 'Class 10 - B', '10', '2026-27'),
-(3003, 2001, 'Class 9 - A', '9', '2026-27'),
-(3004, 2002, 'Class 10 - A', '10', '2026-27'),
-(3005, 2002, 'Class 9 - A', '9', '2026-27')
+(3001, 'Class 10 - A', '10', '2026-27'),
+(3002, 'Class 10 - B', '10', '2026-27'),
+(3003, 'Class 9 - A', '9', '2026-27')
 ON DUPLICATE KEY UPDATE id=id;
 
 -- =========================================================
@@ -343,7 +307,13 @@ VALUES
 (4003, 'English', 'English Grammar and Literature', 3001, 1007),
 (4004, 'Computer Science', 'Programming and Computer Fundamentals', 3001, 1006),
 (4005, 'Mathematics', 'Mathematics for Class 10', 3004, 1004),
-(4006, 'Science', 'Science for Class 10', 3004, 1005)
+(4006, 'Science', 'Science for Class 10', 3003, 1005),
+(4007, 'Social Studies', 'History, geography, civics, and economics fundamentals', 3001, 1007),
+(4008, 'Hindi', 'Hindi language, grammar, creative writing, and literature', 3002, 1007),
+(4009, 'Economics', 'Markets, money, trade, public finance, and financial literacy', 3002, 1005),
+(4010, 'Physics', 'Motion, force, energy, and electricity fundamentals', 3002, 1006),
+(4011, 'Environmental Science', 'Climate, ecosystems, sustainability, and conservation', 3003, 1005),
+(4012, 'Art & Design', 'Visual communication, design principles, and creative practice', 3003, 1007)
 ON DUPLICATE KEY UPDATE id=id;
 
 -- =========================================================
@@ -363,23 +333,29 @@ VALUES
 (5009, 4003, 'Literature', 'Reading and understanding literary texts', 2),
 (5010, 4004, 'Programming Basics', 'Variables, data types, conditions and loops', 1),
 (5011, 4004, 'Database Basics', 'Introduction to relational databases and SQL', 2),
-(5012, 4004, 'Computer Networks', 'Basic networking concepts', 3)
+(5012, 4004, 'Computer Networks', 'Basic networking concepts', 3),
+(5013, 4007, 'Civics and Governance', 'Institutions, democracy, rights, and responsibilities', 1),
+(5014, 4008, 'Language and Expression', 'Grammar, vocabulary, comprehension, and written expression', 1),
+(5015, 4009, 'Markets and Money', 'Demand, supply, money, banking, and financial decisions', 1),
+(5016, 4010, 'Motion and Energy', 'Speed, force, work, power, and conservation of energy', 1),
+(5017, 4011, 'Ecosystems and Sustainability', 'Food webs, resources, climate, and sustainable development', 1),
+(5018, 4012, 'Design Principles', 'Color, composition, typography, and visual hierarchy', 1)
 ON DUPLICATE KEY UPDATE id=id;
 
 -- =========================================================
 -- 6. ENROLLMENTS (IDs: 6001+)
 -- =========================================================
 INSERT INTO enrollments
-(id, student_id, class_id, school_id)
+(id, student_id, class_id)
 VALUES
-(6001, 1008, 3001, 2001),
-(6002, 1009, 3001, 2001),
-(6003, 1010, 3001, 2001),
-(6004, 1011, 3001, 2001),
-(6005, 1012, 3002, 2001),
-(6006, 1013, 3002, 2001),
-(6007, 1014, 3004, 2002),
-(6008, 1015, 3004, 2002)
+(6001, 1008, 3001),
+(6002, 1009, 3001),
+(6003, 1010, 3001),
+(6004, 1011, 3001),
+(6005, 1012, 3002),
+(6006, 1013, 3002),
+(6007, 1014, 3003),
+(6008, 1015, 3003)
 ON DUPLICATE KEY UPDATE id=id;
 
 -- =========================================================
@@ -513,4 +489,3 @@ VALUES
 (15007, 1010, 4004, 2, 3, 66.67, '2026-08-29 22:00:00'),
 (15008, 1011, 4004, 1, 3, 33.33, '2026-08-25 19:30:00')
 ON DUPLICATE KEY UPDATE id=id;
-

@@ -22,6 +22,11 @@ public class QuestionController {
         return ResponseEntity.ok(questionRepository.findAll());
     }
 
+    @GetMapping("/subject/{subjectId}/practice")
+    public ResponseEntity<List<Question>> getPractice(@PathVariable Long subjectId) {
+        return ResponseEntity.ok(questionRepository.findBySubjectIdAndExamIdIsNull(subjectId));
+    }
+
     @PostMapping
     public ResponseEntity<Question> create(@RequestBody Question question) {
         if (question.getMarks() == null) {

@@ -1,15 +1,16 @@
 import { useState, useRef, useEffect } from 'react'
 import { sendChat } from '../services/apiService'
+import { useAuth } from '../context/AuthContext'
 import toast from 'react-hot-toast'
-import { Send, Bot, User, Loader } from 'lucide-react'
+import { Send, Bot, User, Loader, Globe2, Database } from 'lucide-react'
 
 export default function AssistantPage() {
+  const { userRole } = useAuth()
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: "Hi! I'm **Skillnex AI**, your personal study assistant. Ask me anything about your subjects, and I'll explain clearly with examples! 🎓" }
+    { role: 'assistant', content: `Hi! I'm **Skillnex AI**, your ${userRole === 'teacher' ? 'teaching' : userRole === 'admin' ? 'platform' : 'learning'} assistant. Ask me anything about your subjects, uploaded materials, or current topics from the web. I'll tailor the answer to your role. 🎓`, sourceMode: 'database + web' }
   ])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
-  const [subject, setSubject] = useState('')
   const bottomRef = useRef(null)
 
   useEffect(() => {
@@ -31,10 +32,13 @@ export default function AssistantPage() {
       const { data } = await sendChat({
         message: input,
         history,
-        subjectContext: subject || null,
       })
 
-      setMessages(m => [...m, { role: 'assistant', content: data.reply || data.message || 'I could not generate a response.' }])
+      setMessages(m => [...m, {
+        role: 'assistant',
+        content: data.reply || data.message || 'I could not generate a response.',
+        sourceMode: data.sourceMode || 'web',
+      }])
     } catch (err) {
       toast.error('Failed to get AI response')
       setMessages(m => [...m, { role: 'assistant', content: 'Sorry, I am unavailable right now. Please try again.' }])
@@ -61,15 +65,6 @@ export default function AssistantPage() {
           <Bot size={24} />
           <h2>AI Study Assistant</h2>
         </div>
-        <div className="subject-context">
-          <input
-            type="text"
-            placeholder="Subject context (optional)…"
-            value={subject}
-            onChange={e => setSubject(e.target.value)}
-            className="subject-input"
-          />
-        </div>
       </div>
 
       <div className="chat-window">
@@ -78,10 +73,18 @@ export default function AssistantPage() {
             <div className="msg-avatar">
               {msg.role === 'assistant' ? <Bot size={16} /> : <User size={16} />}
             </div>
-            <div
-              className="msg-bubble"
-              dangerouslySetInnerHTML={{ __html: renderContent(msg.content) }}
-            />
+              <div className="msg-content">
+                <div
+                  className="msg-bubble"
+                  dangerouslySetInnerHTML={{ __html: renderContent(msg.content) }}
+                />
+                {msg.role === 'assistant' && msg.sourceMode && (
+                  <div className="assistant-source-badge">
+                    {msg.sourceMode.includes('database') ? <Database size={11} /> : <Globe2 size={11} />}
+                    {msg.sourceMode === 'database + web' ? 'Skillnex data + web' : 'Web-assisted answer'}
+                  </div>
+                )}
+              </div>
           </div>
         ))}
         {loading && (

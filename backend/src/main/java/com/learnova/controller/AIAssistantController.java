@@ -4,6 +4,7 @@ import com.learnova.dto.ChatRequest;
 import com.learnova.dto.ChatResponse;
 import com.learnova.service.AIAssistantService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -17,7 +18,11 @@ public class AIAssistantController {
     }
 
     @PostMapping("/chat")
-    public ResponseEntity<ChatResponse> chat(@RequestBody ChatRequest request) {
-        return ResponseEntity.ok(aiAssistantService.chat(request));
+    public ResponseEntity<ChatResponse> chat(@RequestBody ChatRequest request, Authentication authentication) {
+        String role = authentication.getAuthorities().stream()
+            .map(authority -> authority.getAuthority().replace("ROLE_", "").toLowerCase())
+            .findFirst()
+            .orElse("user");
+        return ResponseEntity.ok(aiAssistantService.chat(request, role));
     }
 }

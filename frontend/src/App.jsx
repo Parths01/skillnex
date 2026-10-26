@@ -2,12 +2,11 @@ import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
+import ProtectedRoute from './components/layout/ProtectedRoute'
 
 // ── Layouts ──
 import SelfLearnerLayout    from './layouts/SelfLearnerLayout'
-import SchoolStudentLayout  from './layouts/SchoolStudentLayout'
 import TeacherLayout        from './layouts/TeacherLayout'
-import SchoolAdminLayout    from './layouts/SchoolAdminLayout'
 import PlatformAdminLayout  from './layouts/PlatformAdminLayout'
 
 // ── Public Pages ──
@@ -25,30 +24,19 @@ import SelfDashboard from './pages/student-self/SelfDashboard'
 import MyLearning    from './pages/student-self/MyLearning'
 import SelfProgress  from './pages/student-self/SelfProgress'
 
-// ── School Student Pages ──
-import SchoolDashboard  from './pages/student-school/SchoolDashboard'
-import MyClass          from './pages/student-school/MyClass'
-import SchoolPerformance from './pages/student-school/SchoolPerformance'
-
 // ── Teacher Pages ──
 import TeacherDashboard  from './pages/teacher/TeacherDashboard'
-import MyClasses         from './pages/teacher/MyClasses'
 import QuestionBank      from './pages/teacher/QuestionBank'
 import CreateExam        from './pages/teacher/CreateExam'
 import StudentAnalytics  from './pages/teacher/StudentAnalytics'
 import TeacherDoubts     from './pages/teacher/TeacherDoubts'
 
-// ── School Admin Pages ──
-import AdminDashboard    from './pages/school-admin/AdminDashboard'
-import ManageStudents    from './pages/school-admin/ManageStudents'
-import ManageTeachers    from './pages/school-admin/ManageTeachers'
-import SchoolAnalytics   from './pages/school-admin/SchoolAnalytics'
-
 // ── Platform Admin Pages ──
 import PlatformDashboard from './pages/platform-admin/PlatformDashboard'
-import AllSchools        from './pages/platform-admin/AllSchools'
 import AllUsers          from './pages/platform-admin/AllUsers'
 import AuditLogs         from './pages/platform-admin/AuditLogs'
+import AIUsage           from './pages/platform-admin/AIUsage'
+import SystemMonitor     from './pages/platform-admin/SystemMonitor'
 
 // ── Shared Functional Pages ──
 import SubjectsPage      from './pages/SubjectsPage'
@@ -57,9 +45,16 @@ import ExamsPage         from './pages/ExamsPage'
 import DoubtsPage        from './pages/DoubtsPage'
 import AssistantPage     from './pages/AssistantPage'
 import NotificationsPage from './pages/NotificationsPage'
-import SchoolAdminPage   from './pages/SchoolAdminPage'
 
 import './index.css'
+
+const STUDENT_ROLES = ['student']
+const ADMIN_ROLES = ['admin']
+const ALL_ROLES = ['student', 'teacher', 'admin']
+
+function restrictTo(allowedRoles, page) {
+  return <ProtectedRoute allowedRoles={allowedRoles}>{page}</ProtectedRoute>
+}
 
 /* ── Themed Toaster ── */
 function ThemedToaster() {
@@ -89,20 +84,17 @@ function AuthGuard() {
 /* ── Dynamic Role Layout Dispatcher ── */
 function RoleBasedLayout() {
   const { userRole } = useAuth()
-  if (userRole === 'platform_admin') return <PlatformAdminLayout><Outlet /></PlatformAdminLayout>
-  if (userRole === 'school_admin')   return <SchoolAdminLayout><Outlet /></SchoolAdminLayout>
+  if (userRole === 'admin')         return <PlatformAdminLayout><Outlet /></PlatformAdminLayout>
   if (userRole === 'teacher')        return <TeacherLayout><Outlet /></TeacherLayout>
-  if (userRole === 'student_school') return <SchoolStudentLayout><Outlet /></SchoolStudentLayout>
-  return <SelfLearnerLayout><Outlet /></SelfLearnerLayout>
+  if (userRole === 'student')        return <SelfLearnerLayout><Outlet /></SelfLearnerLayout>
+  return <Navigate to="/login" replace />
 }
 
 /* ── Dynamic Role Dashboard Dispatcher ── */
 function RoleDashboard() {
   const { userRole } = useAuth()
-  if (userRole === 'platform_admin') return <PlatformDashboard />
-  if (userRole === 'school_admin')   return <AdminDashboard />
+  if (userRole === 'admin')         return <PlatformDashboard />
   if (userRole === 'teacher')        return <TeacherDashboard />
-  if (userRole === 'student_school') return <SchoolDashboard />
   return <SelfDashboard />
 }
 
@@ -111,6 +103,12 @@ function RoleDoubts() {
   const { userRole } = useAuth()
   if (userRole === 'teacher') return <TeacherDoubts />
   return <DoubtsPage />
+}
+
+function RoleAssistant() {
+  const { userRole } = useAuth()
+  if (userRole === 'admin') return <AIUsage />
+  return <AssistantPage />
 }
 
 /* ── Root App ── */
@@ -128,51 +126,38 @@ export default function App() {
 
             {/* Full-screen exam/quiz (isolated without sidebar layout) */}
             <Route element={<AuthGuard />}>
-              <Route path="/exams/:examId/take"   element={<ExamTakePage />} />
-              <Route path="/quizzes/:quizId/take" element={<QuizTakePage />} />
+              <Route path="/exams/:examId/take"   element={restrictTo(STUDENT_ROLES, <ExamTakePage />)} />
+              <Route path="/quizzes/:quizId/take" element={restrictTo(STUDENT_ROLES, <QuizTakePage />)} />
             </Route>
 
             {/* All authenticated routes wrapped in role-based layout */}
             <Route element={<AuthGuard />}>
               <Route element={<RoleBasedLayout />}>
-                <Route path="/dashboard"         element={<RoleDashboard />} />
+                <Route path="/dashboard"         element={restrictTo(ALL_ROLES, <RoleDashboard />)} />
                 
                 {/* Self learner routes */}
-                <Route path="/my-learning"       element={<MyLearning />} />
-                <Route path="/progress"          element={<SelfProgress />} />
-
-                {/* School student routes */}
-                <Route path="/my-class"          element={<MyClass />} />
-                <Route path="/performance"       element={<SchoolPerformance />} />
+                <Route path="/my-learning"       element={restrictTo(STUDENT_ROLES, <MyLearning />)} />
+                <Route path="/progress"          element={restrictTo(STUDENT_ROLES, <SelfProgress />)} />
 
                 {/* Teacher routes */}
-                <Route path="/my-classes"        element={<MyClasses />} />
-                <Route path="/question-bank"     element={<QuestionBank />} />
-                <Route path="/exams/create"      element={<CreateExam />} />
-                <Route path="/analytics"         element={<StudentAnalytics />} />
-
-                {/* School admin routes */}
-                <Route path="/school-overview"   element={<SchoolAdminPage />} />
-                <Route path="/school-admin"      element={<SchoolAdminPage />} />
-                <Route path="/manage-students"   element={<ManageStudents />} />
-                <Route path="/manage-teachers"   element={<ManageTeachers />} />
-                <Route path="/school-analytics"  element={<SchoolAnalytics />} />
+                <Route path="/question-bank"     element={restrictTo(['teacher'], <QuestionBank />)} />
+                <Route path="/exams/create"      element={restrictTo(['teacher'], <CreateExam />)} />
+                <Route path="/analytics"         element={restrictTo(['teacher'], <StudentAnalytics />)} />
 
                 {/* Platform admin routes */}
-                <Route path="/all-schools"       element={<AllSchools />} />
-                <Route path="/all-users"         element={<AllUsers />} />
-                <Route path="/audit-logs"        element={<AuditLogs />} />
-                <Route path="/system"            element={<AuditLogs />} />
-                <Route path="/platform-analytics" element={<SchoolAnalytics />} />
+                <Route path="/all-users"         element={restrictTo(ADMIN_ROLES, <AllUsers />)} />
+                <Route path="/audit-logs"        element={restrictTo(ADMIN_ROLES, <AuditLogs />)} />
+                <Route path="/system"            element={restrictTo(ADMIN_ROLES, <SystemMonitor />)} />
+                <Route path="/platform-analytics" element={restrictTo(ADMIN_ROLES, <PlatformDashboard />)} />
 
                 {/* Shared routes */}
-                <Route path="/subjects"          element={<SubjectsPage />} />
-                <Route path="/subjects/:id"      element={<SubjectPage />} />
-                <Route path="/exams"             element={<ExamsPage />} />
-                <Route path="/exams/result/:attemptId" element={<ExamResultPage />} />
-                <Route path="/doubts"            element={<RoleDoubts />} />
-                <Route path="/assistant"         element={<AssistantPage />} />
-                <Route path="/notifications"     element={<NotificationsPage />} />
+                <Route path="/subjects"          element={restrictTo(ALL_ROLES, <SubjectsPage />)} />
+                <Route path="/subjects/:id"      element={restrictTo(ALL_ROLES, <SubjectPage />)} />
+                <Route path="/exams"             element={restrictTo([...STUDENT_ROLES, 'teacher'], <ExamsPage />)} />
+                <Route path="/exams/result/:attemptId" element={restrictTo([...STUDENT_ROLES, 'teacher'], <ExamResultPage />)} />
+                <Route path="/doubts"            element={restrictTo(ALL_ROLES, <RoleDoubts />)} />
+                <Route path="/assistant"         element={restrictTo(ALL_ROLES, <RoleAssistant />)} />
+                <Route path="/notifications"     element={restrictTo(ALL_ROLES, <NotificationsPage />)} />
 
                 {/* Fallback */}
                 <Route path="*"                  element={<Navigate to="/dashboard" replace />} />

@@ -3,7 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 import {
-  LayoutDashboard, Users, BookOpen, Brain, ClipboardList,
+  LayoutDashboard, BookOpen, Brain, ClipboardList,
   BarChart2, HelpCircle, Bell, LogOut, Menu, X,
   ChevronRight, Sun, Moon, PenSquare, FlaskConical, Layers, GraduationCap
 } from 'lucide-react'
@@ -18,7 +18,6 @@ const NAV_GROUPS = [
   {
     label: 'TEACHING',
     items: [
-      { to: '/my-classes',    label: 'My Classes',       icon: Users },
       { to: '/subjects',      label: 'Subjects',         icon: BookOpen },
     ]
   },
