@@ -174,3 +174,19 @@ jobs:
             # Rollback to previous image
             export IMAGE_TAG=latest
             docker compose -f docker-compose.prod.yml up -d --no-deps backend frontend
+    
+    - name: Docker metadata
+    id: meta
+  uses: docker/metadata-action@v5
+  with:
+    images: ghcr.io/parths01/skillnex-backend
+    tags: |
+      type=sha
+      type=raw,value=latest
+
+-name: Build and push backend
+  uses: docker/build-push-action@v5
+  with:
+    context: ./backend
+    push: true
+    tags: ${{ steps.meta.outputs.tags }}
