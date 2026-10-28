@@ -22,8 +22,7 @@ public class SubjectMaterial {
     @Column(name = "file_name", nullable = false)
     private String fileName;
 
-    @Lob
-    @Column(nullable = false, columnDefinition = "CLOB")
+    @Column(name = "extracted_text", nullable = false, columnDefinition = "TEXT")
     private String extractedText;
 
     @Column(name = "uploaded_by", nullable = false)

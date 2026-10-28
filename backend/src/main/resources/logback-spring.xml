@@ -16,17 +16,8 @@
   <!-- ── Production JSON structured logging ──────────────────────────────── -->
   <springProfile name="prod">
 
-    <!-- Rolling file – JSON format -->
-    <appender name="FILE_JSON" class="ch.qos.logback.core.rolling.RollingFileAppender">
-      <file>/var/log/skillnex/app.log</file>
-      <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-        <fileNamePattern>/var/log/skillnex/app.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
-        <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
-          <maxFileSize>100MB</maxFileSize>
-        </timeBasedFileNamingAndTriggeringPolicy>
-        <maxHistory>30</maxHistory>
-        <totalSizeCap>3GB</totalSizeCap>
-      </rollingPolicy>
+    <!-- Containers expose stdout/stderr to the platform log collector. -->
+    <appender name="CONSOLE_JSON" class="ch.qos.logback.core.ConsoleAppender">
       <encoder class="net.logstash.logback.encoder.LogstashEncoder">
         <customFields>{"app":"skillnex","env":"production"}</customFields>
         <includeMdcKeyName>traceId</includeMdcKeyName>
@@ -34,15 +25,8 @@
       </encoder>
     </appender>
 
-    <!-- Async wrapper for non-blocking writes -->
-    <appender name="ASYNC_FILE" class="ch.qos.logback.classic.AsyncAppender">
-      <appender-ref ref="FILE_JSON"/>
-      <queueSize>512</queueSize>
-      <discardingThreshold>0</discardingThreshold>
-    </appender>
-
     <root level="INFO">
-      <appender-ref ref="ASYNC_FILE"/>
+      <appender-ref ref="CONSOLE_JSON"/>
     </root>
 
     <logger name="com.learnova" level="INFO"/>

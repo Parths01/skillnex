@@ -1,0 +1,88 @@
+name: Skillnex PostgreSQL verification
+
+on:
+  push:
+    branches:
+      - codex/skillnex-postgres-ci
+
+permissions:
+  contents: read
+
+concurrency:
+  group: postgres-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  postgres:
+    name: PostgreSQL migration, schema, and runtime-role verification
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_DB: skillnex
+          POSTGRES_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}-ci-postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d skillnex"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Create separate migration and runtime roles
+        id: roles
+        run: |
+          set -euo pipefail
+          MIGRATOR_PASSWORD="$(openssl rand -hex 32)"
+          APP_PASSWORD="$(openssl rand -hex 32)"
+          JWT_SECRET="$(openssl rand -hex 32)"
+          echo "::add-mask::$MIGRATOR_PASSWORD"
+          echo "::add-mask::$APP_PASSWORD"
+          echo "::add-mask::$JWT_SECRET"
+          psql -h 127.0.0.1 -U postgres -d skillnex -v ON_ERROR_STOP=1 \
+            --set=migrator_password="$MIGRATOR_PASSWORD" \
+            --set=app_password="$APP_PASSWORD" <<'SQL'
+          CREATE ROLE skillnex_migrator LOGIN PASSWORD :'migrator_password';
+          ALTER DATABASE skillnex OWNER TO skillnex_migrator;
+          REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+          GRANT USAGE, CREATE ON SCHEMA public TO skillnex_migrator;
+          CREATE ROLE skillnex_app LOGIN PASSWORD :'app_password';
+          GRANT CONNECT ON DATABASE skillnex TO skillnex_migrator, skillnex_app;
+          GRANT USAGE ON SCHEMA public TO skillnex_app;
+          ALTER DEFAULT PRIVILEGES FOR ROLE skillnex_migrator IN SCHEMA public
+            GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO skillnex_app;
+          ALTER DEFAULT PRIVILEGES FOR ROLE skillnex_migrator IN SCHEMA public
+            GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO skillnex_app;
+          SQL
+          printf 'migrator_password=%s\n' "$MIGRATOR_PASSWORD" >> "$GITHUB_OUTPUT"
+          printf 'app_password=%s\n' "$APP_PASSWORD" >> "$GITHUB_OUTPUT"
+          printf 'jwt_secret=%s\n' "$JWT_SECRET" >> "$GITHUB_OUTPUT"
+        env:
+          PGPASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}-ci-postgres
+      - name: Assert PostgreSQL profiles are selected
+        run: test "$SPRING_PROFILES_ACTIVE" = "prod,postgres-test"
+        env:
+          SPRING_PROFILES_ACTIVE: prod,postgres-test
+      - name: Run the PostgreSQL integration test
+        working-directory: backend
+        run: mvn --batch-mode -Dtest=PostgresDatabaseIntegrationTest verify
+        env:
+          SPRING_PROFILES_ACTIVE: prod,postgres-test
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_NAME: skillnex
+          DB_USERNAME: skillnex_app
+          DB_PASSWORD: ${{ steps.roles.outputs.app_password }}
+          DB_MIGRATOR_USERNAME: skillnex_migrator
+          DB_MIGRATOR_PASSWORD: ${{ steps.roles.outputs.migrator_password }}
+          JWT_SECRET: ${{ steps.roles.outputs.jwt_secret }}
+          GEMINI_API_KEY: ''
