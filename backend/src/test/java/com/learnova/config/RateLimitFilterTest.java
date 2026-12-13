@@ -1,0 +1,35 @@
+package com.learnova.config;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.servlet.FilterChain;
+import org.junit.jupiter.api.Test;
+import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockHttpServletResponse;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class RateLimitFilterTest {
+
+    @Test
+    void forwardedHeaderCannotSplitRequestsAcrossRateLimitBuckets() throws Exception {
+        RateLimitFilter filter = new RateLimitFilter(new ObjectMapper().findAndRegisterModules());
+        FilterChain chain = (request, response) -> { };
+
+        for (int requestNumber = 0; requestNumber < 60; requestNumber++) {
+            MockHttpServletRequest request = new MockHttpServletRequest();
+            request.setRequestURI("/api/test");
+            request.setRemoteAddr("203.0.113.10");
+            request.addHeader("X-Forwarded-For", "198.51.100." + requestNumber);
+            filter.doFilter(request, new MockHttpServletResponse(), chain);
+        }
+
+        MockHttpServletRequest limitedRequest = new MockHttpServletRequest();
+        limitedRequest.setRequestURI("/api/test");
+        limitedRequest.setRemoteAddr("203.0.113.10");
+        limitedRequest.addHeader("X-Forwarded-For", "192.0.2.1");
+        MockHttpServletResponse limitedResponse = new MockHttpServletResponse();
+        filter.doFilter(limitedRequest, limitedResponse, chain);
+
+        assertEquals(429, limitedResponse.getStatus());
+    }
+}

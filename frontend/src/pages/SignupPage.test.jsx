@@ -1,0 +1,67 @@
+// @vitest-environment jsdom
+import '@testing-library/jest-dom/vitest'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import toast from 'react-hot-toast'
+import SignupPage from './SignupPage'
+import { useAuth } from '../context/auth-context'
+
+vi.mock('../context/auth-context', () => ({ useAuth: vi.fn() }))
+vi.mock('react-hot-toast', () => ({
+  default: { error: vi.fn(), success: vi.fn() },
+}))
+
+function renderSignup(signUp) {
+  useAuth.mockReturnValue({ signUp })
+  return render(
+    <MemoryRouter initialEntries={['/signup']}>
+      <Routes>
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/dashboard" element={<p>Dashboard ready</p>} />
+      </Routes>
+    </MemoryRouter>
+  )
+}
+
+function fillSignup(password) {
+  fireEvent.change(screen.getByLabelText('Full Name'), { target: { value: 'New Student' } })
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'new@example.com' } })
+  fireEvent.change(screen.getByLabelText('Password'), { target: { value: password } })
+}
+
+describe('SignupPage', () => {
+  afterEach(cleanup)
+  beforeEach(() => vi.clearAllMocks())
+
+  it('rejects passwords shorter than the backend minimum', () => {
+    const signUp = vi.fn()
+    renderSignup(signUp)
+    fillSignup('short7')
+    fireEvent.submit(screen.getByRole('button', { name: /create account/i }).closest('form'))
+
+    expect(toast.error).toHaveBeenCalledWith('Password must be at least 8 characters')
+    expect(signUp).not.toHaveBeenCalled()
+  })
+
+  it('rejects passwords longer than the backend maximum', () => {
+    const signUp = vi.fn()
+    renderSignup(signUp)
+    fillSignup('x'.repeat(73))
+    fireEvent.submit(screen.getByRole('button', { name: /create account/i }).closest('form'))
+
+    expect(toast.error).toHaveBeenCalledWith('Password must be 72 characters or fewer')
+    expect(signUp).not.toHaveBeenCalled()
+  })
+
+  it('registers a valid account and navigates to the dashboard', async () => {
+    const signUp = vi.fn().mockResolvedValue({ error: null })
+    renderSignup(signUp)
+    fillSignup('password8')
+    fireEvent.submit(screen.getByRole('button', { name: /create account/i }).closest('form'))
+
+    expect(signUp).toHaveBeenCalledWith('new@example.com', 'password8', 'New Student', 'student')
+    expect(await screen.findByText('Dashboard ready')).toBeInTheDocument()
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Welcome to Skillnex!'))
+  })
+})

@@ -14,6 +14,7 @@ import java.util.Map;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -28,10 +29,14 @@ public class ExamControllerTest {
     @Test
     @WithMockUser(roles = "STUDENT")
     public void testGetExams() throws Exception {
-        mockMvc.perform(get("/api/exams")
+        mockMvc.perform(get("/api/exams").param("size", "5000")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$").isArray());
+                .andExpect(jsonPath("$.content").isArray())
+                .andExpect(jsonPath("$.size").value(100))
+                .andExpect(jsonPath("$.totalElements").exists())
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("X-Frame-Options", "DENY"));
     }
 
     @Test
@@ -45,13 +50,23 @@ public class ExamControllerTest {
     }
 
     @Test
-    @WithMockUser(roles = "STUDENT")
-    public void testStartAndSubmitExamAttempt() throws Exception {
-        // Start attempt for Exam 1
-        String startResponse = mockMvc.perform(post("/api/exams/1/start")
+    @WithMockUser(username = "teacher1@gmail.com", roles = "TEACHER")
+    public void testCreateExamValidationFailureUsesConsistentErrorBody() throws Exception {
+        mockMvc.perform(post("/api/exams")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(Map.of("studentId", 1001))))
-                .andExpect(status().isOk())
+                        .content("{}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Request validation failed"))
+                .andExpect(jsonPath("$.fieldErrors.title").exists());
+    }
+
+    @Test
+    @WithMockUser(username = "student1@gmail.com", roles = "STUDENT")
+    public void testStartAndSubmitExamAttempt() throws Exception {
+        // Start attempt for Exam 1; the authenticated identity determines the student.
+        String startResponse = mockMvc.perform(post("/api/exams/1/start")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.status").value("in_progress"))
                 .andReturn()

@@ -8,6 +8,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.security.test.context.support.WithMockUser;
+import com.learnova.repository.UserRepository;
 
 import java.util.Map;
 
@@ -24,11 +25,14 @@ public class ProgressServiceTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+    @Autowired
+    private UserRepository userRepository;
 
     @Test
-    @WithMockUser(roles = "STUDENT")
+    @WithMockUser(username = "student@skillnex.com", roles = "STUDENT")
     public void testGetProgressOverview() throws Exception {
-        mockMvc.perform(get("/api/progress/student/1/overview")
+        Long studentId = userRepository.findByEmail("student@skillnex.com").orElseThrow().getId();
+        mockMvc.perform(get("/api/progress/student/{studentId}/overview", studentId)
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.subjectsEnrolled").exists())
@@ -36,10 +40,11 @@ public class ProgressServiceTest {
     }
 
     @Test
-    @WithMockUser(roles = "STUDENT")
+    @WithMockUser(username = "student@skillnex.com", roles = "STUDENT")
     public void testMarkTopicComplete() throws Exception {
+        Long studentId = userRepository.findByEmail("student@skillnex.com").orElseThrow().getId();
         Map<String, Object> body = Map.of("subjectId", 1);
-        mockMvc.perform(post("/api/progress/student/1/complete-topic")
+        mockMvc.perform(post("/api/progress/student/{studentId}/complete-topic", studentId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(body)))
                 .andExpect(status().isOk())

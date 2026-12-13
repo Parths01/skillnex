@@ -2,6 +2,8 @@ package com.learnova;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.learnova.repository.UserRepository;
+import com.learnova.repository.NotificationRepository;
+import com.learnova.model.Notification;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -15,6 +17,7 @@ import java.util.List;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest
@@ -29,6 +32,8 @@ class NotificationControllerTest {
 
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private NotificationRepository notificationRepository;
 
     @Test
     @WithMockUser(roles = "ADMIN")
@@ -71,8 +76,34 @@ class NotificationControllerTest {
                                 "message", "Your class starts at 10 AM.",
                                 "type", "info"
                         ))))
-                .andExpect(status().isOk())
+                .andExpect(status().isCreated())
                 .andExpect(jsonPath("$[0].userId").value(recipientId))
                 .andExpect(jsonPath("$[0].title").value("Schedule update"));
+    }
+
+    @Test
+    @WithMockUser(username = "student@skillnex.com", roles = "STUDENT")
+    void studentsCannotReadOrMutateAnotherUsersNotifications() throws Exception {
+        Long otherUserId = userRepository.findByEmail("student1@gmail.com").orElseThrow().getId();
+        Notification notification = notificationRepository.save(Notification.builder()
+                .userId(otherUserId)
+                .title("Private")
+                .message("Private notification")
+                .type("info")
+                .isRead(false)
+                .build());
+
+        mockMvc.perform(get("/api/notifications/{userId}", otherUserId))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.message").value("Access denied"));
+        mockMvc.perform(get("/api/notifications/{userId}/unread-count", otherUserId))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(put("/api/notifications/{id}/read", notification.getId()))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(put("/api/notifications/user/{userId}/read-all", otherUserId))
+                .andExpect(status().isForbidden());
+
+        org.junit.jupiter.api.Assertions.assertFalse(
+                notificationRepository.findById(notification.getId()).orElseThrow().getIsRead());
     }
 }
