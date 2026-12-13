@@ -1,17 +1,27 @@
 package com.learnova.controller;
 
 import com.learnova.config.JwtUtil;
+import com.learnova.dto.AuthLoginRequest;
+import com.learnova.dto.AuthRegisterRequest;
 import com.learnova.model.User;
 import com.learnova.repository.UserRepository;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.validation.annotation.Validated;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/auth")
+@Validated
 public class AuthController {
 
     private final UserRepository userRepository;
@@ -31,32 +41,29 @@ public class AuthController {
      * Body: { email, password, fullName, role }
      */
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody Map<String, String> body) {
-        String email    = body.get("email");
-        String password = body.get("password");
-        String fullName = body.get("fullName");
-        String role     = body.getOrDefault("role", "student");
+    public ResponseEntity<?> register(@Valid @RequestBody AuthRegisterRequest request) {
+        String role = request.role() == null || request.role().isBlank() ? "student" : request.role();
 
         if (!"student".equals(role)) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Public registration is limited to student accounts"));
+            throw new AccessDeniedException("Public registration is limited to student accounts");
         }
 
-        if (userRepository.existsByEmail(email)) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Email already registered"));
+        if (userRepository.existsByEmail(request.email())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
         }
 
         User user = User.builder()
-                .email(email)
-                .fullName(fullName)
+                .email(request.email())
+                .fullName(request.fullName())
                 .role(role)
-                .passwordHash(passwordEncoder.encode(password))
+                .passwordHash(passwordEncoder.encode(request.password()))
                 .isActive(true)
                 .build();
 
         User saved = userRepository.save(user);
         String token = jwtUtil.generateToken(saved.getEmail(), "student", saved.getId());
 
-        return ResponseEntity.ok(Map.of(
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
             "token", token,
             "id", saved.getId(),
             "userId", saved.getId(),
@@ -71,22 +78,16 @@ public class AuthController {
      * Body: { email, password }
      */
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody Map<String, String> body) {
-        String email    = body.get("email");
-        String password = body.get("password");
+    public ResponseEntity<?> login(@Valid @RequestBody AuthLoginRequest request) {
 
-        Optional<User> userOpt = userRepository.findByEmail(email);
-        if (userOpt.isEmpty()) {
-            return ResponseEntity.status(401).body(Map.of("error", "Invalid email or password"));
-        }
-
-        User user = userOpt.get();
-        if (!passwordEncoder.matches(password, user.getPasswordHash())) {
-            return ResponseEntity.status(401).body(Map.of("error", "Invalid email or password"));
+        User user = userRepository.findByEmail(request.email())
+                .orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
+        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+            throw new BadCredentialsException("Invalid credentials");
         }
 
         if (!Boolean.TRUE.equals(user.getIsActive())) {
-            return ResponseEntity.status(403).body(Map.of("error", "Account is deactivated"));
+            throw new AccessDeniedException("Account is deactivated");
         }
 
         String role = normalizeRole(user.getRole());
@@ -112,10 +113,11 @@ public class AuthController {
      * GET /api/auth/me  — get current user from token
      */
     @GetMapping("/me")
+    @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<?> me(jakarta.servlet.http.HttpServletRequest request) {
         String header = request.getHeader("Authorization");
         if (header == null || !header.startsWith("Bearer ")) {
-            return ResponseEntity.status(401).body(Map.of("error", "Not authenticated"));
+            throw new AuthenticationCredentialsNotFoundException("Authentication required");
         }
         // Token is already validated by JwtFilter — just return user details from DB
         return ResponseEntity.ok(Map.of("message", "Authenticated"));

@@ -62,7 +62,7 @@ public class ProgressService {
                         .subjectId(subjectId)
                         .build());
 
-        tracking.setTopicsCompleted(Math.min(topicsCompleted, total));
+        tracking.setTopicsCompleted(Math.max(0, Math.min(topicsCompleted, total)));
         tracking.setTotalTopics(total);
         double pct = total > 0 ? (tracking.getTopicsCompleted() * 100.0 / total) : 0.0;
         tracking.setCompletionPercentage(Math.round(pct * 100.0) / 100.0);

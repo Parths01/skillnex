@@ -5,6 +5,8 @@ import com.learnova.model.Notification;
 import com.learnova.model.User;
 import com.learnova.repository.NotificationRepository;
 import com.learnova.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -86,6 +88,13 @@ public class NotificationService {
             list.add(welcome);
         }
         return list;
+    }
+
+    public Page<Notification> getNotifications(Long userId, Pageable pageable) {
+        if (notificationRepository.countByUserId(userId) == 0) {
+            getNotifications(userId);
+        }
+        return notificationRepository.findByUserIdOrderByCreatedAtDesc(userId, pageable);
     }
 
     public long getUnreadCount(Long userId) {

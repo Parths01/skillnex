@@ -1,19 +1,22 @@
 package com.learnova.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.learnova.dto.ApiErrorResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.web.cors.CorsConfigurationSource;
+import java.time.Instant;
+import java.util.Map;
 
 @Configuration
 @EnableWebSecurity
@@ -21,10 +24,12 @@ public class SecurityConfig {
 
     private final CorsConfigurationSource corsConfigurationSource;
     private final JwtFilter jwtFilter;
+    private final ObjectMapper objectMapper;
 
-    public SecurityConfig(CorsConfigurationSource corsConfigurationSource, JwtFilter jwtFilter) {
+    public SecurityConfig(CorsConfigurationSource corsConfigurationSource, JwtFilter jwtFilter, ObjectMapper objectMapper) {
         this.corsConfigurationSource = corsConfigurationSource;
         this.jwtFilter = jwtFilter;
+        this.objectMapper = objectMapper;
     }
 
     @Bean
@@ -32,17 +37,23 @@ public class SecurityConfig {
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource))
             .csrf(csrf -> csrf.disable())
-            .headers(headers -> headers.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable))
             .formLogin(form -> form.disable())
             .httpBasic(basic -> basic.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+            .exceptionHandling(exceptions -> exceptions
+                .authenticationEntryPoint((request, response, exception) ->
+                    writeSecurityError(request.getRequestURI(), response, HttpStatus.UNAUTHORIZED, "Authentication required"))
+                .accessDeniedHandler((request, response, exception) ->
+                    writeSecurityError(request.getRequestURI(), response, HttpStatus.FORBIDDEN, "Access denied")))
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers("/api/auth/register", "/api/auth/login", "/actuator/health", "/h2-console/**", "/error").permitAll()
                 .requestMatchers("/api/auth/**").authenticated()
                 .requestMatchers("/api/users/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/classes/**")
                     .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/classes/*/students")
+                    .hasAnyRole("ADMIN", "TEACHER")
                 .requestMatchers(HttpMethod.GET, "/api/classes/**")
                     .authenticated()
                 .requestMatchers(HttpMethod.POST, "/api/subjects/*/materials")
@@ -69,6 +80,8 @@ public class SecurityConfig {
                     .hasAnyRole("ADMIN", "TEACHER")
                 .requestMatchers(HttpMethod.PUT, "/api/doubts/*/ai-solve")
                     .hasAnyRole("ADMIN", "TEACHER")
+                .requestMatchers(HttpMethod.POST, "/api/doubts")
+                    .hasRole("STUDENT")
                 .requestMatchers(HttpMethod.GET, "/api/doubts", "/api/doubts/")
                     .hasAnyRole("ADMIN", "TEACHER")
                 .requestMatchers("/api/doubts/**").authenticated()
@@ -88,6 +101,14 @@ public class SecurityConfig {
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
+    }
+
+    private void writeSecurityError(
+            String path, HttpServletResponse response, HttpStatus status, String message) throws java.io.IOException {
+        response.setStatus(status.value());
+        response.setContentType("application/json");
+        objectMapper.writeValue(response.getOutputStream(), new ApiErrorResponse(
+                Instant.now(), status.value(), status.getReasonPhrase(), message, path, Map.of()));
     }
 
     @Bean

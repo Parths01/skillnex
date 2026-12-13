@@ -1,6 +1,11 @@
 package com.learnova.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
 @Entity
@@ -22,8 +27,7 @@ public class SubjectMaterial {
     @Column(name = "file_name", nullable = false)
     private String fileName;
 
-    @Lob
-    @Column(nullable = false, columnDefinition = "CLOB")
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String extractedText;
 
     @Column(name = "uploaded_by", nullable = false)

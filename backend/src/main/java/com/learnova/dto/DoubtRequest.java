@@ -1,10 +1,19 @@
 package com.learnova.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
 public class DoubtRequest {
     private Long studentId;
+    @Positive
     private Long subjectId;
+    @NotBlank
+    @Size(max = 4000)
     private String question;
+    @Size(max = 2048)
     private String imageUrl;
+    @Size(max = 120)
     private String subjectName;
 
     public DoubtRequest() {}

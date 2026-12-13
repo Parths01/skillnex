@@ -3,6 +3,7 @@ package com.learnova.controller;
 import com.learnova.dto.AINotesRequest;
 import com.learnova.dto.AINotesResponse;
 import com.learnova.service.AINotesService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,6 +11,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/ai/notes")
+@SecurityRequirement(name = "bearerAuth")
 public class AINotesController {
 
     private final AINotesService aiNotesService;

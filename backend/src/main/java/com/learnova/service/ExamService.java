@@ -12,6 +12,8 @@ import com.learnova.repository.QuestionRepository;
 import com.learnova.repository.ProctoringLogRepository;
 import com.learnova.repository.SubjectRepository;
 import com.learnova.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -45,6 +47,10 @@ public class ExamService {
         return examRepository.findAll();
     }
 
+    public Page<Exam> getAll(Pageable pageable) {
+        return examRepository.findAll(pageable);
+    }
+
     public Exam create(Exam exam) {
         if (exam.getStatus() == null) {
             exam.setStatus("active");
@@ -60,8 +66,19 @@ public class ExamService {
         return examRepository.findBySubjectId(subjectId);
     }
 
+    public Page<Exam> getBySubjectId(Long subjectId, Pageable pageable) {
+        return examRepository.findBySubjectId(subjectId, pageable);
+    }
+
     public List<Map<String, Object>> getQuestionsForExam(Long examId) {
-        return questionRepository.findByExamId(examId).stream().map(q -> {
+        return questionRepository.findByExamId(examId).stream().map(this::questionResponse).toList();
+    }
+
+    public Page<Map<String, Object>> getQuestionsForExam(Long examId, Pageable pageable) {
+        return questionRepository.findByExamId(examId, pageable).map(this::questionResponse);
+    }
+
+    private Map<String, Object> questionResponse(Question q) {
             Map<String, Object> item = new LinkedHashMap<>();
             item.put("id", q.getId());
             item.put("examId", q.getExamId());
@@ -72,7 +89,6 @@ public class ExamService {
             item.put("optionD", q.getOptionD());
             item.put("marks", q.getMarks());
             return item;
-        }).toList();
     }
 
     public Optional<Exam> schedule(Long id) {
@@ -205,6 +221,10 @@ public class ExamService {
         return attemptRepository.findByStudentId(studentId);
     }
 
+    public Page<ExamAttempt> getStudentAttempts(Long studentId, Pageable pageable) {
+        return attemptRepository.findByStudentId(studentId, pageable);
+    }
+
     public List<Map<String, Object>> getTeacherResults(Long teacherId) {
         Map<Long, String> subjectNames = new HashMap<>();
         for (Subject subject : subjectRepository.findByTeacherId(teacherId)) {
@@ -238,5 +258,52 @@ public class ExamService {
             }
         }
         return results;
+    }
+
+    public Page<Map<String, Object>> getTeacherResults(Long teacherId, Pageable pageable) {
+        List<Exam> exams = examRepository.findByCreatedBy(teacherId);
+        if (exams.isEmpty()) {
+            return Page.empty(pageable);
+        }
+
+        Map<Long, Exam> examsById = new HashMap<>();
+        exams.forEach(exam -> examsById.put(exam.getId(), exam));
+        Map<Long, String> subjectNames = new HashMap<>();
+        for (Subject subject : subjectRepository.findByTeacherId(teacherId)) {
+            subjectNames.put(subject.getId(), subject.getName());
+        }
+
+        Page<ExamAttempt> attempts = attemptRepository.findByExamIdIn(
+                exams.stream().map(Exam::getId).toList(), pageable);
+        return attempts.map(attempt -> {
+            Exam exam = examsById.get(attempt.getExamId());
+            if (exam == null) {
+                throw new IllegalStateException("Attempt references an exam outside the teacher result set");
+            }
+            int totalMarks = questionRepository.findByExamId(exam.getId()).stream()
+                    .mapToInt(question -> question.getMarks() == null ? 1 : question.getMarks())
+                    .sum();
+            if (totalMarks == 0 && exam.getTotalMarks() != null) {
+                totalMarks = exam.getTotalMarks();
+            }
+            User student = attempt.getStudentId() == null
+                    ? null : userRepository.findById(attempt.getStudentId()).orElse(null);
+            int score = attempt.getScore() == null ? 0 : attempt.getScore();
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("attemptId", attempt.getId());
+            row.put("examId", exam.getId());
+            row.put("examTitle", exam.getTitle());
+            row.put("subjectId", exam.getSubjectId());
+            row.put("subjectName", subjectNames.getOrDefault(exam.getSubjectId(), "Unknown subject"));
+            row.put("studentId", attempt.getStudentId());
+            row.put("studentName", student != null && student.getFullName() != null
+                    ? student.getFullName() : "Student " + attempt.getStudentId());
+            row.put("score", score);
+            row.put("totalMarks", totalMarks);
+            row.put("percentage", totalMarks > 0 ? Math.round(score * 10000.0 / totalMarks) / 100.0 : 0);
+            row.put("status", attempt.getStatus());
+            row.put("completedAt", attempt.getCompletedAt());
+            return row;
+        });
     }
 }

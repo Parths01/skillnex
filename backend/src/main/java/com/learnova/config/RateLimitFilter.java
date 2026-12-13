@@ -1,5 +1,7 @@
 package com.learnova.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.learnova.dto.ApiErrorResponse;
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -24,6 +26,11 @@ public class RateLimitFilter implements Filter {
     private static final int MAX_REQUESTS_PER_MINUTE = 60;
 
     private final Map<String, RateLimitEntry> requestCounts = new ConcurrentHashMap<>();
+    private final ObjectMapper objectMapper;
+
+    public RateLimitFilter(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
 
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)
@@ -39,14 +46,16 @@ public class RateLimitFilter implements Filter {
             return;
         }
 
-        String ip = getClientIp(request);
+        String ip = request.getRemoteAddr();
         RateLimitEntry entry = requestCounts.computeIfAbsent(ip, k -> new RateLimitEntry());
 
         if (entry.isRateLimited()) {
             log.warn("Rate limit exceeded for IP: {}", ip);
             response.setStatus(429);
             response.setContentType("application/json");
-            response.getWriter().write("{\"error\":\"Too many requests. Try again in 1 minute.\"}");
+            objectMapper.writeValue(response.getOutputStream(), new ApiErrorResponse(
+                    Instant.now(), 429, "Too Many Requests", "Too many requests. Try again in 1 minute.",
+                    path, Map.of()));
             return;
         }
 
@@ -54,11 +63,6 @@ public class RateLimitFilter implements Filter {
         response.addHeader("X-RateLimit-Limit", String.valueOf(MAX_REQUESTS_PER_MINUTE));
         response.addHeader("X-RateLimit-Remaining", String.valueOf(entry.remaining()));
         chain.doFilter(req, res);
-    }
-
-    private String getClientIp(HttpServletRequest request) {
-        String xff = request.getHeader("X-Forwarded-For");
-        return (xff != null) ? xff.split(",")[0].trim() : request.getRemoteAddr();
     }
 
     private static class RateLimitEntry {

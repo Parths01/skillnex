@@ -1,11 +1,23 @@
 package com.learnova.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
 public class ProctoringLogRequest {
+    @NotNull
+    @Positive
     private Long examAttemptId;
     private Long studentId;
+    @NotBlank
+    @Size(max = 80)
     private String violationType;
+    @Size(max = 1000)
     private String violationMessage;
+    @Positive
     private Integer warningCount;
+    @Size(max = 2048)
     private String snapshotUrl;
 
     public ProctoringLogRequest() {}
