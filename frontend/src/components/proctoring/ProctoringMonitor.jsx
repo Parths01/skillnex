@@ -1,23 +1,39 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Camera, CameraOff, AlertTriangle, Eye } from 'lucide-react'
 
 const WARNING_LIMIT = 3
 
-export default function ProctoringMonitor({ onViolation, examAttemptId }) {
+export default function ProctoringMonitor({ onViolation }) {
   const videoRef = useRef(null)
   const [cameraActive, setCameraActive] = useState(false)
   const [warnings, setWarnings] = useState(0)
   const [violations, setViolations] = useState([])
-  const [faceVisible, setFaceVisible] = useState(true)
   const streamRef = useRef(null)
+  const warningCountRef = useRef(0)
+
+  const addViolation = useCallback(message => {
+    const entry = { time: new Date().toLocaleTimeString(), message }
+    setViolations(previous => [...previous, entry])
+    const next = warningCountRef.current + 1
+    warningCountRef.current = next
+    setWarnings(next)
+    onViolation?.(entry, next)
+  }, [onViolation])
 
   // Start webcam
   useEffect(() => {
     let mounted = true
-    navigator.mediaDevices?.getUserMedia({ video: true, audio: false })
+    const cameraRequest = navigator.mediaDevices?.getUserMedia({ video: true, audio: false })
+    if (!cameraRequest) return undefined
+
+    cameraRequest
       .then(stream => {
+        if (!mounted) {
+          stream.getTracks().forEach(track => track.stop())
+          return
+        }
         streamRef.current = stream
-        if (videoRef.current && mounted) {
+        if (videoRef.current) {
           videoRef.current.srcObject = stream
           setCameraActive(true)
         }
@@ -45,7 +61,7 @@ export default function ProctoringMonitor({ onViolation, examAttemptId }) {
       window.removeEventListener('blur', handleBlur)
       document.removeEventListener('visibilitychange', handleVisibility)
     }
-  }, [warnings])
+  }, [addViolation])
 
   // Right-click / copy-paste prevention
   useEffect(() => {
@@ -59,16 +75,6 @@ export default function ProctoringMonitor({ onViolation, examAttemptId }) {
       document.removeEventListener('paste', preventDefault)
     }
   }, [])
-
-  const addViolation = (msg) => {
-    const entry = { time: new Date().toLocaleTimeString(), message: msg }
-    setViolations(prev => [...prev, entry])
-    setWarnings(prev => {
-      const next = prev + 1
-      if (onViolation) onViolation(entry, next)
-      return next
-    })
-  }
 
   const alertColor = warnings === 0 ? '#22c55e' : warnings < WARNING_LIMIT ? '#f59e0b' : '#ef4444'
 

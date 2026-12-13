@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useCallback, useState, useEffect } from 'react'
 import { submitDoubt, getMyDoubts } from '../services/apiService'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
 import { HelpCircle, Send, CheckCircle2, Clock, MessageSquareQuote, History } from 'lucide-react'
 
@@ -13,18 +13,18 @@ export default function DoubtsPage() {
   const [pastDoubts, setPastDoubts] = useState([])
   const [loadingHistory, setLoadingHistory] = useState(false)
 
-  const fetchHistory = () => {
+  const fetchHistory = useCallback(() => {
     if (!user?.id) return
     setLoadingHistory(true)
     getMyDoubts(user.id)
       .then(res => setPastDoubts(res.data || []))
       .catch(() => {})
       .finally(() => setLoadingHistory(false))
-  }
+  }, [user?.id])
 
   useEffect(() => {
     fetchHistory()
-  }, [user])
+  }, [fetchHistory])
 
   const handleSubmit = async (e) => {
     e.preventDefault()

@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/auth-context'
 import { getSubjects, getExams, getTeacherExamResults } from '../../services/apiService'
 import {
   ArrowUpRight, BarChart3, BookOpen, CheckCircle2, ClipboardList,
   Download, FileQuestion, Users
 } from 'lucide-react'
-import * as XLSX from 'xlsx'
+import toast from 'react-hot-toast'
+import { exportCsv } from '../../utils/exportCsv'
 
 const SUBJECT_COLORS = ['#059669', '#2563EB', '#7C3AED', '#D97706', '#F43F5E']
 
@@ -68,10 +69,11 @@ export default function StudentAnalytics() {
       'Percentage (%)': result.percentage,
       Status: result.status,
     }))
-    const worksheet = XLSX.utils.json_to_sheet(rows.length ? rows : [{ Message: 'No student submissions yet' }])
-    const workbook = XLSX.utils.book_new()
-    XLSX.utils.book_append_sheet(workbook, worksheet, 'Analytics')
-    XLSX.writeFile(workbook, `skillnex-teacher-analytics-${new Date().toISOString().slice(0, 10)}.xlsx`)
+    try {
+      exportCsv(rows, `skillnex-teacher-analytics-${new Date().toISOString().slice(0, 10)}.csv`, 'No student submissions yet')
+    } catch {
+      toast.error('Could not export analytics')
+    }
   }
 
   if (loading) return <div className="page-loading"><div className="spinner" /><p>Loading analytics…</p></div>
@@ -85,7 +87,7 @@ export default function StudentAnalytics() {
           <p>Track learner performance across your subjects and assessments.</p>
         </div>
         <div className="teacher-header-actions">
-          <button className="teacher-outline-btn" onClick={exportResults}><Download size={15} /> Export results</button>
+          <button className="teacher-outline-btn" onClick={exportResults}><Download size={15} /> Export CSV</button>
           <Link to="/exams" className="teacher-primary-btn"><ClipboardList size={15} /> View exams</Link>
         </div>
       </div>

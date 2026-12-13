@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth-context'
 import {
   getExams, getMyExamAttempts, getTeacherExamResults, getSubjects
 } from '../services/apiService'
@@ -8,7 +8,8 @@ import {
   ClipboardList, Clock, Award, Play, ChevronRight,
   Shield, CheckCircle2, Lock, Download, BarChart3, Wand2
 } from 'lucide-react'
-import * as XLSX from 'xlsx'
+import toast from 'react-hot-toast'
+import { exportCsv } from '../utils/exportCsv'
 
 const statusBadge = {
   completed: { bg: 'var(--success-bg)', text: 'var(--success-text)', icon: CheckCircle2, label: 'Completed' },
@@ -69,10 +70,11 @@ export default function ExamsPage() {
       Status: result.status,
       'Completed At': result.completedAt ? new Date(result.completedAt).toLocaleString() : '',
     }))
-    const worksheet = XLSX.utils.json_to_sheet(rows.length ? rows : [{ Message: 'No results for the selected subject' }])
-    const workbook = XLSX.utils.book_new()
-    XLSX.utils.book_append_sheet(workbook, worksheet, 'Exam Results')
-    XLSX.writeFile(workbook, `skillnex-exam-results-${new Date().toISOString().slice(0, 10)}.xlsx`)
+    try {
+      exportCsv(rows, `skillnex-exam-results-${new Date().toISOString().slice(0, 10)}.csv`, 'No results for the selected subject')
+    } catch {
+      toast.error('Could not export exam results')
+    }
   }
 
   const getExamStatus = (exam) => {
@@ -103,7 +105,7 @@ export default function ExamsPage() {
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <button className="teacher-outline-btn" onClick={() => navigate('/exams/create')}><Wand2 size={15} /> Create AI exam</button>
-            <button className="teacher-primary-btn" onClick={downloadTeacherResults}><Download size={15} /> Export Excel</button>
+            <button className="teacher-primary-btn" onClick={downloadTeacherResults}><Download size={15} /> Export CSV</button>
           </div>
         </div>
         <div className="teacher-results-summary">

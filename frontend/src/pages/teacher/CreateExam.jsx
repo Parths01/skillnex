@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/auth-context'
 import { getSubjects, getTopics, practiceQuestions } from '../../services/apiService'
 import api from '../../services/apiService'
 import { ClipboardList, CheckCircle2, Shield, Wand2, ListChecks, Pencil, Save } from 'lucide-react'
@@ -44,7 +44,7 @@ export default function CreateExam() {
       })
       .catch(() => {})
       .finally(() => setLoading(false))
-  }, [user])
+  }, [location.state?.subjectId, user?.id])
 
   useEffect(() => {
     setTopics([])

@@ -1,7 +1,6 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { useState } from 'react'
+import { AuthContext } from './auth-context'
 import api from '../services/apiService'
-
-const AuthContext = createContext(null)
 
 function normalizeRole(role) {
   if (role === 'platform_admin' || role === 'school_admin') return 'admin'
@@ -9,25 +8,24 @@ function normalizeRole(role) {
   return role
 }
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(true)
+function readStoredUser() {
+  const token = localStorage.getItem('skillnex_token')
+  const userData = localStorage.getItem('skillnex_user')
+  if (!token || !userData) return null
 
-  useEffect(() => {
-    // Restore session from localStorage on page reload
-    const token    = localStorage.getItem('skillnex_token')
-    const userData = localStorage.getItem('skillnex_user')
-    if (token && userData) {
-      try {
-        const parsed = JSON.parse(userData)
-        setUser({ ...parsed, role: normalizeRole(parsed.role) })
-      } catch {
-        localStorage.removeItem('skillnex_token')
-        localStorage.removeItem('skillnex_user')
-      }
-    }
-    setLoading(false)
-  }, [])
+  try {
+    const parsed = JSON.parse(userData)
+    return { ...parsed, role: normalizeRole(parsed.role) }
+  } catch {
+    localStorage.removeItem('skillnex_token')
+    localStorage.removeItem('skillnex_user')
+    return null
+  }
+}
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(readStoredUser)
+  const loading = false
 
   const signUp = async (email, password, fullName, role) => {
     try {
@@ -38,7 +36,7 @@ export function AuthProvider({ children }) {
       setUser(normalized)
       return { data: normalized, error: null }
     } catch (err) {
-      const msg = err.response?.data?.error || 'Registration failed'
+      const msg = err.response?.data?.message || err.response?.data?.error || 'Registration failed'
       return { data: null, error: { message: msg } }
     }
   }
@@ -52,7 +50,7 @@ export function AuthProvider({ children }) {
       setUser(normalized)
       return { data: normalized, error: null }
     } catch (err) {
-      const msg = err.response?.data?.error || 'Login failed'
+      const msg = err.response?.data?.message || err.response?.data?.error || 'Login failed'
       return { data: null, error: { message: msg } }
     }
   }
@@ -71,10 +69,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   )
-}
-
-export const useAuth = () => {
-  const ctx = useContext(AuthContext)
-  if (!ctx) throw new Error('useAuth must be used inside AuthProvider')
-  return ctx
 }

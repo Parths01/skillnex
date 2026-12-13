@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { getSubject, getTopics, getQuizzes, getPracticeQuestions, generateNotes, simplifyNotes, expandNotes, summarizeNotes, markTopicComplete, getSubjectMaterials, getSubjectMaterialContent, uploadSubjectMaterial } from '../services/apiService'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
 import {
   Brain, Minimize2, Maximize2, AlignLeft, BookOpen,
@@ -18,7 +18,6 @@ const NOTE_TYPES = [
 export default function SubjectPage() {
   const { id } = useParams()
   const { user } = useAuth()
-  const navigate = useNavigate()
   const isTeacher = user?.role?.toLowerCase() === 'teacher'
 
   const [subject, setSubject] = useState(null)
@@ -82,7 +81,7 @@ export default function SubjectPage() {
     getQuizzes(selectedTopic.id)
       .then(res => setQuizzes(res.data || []))
       .catch(() => setQuizzes([]))
-  }, [selectedTopic])
+  }, [isTeacher, selectedTopic])
 
   const handleViewMaterial = async (material) => {
     if (viewingMaterial?.id === material.id) {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/auth-context'
 import { getSubjects, getTopics, practiceQuestions } from '../../services/apiService'
 import api from '../../services/apiService'
 import { PenSquare, Plus, BookOpen, CheckCircle2, Sparkles, Wand2, ListChecks, Pencil, Save } from 'lucide-react'
@@ -33,7 +33,7 @@ export default function QuestionBank() {
       })
       .catch(() => {})
       .finally(() => setLoading(false))
-  }, [user])
+  }, [user?.id])
 
   useEffect(() => {
     setSuggestions('')
@@ -90,21 +90,21 @@ export default function QuestionBank() {
     } catch {
       toast.error('Failed to create question')
     }
+  }
 
-    const handleSavePracticeQuestions = async () => {
-      if (!generatedQuestions.length || !selectedSubject) return
-      try {
-        const saved = await Promise.all(generatedQuestions.map(question => api.post('/api/questions', {
-          ...question,
-          subjectId: selectedSubject.id,
-          examId: null,
-          marks: Number(question.marks) || 1,
-        })))
-        setQuestions(prev => [...saved.map(response => response.data), ...prev])
-        toast.success(`${generatedQuestions.length} practice questions added to the bank`)
-      } catch {
-        toast.error('Could not save practice questions')
-      }
+  const handleSavePracticeQuestions = async () => {
+    if (!generatedQuestions.length || !selectedSubject) return
+    try {
+      const saved = await Promise.all(generatedQuestions.map(question => api.post('/api/questions', {
+        ...question,
+        subjectId: selectedSubject.id,
+        examId: null,
+        marks: Number(question.marks) || 1,
+      })))
+      setQuestions(prev => [...saved.map(response => response.data), ...prev])
+      toast.success(`${generatedQuestions.length} practice questions added to the bank`)
+    } catch {
+      toast.error('Could not save practice questions')
     }
   }
 

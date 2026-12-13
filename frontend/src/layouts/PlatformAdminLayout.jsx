@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
-import { useTheme } from '../context/ThemeContext'
+import { useAuth } from '../context/auth-context'
+import { useTheme } from '../context/theme-context'
 import {
   LayoutDashboard, Users, BookOpen,
   BarChart2, Bell, LogOut, Menu, X, ChevronRight, Sun, Moon,

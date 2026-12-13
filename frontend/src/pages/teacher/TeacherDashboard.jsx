@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import api, { getClasses, getExams, getNotifications, getSubjects } from '../../services/apiService'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/auth-context'
 import {
   ArrowUpRight, BarChart3, Bell, BookOpen, CheckCircle2, ChevronRight,
   ClipboardList, Clock3, GraduationCap, HelpCircle, MessageSquare,

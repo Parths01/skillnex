@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getSubjects, getTopics, getProgressOverview } from '../../services/apiService'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/auth-context'
 import { BookOpen, ChevronRight, CheckCircle2, Lock, Brain, Play, BarChart2 } from 'lucide-react'
 import EmptyState from '../../components/ui/EmptyState'
 
@@ -33,7 +33,7 @@ export default function MyLearning() {
     getTopics(selectedSub.id)
       .then(r => setTopics(prev => ({ ...prev, [selectedSub.id]: r.data || [] })))
       .catch(() => {})
-  }, [selectedSub])
+  }, [selectedSub, topics])
 
   const getProgress = (subjectId) => {
     const prog = overview?.subjectProgress?.find(p => p.subjectId === subjectId)

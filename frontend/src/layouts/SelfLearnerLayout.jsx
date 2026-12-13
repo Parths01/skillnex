@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { createElement, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
-import { useTheme } from '../context/ThemeContext'
+import { useAuth } from '../context/auth-context'
+import { useTheme } from '../context/theme-context'
 import Navbar from '../components/layout/Navbar'
 import {
   LayoutDashboard, BookOpen, Brain, Dumbbell, ClipboardList,
@@ -46,7 +46,7 @@ const NAV_GROUPS = [
 ]
 
 export default function SelfLearnerLayout({ children }) {
-  const { userFullName, userRole, signOut } = useAuth()
+  const { userFullName, signOut } = useAuth()
   const { theme, toggleTheme } = useTheme()
   const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -93,14 +93,14 @@ export default function SelfLearnerLayout({ children }) {
             {NAV_GROUPS.map(group => (
               <div key={group.label} className="nav-group">
                 <div className="nav-group-label">{group.label}</div>
-                {group.items.map(({ to, label, icon: Icon }) => (
+                {group.items.map(item => (
                   <NavLink
-                    key={to} to={to} end={to === '/dashboard'}
+                    key={item.to} to={item.to} end={item.to === '/dashboard'}
                     className={({ isActive }) => `role-nav-link ${isActive ? 'active' : ''}`}
                     onClick={() => setSidebarOpen(false)}
                   >
-                    <Icon size={17} />
-                    <span>{label}</span>
+                    {createElement(item.icon, { size: 17 })}
+                    <span>{item.label}</span>
                     <ChevronRight size={13} className="nav-chevron" />
                   </NavLink>
                 ))}

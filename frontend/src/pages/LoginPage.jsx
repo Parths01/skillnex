@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
 import { BookOpen, LogIn } from 'lucide-react'
 
@@ -35,9 +35,11 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="form-group">
-            <label>Email</label>
+            <label htmlFor="login-email">Email</label>
             <input
+              id="login-email"
               type="email"
+              autoComplete="email"
               placeholder="you@email.com"
               value={form.email}
               onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
@@ -45,16 +47,18 @@ export default function LoginPage() {
             />
           </div>
           <div className="form-group">
-            <label>Password</label>
+            <label htmlFor="login-password">Password</label>
             <input
+              id="login-password"
               type="password"
+              autoComplete="current-password"
               placeholder="••••••••"
               value={form.password}
               onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
               required
             />
           </div>
-          <button type="submit" className="btn-primary btn-block btn-lg" disabled={loading}>
+          <button type="submit" className="btn-primary btn-block btn-lg" disabled={loading} aria-busy={loading}>
             {loading ? 'Signing in…' : <><LogIn size={18} /> Sign In</>}
           </button>
         </form>

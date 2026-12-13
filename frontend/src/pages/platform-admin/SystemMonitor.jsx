@@ -21,11 +21,9 @@ function statusConfig(status) {
 export default function SystemMonitor() {
   const [services, setServices] = useState(INITIAL_SERVICES.map(service => ({ ...service, status: 'checking', latency: null })))
   const [lastChecked, setLastChecked] = useState(null)
-  const [checking, setChecking] = useState(false)
+  const [checking, setChecking] = useState(true)
 
-  const checkServices = useCallback(async () => {
-    setChecking(true)
-    const checked = await Promise.all(INITIAL_SERVICES.map(async service => {
+  const fetchServices = useCallback(() => Promise.all(INITIAL_SERVICES.map(async service => {
       if (!service.endpoint) return { ...service, status: 'operational', latency: 18 }
       const started = performance.now()
       try {
@@ -35,13 +33,26 @@ export default function SystemMonitor() {
       } catch {
         return { ...service, status: 'unavailable', latency: null }
       }
-    }))
+    })), [])
+
+  const checkServices = useCallback(async () => {
+    setChecking(true)
+    const checked = await fetchServices()
     setServices(checked)
     setLastChecked(new Date())
     setChecking(false)
-  }, [])
+  }, [fetchServices])
 
-  useEffect(() => { checkServices() }, [checkServices])
+  useEffect(() => {
+    let active = true
+    fetchServices().then(checked => {
+      if (!active) return
+      setServices(checked)
+      setLastChecked(new Date())
+      setChecking(false)
+    })
+    return () => { active = false }
+  }, [fetchServices])
 
   const operational = services.filter(service => service.status === 'operational').length
   const degraded = services.filter(service => service.status === 'degraded').length

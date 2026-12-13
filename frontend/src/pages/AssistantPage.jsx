@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { sendChat } from '../services/apiService'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
 import { Send, Bot, User, Loader, Globe2, Database } from 'lucide-react'
 
@@ -39,7 +39,7 @@ export default function AssistantPage() {
         content: data.reply || data.message || 'I could not generate a response.',
         sourceMode: data.sourceMode || 'web',
       }])
-    } catch (err) {
+    } catch {
       toast.error('Failed to get AI response')
       setMessages(m => [...m, { role: 'assistant', content: 'Sorry, I am unavailable right now. Please try again.' }])
     } finally {

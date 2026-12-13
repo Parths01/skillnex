@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { getSubjects } from '../services/apiService'
 import { Link } from 'react-router-dom'
 import { BookOpen, ChevronRight, Search, ShieldCheck, SlidersHorizontal, Sparkles } from 'lucide-react'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
 
 export default function SubjectsPage() {

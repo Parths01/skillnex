@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
 import { BookOpen, UserPlus } from 'lucide-react'
 
@@ -16,8 +16,12 @@ export default function SignupPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (form.password.length < 6) {
-      toast.error('Password must be at least 6 characters')
+    if (form.password.length < 8) {
+      toast.error('Password must be at least 8 characters')
+      return
+    }
+    if (form.password.length > 72) {
+      toast.error('Password must be 72 characters or fewer')
       return
     }
     setLoading(true)
@@ -43,8 +47,9 @@ export default function SignupPage() {
 
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="form-group">
-            <label>Full Name</label>
+            <label htmlFor="signup-full-name">Full Name</label>
             <input
+              id="signup-full-name"
               type="text"
               placeholder="Your full name"
               value={form.fullName}
@@ -53,8 +58,9 @@ export default function SignupPage() {
             />
           </div>
           <div className="form-group">
-            <label>Email</label>
+            <label htmlFor="signup-email">Email</label>
             <input
+              id="signup-email"
               type="email"
               placeholder="you@email.com"
               value={form.email}
@@ -63,10 +69,11 @@ export default function SignupPage() {
             />
           </div>
           <div className="form-group">
-            <label>Password</label>
+            <label htmlFor="signup-password">Password</label>
             <input
+              id="signup-password"
               type="password"
-              placeholder="Minimum 6 characters"
+              placeholder="Minimum 8 characters"
               value={form.password}
               onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
               required

@@ -1,50 +1,40 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
-import { AuthProvider, useAuth } from './context/AuthContext'
-import { ThemeProvider, useTheme } from './context/ThemeContext'
+import { AuthProvider } from './context/AuthContext'
+import { useAuth } from './context/auth-context'
+import { ThemeProvider } from './context/ThemeContext'
+import { useTheme } from './context/theme-context'
 import ProtectedRoute from './components/layout/ProtectedRoute'
 
-// ── Layouts ──
-import SelfLearnerLayout    from './layouts/SelfLearnerLayout'
-import TeacherLayout        from './layouts/TeacherLayout'
-import PlatformAdminLayout  from './layouts/PlatformAdminLayout'
-
-// ── Public Pages ──
-import LandingPage   from './pages/LandingPage'
-import LoginPage     from './pages/LoginPage'
-import SignupPage    from './pages/SignupPage'
-
-// ── Shared (exam/quiz runner - fullscreen, no sidebar) ──
-import ExamTakePage    from './pages/ExamTakePage'
-import QuizTakePage    from './pages/QuizTakePage'
-import ExamResultPage  from './pages/ExamResultPage'
-
-// ── Student Self Pages ──
-import SelfDashboard from './pages/student-self/SelfDashboard'
-import MyLearning    from './pages/student-self/MyLearning'
-import SelfProgress  from './pages/student-self/SelfProgress'
-
-// ── Teacher Pages ──
-import TeacherDashboard  from './pages/teacher/TeacherDashboard'
-import QuestionBank      from './pages/teacher/QuestionBank'
-import CreateExam        from './pages/teacher/CreateExam'
-import StudentAnalytics  from './pages/teacher/StudentAnalytics'
-import TeacherDoubts     from './pages/teacher/TeacherDoubts'
-
-// ── Platform Admin Pages ──
-import PlatformDashboard from './pages/platform-admin/PlatformDashboard'
-import AllUsers          from './pages/platform-admin/AllUsers'
-import AuditLogs         from './pages/platform-admin/AuditLogs'
-import AIUsage           from './pages/platform-admin/AIUsage'
-import SystemMonitor     from './pages/platform-admin/SystemMonitor'
-
-// ── Shared Functional Pages ──
-import SubjectsPage      from './pages/SubjectsPage'
-import SubjectPage       from './pages/SubjectPage'
-import ExamsPage         from './pages/ExamsPage'
-import DoubtsPage        from './pages/DoubtsPage'
-import AssistantPage     from './pages/AssistantPage'
-import NotificationsPage from './pages/NotificationsPage'
+const SelfLearnerLayout = lazy(() => import('./layouts/SelfLearnerLayout'))
+const TeacherLayout = lazy(() => import('./layouts/TeacherLayout'))
+const PlatformAdminLayout = lazy(() => import('./layouts/PlatformAdminLayout'))
+const LandingPage = lazy(() => import('./pages/LandingPage'))
+const LoginPage = lazy(() => import('./pages/LoginPage'))
+const SignupPage = lazy(() => import('./pages/SignupPage'))
+const ExamTakePage = lazy(() => import('./pages/ExamTakePage'))
+const QuizTakePage = lazy(() => import('./pages/QuizTakePage'))
+const ExamResultPage = lazy(() => import('./pages/ExamResultPage'))
+const SelfDashboard = lazy(() => import('./pages/student-self/SelfDashboard'))
+const MyLearning = lazy(() => import('./pages/student-self/MyLearning'))
+const SelfProgress = lazy(() => import('./pages/student-self/SelfProgress'))
+const TeacherDashboard = lazy(() => import('./pages/teacher/TeacherDashboard'))
+const QuestionBank = lazy(() => import('./pages/teacher/QuestionBank'))
+const CreateExam = lazy(() => import('./pages/teacher/CreateExam'))
+const StudentAnalytics = lazy(() => import('./pages/teacher/StudentAnalytics'))
+const TeacherDoubts = lazy(() => import('./pages/teacher/TeacherDoubts'))
+const PlatformDashboard = lazy(() => import('./pages/platform-admin/PlatformDashboard'))
+const AllUsers = lazy(() => import('./pages/platform-admin/AllUsers'))
+const AuditLogs = lazy(() => import('./pages/platform-admin/AuditLogs'))
+const AIUsage = lazy(() => import('./pages/platform-admin/AIUsage'))
+const SystemMonitor = lazy(() => import('./pages/platform-admin/SystemMonitor'))
+const SubjectsPage = lazy(() => import('./pages/SubjectsPage'))
+const SubjectPage = lazy(() => import('./pages/SubjectPage'))
+const ExamsPage = lazy(() => import('./pages/ExamsPage'))
+const DoubtsPage = lazy(() => import('./pages/DoubtsPage'))
+const AssistantPage = lazy(() => import('./pages/AssistantPage'))
+const NotificationsPage = lazy(() => import('./pages/NotificationsPage'))
 
 import './index.css'
 
@@ -118,6 +108,7 @@ export default function App() {
       <AuthProvider>
         <BrowserRouter>
           <ThemedToaster />
+          <Suspense fallback={<div className="page-loading"><div className="spinner" /><p>Loading page…</p></div>}>
           <Routes>
             {/* Public routes */}
             <Route path="/"       element={<LandingPage />} />
@@ -164,6 +155,7 @@ export default function App() {
               </Route>
             </Route>
           </Routes>
+          </Suspense>
         </BrowserRouter>
       </AuthProvider>
     </ThemeProvider>

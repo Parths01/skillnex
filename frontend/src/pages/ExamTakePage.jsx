@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
 import {
   getExamQuestions, startExamAttempt, submitExamAttempt
 } from '../services/apiService'
@@ -13,20 +12,44 @@ import toast from 'react-hot-toast'
 
 export default function ExamTakePage() {
   const { examId } = useParams()
-  const { user } = useAuth()
   const navigate = useNavigate()
 
-  const [exam, setExam] = useState(null)
   const [questions, setQuestions] = useState([])
   const [attemptId, setAttemptId] = useState(null)
   const [answers, setAnswers] = useState({})
   const [current, setCurrent] = useState(0)
   const [timeLeft, setTimeLeft] = useState(null)
-  const [violations, setViolations] = useState([])
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const timerRef = useRef(null)
+  const submitRef = useRef(null)
+  const submissionStartedRef = useRef(false)
+
+  const handleSubmit = useCallback(async () => {
+    if (submissionStartedRef.current || submitted || !attemptId) return
+    submissionStartedRef.current = true
+    setSubmitting(true)
+    try {
+      const res = await submitExamAttempt(attemptId, answers)
+      setSubmitted(true)
+      toast.success('Exam submitted!')
+      navigate(`/exams/result/${attemptId}`, { state: { result: res.data } })
+    } catch {
+      submissionStartedRef.current = false
+      toast.error('Submission failed. Please try again.')
+      setSubmitting(false)
+    }
+  }, [answers, attemptId, navigate, submitted])
+
+  const handleViolation = useCallback((entry, count) => {
+    if (count >= 3) {
+      toast.error('Too many violations! Exam will be auto-submitted.')
+      setTimeout(() => submitRef.current?.(), 2000)
+    } else {
+      toast.error(`⚠ Warning ${count}/3: ${entry.message}`)
+    }
+  }, [])
 
   useEffect(() => {
     const init = async () => {
@@ -34,11 +57,10 @@ export default function ExamTakePage() {
         const questionsRes = await getExamQuestions(examId)
         setQuestions(questionsRes.data || [])
 
-        const startRes = await startExamAttempt(examId, user?.id)
+        const startRes = await startExamAttempt(examId)
         setAttemptId(startRes.data.id)
-        setExam(startRes.data)
         setTimeLeft((startRes.data.durationMinutes || 30) * 60)
-      } catch (e) {
+      } catch {
         toast.error('Failed to start exam')
         navigate('/exams')
       } finally {
@@ -46,42 +68,22 @@ export default function ExamTakePage() {
       }
     }
     init()
-  }, [examId, user])
+  }, [examId, navigate])
+
+  useEffect(() => {
+    submitRef.current = handleSubmit
+  }, [handleSubmit])
 
   // Countdown timer
   useEffect(() => {
     if (timeLeft === null || submitted) return
     if (timeLeft <= 0) {
-      handleSubmit()
+      submitRef.current?.()
       return
     }
     timerRef.current = setTimeout(() => setTimeLeft(t => t - 1), 1000)
     return () => clearTimeout(timerRef.current)
   }, [timeLeft, submitted])
-
-  const handleViolation = (entry, count) => {
-    setViolations(prev => [...prev, entry])
-    if (count >= 3) {
-      toast.error('Too many violations! Exam will be auto-submitted.')
-      setTimeout(handleSubmit, 2000)
-    } else {
-      toast.error(`⚠ Warning ${count}/3: ${entry.message}`)
-    }
-  }
-
-  const handleSubmit = async () => {
-    if (submitting || submitted) return
-    setSubmitting(true)
-    try {
-      const res = await submitExamAttempt(attemptId, answers)
-      setSubmitted(true)
-      toast.success('Exam submitted!')
-      navigate(`/exams/result/${attemptId}`, { state: { result: res.data } })
-    } catch (e) {
-      toast.error('Submission failed. Please try again.')
-      setSubmitting(false)
-    }
-  }
 
   const formatTime = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
 
@@ -100,7 +102,7 @@ export default function ExamTakePage() {
 
   return (
     <div className="exam-take-container">
-      <ProctoringMonitor onViolation={handleViolation} examAttemptId={attemptId} />
+      <ProctoringMonitor onViolation={handleViolation} />
 
       {/* Top bar */}
       <div className="exam-take-topbar">

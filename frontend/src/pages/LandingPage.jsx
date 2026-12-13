@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { BookOpen, Brain, Shield, Zap, Star, ArrowRight, GraduationCap, Sun, Moon } from 'lucide-react'
-import { useTheme } from '../context/ThemeContext'
+import { useTheme } from '../context/theme-context'
 
 const features = [
   {

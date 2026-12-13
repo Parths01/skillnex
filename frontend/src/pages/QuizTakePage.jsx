@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth-context'
 import { getQuizQuestions, submitQuiz } from '../services/apiService'
 import {
   Clock, ChevronLeft, ChevronRight, CheckCircle2,
@@ -34,7 +34,7 @@ export default function QuizTakePage() {
       const res = await submitQuiz(quizId, payload)
       setResult(res.data)
       toast.success('Quiz submitted!')
-    } catch (e) {
+    } catch {
       toast.error('Submission failed')
       setSubmitting(false)
     }

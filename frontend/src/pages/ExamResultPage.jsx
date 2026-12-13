@@ -10,19 +10,20 @@ export default function ExamResultPage() {
   const { attemptId } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
-  const [result, setResult] = useState(location.state?.result || null)
-  const [loading, setLoading] = useState(true)
+  const initialResult = location.state?.result || null
+  const [result, setResult] = useState(initialResult)
+  const [loading, setLoading] = useState(!initialResult)
+  const [loadError, setLoadError] = useState(false)
 
   useEffect(() => {
-    if (location.state?.result) {
-      setLoading(false)
-      return
-    }
+    if (initialResult) return
+    let active = true
     getExamAttemptResult(attemptId)
-      .then(r => setResult(r.data))
-      .catch(() => {})
-      .finally(() => setLoading(false))
-  }, [attemptId, location.state])
+      .then(r => { if (active) setResult(r.data) })
+      .catch(() => { if (active) setLoadError(true) })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [attemptId, initialResult])
 
   if (loading) return (
     <div className="page-loading">
@@ -35,7 +36,8 @@ export default function ExamResultPage() {
     <div className="page-container">
       <div className="empty-state">
         <AlertTriangle size={48} color="var(--warning)" />
-        <h3>Result not found</h3>
+        <h3>{loadError ? 'Could not load result' : 'Result not found'}</h3>
+        {loadError && <p>Please check your connection and try again.</p>}
         <Link to="/exams" className="btn-primary">Back to Exams</Link>
       </div>
     </div>

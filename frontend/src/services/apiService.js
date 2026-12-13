@@ -16,7 +16,14 @@ api.interceptors.request.use((config) => {
 
 // Handle 401 — clear session and redirect to login
 api.interceptors.response.use(
-  (res) => res,
+  (res) => {
+    if (res.data && Array.isArray(res.data.content)) {
+      const { content, number, size, totalElements, totalPages, first, last } = res.data
+      res.data = content
+      res.page = { number, size, totalElements, totalPages, first, last }
+    }
+    return res
+  },
   (err) => {
     if (err.response?.status === 401) {
       localStorage.removeItem('skillnex_token')
@@ -56,15 +63,15 @@ export const uploadSubjectMaterial = (id, formData) => api.post(`/api/subjects/$
 })
 
 // ─── Exams ─────────────────────────────────────────────────
-export const getExams           = ()          => api.get('/api/exams')
-export const getExamsBySubject  = (sid)       => api.get(`/api/exams/subject/${sid}`)
-export const getExamQuestions   = (examId)    => api.get(`/api/exams/${examId}/questions`)
-export const getPracticeQuestions = (subjectId) => api.get(`/api/questions/subject/${subjectId}/practice`)
-export const startExamAttempt   = (examId, studentId) => api.post(`/api/exams/${examId}/start`, { studentId })
+export const getExams           = (params)    => api.get('/api/exams', { params })
+export const getExamsBySubject  = (sid, params) => api.get(`/api/exams/subject/${sid}`, { params })
+export const getExamQuestions   = (examId, params) => api.get(`/api/exams/${examId}/questions`, { params })
+export const getPracticeQuestions = (subjectId, params) => api.get(`/api/questions/subject/${subjectId}/practice`, { params })
+export const startExamAttempt   = (examId) => api.post(`/api/exams/${examId}/start`)
 export const submitExamAttempt  = (attemptId, answers) => api.post(`/api/exams/attempts/${attemptId}/submit`, answers)
 export const getExamAttemptResult = (attemptId) => api.get(`/api/exams/attempts/${attemptId}/result`)
-export const getMyExamAttempts  = (studentId)   => api.get(`/api/exams/student/${studentId}/attempts`)
-export const getTeacherExamResults = (teacherId) => api.get(`/api/exams/teacher/${teacherId}/results`)
+export const getMyExamAttempts  = (studentId, params) => api.get(`/api/exams/student/${studentId}/attempts`, { params })
+export const getTeacherExamResults = (teacherId, params) => api.get(`/api/exams/teacher/${teacherId}/results`, { params })
 
 // ─── Quizzes ───────────────────────────────────────────────
 export const getQuizzes         = (tid)        => api.get(`/api/quizzes/topic/${tid}`)
@@ -72,7 +79,7 @@ export const getQuizQuestions   = (quizId)     => api.get(`/api/quizzes/${quizId
 export const submitQuiz         = (quizId, data) => api.post(`/api/quizzes/${quizId}/submit`, data)
 
 // ─── Notifications ─────────────────────────────────────────
-export const getNotifications   = (userId)    => api.get(`/api/notifications/${userId}`)
+export const getNotifications   = (userId, params) => api.get(`/api/notifications/${userId}`, { params })
 export const getUnreadCount     = (userId)    => api.get(`/api/notifications/${userId}/unread-count`)
 export const markNotificationRead    = (id)   => api.put(`/api/notifications/${id}/read`)
 export const markAllNotificationsRead = (userId) => api.put(`/api/notifications/user/${userId}/read-all`)

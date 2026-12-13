@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { createElement, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getProgressOverview, getSubjects, getMyExamAttempts } from '../../services/apiService'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/auth-context'
 import { TrendingUp, CheckCircle2, Award, BarChart2, BookOpen, ClipboardList } from 'lucide-react'
 
 const SUBJECT_NAMES  = ['Mathematics', 'Science', 'English', 'Computer Science']
@@ -54,12 +54,12 @@ export default function SelfProgress() {
           { label: 'Exams Completed',     value: completedExams,         icon: ClipboardList, color: '#059669' },
           { label: 'Average Exam Score',  value: `${avgScore}`,          icon: Award,         color: '#D97706' },
           { label: 'Study Streak',        value: `${overview?.studyStreakDays ?? 0}d`, icon: BarChart2, color: '#0EA5E9' },
-        ].map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="stat-card">
-            <div className="stat-icon-wrap" style={{ backgroundColor: 'var(--bg-section)', color }}><Icon size={22} /></div>
+        ].map(item => (
+          <div key={item.label} className="stat-card">
+            <div className="stat-icon-wrap" style={{ backgroundColor: 'var(--bg-section)', color: item.color }}>{createElement(item.icon, { size: 22 })}</div>
             <div className="stat-body">
-              <div className="stat-value">{value}</div>
-              <div className="stat-label">{label}</div>
+              <div className="stat-value">{item.value}</div>
+              <div className="stat-label">{item.label}</div>
             </div>
           </div>
         ))}

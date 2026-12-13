@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { createElement, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/auth-context'
 import { getProgressOverview, getExams, getNotifications, getMyDoubts, getSubjects } from '../../services/apiService'
 import {
   Brain, BookOpen, ClipboardList, HelpCircle, Flame, TrendingUp,
@@ -102,13 +102,13 @@ export default function SelfDashboard() {
           { label: 'Active Exams',    value: loading ? '…' : activeExams,  icon: ClipboardList, color: '#4F46E5', sub: 'ready to take' },
           { label: 'Open Doubts',     value: loading ? '…' : openDoubts,   icon: HelpCircle,   color: '#0EA5E9', sub: 'awaiting answers' },
           { label: 'Notifications',   value: loading ? '…' : unread,       icon: Sparkles,     color: '#7C3AED', sub: 'unread' },
-        ].map(({ label, value, icon: Icon, color, sub }) => (
-          <div key={label} className="stat-card">
-            <div className="stat-icon-wrap" style={{ backgroundColor: 'var(--bg-section)', color }}><Icon size={22} /></div>
+        ].map(item => (
+          <div key={item.label} className="stat-card">
+            <div className="stat-icon-wrap" style={{ backgroundColor: 'var(--bg-section)', color: item.color }}>{createElement(item.icon, { size: 22 })}</div>
             <div className="stat-body">
-              <div className="stat-value">{value}</div>
-              <div className="stat-label">{label}</div>
-              <div className="stat-sub">{sub}</div>
+              <div className="stat-value">{item.value}</div>
+              <div className="stat-label">{item.label}</div>
+              <div className="stat-sub">{item.sub}</div>
             </div>
           </div>
         ))}
@@ -216,12 +216,12 @@ export default function SelfDashboard() {
             { to: '/exams',       icon: ClipboardList, label: 'Take an Exam',      color: '#059669', desc: 'AI-proctored assessments' },
             { to: '/assistant',   icon: Brain,         label: 'AI Chat',           color: '#0EA5E9', desc: 'Chat with AI tutor' },
             { to: '/doubts',      icon: HelpCircle,    label: 'Ask a Doubt',       color: '#7C3AED', desc: 'Get step-by-step answers' },
-          ].map(({ to, icon: Icon, label, color, desc }) => (
-            <Link key={to} to={to} className="quick-action-card-rich">
-              <div className="qa-icon-rich" style={{ background: `${color}18`, color }}><Icon size={22} /></div>
+          ].map(item => (
+            <Link key={item.to} to={item.to} className="quick-action-card-rich">
+              <div className="qa-icon-rich" style={{ background: `${item.color}18`, color: item.color }}>{createElement(item.icon, { size: 22 })}</div>
               <div className="qa-body">
-                <div className="qa-label">{label}</div>
-                <div className="qa-desc">{desc}</div>
+                <div className="qa-label">{item.label}</div>
+                <div className="qa-desc">{item.desc}</div>
               </div>
               <ChevronRight size={14} color="var(--text-subtle)" />
             </Link>
