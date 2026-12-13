@@ -1,49 +1,45 @@
-version: "3.9"
-
-# ─── LOCAL DEVELOPMENT ───────────────────────────────────────────────────────
-# Usage: docker compose up --build
-# Runs: MySQL + Spring Boot backend + React/Vite frontend (hot-reload)
-# ─────────────────────────────────────────────────────────────────────────────
-
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: skillnex-mysql
+  postgres:
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-Parth123}
-      MYSQL_DATABASE: skillnex
+      POSTGRES_DB: ${DB_NAME:-skillnex}
+      POSTGRES_USER: ${DB_USERNAME:-skillnex_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     ports:
-      - "3306:3306"
+      - "5432:5432"
     volumes:
-      - mysql_data:/var/lib/mysql
-      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-Parth123}"]
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
       interval: 10s
+      timeout: 5s
       retries: 5
-      start_period: 30s
+      start_period: 10s
 
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: skillnex-backend
     restart: unless-stopped
     depends_on:
-      mysql:
+      postgres:
         condition: service_healthy
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/skillnex?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-      SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:-Parth123}
-      JWT_SECRET: ${JWT_SECRET:-skillnex-super-secret-key-change-in-production-2026}
-      GEMINI_API_KEY: ${GEMINI_API_KEY}
-      CORS_ALLOWED_ORIGINS: http://localhost:5173
+      SPRING_PROFILES_ACTIVE: prod
+      PORT: 8080
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-skillnex}
+      DB_USERNAME: ${DB_USERNAME:-skillnex_user}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CORS_ALLOWED_ORIGINS: http://localhost
     ports:
       - "8080:8080"
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -53,14 +49,17 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: skillnex-frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:8080
     restart: unless-stopped
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     environment:
-      VITE_API_BASE_URL: http://localhost:8080
+      PORT: 8080
+      VITE_API_URL: http://backend:8080
     ports:
-      - "80:80"
+      - "80:8080"
 
 volumes:
-  mysql_data:
+  postgres_data:

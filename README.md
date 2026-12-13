@@ -1,8 +1,8 @@
 # 🎓 Skillnex – AI-Powered Learning & Proctored Examination Platform
 
 [![React](https://img.shields.io/badge/Frontend-React%20%7C%20Vite-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
-[![Spring Boot](https://img.shields.io/badge/Backend-Spring%20Boot%203.2-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![MySQL](https://img.shields.io/badge/Database-MySQL%20%2F%20H2-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Spring Boot](https://img.shields.io/badge/Backend-Spring%20Boot%203.5-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL%20%2F%20H2-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini%202.0%20Flash-8E75B2?logo=google&logoColor=white)](https://ai.google.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -22,7 +22,8 @@
 9. [Role-Based Access Control (RBAC)](#-role-based-access-control-rbac)
 10. [Local Development & Setup Guide](#-local-development--setup-guide)
 11. [Configuration & Environment Variables](#-configuration--environment-variables)
-12. [Project Structure](#-project-structure)
+12. [Render Deployment](#-render-deployment)
+13. [Project Structure](#-project-structure)
 
 ---
 
@@ -87,7 +88,7 @@ flowchart TD
         UI --> State --> Axios
     end
 
-    subgraph Backend["Spring Boot 3.2 Backend Service"]
+    subgraph Backend["Spring Boot 3.5 Backend Service"]
         Sec["Spring Security & JWT Filter"]
         Ctrl["REST API Controllers\n(Auth, Subjects, Exams, AI, Admin)"]
         Svc["Service Layer\n(Business Logic & Validation)"]
@@ -98,7 +99,7 @@ flowchart TD
 
     subgraph External["External Integrations"]
         Gemini["Google Gemini AI API\n(gemini-2.5-flash)"]
-        DB[(MySQL 8.x / H2 Database\n15 Normalized Tables)]
+        DB[(PostgreSQL / H2 Database\nFlyway-managed schema)]
     end
 
     Axios -->|HTTP / REST + JWT| Sec
@@ -121,7 +122,7 @@ sequenceDiagram
     participant DB as Database (ai_notes)
 
     Student->>UI: Select Topic & Click "Generate Notes"
-    UI->>API: POST /api/ai/generate-notes (topicId, gradeLevel, noteType)
+    UI->>API: POST /api/ai/notes/generate (topicId, gradeLevel, noteType)
     API->>AI: Send Structured Prompt with Curriculum Context
     AI-->>API: Streamed / Formatted Markdown Content
     API->>DB: INSERT into ai_notes (topic_id, content, generated_by)
@@ -146,12 +147,12 @@ sequenceDiagram
     rect rgb(240, 243, 255)
         Note over TestUI,DB: Live Integrity Monitoring
         TestUI->>TestUI: Detect Window Blur / Tab Switch / Fullscreen Exit
-        TestUI->>API: POST /api/exams/log-violation (violationType, warningCount)
+        TestUI->>API: POST /api/proctor/log (examAttemptId, violationType, warningCount)
         API->>DB: INSERT into proctoring_logs
     end
 
     Student->>TestUI: Submit Exam
-    TestUI->>API: POST /api/exams/{id}/submit (answers)
+    TestUI->>API: POST /api/exams/attempts/{attemptId}/submit (answers)
     API->>DB: Evaluate Score, Calculate % & Update status='completed'
     API-->>TestUI: Return Instant Score & Review Analytics
 ```
@@ -165,9 +166,9 @@ sequenceDiagram
 | **Frontend Framework** | **React 18 / 19** with **Vite** | Modern, lightning-fast Single Page Application (SPA) |
 | **Styling & Design** | **Vanilla CSS + Glassmorphism** | Indigo/Sky/Teal SaaS design system, responsive Light/Dark modes, minimal geometric dot grid |
 | **Icons & Feedback** | **Lucide React** & **React Hot Toast** | Crisp vector iconography and reactive user notifications |
-| **Backend Framework** | **Spring Boot 3.2.0** (Java 17+) | High-performance enterprise REST API backend |
+| **Backend Framework** | **Spring Boot 3.5.16** (Java 25 LTS) | High-performance enterprise REST API backend |
 | **Security & Auth** | **Spring Security** + **JWT (JJWT)** | Stateless authentication with Bearer Token role enforcement |
-| **Database & ORM** | **MySQL 8.x / MariaDB / H2** | Spring Data JPA with Hibernate ORM |
+| **Database & ORM** | **PostgreSQL / H2** | Spring Data JPA, Hibernate ORM, and Flyway migrations |
 | **Artificial Intelligence** | **Google Gemini 2.5 Flash API** | Fast curriculum note synthesis and academic doubt answering |
 | **Build Tools** | **Maven** (Backend) & **npm / Vite** (Frontend) | Standardized build and packaging systems |
 
@@ -175,7 +176,7 @@ sequenceDiagram
 
 ## 🗄️ Database Schema (15 Tables)
 
-The database structure is defined in [`database/schema.sql`](file:///c:/Users/parth/Github/Skillnex/database/schema.sql):
+The production schema is defined by the versioned Flyway migrations in [`backend/src/main/resources/db/migration/`](backend/src/main/resources/db/migration/). Flyway applies migrations before Hibernate validates the schema.
 
 ```
 ├── 1. users               (User profiles, password hashes, RBAC roles)
@@ -183,54 +184,180 @@ The database structure is defined in [`database/schema.sql`](file:///c:/Users/pa
 ├── 3. subjects            (Courses mapped to classes and assigned teachers)
 ├── 4. topics              (Syllabus topics / chapters in ordered sequence)
 ├── 5. enrollments         (Student-to-Class mappings with uniqueness constraints)
-├── 7. ai_notes            (AI-generated study material & markdown notes)
-├── 8. quizzes             (Topic-level practice assessments)
+├── 6. ai_notes            (AI-generated study material & markdown notes)
+├── 7. quizzes             (Topic-level practice assessments)
+├── 8. exams               (Formal scheduled / proctored examinations)
 ├── 9. questions           (Multiple-choice quiz items with answer keys)
-├── 10. exams              (Formal scheduled / proctored examinations)
-├── 11. exam_attempts      (Student submissions, scored results, and timings)
-├── 12. proctoring_logs    (Cheating violation records: tab switch, face detection)
-├── 13. doubts             (Student questions, AI step-by-step answers, teacher answers)
-├── 14. notifications      (System alerts, exam notices, and reminders)
-└── 15. progress_tracking  (Student course completion metrics & analytics)
+├── 10. exam_attempts      (Student submissions, scored results, and timings)
+├── 11. proctoring_logs    (Cheating violation records: tab switch, face detection)
+├── 12. doubts             (Student questions, AI step-by-step answers, teacher answers)
+├── 13. notifications      (System alerts, exam notices, and reminders)
+├── 14. progress_tracking  (Student course completion metrics & analytics)
+└── 15. subject_materials  (Uploaded subject materials and extracted PDF text)
+```
+
+### Entity relationship diagram
+
+The diagram shows the foreign-key relationships in the Flyway-managed schema.
+
+```mermaid
+erDiagram
+    USERS {
+        bigint id PK
+        string email UK
+        string role
+        string full_name
+    }
+    CLASSES {
+        bigint id PK
+        string name
+        string grade_level
+    }
+    SUBJECTS {
+        bigint id PK
+        bigint class_id FK
+        bigint teacher_id FK
+        string name
+    }
+    TOPICS {
+        bigint id PK
+        bigint subject_id FK
+        string title
+    }
+    ENROLLMENTS {
+        bigint id PK
+        bigint student_id FK
+        bigint class_id FK
+    }
+    AI_NOTES {
+        bigint id PK
+        bigint topic_id FK
+        bigint generated_by FK
+    }
+    QUIZZES {
+        bigint id PK
+        bigint topic_id FK
+        bigint created_by FK
+    }
+    EXAMS {
+        bigint id PK
+        bigint subject_id FK
+        bigint created_by FK
+    }
+    QUESTIONS {
+        bigint id PK
+        bigint quiz_id FK
+        bigint exam_id FK
+        bigint subject_id FK
+    }
+    EXAM_ATTEMPTS {
+        bigint id PK
+        bigint exam_id FK
+        bigint student_id FK
+    }
+    PROCTORING_LOGS {
+        bigint id PK
+        bigint exam_attempt_id FK
+        bigint student_id FK
+    }
+    DOUBTS {
+        bigint id PK
+        bigint student_id FK
+        bigint subject_id FK
+    }
+    NOTIFICATIONS {
+        bigint id PK
+        bigint user_id FK
+    }
+    PROGRESS_TRACKING {
+        bigint id PK
+        bigint student_id FK
+        bigint subject_id FK
+    }
+    SUBJECT_MATERIALS {
+        bigint id PK
+        bigint subject_id FK
+        bigint topic_id FK
+        bigint uploaded_by FK
+    }
+
+    CLASSES o|--o{ SUBJECTS : contains
+    USERS o|--o{ SUBJECTS : teaches
+    SUBJECTS o|--o{ TOPICS : contains
+    USERS ||--o{ ENROLLMENTS : enrolls
+    CLASSES ||--o{ ENROLLMENTS : has
+    TOPICS o|--o{ AI_NOTES : informs
+    USERS o|--o{ AI_NOTES : generates
+    TOPICS o|--o{ QUIZZES : has
+    USERS o|--o{ QUIZZES : creates
+    SUBJECTS o|--o{ EXAMS : assesses
+    USERS o|--o{ EXAMS : creates
+    QUIZZES o|--o{ QUESTIONS : contains
+    EXAMS o|--o{ QUESTIONS : contains
+    SUBJECTS o|--o{ QUESTIONS : categorizes
+    EXAMS o|--o{ EXAM_ATTEMPTS : receives
+    USERS o|--o{ EXAM_ATTEMPTS : attempts
+    EXAM_ATTEMPTS o|--o{ PROCTORING_LOGS : records
+    USERS o|--o{ PROCTORING_LOGS : triggers
+    USERS o|--o{ DOUBTS : asks
+    SUBJECTS o|--o{ DOUBTS : concerns
+    USERS ||--o{ NOTIFICATIONS : receives
+    USERS ||--o{ PROGRESS_TRACKING : tracks
+    SUBJECTS ||--o{ PROGRESS_TRACKING : measures
+    SUBJECTS ||--o{ SUBJECT_MATERIALS : includes
+    TOPICS o|--o{ SUBJECT_MATERIALS : relates
+    USERS ||--o{ SUBJECT_MATERIALS : uploads
 ```
 
 ---
 
 ## 🔌 API Reference
 
+OpenAPI JSON is available at `http://localhost:8080/v3/api-docs`. Swagger UI is available at `http://localhost:8080/swagger-ui.html` in development and is disabled in the production profile.
+
 ### 1. Authentication
-* `POST /api/auth/signup` — Register a new account (`full_name`, `email`, `password`, `role`, `phone`).
+* `POST /api/auth/register` — Register a student account.
 * `POST /api/auth/login` — Authenticate and receive a signed JWT Bearer token.
 * `GET /api/auth/me` — Retrieve the currently authenticated user's profile.
 
 ### 2. Subjects & Curriculum
-* `GET /api/subjects` — List all subjects (supports filtering by `classId` or `search`).
-* `GET /api/subjects/{id}` — Get subject details with enrolled topics.
+* `GET /api/subjects` — List subjects.
+* `GET /api/subjects/{id}` — Get subject details.
 * `POST /api/subjects` — Create a new subject *(Teacher / Admin)*.
-* `GET /api/topics/{subjectId}` — List all chapters/topics for a specific subject.
+* `GET /api/subjects/{id}/topics` — List topics for a subject.
+* `POST /api/subjects/{id}/topics` — Add a topic to a subject.
 
 ### 3. AI Learning Services
-* `POST /api/ai/generate-notes` — Generate curriculum-aligned notes using Gemini AI.
-* `GET /api/ai/notes/{topicId}` — Retrieve existing notes generated for a topic.
-* `POST /api/ai/chat` — Contextual AI academic assistant chat.
+* `POST /api/ai/notes/generate` — Generate curriculum-aligned notes using Gemini AI.
+* `POST /api/ai/notes/simplify`, `/api/ai/notes/expand`, `/api/ai/notes/summarize` — Transform supplied learning content.
+* `POST /api/ai/notes/questions` — Generate practice questions.
+* `POST /api/ai/assistant/chat` — Contextual AI academic assistant chat.
 
 ### 4. Assessments & Proctoring
-* `GET /api/exams` — List available exams for the user's enrolled subjects.
+* `GET /api/exams` — List exams (supports Spring `page`, `size`, and `sort` parameters).
 * `POST /api/exams` — Create a new exam *(Teacher / Admin)*.
+* `GET /api/exams/{id}/questions` — List an exam's questions.
 * `POST /api/exams/{id}/start` — Begin an exam attempt.
-* `POST /api/exams/{id}/submit` — Submit answers for auto-grading and results.
-* `POST /api/exams/log-violation` — Record a proctoring violation event.
-* `GET /api/exams/results/{attemptId}` — Get attempt score, question review, and timestamps.
+* `POST /api/exams/attempts/{attemptId}/submit` — Submit answers for auto-grading.
+* `GET /api/exams/attempts/{attemptId}/result` — Get an attempt's result.
+* `GET /api/exams/attempts/student/{studentId}` — List a student's attempts.
+* `POST /api/proctor/log` and `POST /api/proctor/terminate` — Record violations or terminate an attempt.
+* `GET /api/proctor/logs/{attemptId}` — List an attempt's proctoring logs.
 
 ### 5. Doubts & Inquiries
-* `GET /api/doubts` — List student doubts.
-* `POST /api/doubts` — Submit a question for automated AI step-by-step solving.
-* `POST /api/doubts/{id}/answer` — Provide a teacher-verified answer *(Teacher)*.
+* `GET /api/doubts` — List doubts.
+* `POST /api/doubts` — Submit a question.
+* `GET /api/doubts/student/{studentId}` — List a student's doubts.
+* `PUT /api/doubts/{id}/answer` — Provide a teacher-verified answer *(Teacher)*.
+* `PUT /api/doubts/{id}/ai-solve` — Request an AI solution.
 
 ### 6. Learning Administration
 * `GET /api/classes` — List classes in the learning platform.
 * `POST /api/classes` — Create a class cohort *(Admin)*.
-* `POST /api/classes/{id}/enroll` — Enroll a student into a class *(Admin)*.
+* `POST /api/classes/enroll` — Enroll a student into a class *(Admin; `studentId` and `classId` in the body)*.
+* `GET /api/users` — List users (supports `role`, `page`, `size`, and `sort` parameters; Admin).
+* `GET /api/notifications/{userId}` — List a user's notifications (supports pagination).
+* `GET /api/progress/student/{studentId}` — Retrieve a student's progress.
 
 ---
 
@@ -247,68 +374,38 @@ The database structure is defined in [`database/schema.sql`](file:///c:/Users/pa
 ## 🚀 Local Development & Setup Guide
 
 ### Prerequisites
-* **Java Development Kit (JDK):** Version 17 or higher
-* **Apache Maven:** 3.8+ (or use the included `mvnw`)
-* **Node.js:** v18.0.0 or higher (`npm` v9+)
-* **MySQL Database:** (Optional — backend defaults to embedded in-memory H2 in MySQL mode)
+* **Java Development Kit (JDK):** Java 25
+* **Apache Maven:** 3.9 or later
+* **Node.js:** 22 or later (`npm` v9+)
+* **Docker Compose:** Recommended for a local PostgreSQL-backed run
 
 ---
 
-### Step 1: Clone the Repository
+### Run the complete stack with Docker Compose
 ```bash
 git clone https://github.com/Parths01/Skillnex.git
 cd Skillnex
+cp .env.example .env
+# Replace DB_PASSWORD and JWT_SECRET in .env with unique local values.
+docker compose up --build
 ```
+The frontend is at `http://localhost`, the API at `http://localhost:8080`, and the health endpoint at `http://localhost:8080/actuator/health`. PostgreSQL is exposed on port `5432`; Flyway applies the schema migration on backend startup.
 
----
-
-### Step 2: Database Initialization (Optional for MySQL)
-If using an external MySQL server:
-```bash
-mysql -u root -p -e "CREATE DATABASE skillnex CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-mysql -u root -p skillnex < database/schema.sql
-```
-*(By default, the backend automatically boots with an in-memory H2 database in MySQL compatibility mode with auto-table generation).*
-
----
-
-### Step 3: Backend Setup
-1. Navigate to the backend directory:
+### Run backend and frontend without Docker
+1. Start the backend with the default `dev` profile (H2 in-memory database):
    ```bash
+   export JWT_SECRET="$(openssl rand -base64 32)"
    cd backend
+   mvn spring-boot:run
    ```
-2. Configure your Google Gemini API key in a root `.env` file (this file is ignored by Git):
-   ```dotenv
-   GEMINI_API_KEY=your-google-gemini-api-key
-   ```
-   The Windows `.\start.ps1` launcher loads this file. Docker Compose also reads it automatically. When starting the backend directly, set `GEMINI_API_KEY` in the shell environment first.
-3. Run the Spring Boot application:
-   ```bash
-   # On Windows PowerShell:
-   .\mvnw.cmd spring-boot:run
-
-   # On macOS / Linux:
-   ./mvnw spring-boot:run
-   ```
-   *Backend will start on:* `http://localhost:8085`  
-   *H2 Web Console available at:* `http://localhost:8085/h2-console`
-
----
-
-### Step 4: Frontend Setup
-1. Open a new terminal and navigate to the frontend directory:
+   Set `GEMINI_API_KEY` in the shell if AI features are needed. The development initializer creates demo data; its sample credentials must never be used in production.
+2. In a separate terminal, install and start the frontend:
    ```bash
    cd frontend
-   ```
-2. Install npm dependencies:
-   ```bash
-   npm install
-   ```
-3. Launch the Vite development server:
-   ```bash
+   npm ci
    npm run dev
    ```
-   *Frontend will start on:* `http://localhost:5173`
+   The frontend is at `http://localhost:5173` and calls the API at `http://localhost:8080`.
 
 ---
 
@@ -316,15 +413,41 @@ mysql -u root -p skillnex < database/schema.sql
 
 | Variable | Default Value | Description |
 |---|---|---|
-| `PORT` | `8085` | Port for the Spring Boot backend service |
-| `DATABASE_URL` | `jdbc:h2:mem:skillnex;...` | JDBC database connection string |
-| `DB_USERNAME` | `sa` | Database authentication username |
-| `DB_PASSWORD` | *(empty)* | Database authentication password |
-| `JWT_SECRET` | `skillnex-super-secret-key...` | Cryptographic secret for signing JWT tokens |
+| `PORT` | `8080` (Render: `10000`) | Port for the Spring Boot backend |
+| `SPRING_PROFILES_ACTIVE` | `dev` | `dev` uses H2; `prod` uses PostgreSQL, Flyway, and schema validation |
+| `DB_HOST`, `DB_PORT`, `DB_NAME` | *(unset)* | PostgreSQL endpoint and database name in `prod` |
+| `DB_USERNAME`, `DB_PASSWORD` | *(unset)* | PostgreSQL credentials in `prod` |
+| `JWT_SECRET` | *(required)* | Secret for signing JWT tokens; generate a unique secret for each environment |
 | `JWT_EXPIRATION` | `86400000` *(24 hours)* | Token expiration in milliseconds |
-| `GEMINI_API_KEY` | *(unset)* | Google Gemini AI API Key; AI routes use offline fallback when missing |
+| `GEMINI_API_KEY` | *(empty)* | Google Gemini API key; AI features require a valid key |
 | `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model variant |
-| `CORS_ALLOWED_ORIGINS`| `http://localhost:5173,...` | Comma-separated CORS allowed client origins |
+| `CORS_ALLOWED_ORIGINS` | Localhost origins | Comma-separated allowed browser origins; set the production frontend origin |
+| `VITE_API_BASE_URL` | `http://localhost:8080` | Frontend API base URL, embedded at build time |
+
+---
+
+## 🚀 Render Deployment
+
+The root [`render.yaml`](render.yaml) Blueprint defines a managed PostgreSQL database, a Docker-based Spring Boot API, and a static React frontend. Render auto-deploys connected services when the configured branch is updated; GitHub Actions runs tests, lint, builds, and Docker image checks.
+
+1. Connect the repository in Render and create a Blueprint from `render.yaml`.
+2. Provide `GEMINI_API_KEY` when prompted. Render generates `JWT_SECRET` and supplies the database connection properties.
+3. Confirm the frontend URL matches `CORS_ALLOWED_ORIGINS` in the backend service. The Blueprint currently uses `https://skillnex-frontend.onrender.com`.
+4. Wait for the backend health check at `/actuator/health`, then verify signup/login and the primary learning flows.
+5. For a custom frontend domain, update the backend CORS origin and the frontend's `VITE_API_BASE_URL`, then redeploy.
+
+### Post-deployment smoke checklist
+
+Before inviting users, provision a teacher account through a trusted administrative process; public signup is limited to student accounts. Use non-production test accounts for these checks.
+
+- [ ] Open the backend `/actuator/health` endpoint and confirm it returns HTTP 200 with `"status":"UP"`.
+- [ ] Sign up with a unique student email and a password that meets the 8-character minimum.
+- [ ] Log in with the new account, confirm the dashboard loads, then sign out and back in.
+- [ ] Log in as a teacher, create and publish an exam with questions, and confirm it appears in the student exam list.
+- [ ] Log in as the student, start the exam, answer and submit it, then confirm the result page displays the expected score and review.
+- [ ] Reload the result page and confirm the saved result remains available.
+
+Production schema changes must be delivered as new Flyway migrations; Hibernate is configured to validate, not mutate, the production schema. Configure database backups and retention in Render before handling real user data.
 
 ---
 
@@ -332,7 +455,7 @@ mysql -u root -p skillnex < database/schema.sql
 
 ```
 Skillnex/
-├── backend/                             # Spring Boot 3.2 Java Backend
+├── backend/                             # Spring Boot 3.5 Java Backend
 │   ├── src/main/java/com/learnova/
 │   │   ├── config/                      # Security & CORS configuration
 │   │   ├── controller/                  # REST Controllers (Auth, AI, Exam, Subject, Admin)
@@ -343,7 +466,8 @@ Skillnex/
 │   │   ├── service/                     # Business Logic (AI, Exam, User services)
 │   │   └── LearnovaApplication.java     # Spring Boot Entry Point
 │   ├── src/main/resources/
-│   │   └── application.properties       # Server, DB, JWT & Gemini settings
+│   │   ├── application*.properties      # Profile-specific settings
+│   │   └── db/migration/                # Flyway schema migrations
 │   └── pom.xml                          # Maven dependencies
 │
 ├── frontend/                            # React + Vite Frontend Client
@@ -358,8 +482,8 @@ Skillnex/
 │   ├── package.json                     # Frontend dependencies & scripts
 │   └── vite.config.js                   # Vite configuration & proxy
 │
-├── database/
-│   └── schema.sql                       # Unified SQL Schema (All 15 Tables & Seed Data)
+├── docker-compose.yml                   # Local PostgreSQL + API + frontend
+├── render.yaml                          # Render + PostgreSQL Blueprint
 │
 ├── start.ps1                            # Single-click PowerShell startup script
 └── README.md                            # Complete Project Documentation

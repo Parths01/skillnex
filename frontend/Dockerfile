@@ -1,39 +1,26 @@
 # ─────────────────────────────────────────────
 # Stage 1: Build Vite app
 # ─────────────────────────────────────────────
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 WORKDIR /app
+ARG VITE_API_BASE_URL=http://localhost:8080
+ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
 COPY package*.json ./
 RUN npm ci --silent
 COPY . .
 RUN npm run build
 
 # ─────────────────────────────────────────────
-# Stage 2: Serve with nginx
+# Stage 2: Serve with unprivileged nginx
 # ─────────────────────────────────────────────
-FROM nginx:1.25-alpine
+FROM nginxinc/nginx-unprivileged:1-alpine
 
-RUN rm -rf /usr/share/nginx/html/*
+COPY --from=build --chown=nginx:nginx /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/templates/default.conf.template
 
-COPY --from=build /app/dist /usr/share/nginx/html
-
-# Copy nginx config template (will be substituted at runtime)
-COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf.template
-
-# Copy entrypoint script
-COPY frontend/docker-entrypoint.sh /docker-entrypoint.sh
-RUN chmod +x /docker-entrypoint.sh
-
-# Install gettext for envsubst command
-RUN apk add --no-cache gettext
-
-RUN chown -R nginx:nginx /usr/share/nginx/html && \
-    chmod -R 755 /usr/share/nginx/html
-
-ENV PORT=3000
-EXPOSE 3000
+ENV PORT=8080
+ENV VITE_API_URL=http://localhost:8080
+EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
   CMD wget -qO- http://localhost:${PORT}/index.html || exit 1
-
-ENTRYPOINT ["/docker-entrypoint.sh"]

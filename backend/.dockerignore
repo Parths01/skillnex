@@ -41,12 +41,9 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-# Maven and build
+# Maven cache and build
 .m2
 .maven
-*.pom
-pom.xml.tag
-pom.xml.releaseBackup
 
 # Testing
 coverage
