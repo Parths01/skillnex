@@ -514,7 +514,8 @@ Skillnex/
 ├── docker-compose.yml                   # Local PostgreSQL + API + frontend
 ├── render.yaml                          # Render + PostgreSQL Blueprint
 │
-├── start.ps1                            # Single-click PowerShell startup script
+├── start.ps1                            # Start the project from PowerShell with .\start.ps1
+├── stop.ps1                             # Stop the project from PowerShell with .\stop.ps1
 └── README.md                            # Complete Project Documentation
 ```
 
