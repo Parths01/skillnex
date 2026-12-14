@@ -428,13 +428,32 @@ The frontend is at `http://localhost`, the API at `http://localhost:8080`, and t
 
 ## 🚀 Render Deployment
 
-The root [`render.yaml`](render.yaml) Blueprint defines a managed PostgreSQL database, a Docker-based Spring Boot API, and a static React frontend. Render auto-deploys connected services when the configured branch is updated; GitHub Actions runs tests, lint, builds, and Docker image checks.
+The root [`render.yaml`](render.yaml) Blueprint defines a managed PostgreSQL database, a Docker-based Spring Boot API, and a static React frontend. GitHub Actions validates changes; Render deploys the services from the branch selected in the Blueprint.
 
-1. Connect the repository in Render and create a Blueprint from `render.yaml`.
-2. Provide `GEMINI_API_KEY` when prompted. Render generates `JWT_SECRET` and supplies the database connection properties.
-3. Confirm the frontend URL matches `CORS_ALLOWED_ORIGINS` in the backend service. The Blueprint currently uses `https://skillnex-frontend.onrender.com`.
-4. Wait for the backend health check at `/actuator/health`, then verify signup/login and the primary learning flows.
-5. For a custom frontend domain, update the backend CORS origin and the frontend's `VITE_API_BASE_URL`, then redeploy.
+### Deploy from a clean Render setup
+
+1. Push the reviewed branch containing `render.yaml` to the repository. In the Render Dashboard, choose **New + → Blueprint**, connect the repository, and select that branch.
+2. Review the proposed database and services, then apply the Blueprint. It creates `skillnex-db`, `skillnex-backend`, and `skillnex-frontend`; the backend health-check path is `/actuator/health`.
+3. When prompted, provide `GEMINI_API_KEY`. The Blueprint generates `JWT_SECRET` and links the backend database variables to the managed database. Do not copy database credentials into source files.
+4. Wait for the database to become available, then confirm the backend service deploys successfully and its `/actuator/health` check is green. Confirm the frontend service finishes its build and uses the deployed backend URL.
+5. In the backend service settings, confirm `CORS_ALLOWED_ORIGINS` is the exact frontend origin. The Blueprint value is `https://skillnex-frontend.onrender.com`. If using a custom domain, update this origin and the frontend `VITE_API_BASE_URL`, then redeploy both affected services.
+6. Open each service's **Environment** settings and verify the following variable names are present. The Blueprint supplies fixed values, generated secrets, or database-linked values where configured; `GEMINI_API_KEY` is the user-provided secret.
+
+Render environment variable names:
+
+- `SPRING_PROFILES_ACTIVE`
+- `PORT`
+- `DB_HOST`
+- `DB_PORT`
+- `DB_NAME`
+- `DB_USERNAME`
+- `DB_PASSWORD`
+- `JWT_SECRET`
+- `JWT_EXPIRATION`
+- `GEMINI_API_KEY`
+- `GEMINI_MODEL`
+- `CORS_ALLOWED_ORIGINS`
+- `VITE_API_BASE_URL`
 
 ### Post-deployment smoke checklist
 
@@ -443,7 +462,7 @@ Before inviting users, provision a teacher account through a trusted administrat
 - [ ] Open the backend `/actuator/health` endpoint and confirm it returns HTTP 200 with `"status":"UP"`.
 - [ ] Sign up with a unique student email and a password that meets the 8-character minimum.
 - [ ] Log in with the new account, confirm the dashboard loads, then sign out and back in.
-- [ ] Log in as a teacher, create and publish an exam with questions, and confirm it appears in the student exam list.
+- [ ] Log in using the provisioned teacher account, create and publish an exam with questions, and confirm it appears in the student exam list.
 - [ ] Log in as the student, start the exam, answer and submit it, then confirm the result page displays the expected score and review.
 - [ ] Reload the result page and confirm the saved result remains available.
 
