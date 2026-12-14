@@ -110,6 +110,18 @@ public class AuthControllerTest {
     }
 
     @Test
+    public void testBackendRootReturnsJsonNotFoundAndHealthIsIndependent() throws Exception {
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/"))
+                .andExpect(status().isNotFound())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.message").value("Resource not found"));
+
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
     @org.springframework.security.test.context.support.WithMockUser
     public void testMissingResourceReturnsConsistentNotFoundError() throws Exception {
         mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/exams/999999"))

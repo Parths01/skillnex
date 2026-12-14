@@ -12,11 +12,22 @@ import java.util.Date;
 @Component
 public class JwtUtil {
 
-    @Value("${jwt.secret}")
     private String jwtSecret;
 
-    @Value("${jwt.expiration.ms:86400000}")
     private long jwtExpirationMs;
+
+    public JwtUtil(
+            @Value("${jwt.secret}") String jwtSecret,
+            @Value("${jwt.expiration.ms:86400000}") long jwtExpirationMs) {
+        if (jwtSecret == null || jwtSecret.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalStateException("jwt.secret must be at least 32 bytes for HS256");
+        }
+        if (jwtExpirationMs <= 0) {
+            throw new IllegalStateException("jwt.expiration.ms must be greater than zero");
+        }
+        this.jwtSecret = jwtSecret;
+        this.jwtExpirationMs = jwtExpirationMs;
+    }
 
     private SecretKey getKey() {
         return Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));

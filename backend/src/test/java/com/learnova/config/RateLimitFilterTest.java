@@ -3,8 +3,11 @@ package com.learnova.config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.FilterChain;
 import org.junit.jupiter.api.Test;
+import org.springframework.web.filter.ForwardedHeaderFilter;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
+
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -31,5 +34,29 @@ class RateLimitFilterTest {
         filter.doFilter(limitedRequest, limitedResponse, chain);
 
         assertEquals(429, limitedResponse.getStatus());
+    }
+
+    @Test
+    void frameworkForwardedHeaderFilterProvidesRenderClientIpToRateLimiter() throws Exception {
+        RateLimitFilter rateLimitFilter = new RateLimitFilter(new ObjectMapper().findAndRegisterModules());
+        ForwardedHeaderFilter forwardedHeaderFilter = new ForwardedHeaderFilter();
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.setRequestURI("/api/test");
+        request.setRemoteAddr("10.0.0.5");
+        request.addHeader("X-Forwarded-For", "198.51.100.42");
+        AtomicReference<String> observedRemoteAddress = new AtomicReference<>();
+
+        forwardedHeaderFilter.doFilter(
+                request,
+                new MockHttpServletResponse(),
+                (forwardedRequest, forwardedResponse) -> rateLimitFilter.doFilter(
+                        forwardedRequest,
+                        forwardedResponse,
+                        (rateLimitedRequest, rateLimitedResponse) ->
+                                observedRemoteAddress.set(
+                                        ((jakarta.servlet.http.HttpServletRequest) rateLimitedRequest)
+                                                .getRemoteAddr())));
+
+        assertEquals("198.51.100.42", observedRemoteAddress.get());
     }
 }

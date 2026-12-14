@@ -46,6 +46,7 @@ public class SecurityConfig {
                 .accessDeniedHandler((request, response, exception) ->
                     writeSecurityError(request.getRequestURI(), response, HttpStatus.FORBIDDEN, "Access denied")))
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/").permitAll()
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers("/api/auth/register", "/api/auth/login", "/actuator/health", "/h2-console/**", "/error").permitAll()
                 .requestMatchers("/api/auth/**").authenticated()
