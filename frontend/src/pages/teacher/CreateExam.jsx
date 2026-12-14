@@ -24,7 +24,7 @@ export default function CreateExam() {
   const [form, setForm] = useState({
     title: '',
     description: '',
-    subjectId: '',
+    subjectId: location.state?.subjectId ? String(location.state.subjectId) : '',
     durationMinutes: 60, totalMarks: 100,
     isProctored: true, status: 'active',
     scheduledAt: '',
@@ -38,17 +38,12 @@ export default function CreateExam() {
         // were created before teacher ownership was assigned.
         const available = ownedSubjects.length ? ownedSubjects : (r.data || [])
         setSubjects(available)
-        if (location.state?.subjectId) {
-          setForm(current => ({ ...current, subjectId: String(location.state.subjectId) }))
-        }
       })
       .catch(() => {})
       .finally(() => setLoading(false))
-  }, [location.state?.subjectId, user?.id])
+  }, [user?.id])
 
   useEffect(() => {
-    setTopics([])
-    setSelectedTopics([])
     if (!form.subjectId) return
     getTopics(form.subjectId).then(({ data }) => setTopics(data || [])).catch(() => setTopics([]))
   }, [form.subjectId])
@@ -135,7 +130,11 @@ export default function CreateExam() {
           <div className="form-group">
             <label>Subject *</label>
             <select className="form-input" required value={form.subjectId}
-              onChange={e => setForm(f => ({ ...f, subjectId: e.target.value }))}>
+              onChange={e => {
+                setTopics([])
+                setSelectedTopics([])
+                setForm(f => ({ ...f, subjectId: e.target.value }))
+              }}>
               <option value="">— Select Subject —</option>
               {subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
