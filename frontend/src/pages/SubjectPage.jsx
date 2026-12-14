@@ -20,6 +20,7 @@ export default function SubjectPage() {
   const { user } = useAuth()
   const isTeacher = user?.role?.toLowerCase() === 'teacher'
 
+  const [loadedSubjectId, setLoadedSubjectId] = useState(null)
   const [subject, setSubject] = useState(null)
   const [topics, setTopics] = useState([])
   const [selectedTopic, setSelectedTopic] = useState(null)
@@ -28,7 +29,6 @@ export default function SubjectPage() {
   const [noteType, setNoteType] = useState('explanation')
   const [gradeLevel, setGradeLevel] = useState('Class 10')
   const [notes, setNotes] = useState('')
-  const [loading, setLoading] = useState(false)
   const [notesLoading, setNotesLoading] = useState(false)
   const [completing, setCompleting] = useState(false)
   const [materials, setMaterials] = useState([])
@@ -38,19 +38,30 @@ export default function SubjectPage() {
   const [viewingMaterial, setViewingMaterial] = useState(null)
   const [materialContent, setMaterialContent] = useState('')
   const [materialLoading, setMaterialLoading] = useState(false)
+  const loading = loadedSubjectId !== id
 
   useEffect(() => {
-    setLoading(true)
+    let active = true
     Promise.all([getSubject(id), getTopics(id), getSubjectMaterials(id), getPracticeQuestions(id)])
       .then(([{ data: sub }, { data: tops }, { data: docs }, { data: practice }]) => {
+        if (!active) return
         setSubject(sub)
         setTopics(tops || [])
         setMaterials(docs || [])
         setPracticeQuestions(practice || [])
         if (tops?.length > 0) setSelectedTopic(tops[0])
       })
-      .catch(() => toast.error('Failed to load subject'))
-      .finally(() => setLoading(false))
+      .catch(() => {
+        if (!active) return
+        setSubject(null)
+        toast.error('Failed to load subject')
+      })
+      .finally(() => {
+        if (active) setLoadedSubjectId(id)
+      })
+    return () => {
+      active = false
+    }
   }, [id])
 
   const handleMaterialUpload = async (event) => {

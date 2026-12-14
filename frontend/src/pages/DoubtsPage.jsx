@@ -1,4 +1,4 @@
-import { useCallback, useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { submitDoubt, getMyDoubts } from '../services/apiService'
 import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
@@ -6,25 +6,30 @@ import { HelpCircle, Send, CheckCircle2, Clock, MessageSquareQuote, History } fr
 
 export default function DoubtsPage() {
   const { user } = useAuth()
+  const userId = user?.id
   const [question, setQuestion] = useState('')
   const [subjectName, setSubjectName] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(null)
   const [pastDoubts, setPastDoubts] = useState([])
-  const [loadingHistory, setLoadingHistory] = useState(false)
-
-  const fetchHistory = useCallback(() => {
-    if (!user?.id) return
-    setLoadingHistory(true)
-    getMyDoubts(user.id)
-      .then(res => setPastDoubts(res.data || []))
-      .catch(() => {})
-      .finally(() => setLoadingHistory(false))
-  }, [user?.id])
+  const [historyLoadedFor, setHistoryLoadedFor] = useState(null)
+  const loadingHistory = Boolean(userId && historyLoadedFor !== userId)
 
   useEffect(() => {
-    fetchHistory()
-  }, [fetchHistory])
+    if (!userId) return
+    let active = true
+    getMyDoubts(userId)
+      .then(res => {
+        if (active) setPastDoubts(res.data || [])
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setHistoryLoadedFor(userId)
+      })
+    return () => {
+      active = false
+    }
+  }, [userId])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -32,7 +37,7 @@ export default function DoubtsPage() {
     setSubmitting(true)
     try {
       const { data } = await submitDoubt({
-        studentId: user?.id,
+        studentId: userId,
         question,
         subjectName: subjectName || 'General',
         subjectId: null,
