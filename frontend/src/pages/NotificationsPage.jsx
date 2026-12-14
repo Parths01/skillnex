@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useAuth } from '../context/auth-context'
 import {
   getNotifications, markNotificationRead, markAllNotificationsRead,
@@ -28,8 +28,10 @@ const typeColor = {
 
 export default function NotificationsPage() {
   const { user, userRole } = useAuth()
+  const userId = user?.id
   const [notifications, setNotifications] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [notificationsLoadedFor, setNotificationsLoadedFor] = useState(null)
+  const loading = Boolean(userId && notificationsLoadedFor !== userId)
   const [recipients, setRecipients] = useState([])
   const [recipientSearch, setRecipientSearch] = useState('')
   const [recipientRole, setRecipientRole] = useState('all')
@@ -40,17 +42,21 @@ export default function NotificationsPage() {
   const [sending, setSending] = useState(false)
   const isAdmin = userRole === 'admin'
 
-  const fetchNotifications = useCallback(() => {
-    if (!user?.id) return
-    getNotifications(user.id)
-      .then(r => setNotifications(r.data || []))
-      .catch(() => toast.error('Failed to load notifications'))
-      .finally(() => setLoading(false))
-  }, [user?.id])
-
   useEffect(() => {
-    fetchNotifications()
-  }, [fetchNotifications])
+    if (!userId) return
+    let active = true
+    getNotifications(userId)
+      .then(r => {
+        if (active) setNotifications(r.data || [])
+      })
+      .catch(() => toast.error('Failed to load notifications'))
+      .finally(() => {
+        if (active) setNotificationsLoadedFor(userId)
+      })
+    return () => {
+      active = false
+    }
+  }, [userId])
 
   useEffect(() => {
     if (!isAdmin) return
@@ -112,7 +118,7 @@ export default function NotificationsPage() {
 
   const handleMarkAll = async () => {
     try {
-      await markAllNotificationsRead(user.id)
+      await markAllNotificationsRead(userId)
       setNotifications(prev => prev.map(n => ({ ...n, isRead: true })))
       toast.success('All notifications marked as read')
     } catch {

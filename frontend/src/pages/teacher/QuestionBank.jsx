@@ -36,9 +36,6 @@ export default function QuestionBank() {
   }, [user?.id])
 
   useEffect(() => {
-    setSuggestions('')
-    setGeneratedQuestions([])
-    setSelectedTopics([])
     if (!selectedSubject) return
     getTopics(selectedSubject.id)
       .then(({ data }) => {
@@ -48,6 +45,14 @@ export default function QuestionBank() {
       })
       .catch(() => setTopics([]))
   }, [selectedSubject])
+
+  const handleSelectSubject = (subject) => {
+    if (subject.id === selectedSubject?.id) return
+    setSuggestions('')
+    setGeneratedQuestions([])
+    setSelectedTopics([])
+    setSelectedSubject(subject)
+  }
 
   const handleGenerateSuggestions = async () => {
     if (!selectedTopics.length || !selectedSubject) return toast.error('Select at least one topic')
@@ -133,7 +138,7 @@ export default function QuestionBank() {
         </div>
         <div className="subject-filter-list">
         {subjects.map(s => (
-          <button key={s.id} className={selectedSubject?.id === s.id ? 'teacher-primary-btn' : 'teacher-outline-btn'} onClick={() => setSelectedSubject(s)}>
+          <button key={s.id} className={selectedSubject?.id === s.id ? 'teacher-primary-btn' : 'teacher-outline-btn'} onClick={() => handleSelectSubject(s)}>
             <BookOpen size={14} /> {s.name}
           </button>
         ))}
