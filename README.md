@@ -455,6 +455,16 @@ Render environment variable names:
 - `CORS_ALLOWED_ORIGINS`
 - `VITE_API_BASE_URL`
 
+### Client IP behind Render's proxy
+
+Public requests reach the backend through Render's edge proxy, which forwards
+the originating client address in `X-Forwarded-For` (the header can contain a
+proxy chain). The production profile enables
+`server.forward-headers-strategy=framework`, so Spring processes forwarded
+headers before the rate limiter reads `request.getRemoteAddr()`. Do not read
+the raw `X-Forwarded-For` header directly: clients can supply untrusted header
+values. `RateLimitFilterTest` verifies the forwarded client address is used.
+
 ### Post-deployment smoke checklist
 
 Before inviting users, provision a teacher account through a trusted administrative process; public signup is limited to student accounts. Use non-production test accounts for these checks.

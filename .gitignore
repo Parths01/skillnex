@@ -21,6 +21,7 @@ frontend/playwright-report/
 frontend/test-results/
 coverage/
 frontend/coverage/
+__pycache__/
 frontend/.env.local
 frontend/.cache
 frontend/.tsupgrader/
