@@ -60,6 +60,16 @@ was found. The handler returns an `ApiErrorResponse` JSON body
 Reassess if HTML escaping is enabled for binding errors or field errors are
 rendered into server-generated HTML.
 
+## CI threshold exception
+
+The OSV CI gate excludes Critical or High findings only when their IDs are
+GHSA-j9f9-w8pj-32f8, GHSA-pc63-qcmh-9cmg, or GHSA-549f-4rpc-3rw9. These
+advisories have no available public patch within the requested Spring Boot 3.5 /
+Spring Framework 6.2 lines and are assessed above as not affecting the current
+code paths. Any other Critical or High finding continues to fail CI. Reassess
+and remove this exception when an in-line public patch becomes available or the
+application's relevant code paths change.
+
 ## Reproducible checks
 
 - `mvn dependency:tree` resolves `org.springframework:spring-webmvc:6.2.19`
