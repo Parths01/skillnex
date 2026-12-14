@@ -128,6 +128,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Test OSV severity threshold
+        run: python3 -m unittest discover -s .github/scripts -p "test_check_osv_severity.py"
+
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
