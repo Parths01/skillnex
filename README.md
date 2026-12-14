@@ -392,6 +392,11 @@ docker compose up --build
 The frontend is at `http://localhost`, the API at `http://localhost:8080`, and the health endpoint at `http://localhost:8080/actuator/health`. PostgreSQL is exposed on port `5432`; Flyway applies the schema migration on backend startup.
 
 ### Run backend and frontend without Docker
+
+On Windows, install the JDK, Maven and Node.js versions listed above, then double-click `start.bat`. It installs frontend dependencies on the first run and opens a window for each service. Double-click `stop.bat` to close both services. The launcher uses a temporary local JWT signing secret unless you set `JWT_SECRET` in the environment or the project’s `.env` file.
+
+To start the services manually, follow these steps.
+
 1. Start the backend with the default `dev` profile (H2 in-memory database):
    ```bash
    export JWT_SECRET="$(openssl rand -base64 32)"
@@ -514,8 +519,8 @@ Skillnex/
 ├── docker-compose.yml                   # Local PostgreSQL + API + frontend
 ├── render.yaml                          # Render + PostgreSQL Blueprint
 │
-├── start.ps1                            # Start the project from PowerShell with .\start.ps1
-├── stop.ps1                             # Stop the project from PowerShell with .\stop.ps1
+├── start.bat                            # Start the backend and frontend on Windows
+├── stop.bat                             # Stop both services on Windows
 └── README.md                            # Complete Project Documentation
 ```
 
