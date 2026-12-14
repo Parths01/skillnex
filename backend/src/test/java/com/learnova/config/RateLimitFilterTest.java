@@ -7,6 +7,10 @@ import org.springframework.web.filter.ForwardedHeaderFilter;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -58,5 +62,52 @@ class RateLimitFilterTest {
                                                 .getRemoteAddr())));
 
         assertEquals("198.51.100.42", observedRemoteAddress.get());
+    }
+
+    @Test
+    void evictsExpiredClientBuckets() throws Exception {
+        MutableClock clock = new MutableClock(Instant.parse("2026-01-01T00:00:00Z"));
+        RateLimitFilter filter = new RateLimitFilter(new ObjectMapper().findAndRegisterModules(), clock);
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.setRequestURI("/api/test");
+        request.setRemoteAddr("203.0.113.10");
+
+        filter.doFilter(request, new MockHttpServletResponse(), emptyChain());
+        assertEquals(0, filter.evictExpiredBuckets());
+
+        clock.advanceSeconds(61);
+
+        assertEquals(1, filter.evictExpiredBuckets());
+    }
+
+    private FilterChain emptyChain() {
+        return (request, response) -> { };
+    }
+
+    private static class MutableClock extends Clock {
+        private Instant current;
+
+        private MutableClock(Instant current) {
+            this.current = current;
+        }
+
+        @Override
+        public ZoneId getZone() {
+            return ZoneOffset.UTC;
+        }
+
+        @Override
+        public Clock withZone(ZoneId zone) {
+            return this;
+        }
+
+        @Override
+        public Instant instant() {
+            return current;
+        }
+
+        private void advanceSeconds(long seconds) {
+            current = current.plusSeconds(seconds);
+        }
     }
 }
