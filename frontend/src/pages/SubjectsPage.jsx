@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { BookOpen, ChevronRight, Search, ShieldCheck, SlidersHorizontal, Sparkles } from 'lucide-react'
 import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
+import AcademicManagement from '../components/AcademicManagement'
 
 export default function SubjectsPage() {
   const { userRole } = useAuth()
@@ -52,6 +53,10 @@ export default function SubjectsPage() {
         <div><span>Unique courses</span><strong>{uniqueSubjects}</strong><small>Across all classes</small></div>
         <div><span>AI learning</span><strong><Sparkles size={17} /> Ready</strong><small>Notes available by topic</small></div>
       </div>
+
+      {(userRole === 'admin' || userRole === 'teacher') && (
+        <AcademicManagement isAdmin={userRole === 'admin'} onSubjectCreated={subject => setSubjects(current => [...current, subject])} />
+      )}
 
       <div className="subjects-toolbar">
         <div className="subjects-search search-bar">

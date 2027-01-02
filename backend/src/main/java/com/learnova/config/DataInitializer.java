@@ -335,7 +335,7 @@ public class DataInitializer implements CommandLineRunner {
                 .description("Mid-term examination covering major mathematics topics: Real Numbers, Polynomials, and Quadratic Equations.")
                 .durationMinutes(60)
                 .totalMarks(50)
-                .scheduledAt(LocalDateTime.now().plusHours(1))
+                .scheduledAt(null)
                 .isProctored(true)
                 .createdBy(teacherAmit.getId())
                 .status("active")

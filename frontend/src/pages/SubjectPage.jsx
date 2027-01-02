@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
-import { useParams, Link } from 'react-router-dom'
-import { getSubject, getTopics, getQuizzes, getPracticeQuestions, generateNotes, simplifyNotes, expandNotes, summarizeNotes, markTopicComplete, getSubjectMaterials, getSubjectMaterialContent, uploadSubjectMaterial } from '../services/apiService'
+import { useParams, useSearchParams, Link } from 'react-router-dom'
+import api, { getSubject, getTopics, getQuizzes, getPracticeQuestions, generateNotes, simplifyNotes, expandNotes, summarizeNotes, markTopicComplete, getProgressOverview, getSubjectMaterials, getSubjectMaterialContent, uploadSubjectMaterial } from '../services/apiService'
 import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
 import {
@@ -17,11 +17,20 @@ const NOTE_TYPES = [
 
 export default function SubjectPage() {
   const { id } = useParams()
+  const [searchParams] = useSearchParams()
+  const requestedTopicId = searchParams.get('topic')
   const { user } = useAuth()
-  const isTeacher = user?.role?.toLowerCase() === 'teacher'
+  const role = user?.role?.toLowerCase()
+  const isTeacher = role === 'teacher'
+  const isAdmin = role === 'admin'
+  const isStudent = role === 'student'
 
   const [subject, setSubject] = useState(null)
   const [topics, setTopics] = useState([])
+  const [completedTopicIds, setCompletedTopicIds] = useState([])
+  const canManage = isAdmin || (isTeacher && subject?.teacherId != null && String(subject.teacherId) === String(user?.id))
+  const [newTopic, setNewTopic] = useState({ title: '', description: '' })
+  const [creatingTopic, setCreatingTopic] = useState(false)
   const [selectedTopic, setSelectedTopic] = useState(null)
   const [quizzes, setQuizzes] = useState([])
   const [practiceQuestions, setPracticeQuestions] = useState([])
@@ -47,11 +56,40 @@ export default function SubjectPage() {
         setTopics(tops || [])
         setMaterials(docs || [])
         setPracticeQuestions(practice || [])
-        if (tops?.length > 0) setSelectedTopic(tops[0])
+        setSelectedTopic(tops?.find(topic => String(topic.id) === requestedTopicId) || tops?.[0] || null)
+        setNotes('')
       })
       .catch(() => toast.error('Failed to load subject'))
       .finally(() => setLoading(false))
-  }, [id])
+  }, [id, requestedTopicId])
+
+  useEffect(() => {
+    if (!isStudent || !user?.id) return
+    let active = true
+    getProgressOverview(user.id).then(({ data }) => {
+      if (active) setCompletedTopicIds(data.completedTopicIds || [])
+    }).catch(() => {})
+    return () => { active = false }
+  }, [isStudent, user?.id])
+
+  const handleCreateTopic = async event => {
+    event.preventDefault()
+    if (!newTopic.title.trim()) return toast.error('Enter a topic title')
+    setCreatingTopic(true)
+    try {
+      const orderIndex = Math.max(-1, ...topics.map(topic => topic.orderIndex ?? 0)) + 1
+      const { data } = await api.post(`/api/subjects/${id}/topics`, { title: newTopic.title.trim(), description: newTopic.description.trim() || null, orderIndex })
+      setTopics(current => [...current, data])
+      setSelectedTopic(data)
+      setNotes('')
+      setNewTopic({ title: '', description: '' })
+      toast.success('Topic created')
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Could not create topic')
+    } finally {
+      setCreatingTopic(false)
+    }
+  }
 
   const handleMaterialUpload = async (event) => {
     event.preventDefault()
@@ -76,12 +114,12 @@ export default function SubjectPage() {
   }
 
   useEffect(() => {
-    if (isTeacher) return
+    if (!isStudent) return
     if (!selectedTopic) return
     getQuizzes(selectedTopic.id)
       .then(res => setQuizzes(res.data || []))
       .catch(() => setQuizzes([]))
-  }, [isTeacher, selectedTopic])
+  }, [isStudent, selectedTopic])
 
   const handleViewMaterial = async (material) => {
     if (viewingMaterial?.id === material.id) {
@@ -137,10 +175,11 @@ export default function SubjectPage() {
   }
 
   const handleMarkComplete = async () => {
-    if (!selectedTopic || !user?.id) return
+    if (!selectedTopic || !user?.id || completedTopicIds.includes(selectedTopic.id)) return
     setCompleting(true)
     try {
       await markTopicComplete(selectedTopic.id, { subjectId: subject.id, studentId: user.id })
+      setCompletedTopicIds(current => [...new Set([...current, selectedTopic.id])])
       toast.success(`'${selectedTopic.title}' marked as completed! 🎉`)
     } catch {
       toast.error('Failed to update progress')
@@ -153,8 +192,8 @@ export default function SubjectPage() {
   if (!subject) return <div className="empty-state"><p>Subject not found.</p></div>
 
   return (
-    <div className={`topic-page ${isTeacher ? 'teacher-subject-page' : ''}`}>
-      {isTeacher && (
+    <div className={`topic-page ${canManage ? 'teacher-subject-page' : ''}`}>
+      {canManage && (
         <>
         <header className="teacher-subject-header">
           <div>
@@ -164,7 +203,15 @@ export default function SubjectPage() {
           </div>
           <span className="teacher-live"><span /> Subject workspace</span>
         </header>
-        <section className="teacher-knowledge-card">
+        <section className="teacher-panel" style={{ gridColumn: '1 / -1' }}>
+          <div className="teacher-panel-heading"><div><h2><BookOpen size={17} /> Add a topic</h2><p>Create a new topic in {subject.name}.</p></div></div>
+          <form className="teacher-knowledge-form" onSubmit={handleCreateTopic} style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))' }}>
+            <label><span>Topic title</span><input required maxLength={255} value={newTopic.title} onChange={event => setNewTopic(previous => ({ ...previous, title: event.target.value }))} placeholder="e.g. Introduction to arrays" /></label>
+            <label><span>Description</span><input maxLength={4000} value={newTopic.description} onChange={event => setNewTopic(previous => ({ ...previous, description: event.target.value }))} placeholder="Learning objectives" /></label>
+            <button className="btn-primary" disabled={creatingTopic}>{creatingTopic ? 'Creating…' : 'Create topic'}</button>
+          </form>
+        </section>
+        {isTeacher && <section className="teacher-knowledge-card">
           <div className="teacher-knowledge-copy">
             <div className="teacher-knowledge-icon"><Sparkles size={18} /></div>
             <div>
@@ -188,10 +235,10 @@ export default function SubjectPage() {
             <span>PDF only · Text is extracted securely for AI answers</span>
             {materials.length > 0 && <strong>{materials.length} PDF{materials.length > 1 ? 's' : ''} available</strong>}
           </div>
-        </section>
+        </section>}
         </>
       )}
-      {isTeacher && (
+      {canManage && (
         <section className="teacher-panel teacher-materials-panel">
           <div className="teacher-panel-heading">
             <div>
@@ -204,7 +251,7 @@ export default function SubjectPage() {
             <div className="teacher-empty teacher-materials-empty">
               <FileText size={24} />
               <span>No study materials uploaded yet</span>
-              <small>Upload a PDF above to build this subject's AI knowledge base.</small>
+              <small>{isTeacher ? "Upload a PDF above to build this subject's AI knowledge base." : 'The assigned teacher can upload PDFs for this subject.'}</small>
             </div>
           ) : (
             <div className="teacher-material-list">
@@ -246,7 +293,7 @@ export default function SubjectPage() {
               className={`topic-btn ${selectedTopic?.id === t.id ? 'active' : ''}`}
               onClick={() => { setSelectedTopic(t); setNotes('') }}
             >
-              {t.title}
+              {t.title} {isStudent && completedTopicIds.includes(t.id) && <CheckCircle2 size={14} color="var(--success)" aria-label="Completed" />}
             </button>
           ))}
           {topics.length === 0 && <p className="no-topics">No topics added yet.</p>}
@@ -263,15 +310,15 @@ export default function SubjectPage() {
               </div>
 
               <div className="toolbar-controls">
-                {!isTeacher && (
+                {isStudent && (
                   <button
                     className="btn-secondary"
                     onClick={handleMarkComplete}
-                    disabled={completing}
+                    disabled={completing || completedTopicIds.includes(selectedTopic.id)}
                     title="Mark topic complete"
                   >
                     <CheckCircle2 size={16} color="var(--success)" />
-                    {completing ? 'Saving…' : 'Mark Done'}
+                    {completing ? 'Saving…' : completedTopicIds.includes(selectedTopic.id) ? 'Completed' : 'Mark Done'}
                   </button>
                 )}
 
@@ -293,7 +340,7 @@ export default function SubjectPage() {
             </div>
 
             {/* Topic Quizzes Bar */}
-            {quizzes.length > 0 && !isTeacher && (
+            {quizzes.length > 0 && isStudent && (
               <div className="quiz-banner">
                 <Award size={18} color="var(--warning)" />
                 <div style={{ flex: 1 }}>
@@ -306,7 +353,7 @@ export default function SubjectPage() {
               </div>
             )}
 
-            {practiceQuestions.length > 0 && !isTeacher && (
+            {practiceQuestions.length > 0 && isStudent && (
               <div className="quiz-banner practice-question-banner">
                 <FileText size={18} color="var(--primary)" />
                 <div style={{ flex: 1 }}>

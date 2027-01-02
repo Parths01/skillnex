@@ -43,6 +43,16 @@ export default function ExamResultPage() {
     </div>
   )
 
+  if (result.status && result.status !== 'completed') return (
+    <div className="page-container">
+      <div className="empty-state">
+        <AlertTriangle size={48} color="var(--warning)" />
+        <h3>{result.status === 'expired' ? 'Exam time expired' : result.status === 'terminated' ? 'Attempt terminated' : 'Exam is still in progress'}</h3>
+        <p>{result.terminationReason || (result.status === 'in_progress' ? 'Submit your exam to view a result.' : 'No late or terminated answers were graded.')}</p>
+        <Link to="/exams" className="btn-primary">Back to Exams</Link>
+      </div>
+    </div>
+  )
   const pct = result.percentage || 0
   const passed = pct >= 40
   const grade = pct >= 90 ? 'A+' : pct >= 80 ? 'A' : pct >= 70 ? 'B+' : pct >= 60 ? 'B' : pct >= 50 ? 'C' : pct >= 40 ? 'D' : 'F'
@@ -69,17 +79,17 @@ export default function ExamResultPage() {
       <div className="result-stats">
         <div className="result-stat">
           <CheckCircle2 size={20} color="var(--success)" />
-          <span className="stat-val">{result.correctAnswers || 0}</span>
+          <span className="stat-val">{result.correctAnswers ?? '–'}</span>
           <span className="stat-label">Correct</span>
         </div>
         <div className="result-stat">
           <XCircle size={20} color="var(--danger)" />
-          <span className="stat-val">{result.wrongAnswers || 0}</span>
+          <span className="stat-val">{result.wrongAnswers ?? '–'}</span>
           <span className="stat-label">Wrong</span>
         </div>
         <div className="result-stat">
           <Clock size={20} color="var(--text-muted)" />
-          <span className="stat-val">{result.timeTakenMinutes || '–'}</span>
+          <span className="stat-val">{result.timeTakenMinutes ?? '–'}</span>
           <span className="stat-label">Min Taken</span>
         </div>
       </div>
@@ -92,7 +102,7 @@ export default function ExamResultPage() {
             Answer Review
           </h2>
           {result.reviewItems.map((item, i) => {
-            const correct = item.studentAnswer === item.correctAnswer
+            const correct = item.isCorrect ?? (item.studentAnswer === item.correctAnswer)
             return (
               <div key={i} className={`review-item ${correct ? 'review-correct' : 'review-wrong'}`}>
                 <div className="review-q-num">Q{i + 1}</div>

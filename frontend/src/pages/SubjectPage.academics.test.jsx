@@ -1,0 +1,66 @@
+// @vitest-environment jsdom
+import '@testing-library/jest-dom/vitest'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import SubjectPage from './SubjectPage'
+import { useAuth } from '../context/auth-context'
+import api, { getSubject, getTopics, getSubjectMaterials, getPracticeQuestions, getQuizzes, getProgressOverview, markTopicComplete } from '../services/apiService'
+
+vi.mock('../context/auth-context', () => ({ useAuth: vi.fn() }))
+vi.mock('../services/apiService', () => ({
+  default: { post: vi.fn() }, getSubject: vi.fn(), getTopics: vi.fn(), getQuizzes: vi.fn(),
+  getPracticeQuestions: vi.fn(), getProgressOverview: vi.fn(), generateNotes: vi.fn(), simplifyNotes: vi.fn(), expandNotes: vi.fn(),
+  summarizeNotes: vi.fn(), markTopicComplete: vi.fn(), getSubjectMaterials: vi.fn(),
+  getSubjectMaterialContent: vi.fn(), uploadSubjectMaterial: vi.fn(),
+}))
+vi.mock('react-hot-toast', () => ({ default: { error: vi.fn(), success: vi.fn() } }))
+
+function renderSubject(role, id) {
+  useAuth.mockReturnValue({ user: { role, id } })
+  render(<MemoryRouter initialEntries={['/subjects/10']}><Routes><Route path="/subjects/:id" element={<SubjectPage />} /></Routes></MemoryRouter>)
+}
+
+describe('Academic topic management', () => {
+  afterEach(cleanup)
+  beforeEach(() => {
+    vi.clearAllMocks()
+    getSubject.mockResolvedValue({ data: { id: 10, name: 'Algorithms', teacherId: 2 } })
+    getTopics.mockResolvedValue({ data: [] })
+    getSubjectMaterials.mockResolvedValue({ data: [] })
+    getPracticeQuestions.mockResolvedValue({ data: [] })
+    getQuizzes.mockResolvedValue({ data: [] })
+    getProgressOverview.mockResolvedValue({ data: { completedTopicIds: [] } })
+  })
+  it('lets the assigned teacher add and immediately select the first topic', async () => {
+    api.post.mockResolvedValue({ data: { id: 5, title: 'Arrays', description: 'Basics', orderIndex: 0 } })
+    renderSubject('teacher', 2)
+    fireEvent.change(await screen.findByLabelText('Topic title'), { target: { value: 'Arrays' } })
+    fireEvent.change(screen.getByLabelText('Description'), { target: { value: 'Basics' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Create topic' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Arrays' })).toHaveClass('active'))
+    expect(api.post).toHaveBeenCalledWith('/api/subjects/10/topics', { title: 'Arrays', description: 'Basics', orderIndex: 0 })
+  })
+  it('keeps management hidden from a non-owner teacher', async () => {
+    renderSubject('teacher', 3)
+    await screen.findByText('No topics added yet.')
+    expect(screen.queryByRole('button', { name: 'Create topic' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Upload PDF' })).not.toBeInTheDocument()
+  })
+  it('lets a student mark a topic done once, then shows a disabled Completed button', async () => {
+    getTopics.mockResolvedValue({ data: [{ id: 5, title: 'Arrays' }] })
+    markTopicComplete.mockResolvedValue({ data: { topicsCompleted: 1 } })
+    renderSubject('student', 3)
+    fireEvent.click(await screen.findByRole('button', { name: 'Mark Done' }))
+    const completed = await screen.findByRole('button', { name: 'Completed' })
+    expect(completed).toBeDisabled()
+    fireEvent.click(completed)
+    expect(markTopicComplete).toHaveBeenCalledTimes(1)
+    expect(markTopicComplete).toHaveBeenCalledWith(5, { subjectId: 10, studentId: 3 })
+  })
+  it('allows admins to create topics but not to upload teacher-only materials', async () => {
+    renderSubject('admin', 7)
+    expect(await screen.findByRole('button', { name: 'Create topic' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Upload PDF' })).not.toBeInTheDocument()
+  })
+})

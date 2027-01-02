@@ -2,11 +2,10 @@ import { createElement, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
 import { useTheme } from '../context/theme-context'
-import Navbar from '../components/layout/Navbar'
 import {
-  LayoutDashboard, BookOpen, Brain, Dumbbell, ClipboardList,
-  HelpCircle, TrendingUp, Bell, User, ChevronRight, GraduationCap,
-  Sparkles, MessageSquare, LogOut, Sun, Moon, Menu, X
+  LayoutDashboard, BookOpen, Brain, ClipboardList,
+  HelpCircle, TrendingUp, Bell, ChevronRight, GraduationCap,
+  Sparkles, LogOut, Sun, Moon, Menu, X
 } from 'lucide-react'
 
 const NAV_GROUPS = [
@@ -58,7 +57,7 @@ export default function SelfLearnerLayout({ children }) {
       {/* ── Top Navbar ── */}
       <header className="role-navbar">
         <div className="role-navbar-left">
-          <button className="role-menu-btn" onClick={() => setSidebarOpen(o => !o)}>
+          <button className="role-menu-btn" aria-label={sidebarOpen ? "Close navigation" : "Open navigation"} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(o => !o)}>
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
           <div className="role-brand">
@@ -68,10 +67,10 @@ export default function SelfLearnerLayout({ children }) {
           </div>
         </div>
         <div className="role-navbar-right">
-          <button className="role-icon-btn" onClick={toggleTheme} title="Toggle theme">
+          <button className="role-icon-btn" onClick={toggleTheme} aria-label="Toggle theme" title="Toggle theme">
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <NavLink to="/notifications" className="role-icon-btn">
+          <NavLink to="/notifications" aria-label="Notifications" className="role-icon-btn">
             <Bell size={18} />
           </NavLink>
           <div className="role-avatar">{(userFullName || 'S')[0].toUpperCase()}</div>
@@ -123,6 +122,19 @@ export default function SelfLearnerLayout({ children }) {
           {children || <Outlet />}
         </main>
       </div>
+      <nav className="studio-mobile-nav" aria-label="Quick navigation">
+        {[
+          { to: '/dashboard', label: 'Home', icon: LayoutDashboard },
+          { to: '/my-learning', label: 'Subjects', icon: BookOpen },
+          { to: '/assistant', label: 'AI chat', icon: Sparkles },
+          { to: '/exams', label: 'Exams', icon: ClipboardList },
+        ].map(({ to, label, icon }) => (
+          <NavLink key={to} to={to} end={to === '/dashboard'} onClick={() => setSidebarOpen(false)}>
+            {createElement(icon, { size: 20 })}
+            <span>{label}</span>
+          </NavLink>
+        ))}
+      </nav>
     </div>
   )
 }

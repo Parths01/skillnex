@@ -13,6 +13,7 @@ public class Subject {
     @Column(nullable = false)
     private String name;
 
+    @Column(length = 2000)
     private String description;
 
     @Column(name = "class_id")
@@ -21,7 +22,7 @@ public class Subject {
     @Column(name = "teacher_id")
     private Long teacherId;
 
-    @Column(name = "thumbnail_url")
+    @Column(name = "thumbnail_url", length = 2048)
     private String thumbnailUrl;
 
     @Column(name = "created_at")

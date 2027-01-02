@@ -25,6 +25,8 @@ public class ExamControllerTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+    @Autowired com.learnova.repository.ExamRepository exams;
+    @Autowired com.learnova.repository.QuestionRepository questions;
 
     @Test
     @WithMockUser(roles = "STUDENT")
@@ -63,8 +65,9 @@ public class ExamControllerTest {
     @Test
     @WithMockUser(username = "student1@gmail.com", roles = "STUDENT")
     public void testStartAndSubmitExamAttempt() throws Exception {
-        // Start attempt for Exam 1; the authenticated identity determines the student.
-        String startResponse = mockMvc.perform(post("/api/exams/1/start")
+        var fresh = exams.save(com.learnova.model.Exam.builder().title("Integrity test exam").durationMinutes(30).status("active").build());
+        var question = questions.save(com.learnova.model.Question.builder().examId(fresh.getId()).questionText("Test question").optionA("A").optionB("B").correctOption("A").marks(2).build());
+        String startResponse = mockMvc.perform(post("/api/exams/{examId}/start", fresh.getId())
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").exists())
@@ -76,15 +79,25 @@ public class ExamControllerTest {
         Map<?, ?> map = objectMapper.readValue(startResponse, Map.class);
         Long attemptId = Long.valueOf(map.get("id").toString());
 
+        mockMvc.perform(post("/api/exams/{examId}/start", fresh.getId()))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(attemptId))
+                .andExpect(jsonPath("$.remainingSeconds").isNumber());
         // Submit answers
-        Map<String, String> answers = Map.of("1", "A", "2", "A");
+        Map<String, String> answers = Map.of(question.getId().toString(), "A");
 
         mockMvc.perform(post("/api/exams/attempts/" + attemptId + "/submit")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(answers)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("completed"))
-                .andExpect(jsonPath("$.score").exists())
-                .andExpect(jsonPath("$.percentage").exists());
+                .andExpect(jsonPath("$.score").value(2))
+                .andExpect(jsonPath("$.percentage").value(100));
+        mockMvc.perform(get("/api/exams/attempts/{id}/result", attemptId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.reviewItems[0].studentAnswer").value("A"))
+                .andExpect(jsonPath("$.reviewItems[0].correctAnswer").value("A"));
+        mockMvc.perform(post("/api/exams/{examId}/start", fresh.getId()))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.id").value(attemptId)).andExpect(jsonPath("$.status").value("completed"));
     }
 }

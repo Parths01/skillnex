@@ -1,0 +1,71 @@
+# Portfolio deployment: Render Free compute + externally provisioned Free PostgreSQL.
+# Deliberately does not modify the existing paid render.yaml Blueprint.
+services:
+  - type: web
+    name: skillnex-free-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /actuator/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: PORT
+        value: "10000"
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_POOL_MAX
+        value: "4"
+      - key: DB_POOL_MIN
+        value: "0"
+      - key: JAVA_OPTS
+        value: "-Xms64m -Xmx224m -Xss512k -XX:+UseSerialGC -XX:ReservedCodeCacheSize=48m -XX:ActiveProcessorCount=1 -XX:+ExitOnOutOfMemoryError"
+      - key: SERVER_TOMCAT_THREADS_MAX
+        value: "20"
+      - key: SERVER_TOMCAT_THREADS_MIN_SPARE
+        value: "2"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION
+        value: "86400000"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://skillnex-free.onrender.com
+  - type: web
+    name: skillnex-free
+    runtime: static
+    autoDeployTrigger: checksPass
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://skillnex-free-api.onrender.com

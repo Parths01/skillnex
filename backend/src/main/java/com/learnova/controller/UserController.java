@@ -1,6 +1,12 @@
 package com.learnova.controller;
 
 import com.learnova.dto.UserResponse;
+import com.learnova.dto.AuthRegisterRequest;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.server.ResponseStatusException;
+import java.nio.charset.StandardCharsets;
 import com.learnova.model.User;
 import com.learnova.repository.UserRepository;
 import org.springframework.data.domain.Page;
@@ -20,9 +26,28 @@ import java.util.Locale;
 public class UserController {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserController(UserRepository userRepository) {
+    public UserController(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @PostMapping
+    public ResponseEntity<UserResponse> createUser(@Valid @RequestBody AuthRegisterRequest request) {
+        String role = request.role() == null ? "student" : request.role().toLowerCase(Locale.ROOT);
+        if (!List.of("student", "teacher", "admin").contains(role)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid role");
+        }
+        if (request.password().getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password must be at most 72 UTF-8 bytes");
+        }
+        if (userRepository.existsByEmail(request.email())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
+        }
+        User saved = userRepository.save(User.builder().email(request.email()).fullName(request.fullName())
+                .role(role).passwordHash(passwordEncoder.encode(request.password())).isActive(true).build());
+        return ResponseEntity.status(HttpStatus.CREATED).body(UserResponse.from(saved));
     }
 
     @GetMapping

@@ -3,7 +3,7 @@ import { ThemeContext } from './theme-context'
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('skillnex_theme') || 'dark'
+    return localStorage.getItem('skillnex_theme') === 'dark' ? 'dark' : 'light'
   })
 
   useEffect(() => {

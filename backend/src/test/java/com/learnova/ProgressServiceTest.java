@@ -9,6 +9,10 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.security.test.context.support.WithMockUser;
 import com.learnova.repository.UserRepository;
+import com.learnova.repository.TopicRepository;
+import com.learnova.repository.TopicCompletionRepository;
+import org.springframework.transaction.annotation.Transactional;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Map;
 
@@ -27,6 +31,8 @@ public class ProgressServiceTest {
     private ObjectMapper objectMapper;
     @Autowired
     private UserRepository userRepository;
+    @Autowired private TopicRepository topicRepository;
+    @Autowired private TopicCompletionRepository completionRepository;
 
     @Test
     @WithMockUser(username = "student@skillnex.com", roles = "STUDENT")
@@ -40,14 +46,37 @@ public class ProgressServiceTest {
     }
 
     @Test
+    @Transactional
     @WithMockUser(username = "student@skillnex.com", roles = "STUDENT")
     public void testMarkTopicComplete() throws Exception {
         Long studentId = userRepository.findByEmail("student@skillnex.com").orElseThrow().getId();
-        Map<String, Object> body = Map.of("subjectId", 1);
-        mockMvc.perform(post("/api/progress/student/{studentId}/complete-topic", studentId)
+        var topic = topicRepository.findAll().stream().filter(t -> t.getSubjectId() != null).findFirst().orElseThrow();
+        Long topicId = topic.getId();
+        Map<String, Object> body = Map.of("subjectId", topic.getSubjectId(), "studentId", studentId);
+        mockMvc.perform(post("/api/progress/topic/{topicId}/complete", topicId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(body)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.studentId").exists());
+                .andExpect(jsonPath("$.studentId").value(studentId));
+        var original = completionRepository.findByStudentIdAndTopicId(studentId, topicId).orElseThrow();
+        mockMvc.perform(post("/api/progress/topic/{topicId}/complete", topicId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(body)))
+                .andExpect(status().isOk());
+        assertEquals(original.getCompletedAt(), completionRepository.findByStudentIdAndTopicId(studentId, topicId).orElseThrow().getCompletedAt());
+        assertEquals(1L, completionRepository.findByStudentId(studentId).stream().filter(c -> c.getTopicId().equals(topicId)).count());
+
+        mockMvc.perform(post("/api/progress/topic/{topicId}/complete", topicId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("subjectId", topic.getSubjectId(), "studentId", studentId + 1000))))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post("/api/progress/topic/{topicId}/complete", topicId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("subjectId", topic.getSubjectId() + 1000, "studentId", studentId))))
+                .andExpect(status().isBadRequest());
+        mockMvc.perform(post("/api/progress/student/{studentId}/complete-topic", studentId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("subjectId", topic.getSubjectId(), "topicId", topicId))))
+                .andExpect(status().isOk());
     }
 }

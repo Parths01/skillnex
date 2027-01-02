@@ -37,7 +37,9 @@ test('student logs in, completes a seeded exam, and reloads the saved result', a
   await expect(page.getByRole('heading', { name: 'Well Done!' })).toBeVisible()
   await expect(page.getByText('100.0%', { exact: true })).toBeVisible()
 
+  await expect(page.getByRole('heading', { name: 'Answer Review' })).toBeVisible()
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Well Done!' })).toBeVisible()
   await expect(page.getByText('100.0%', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Answer Review' })).toBeVisible()
 })

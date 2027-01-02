@@ -75,6 +75,9 @@ public class AINotesService {
     }
 
     public AINotesResponse generatePracticeQuestions(String topicName, String gradeLevel, int count, String difficulty, String instructions) {
+        if (count < 1 || count > 20) {
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST, "Question count must be between 1 and 20");
+        }
         String prompt = String.format(
             "You are helping a teacher build an exam. Generate exactly %d multiple-choice questions for the topic '%s' " +
             "for %s level students. Difficulty: %s. %s " +

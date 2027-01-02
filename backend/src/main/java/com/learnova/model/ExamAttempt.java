@@ -1,6 +1,7 @@
 package com.learnova.model;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.time.LocalDateTime;
 
 @Entity
@@ -24,7 +25,20 @@ public class ExamAttempt {
     @Column(name = "completed_at")
     private LocalDateTime completedAt;
 
-    private String status = "in_progress"; // in_progress, completed, terminated
+    private String status = "in_progress"; // in_progress, completed, terminated, expired
+
+    @Transient
+    private Boolean proctored;
+
+    public Boolean getProctored() { return proctored; }
+    public void setProctored(Boolean proctored) { this.proctored = proctored; }
+
+    @Column(name = "deadline_at")
+    private LocalDateTime deadlineAt;
+
+    @Column(name = "review_json", columnDefinition = "TEXT")
+    @JsonIgnore
+    private String reviewJson;
 
     @Column(name = "termination_reason")
     private String terminationReason;
@@ -75,6 +89,18 @@ public class ExamAttempt {
             return new ExamAttempt(id, examId, studentId, score, startedAt, completedAt, status, terminationReason, createdAt);
         }
     }
+
+    public LocalDateTime getDeadlineAt() { return deadlineAt; }
+    public void setDeadlineAt(LocalDateTime deadlineAt) { this.deadlineAt = deadlineAt; }
+
+    public Long getRemainingSeconds() {
+        if (deadlineAt == null || !"in_progress".equals(status)) return null;
+        return Math.max(0, java.time.Duration.between(LocalDateTime.now(), deadlineAt).toSeconds());
+    }
+
+    @JsonIgnore
+    public String getReviewJson() { return reviewJson; }
+    public void setReviewJson(String reviewJson) { this.reviewJson = reviewJson; }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

@@ -12,7 +12,7 @@ const features = [
   {
     icon: BookOpen,
     title: 'AI-Generated Notes',
-    desc: 'Generate summaries, key points, examples, or full explanations for any topic in seconds using Claude AI.',
+    desc: 'Generate summaries, key points, examples, or full explanations for supported topics using AI.',
     color: '#0EA5E9',
   },
   {
@@ -27,13 +27,6 @@ const features = [
     desc: 'Submit any question — AI provides clear, step-by-step answers, and teachers can add detailed follow-ups.',
     color: '#F59E0B',
   },
-]
-
-const stats = [
-  { value: '10K+', label: 'Students Learning' },
-  { value: '500+', label: 'AI Sessions/Day' },
-  { value: '50+', label: 'Classes Supported' },
-  { value: '98%', label: 'Satisfaction Rate' },
 ]
 
 export default function LandingPage() {
@@ -87,16 +80,6 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Stats */}
-      <section className="stats-section">
-        {stats.map(({ value, label }) => (
-          <div key={label} className="stat-card">
-            <div className="stat-value">{value}</div>
-            <div className="stat-label">{label}</div>
-          </div>
-        ))}
-      </section>
-
       {/* Features */}
       <section className="features-section">
         <h2 className="section-title">Everything You Need to Excel</h2>
@@ -120,7 +103,7 @@ export default function LandingPage() {
       {/* CTA Banner */}
       <section className="cta-section">
         <h2>Ready to Transform Your Learning?</h2>
-        <p>Join thousands of students already learning smarter with Skillnex AI.</p>
+        <p>Create your learning workspace and explore Skillnex’s study tools.</p>
         <Link to="/signup" className="btn-primary btn-lg">
           Create Free Account <ArrowRight size={18} />
         </Link>

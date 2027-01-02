@@ -433,6 +433,8 @@ To start the services manually, follow these steps.
 
 ## 🚀 Render Deployment
 
+**Free portfolio hosting:** see [zero-cost deployment](docs/FREE-HOSTING.md) and `render.free.yaml`. The original `render.yaml` uses paid plans; do not use it for a zero-cost deployment.
+
 The root [`render.yaml`](render.yaml) Blueprint defines a managed PostgreSQL database, a Docker-based Spring Boot API, and a static React frontend. GitHub Actions validates changes; Render deploys the services from the branch selected in the Blueprint.
 
 ### Deploy from a clean Render setup

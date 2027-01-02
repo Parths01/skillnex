@@ -14,4 +14,5 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
     Page<Question> findByExamId(Long examId, Pageable pageable);
     List<Question> findBySubjectIdAndExamIdIsNull(Long subjectId);
     Page<Question> findBySubjectIdAndExamIdIsNull(Long subjectId, Pageable pageable);
+    Page<Question> findBySubjectIdAndExamIdIsNullAndQuizIdIsNull(Long subjectId, Pageable pageable);
 }

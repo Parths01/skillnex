@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 
 @Configuration
 public class GeminiApiConfig {
@@ -17,14 +18,17 @@ public class GeminiApiConfig {
     public String getApiKey() { return apiKey; }
     public String getModel()  { return model; }
 
-    // Base URL — API key appended as query param per-request
+    // API key is sent as a header, never as part of the URL.
     public String getApiUrl() {
         return "https://generativelanguage.googleapis.com/v1beta/models/"
-                + model + ":generateContent?key=" + apiKey;
+                + model + ":generateContent";
     }
 
     @Bean
     public RestTemplate restTemplate() {
-        return new RestTemplate();
+        var factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(5000);
+        factory.setReadTimeout(30000);
+        return new RestTemplate(factory);
     }
 }

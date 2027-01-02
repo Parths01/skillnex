@@ -79,9 +79,10 @@ export default function ExamsPage() {
 
   const getExamStatus = (exam) => {
     const attempt = attempts[exam.id]
-    if (attempt?.status === 'completed') return 'completed'
+    if (['completed', 'terminated', 'expired'].includes(attempt?.status)) return 'completed'
     if (attempt?.status === 'in_progress') return 'in_progress'
-    return exam.status || 'active'
+    if (exam.scheduledAt && new Date(exam.scheduledAt) > new Date()) return 'upcoming'
+    return ['active', 'scheduled'].includes(exam.status) ? 'active' : 'upcoming'
   }
 
   if (loading) return (
@@ -141,6 +142,7 @@ export default function ExamsPage() {
   const grouped = {
     active: exams.filter(e => ['active', 'in_progress'].includes(getExamStatus(e))),
     completed: exams.filter(e => getExamStatus(e) === 'completed'),
+    upcoming: exams.filter(e => getExamStatus(e) === 'upcoming'),
   }
 
   return (
@@ -213,6 +215,7 @@ export default function ExamsPage() {
             </section>
           )}
 
+          {grouped.upcoming.length > 0 && <section><h2 className="section-heading">Not available yet</h2><div className="exam-grid">{grouped.upcoming.map(exam => <div key={exam.id} className="exam-card"><h3 className="exam-card-title">{exam.title}</h3><p>{exam.scheduledAt ? new Date(exam.scheduledAt).toLocaleString() : 'Not open for attempts'}</p></div>)}</div></section>}
           {grouped.completed.length > 0 && (
             <section>
               <h2 className="section-heading">Completed Exams</h2>
@@ -231,9 +234,9 @@ export default function ExamsPage() {
                       {attempt && (
                         <div className="score-display">
                           <span className="score-big" style={{ color: isPassed ? 'var(--success)' : 'var(--danger)' }}>
-                            {attempt.score}/{attempt.totalMarks}
+                            {attempt.status === "completed" ? attempt.score : attempt.status === "expired" ? "Expired" : "Terminated"}{attempt.status === "completed" && attempt.totalMarks != null ? "/" + attempt.totalMarks : ""}
                           </span>
-                          <span className="score-pct">({attempt.percentage?.toFixed(1)}%)</span>
+                          {attempt.status === "completed" && attempt.percentage != null && <span className="score-pct">({attempt.percentage.toFixed(1)}%)</span>}
                         </div>
                       )}
                       <div className="exam-card-footer">

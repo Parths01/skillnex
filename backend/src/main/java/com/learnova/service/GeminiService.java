@@ -75,6 +75,7 @@ public class GeminiService {
     private String callGemini(String systemInstruction, List<Map<String, Object>> contents, String fallbackPrompt, boolean useWebSearch) {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.set("x-goog-api-key", config.getApiKey());
 
         Map<String, Object> body = new HashMap<>();
         body.put("contents", contents);
@@ -90,10 +91,10 @@ public class GeminiService {
         }
 
         body.put("safetySettings", List.of(
-            Map.of("category", "HARM_CATEGORY_HARASSMENT",        "threshold", "BLOCK_NONE"),
-            Map.of("category", "HARM_CATEGORY_HATE_SPEECH",       "threshold", "BLOCK_NONE"),
-            Map.of("category", "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold", "BLOCK_NONE"),
-            Map.of("category", "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold", "BLOCK_NONE")
+            Map.of("category", "HARM_CATEGORY_HARASSMENT",        "threshold", "BLOCK_MEDIUM_AND_ABOVE"),
+            Map.of("category", "HARM_CATEGORY_HATE_SPEECH",       "threshold", "BLOCK_MEDIUM_AND_ABOVE"),
+            Map.of("category", "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold", "BLOCK_MEDIUM_AND_ABOVE"),
+            Map.of("category", "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold", "BLOCK_MEDIUM_AND_ABOVE")
         ));
 
         body.put("generationConfig", Map.of(
@@ -111,7 +112,7 @@ public class GeminiService {
                 return text;
             }
         } catch (Exception e) {
-            log.warn("Gemini API call failed ({}). Using intelligent study fallback.", e.getMessage());
+            log.warn("Gemini API call failed ({}). Using offline study fallback.", e.getClass().getSimpleName());
         }
         return generateOfflineFallback(fallbackPrompt);
     }

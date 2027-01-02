@@ -34,7 +34,7 @@ public class QuestionController {
 
     @GetMapping("/subject/{subjectId}/practice")
     public ResponseEntity<Page<Question>> getPractice(@PathVariable Long subjectId, Pageable pageable) {
-        return ResponseEntity.ok(questionRepository.findBySubjectIdAndExamIdIsNull(subjectId, pageable));
+        return ResponseEntity.ok(questionRepository.findBySubjectIdAndExamIdIsNullAndQuizIdIsNull(subjectId, pageable));
     }
 
     @PostMapping

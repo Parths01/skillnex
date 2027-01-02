@@ -5,6 +5,7 @@ import com.learnova.model.ProctoringLog;
 import com.learnova.repository.ExamAttemptRepository;
 import com.learnova.repository.ProctoringLogRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
@@ -30,10 +31,14 @@ public class ProctoringService {
         return proctoringLogRepository.save(log);
     }
 
+    @Transactional
     public void terminateExam(Long attemptId, String reason) {
-        examAttemptRepository.findById(attemptId).ifPresent(a -> {
+        examAttemptRepository.findByIdForUpdate(attemptId).ifPresent(a -> {
+            if (!"in_progress".equals(a.getStatus())) return;
             a.setStatus("terminated");
             a.setTerminationReason(reason);
+            a.setScore(0);
+            a.setCompletedAt(java.time.LocalDateTime.now());
             examAttemptRepository.save(a);
         });
     }

@@ -3,18 +3,12 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/auth-context'
 import { getProgressOverview, getExams, getNotifications, getMyDoubts, getSubjects } from '../../services/apiService'
 import {
-  Brain, BookOpen, ClipboardList, HelpCircle, Flame, TrendingUp,
+  Brain, BookOpen, ClipboardList, HelpCircle,
   Sparkles, ChevronRight, CheckCircle2, Clock, BarChart2, Target,
-  Play, Star, Zap, ArrowRight
+  Play, ArrowRight
 } from 'lucide-react'
 
-function greeting() {
-  const h = new Date().getHours()
-  return h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'
-}
-
-const SUBJECT_COLORS = ['#4F46E5', '#7C3AED', '#0EA5E9', '#059669', '#D97706']
-const SUBJECT_NAMES  = ['Mathematics', 'Science', 'English', 'Computer Science', 'History']
+const SUBJECT_COLORS = ['var(--studio-chart-1)', 'var(--studio-chart-2)', 'var(--studio-chart-3)', 'var(--studio-chart-4)', 'var(--studio-chart-5)']
 
 export default function SelfDashboard() {
   const { user, userFullName } = useAuth()
@@ -24,6 +18,7 @@ export default function SelfDashboard() {
   const [subjects, setSubjects]   = useState([])
   const [unread, setUnread]       = useState(0)
   const [loading, setLoading]     = useState(true)
+  const [loadError, setLoadError] = useState(false)
 
   useEffect(() => {
     if (!user?.id) return
@@ -41,29 +36,36 @@ export default function SelfDashboard() {
         setDoubts(dbtR.data || [])
         setSubjects(subR.data || [])
       })
-      .catch(() => {})
+      .catch(() => setLoadError(true))
       .finally(() => setLoading(false))
   }, [user])
 
   const first  = (userFullName || 'Learner').split(' ')[0]
   const pct    = Math.round(overview?.overallCompletionPercentage || overview?.overallProgress || 0)
-  const streak = overview?.studyStreakDays ?? 0
+  const topicsCompleted = overview?.topicsCompleted ?? null
+  const totalTopics = overview?.totalTopics ?? null
   const activeExams  = exams.filter(e => e.status === 'active').length
   const openDoubts   = doubts.filter(d => d.status !== 'answered').length
 
   return (
-    <div className="page-container">
+    <div className="page-container studio-dashboard">
+      <div className="studio-welcome">
+        <h1>Make today count, {first}.</h1>
+        <p>Here's what's next on your learning journey.</p>
+      </div>
+
+      {loadError && <div className="studio-dashboard-alert" role="alert">Some learning information could not be loaded. Refresh the page to try again.</div>}
 
       {/* ── Hero Banner ── */}
       <div className="role-hero hero-self">
         <div className="role-hero-content">
           <div className="role-hero-eyebrow">
-            <Sparkles size={14} /> Good {greeting()}, {first}!
+            <Sparkles size={14} /> Continue learning
           </div>
-          <h1 className="role-hero-title">Your learning journey<br />continues today 🚀</h1>
+          <h1 className="role-hero-title">One topic at a time.</h1>
           <p className="role-hero-sub">
             {loading ? 'Loading your progress…'
-              : `You've completed ${pct}% of your courses. ${streak > 0 ? `${streak}-day streak — keep it up!` : 'Start your streak today!'}`}
+              : overview ? `You've completed ${pct}% of your recorded topics. Keep learning or practice an assessment.` : 'Explore your subjects and use AI tools to keep learning.'}
           </p>
           <div className="role-hero-actions">
             <Link to="/subjects" className="hero-btn-primary">
@@ -89,7 +91,7 @@ export default function SelfDashboard() {
             />
           </svg>
           <div className="ring-label">
-            <div className="ring-value">{loading ? '…' : `${pct}%`}</div>
+            <div className="ring-value">{loading || !overview ? '—' : `${pct}%`}</div>
             <div className="ring-sub">Complete</div>
           </div>
         </div>
@@ -98,10 +100,10 @@ export default function SelfDashboard() {
       {/* ── Quick KPI Row ── */}
       <div className="stats-grid">
         {[
-          { label: 'Study Streak',    value: loading ? '…' : streak,       icon: Flame,        color: '#F59E0B', sub: streak === 1 ? 'day' : 'days' },
-          { label: 'Active Exams',    value: loading ? '…' : activeExams,  icon: ClipboardList, color: '#4F46E5', sub: 'ready to take' },
-          { label: 'Open Doubts',     value: loading ? '…' : openDoubts,   icon: HelpCircle,   color: '#0EA5E9', sub: 'awaiting answers' },
-          { label: 'Notifications',   value: loading ? '…' : unread,       icon: Sparkles,     color: '#7C3AED', sub: 'unread' },
+          { label: 'Topics completed', value: loading ? '…' : topicsCompleted ?? '—', icon: BookOpen, color: '#164D43', sub: totalTopics == null ? 'Progress unavailable' : `${totalTopics} tracked topics` },
+          { label: 'Active Exams',    value: loading ? '…' : loadError ? '—' : activeExams,  icon: ClipboardList, color: '#4F46E5', sub: 'ready to take' },
+          { label: 'Open Doubts',     value: loading ? '…' : loadError ? '—' : openDoubts,   icon: HelpCircle,   color: '#0EA5E9', sub: 'awaiting answers' },
+          { label: 'Notifications',   value: loading ? '…' : loadError ? '—' : unread,       icon: Sparkles,     color: '#7C3AED', sub: 'unread' },
         ].map(item => (
           <div key={item.label} className="stat-card">
             <div className="stat-icon-wrap" style={{ backgroundColor: 'var(--bg-section)', color: item.color }}>{createElement(item.icon, { size: 22 })}</div>
@@ -122,25 +124,25 @@ export default function SelfDashboard() {
             <Link to="/subjects" className="section-link">View all <ChevronRight size={14} /></Link>
           </div>
           <div className="progress-list">
-            {(overview?.subjectProgress?.length > 0 ? overview.subjectProgress : subjects.slice(0, 4).map((s, i) => ({
-              subjectId: s.id, completionPercentage: [75, 60, 45, 80][i] || 50,
-              topicsCompleted: [3, 2, 1, 3][i] || 2, totalTopics: 4, name: s.name
+            {(overview?.subjectProgress?.length > 0 ? overview.subjectProgress : subjects.slice(0, 4).map(s => ({
+              subjectId: s.id, completionPercentage: null,
+              topicsCompleted: null, totalTopics: null, name: s.name
             }))).map((s, i) => {
-              const name  = s.name || SUBJECT_NAMES[i % SUBJECT_NAMES.length]
+              const name  = s.name || subjects.find(subject => String(subject.id) === String(s.subjectId))?.name || 'Subject'
               const color = SUBJECT_COLORS[i % SUBJECT_COLORS.length]
-              const pct2  = Math.round(s.completionPercentage || 0)
+              const pct2  = s.completionPercentage == null ? null : Math.max(0, Math.min(100, Math.round(s.completionPercentage)))
               return (
                 <div key={s.subjectId || i} className="progress-item">
                   <div className="progress-item-header">
                     <span className="progress-subject-name" style={{ color }}>{name}</span>
-                    <span className="progress-pct">{pct2}%</span>
+                    <span className="progress-pct">{pct2 == null ? 'Not started' : `${pct2}%`}</span>
                   </div>
                   <div className="progress-track">
-                    <div className="progress-fill" style={{ width: `${pct2}%`, background: color }} />
+                    <div className="progress-fill" style={{ width: `${pct2 ?? 0}%`, background: color }} />
                   </div>
                   <div className="progress-meta">
                     <CheckCircle2 size={12} color="var(--success)" />
-                    <span>{s.topicsCompleted}/{s.totalTopics} topics</span>
+                    <span>{s.topicsCompleted == null || s.totalTopics == null ? 'No progress recorded' : `${s.topicsCompleted}/${s.totalTopics} topics`}</span>
                   </div>
                 </div>
               )
@@ -159,6 +161,8 @@ export default function SelfDashboard() {
           </div>
           {loading ? (
             <div className="section-loading"><div className="spinner-sm" /></div>
+          ) : loadError ? (
+            <div className="section-empty"><p>Exam information is unavailable.</p></div>
           ) : exams.filter(e => e.status === 'active').length === 0 ? (
             <div className="section-empty"><Clock size={32} /><p>No active exams right now.</p></div>
           ) : (
@@ -187,6 +191,8 @@ export default function SelfDashboard() {
           </div>
           {loading ? (
             <div className="section-loading"><div className="spinner-sm" /></div>
+          ) : loadError ? (
+            <div className="section-empty"><p>Doubt information is unavailable.</p></div>
           ) : doubts.length === 0 ? (
             <div className="section-empty"><HelpCircle size={32} /><p>No doubts yet. Ask AI anything!</p>
               <Link to="/doubts" className="btn-primary-sm" style={{ marginTop: '10px' }}>Ask AI</Link>

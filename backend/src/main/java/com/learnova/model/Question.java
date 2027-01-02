@@ -19,19 +19,19 @@ public class Question {
     @Column(name = "subject_id")
     private Long subjectId;
 
-    @Column(name = "question_text", nullable = false)
+    @Column(name = "question_text", nullable = false, length = 4000)
     private String questionText;
 
-    @Column(name = "option_a", nullable = false)
+    @Column(name = "option_a", nullable = false, length = 1000)
     private String optionA;
 
-    @Column(name = "option_b", nullable = false)
+    @Column(name = "option_b", nullable = false, length = 1000)
     private String optionB;
 
-    @Column(name = "option_c")
+    @Column(name = "option_c", length = 1000)
     private String optionC;
 
-    @Column(name = "option_d")
+    @Column(name = "option_d", length = 1000)
     private String optionD;
 
     @Column(name = "correct_option", nullable = false)

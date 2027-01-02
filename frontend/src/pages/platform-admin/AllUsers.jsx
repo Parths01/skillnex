@@ -5,6 +5,7 @@ import {
 } from 'lucide-react'
 import EmptyState from '../../components/ui/EmptyState'
 import RoleTag from '../../components/ui/RoleTag'
+import toast from 'react-hot-toast'
 
 const ROLES = ['all', 'student', 'teacher', 'admin']
 
@@ -14,13 +15,30 @@ export default function AllUsers() {
   const [roleFilter, setRoleFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState('all')
   const [loading, setLoading] = useState(true)
+  const [showForm, setShowForm] = useState(false)
+  const [creating, setCreating] = useState(false)
+  const [form, setForm] = useState({ fullName: '', email: '', password: '', role: 'teacher' })
 
   useEffect(() => {
     api.get('/api/users')
       .then(response => setUsers(response.data || []))
-      .catch(() => {})
+      .catch(() => toast.error('Could not load user directory'))
       .finally(() => setLoading(false))
   }, [])
+
+  const handleCreate = async (event) => {
+    event.preventDefault()
+    setCreating(true)
+    try {
+      const { data } = await api.post('/api/users', form)
+      setUsers(current => [data, ...current])
+      setForm({ fullName: '', email: '', password: '', role: 'teacher' })
+      setShowForm(false)
+      toast.success('Account created')
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Could not create user')
+    } finally { setCreating(false) }
+  }
 
   const counts = useMemo(() => ({
     total: users.length,
@@ -54,9 +72,19 @@ export default function AllUsers() {
           <h1 className="page-title">All Users</h1>
           <p className="page-subtitle">Manage the people and access levels across your learning platform.</p>
         </div>
-        <button className="btn-primary users-add-btn"><UserPlus size={16} /> Add user</button>
+        <button className="btn-primary users-add-btn" onClick={() => setShowForm(value => !value)}><UserPlus size={16} /> {showForm ? 'Cancel' : 'Add user'}</button>
       </div>
 
+      {showForm && <section className="users-directory-panel" style={{ padding: '1.25rem', marginBottom: '1rem' }}>
+        <h2>Create account</h2>
+        <form onSubmit={handleCreate} className="form-group">
+          <label>Full name<input className="form-input" required maxLength={100} value={form.fullName} onChange={e => setForm({...form, fullName:e.target.value})} /></label>
+          <label>Email<input className="form-input" type="email" required value={form.email} onChange={e => setForm({...form, email:e.target.value})} /></label>
+          <label>Initial password<input className="form-input" type="password" required minLength={8} maxLength={72} autoComplete="new-password" value={form.password} onChange={e => setForm({...form, password:e.target.value})} /></label>
+          <label>Role<select className="form-input" value={form.role} onChange={e => setForm({...form, role:e.target.value})}>{ROLES.slice(1).map(role => <option key={role} value={role}>{role}</option>)}</select></label>
+          <button className="btn-primary" disabled={creating}>{creating ? 'Creating…' : 'Create account'}</button>
+        </form>
+      </section>}
       <div className="users-summary-grid">
         {[
           { label: 'Total users', value: counts.total, note: 'All platform accounts', icon: Users, tone: 'blue' },

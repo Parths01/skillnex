@@ -16,6 +16,7 @@ public class Exam {
     @Column(nullable = false)
     private String title;
 
+    @Column(length = 4000)
     private String description;
 
     @Column(name = "duration_minutes")

@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -48,6 +49,9 @@ class ClassServiceTest {
 
     @Test
     void enrollsOnlyWhenTheStudentIsNotAlreadyEnrolled() {
+        when(classRepository.existsById(8L)).thenReturn(true);
+        when(userRepository.findById(3L)).thenReturn(Optional.of(User.builder().role("student").build()));
+        when(userRepository.findById(4L)).thenReturn(Optional.of(User.builder().role("student").build()));
         Enrollment existing = Enrollment.builder().studentId(3L).classId(8L).build();
         when(enrollmentRepository.findByStudentIdAndClassId(3L, 8L)).thenReturn(Optional.of(existing));
 
@@ -63,6 +67,21 @@ class ClassServiceTest {
         ArgumentCaptor<Enrollment> captor = ArgumentCaptor.forClass(Enrollment.class);
         verify(enrollmentRepository).save(captor.capture());
         assertEquals(created, captor.getValue());
+    }
+
+    @Test
+    void rejectsEnrollmentIntoMissingClass() {
+        when(classRepository.existsById(8L)).thenReturn(false);
+        assertThrows(com.learnova.exception.ResourceNotFoundException.class, () -> classService.enrollStudent(3L, 8L));
+        verify(enrollmentRepository, never()).save(any());
+    }
+
+    @Test
+    void rejectsTeacherEnrollmentAsStudent() {
+        when(classRepository.existsById(8L)).thenReturn(true);
+        when(userRepository.findById(3L)).thenReturn(Optional.of(User.builder().role("teacher").build()));
+        assertThrows(org.springframework.web.server.ResponseStatusException.class, () -> classService.enrollStudent(3L, 8L));
+        verify(enrollmentRepository, never()).save(any());
     }
 
     @Test

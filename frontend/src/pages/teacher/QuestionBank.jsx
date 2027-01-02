@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../../context/auth-context'
-import { getSubjects, getTopics, practiceQuestions } from '../../services/apiService'
+import { getSubjects, getTopics, getPracticeQuestions, practiceQuestions } from '../../services/apiService'
 import api from '../../services/apiService'
 import { PenSquare, Plus, BookOpen, CheckCircle2, Sparkles, Wand2, ListChecks, Pencil, Save } from 'lucide-react'
 import EmptyState from '../../components/ui/EmptyState'
@@ -39,7 +39,9 @@ export default function QuestionBank() {
     setSuggestions('')
     setGeneratedQuestions([])
     setSelectedTopics([])
+    setQuestions([])
     if (!selectedSubject) return
+    getPracticeQuestions(selectedSubject.id).then(({ data }) => setQuestions(data || [])).catch(() => toast.error('Could not load saved questions'))
     getTopics(selectedSubject.id)
       .then(({ data }) => {
         const nextTopics = data || []

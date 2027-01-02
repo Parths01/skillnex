@@ -4,7 +4,6 @@ import { getProgressOverview, getSubjects, getMyExamAttempts } from '../../servi
 import { useAuth } from '../../context/auth-context'
 import { TrendingUp, CheckCircle2, Award, BarChart2, BookOpen, ClipboardList } from 'lucide-react'
 
-const SUBJECT_NAMES  = ['Mathematics', 'Science', 'English', 'Computer Science']
 const SUBJECT_COLORS = ['#4F46E5', '#7C3AED', '#0EA5E9', '#059669']
 
 export default function SelfProgress() {
@@ -33,10 +32,12 @@ export default function SelfProgress() {
   if (loading) return <div className="page-loading"><div className="spinner" /><p>Loading your analytics…</p></div>
 
   const overall = Math.round(overview?.overallCompletionPercentage || overview?.overallProgress || 0)
-  const completedExams = attempts.filter(a => a.status === 'completed').length
-  const avgScore = attempts.length > 0
-    ? Math.round(attempts.reduce((sum, a) => sum + (a.score || 0), 0) / attempts.length)
-    : 0
+  const completedAttempts = attempts.filter(a => a.status === 'completed' || a.status === 'submitted')
+  const completedExams = completedAttempts.length
+  const scoredAttempts = completedAttempts.filter(a => typeof a.score === 'number')
+  const avgScore = scoredAttempts.length > 0
+    ? Math.round(scoredAttempts.reduce((sum, a) => sum + a.score, 0) / scoredAttempts.length)
+    : '—'
 
   return (
     <div className="page-container">
@@ -50,10 +51,10 @@ export default function SelfProgress() {
       {/* ── Top Stats ── */}
       <div className="stats-grid">
         {[
-          { label: 'Overall Completion',  value: `${overall}%`,         icon: TrendingUp,    color: '#4F46E5' },
+          { label: 'Overall Completion',  value: overview ? `${overall}%` : '—',         icon: TrendingUp,    color: '#4F46E5' },
           { label: 'Exams Completed',     value: completedExams,         icon: ClipboardList, color: '#059669' },
           { label: 'Average Exam Score',  value: `${avgScore}`,          icon: Award,         color: '#D97706' },
-          { label: 'Study Streak',        value: `${overview?.studyStreakDays ?? 0}d`, icon: BarChart2, color: '#0EA5E9' },
+          { label: 'Topic Streak (UTC)',  value: overview ? `${overview.studyStreakDays ?? 0}d` : '—', icon: BarChart2, color: '#0EA5E9' },
         ].map(item => (
           <div key={item.label} className="stat-card">
             <div className="stat-icon-wrap" style={{ backgroundColor: 'var(--bg-section)', color: item.color }}>{createElement(item.icon, { size: 22 })}</div>
@@ -71,11 +72,10 @@ export default function SelfProgress() {
           <h2 className="section-heading"><BarChart2 size={18} /> Subject Performance</h2>
         </div>
         <div className="progress-list">
-          {(overview?.subjectProgress?.length > 0 ? overview.subjectProgress : subjects.slice(0, 4).map((s, i) => ({
-            subjectId: s.id, completionPercentage: [75, 60, 45, 80][i] || 50,
-            topicsCompleted: [3, 2, 1, 3][i] || 2, totalTopics: 4, name: s.name
-          }))).map((s, i) => {
-            const name  = s.name || SUBJECT_NAMES[i % SUBJECT_NAMES.length]
+          {!overview && <p>Progress could not be loaded. Please try again later.</p>}
+          {overview && !overview.subjectProgress?.length && <p>No subject progress recorded yet.</p>}
+          {(overview?.subjectProgress || []).map((s, i) => {
+            const name = subjects.find(subject => subject.id === s.subjectId)?.name || `Subject #${s.subjectId}`
             const color = SUBJECT_COLORS[i % SUBJECT_COLORS.length]
             const pct   = Math.round(s.completionPercentage || 0)
             return (

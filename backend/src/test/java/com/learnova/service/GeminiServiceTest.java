@@ -87,6 +87,8 @@ class GeminiServiceTest {
         assertTrue(body.containsKey("systemInstruction"));
         assertTrue(body.containsKey("tools"));
         assertTrue(body.containsKey("safetySettings"));
+        assertEquals("test-api-key", request.getValue().getHeaders().getFirst("x-goog-api-key"));
+        assertTrue(((List<?>) body.get("safetySettings")).stream().allMatch(setting -> "BLOCK_MEDIUM_AND_ABOVE".equals(((Map<?, ?>) setting).get("threshold"))));
         assertTrue(body.containsKey("generationConfig"));
     }
 

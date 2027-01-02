@@ -15,6 +15,12 @@ import com.learnova.repository.UserRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.core.JsonProcessingException;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -98,38 +104,92 @@ public class ExamService {
         });
     }
 
+    @Transactional
     public ExamAttempt startAttempt(Long examId, Long studentId) {
+        // Serialize creation per exam so racing requests cannot reset the timer or mint another attempt.
+        Exam exam = examRepository.findByIdForUpdate(examId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        var existing = attemptRepository.findFirstByExamIdAndStudentIdOrderByIdDesc(examId, studentId);
+        if (existing.isPresent()) {
+            ExamAttempt previous = attemptRepository.findByIdForUpdate(existing.get().getId()).orElseThrow();
+            if ("in_progress".equals(previous.getStatus())) {
+                ensureDeadline(previous, exam);
+                expireIfDue(previous);
+                attemptRepository.save(previous);
+            }
+            previous.setProctored(exam.getIsProctored());
+            return previous;
+        }
+        LocalDateTime now = LocalDateTime.now();
+        if (!("active".equals(exam.getStatus()) || "scheduled".equals(exam.getStatus()))
+                || (exam.getScheduledAt() != null && exam.getScheduledAt().isAfter(now))
+                || ("scheduled".equals(exam.getStatus()) && exam.getScheduledAt() == null)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Exam is not open");
+        }
         ExamAttempt attempt = ExamAttempt.builder()
                 .examId(examId)
                 .studentId(studentId)
                 .score(0)
                 .status("in_progress")
-                .startedAt(LocalDateTime.now())
+                .startedAt(now)
                 .build();
+        ensureDeadline(attempt, exam);
+        attempt.setProctored(exam.getIsProctored());
         return attemptRepository.save(attempt);
     }
 
+    private void ensureDeadline(ExamAttempt attempt, Exam exam) {
+        if (attempt.getDeadlineAt() == null) {
+            int minutes = exam.getDurationMinutes() != null && exam.getDurationMinutes() > 0 ? exam.getDurationMinutes() : 30;
+            attempt.setDeadlineAt(attempt.getStartedAt().plusMinutes(minutes));
+        }
+    }
+
+    private boolean expireIfDue(ExamAttempt attempt) {
+        if ("in_progress".equals(attempt.getStatus()) && attempt.getDeadlineAt() != null &&
+                !LocalDateTime.now().isBefore(attempt.getDeadlineAt())) {
+            attempt.setStatus("expired");
+            attempt.setScore(0);
+            attempt.setTerminationReason("Exam deadline expired before submission");
+            attempt.setCompletedAt(attempt.getDeadlineAt());
+            return true;
+        }
+        return false;
+    }
+
+    private static final ObjectMapper REVIEW_MAPPER = new ObjectMapper();
+
+    @Transactional
     public Optional<Map<String, Object>> submitAttempt(Long attemptId, Map<String, String> answers) {
-        Optional<ExamAttempt> attemptOpt = attemptRepository.findById(attemptId);
+        Optional<ExamAttempt> attemptOpt = attemptRepository.findByIdForUpdate(attemptId);
         if (attemptOpt.isEmpty()) {
             return Optional.empty();
         }
 
         ExamAttempt attempt = attemptOpt.get();
-        if ("completed".equalsIgnoreCase(attempt.getStatus())) {
-            return getAttemptResult(attemptId);
+        if (!"in_progress".equals(attempt.getStatus())) {
+            return resultForAttempt(attempt);
+        }
+        Exam exam = examRepository.findById(attempt.getExamId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        ensureDeadline(attempt, exam);
+        if (expireIfDue(attempt)) {
+            attemptRepository.save(attempt);
+            return resultForAttempt(attempt);
         }
 
         List<Question> questions = questionRepository.findByExamId(attempt.getExamId());
         int totalScore = 0;
-        int maxPossible = 0;
         List<Map<String, Object>> reviewList = new ArrayList<>();
 
         for (Question q : questions) {
             int qMarks = q.getMarks() != null ? q.getMarks() : 1;
-            maxPossible += qMarks;
 
             String studentAns = answers != null ? answers.get(String.valueOf(q.getId())) : null;
+            if (studentAns != null) {
+                studentAns = studentAns.trim().toUpperCase(Locale.ROOT);
+                if (!Set.of("A", "B", "C", "D").contains(studentAns)) studentAns = null;
+            }
             boolean isCorrect = studentAns != null && q.getCorrectOption() != null
                     && studentAns.trim().equalsIgnoreCase(q.getCorrectOption().trim());
 
@@ -151,37 +211,17 @@ public class ExamService {
             reviewList.add(item);
         }
 
+        try {
+            attempt.setReviewJson(REVIEW_MAPPER.writeValueAsString(reviewList));
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException("Cannot save answer review", e);
+        }
         attempt.setScore(totalScore);
         attempt.setStatus("completed");
         attempt.setCompletedAt(LocalDateTime.now());
         attemptRepository.save(attempt);
 
-        Exam exam = examRepository.findById(attempt.getExamId()).orElse(null);
-        List<ProctoringLog> logs = proctoringLogRepository.findByExamAttemptId(attemptId);
-
-        Map<String, Object> result = new HashMap<>();
-        result.put("attemptId", attempt.getId());
-        result.put("examId", attempt.getExamId());
-        result.put("examTitle", exam != null ? exam.getTitle() : "Exam");
-        result.put("studentId", attempt.getStudentId());
-        result.put("score", totalScore);
-        result.put("totalMarks", maxPossible > 0 ? maxPossible : (exam != null && exam.getTotalMarks() != null ? exam.getTotalMarks() : 100));
-        double pct = maxPossible > 0 ? (totalScore * 100.0 / maxPossible) : 0;
-        result.put("percentage", Math.round(pct * 100.0) / 100.0);
-        result.put("status", attempt.getStatus());
-        result.put("startedAt", attempt.getStartedAt());
-        result.put("completedAt", attempt.getCompletedAt());
-        result.put("review", reviewList);
-        result.put("reviewItems", reviewList.stream().map(item -> {
-            Map<String, Object> review = new HashMap<>(item);
-            review.put("correctAnswer", review.remove("correctOption"));
-            return review;
-        }).toList());
-        result.put("correctAnswers", reviewList.stream().filter(item -> Boolean.TRUE.equals(item.get("isCorrect"))).count());
-        result.put("wrongAnswers", reviewList.stream().filter(item -> !Boolean.TRUE.equals(item.get("isCorrect"))).count());
-        result.put("proctoringLogs", logs);
-
-        return Optional.of(result);
+        return Optional.of(buildResult(attempt, exam, questions, reviewList));
     }
 
     public Optional<Map<String, Object>> getAttemptResult(Long attemptId) {
@@ -190,15 +230,28 @@ public class ExamService {
             return Optional.empty();
         }
 
-        ExamAttempt attempt = attemptOpt.get();
+        return resultForAttempt(attemptOpt.get());
+    }
+
+    private Optional<Map<String, Object>> resultForAttempt(ExamAttempt attempt) {
         Exam exam = examRepository.findById(attempt.getExamId()).orElse(null);
         List<Question> questions = questionRepository.findByExamId(attempt.getExamId());
-        List<ProctoringLog> logs = proctoringLogRepository.findByExamAttemptId(attemptId);
+        List<Map<String, Object>> review = null;
+        if ("completed".equals(attempt.getStatus()) && attempt.getReviewJson() != null) {
+            try {
+                review = REVIEW_MAPPER.readValue(attempt.getReviewJson(), new TypeReference<List<Map<String, Object>>>() {});
+            } catch (JsonProcessingException e) {
+                throw new IllegalStateException("Cannot read saved answer review", e);
+            }
+        }
+        return Optional.of(buildResult(attempt, exam, questions, review));
+    }
 
-        int maxPossible = questions.stream().mapToInt(q -> q.getMarks() != null ? q.getMarks() : 1).sum();
+    private Map<String, Object> buildResult(ExamAttempt attempt, Exam exam, List<Question> questions, List<Map<String, Object>> review) {
+        int maxPossible = review == null ? questions.stream().mapToInt(q -> q.getMarks() != null ? q.getMarks() : 1).sum()
+                : review.stream().mapToInt(q -> ((Number) q.get("marks")).intValue()).sum();
         int score = attempt.getScore() != null ? attempt.getScore() : 0;
-        double pct = maxPossible > 0 ? (score * 100.0 / maxPossible) : 0;
-
+        double pct = maxPossible > 0 ? score * 100.0 / maxPossible : 0;
         Map<String, Object> result = new HashMap<>();
         result.put("attemptId", attempt.getId());
         result.put("examId", attempt.getExamId());
@@ -211,10 +264,21 @@ public class ExamService {
         result.put("terminationReason", attempt.getTerminationReason());
         result.put("startedAt", attempt.getStartedAt());
         result.put("completedAt", attempt.getCompletedAt());
-        result.put("questionsCount", questions.size());
-        result.put("proctoringLogs", logs);
-
-        return Optional.of(result);
+        result.put("questionsCount", review == null ? questions.size() : review.size());
+        result.put("proctoringLogs", proctoringLogRepository.findByExamAttemptId(attempt.getId()));
+        if (attempt.getStartedAt() != null && attempt.getCompletedAt() != null)
+            result.put("timeTakenMinutes", Math.max(0, java.time.Duration.between(attempt.getStartedAt(), attempt.getCompletedAt()).toMinutes()));
+        if (review != null) {
+            result.put("review", review);
+            result.put("reviewItems", review.stream().map(item -> {
+                Map<String, Object> row = new HashMap<>(item);
+                row.put("correctAnswer", row.remove("correctOption"));
+                return row;
+            }).toList());
+            result.put("correctAnswers", review.stream().filter(item -> Boolean.TRUE.equals(item.get("isCorrect"))).count());
+            result.put("wrongAnswers", review.stream().filter(item -> !Boolean.TRUE.equals(item.get("isCorrect"))).count());
+        }
+        return result;
     }
 
     public List<ExamAttempt> getStudentAttempts(Long studentId) {

@@ -8,6 +8,7 @@ import { getExamQuestions, startExamAttempt, submitExamAttempt } from '../servic
 import ExamTakePage from './ExamTakePage'
 
 vi.mock('../services/apiService', () => ({
+  default: { post: vi.fn() },
   getExamQuestions: vi.fn(),
   startExamAttempt: vi.fn(),
   submitExamAttempt: vi.fn(),
@@ -58,4 +59,15 @@ describe('ExamTakePage', () => {
     expect(submitExamAttempt).toHaveBeenCalledWith(44, { 1: 'A', 2: 'B' })
     expect(toast.success).toHaveBeenCalledWith('Exam submitted!')
   })
+  it('uses the remaining server deadline when a student resumes an attempt', async () => {
+    startExamAttempt.mockResolvedValue({ data: { id: 44, status: 'in_progress', remainingSeconds: 90 } })
+    render(
+      <MemoryRouter initialEntries={['/exams/12/take']}>
+        <Routes><Route path="/exams/:examId/take" element={<ExamTakePage />} /></Routes>
+      </MemoryRouter>
+    )
+    expect(await screen.findByText('Question one')).toBeInTheDocument()
+    expect(screen.getByText(/01:2[89]|01:30/)).toBeInTheDocument()
+  })
+
 })

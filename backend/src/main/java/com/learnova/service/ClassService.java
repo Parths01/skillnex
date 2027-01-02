@@ -1,5 +1,6 @@
 package com.learnova.service;
 
+import com.learnova.exception.ResourceNotFoundException;
 import com.learnova.model.ClassEntity;
 import com.learnova.model.Enrollment;
 import com.learnova.model.User;
@@ -7,6 +8,8 @@ import com.learnova.repository.ClassRepository;
 import com.learnova.repository.EnrollmentRepository;
 import com.learnova.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.*;
 
@@ -38,6 +41,11 @@ public class ClassService {
     }
 
     public Enrollment enrollStudent(Long studentId, Long classId) {
+        if (!classRepository.existsById(classId)) throw new ResourceNotFoundException();
+        User student = userRepository.findById(studentId).orElseThrow(ResourceNotFoundException::new);
+        if (!"student".equalsIgnoreCase(student.getRole()) || !Boolean.TRUE.equals(student.getIsActive())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enrollment requires an active student");
+        }
         return enrollmentRepository.findByStudentIdAndClassId(studentId, classId)
                 .orElseGet(() -> enrollmentRepository.save(
                         Enrollment.builder()
