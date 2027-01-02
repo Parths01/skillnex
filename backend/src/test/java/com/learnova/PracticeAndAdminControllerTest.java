@@ -14,6 +14,9 @@ import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.hamcrest.Matchers.hasItem;
@@ -42,19 +45,19 @@ class PracticeAndAdminControllerTest {
         var quizQuestion = question(subjectId, quizzes.findAll().getFirst().getId(), "Quiz answer key regression");
         questions.saveAndFlush(practice);
         questions.saveAndFlush(quizQuestion);
-        mvc.perform(get("/api/questions/subject/{subject}/practice", subjectId).param("size", "100"))
+        perform(get("/api/questions/subject/{subject}/practice", subjectId).param("size", "100"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content[*].questionText", hasItem(practice.getQuestionText())))
                 .andExpect(jsonPath("$.content[*].questionText", not(hasItem(quizQuestion.getQuestionText()))));
-        mvc.perform(get("/api/questions")).andExpect(status().isForbidden());
-        mvc.perform(get("/api/questions/{id}", quizQuestion.getId())).andExpect(status().isForbidden());
+        perform(get("/api/questions")).andExpect(status().isForbidden());
+        perform(get("/api/questions/{id}", quizQuestion.getId())).andExpect(status().isForbidden());
     }
 
     @Test
     @WithMockUser(roles = "ADMIN")
     void adminCanCreateTeacherWithHashedPassword() throws Exception {
         var email = "teacher-regression@example.test";
-        mvc.perform(post("/api/users").contentType(MediaType.APPLICATION_JSON)
+        perform(post("/api/users").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"" + email + "\",\"fullName\":\"Test Teacher\",\"password\":\"StrongPassword123!\",\"role\":\"teacher\",\"ageConfirmed\":true}"))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.role").value("teacher"))
                 .andExpect(jsonPath("$.passwordHash").doesNotExist());
@@ -65,7 +68,7 @@ class PracticeAndAdminControllerTest {
     @WithMockUser(roles = "ADMIN")
     void administratorCannotProvisionUserWithoutAdultConfirmation() throws Exception {
         var email = "age-blocked@example.test";
-        mvc.perform(post("/api/users").contentType(MediaType.APPLICATION_JSON)
+        perform(post("/api/users").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"" + email + "\",\"fullName\":\"Blocked\",\"password\":\"StrongPassword123!\",\"role\":\"teacher\",\"ageConfirmed\":false}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.fieldErrors.ageConfirmed").exists());
@@ -75,7 +78,7 @@ class PracticeAndAdminControllerTest {
     @Test
     @WithMockUser(roles = "STUDENT")
     void publicUserCannotProvisionPrivilegedAccount() throws Exception {
-        mvc.perform(post("/api/users").contentType(MediaType.APPLICATION_JSON)
+        perform(post("/api/users").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"blocked@example.test\",\"fullName\":\"Blocked\",\"password\":\"StrongPassword123!\",\"role\":\"admin\",\"ageConfirmed\":true}"))
                 .andExpect(status().isForbidden());
     }
@@ -86,7 +89,7 @@ class PracticeAndAdminControllerTest {
         User self = makeUser("self-status@example.test", "admin");
         User other = makeUser("other-status@example.test", "platform_admin");
         for (User target : java.util.List.of(self, other)) {
-            mvc.perform(put("/api/users/{id}", target.getId()).contentType(MediaType.APPLICATION_JSON)
+            perform(put("/api/users/{id}", target.getId()).contentType(MediaType.APPLICATION_JSON)
                             .content("{\"isActive\":false}"))
                     .andExpect(status().isForbidden());
             assertTrue(users.findById(target.getId()).orElseThrow().getIsActive());
@@ -99,12 +102,12 @@ class PracticeAndAdminControllerTest {
         User teacher = makeUser("teacher-status@example.test", "teacher");
         User student = makeUser("student-status@example.test", "student");
         for (String invalid : java.util.List.of("{\"isActive\":\"false\"}", "{\"isActive\":null}", "{\"isActive\":0}")) {
-            mvc.perform(put("/api/users/{id}", teacher.getId()).contentType(MediaType.APPLICATION_JSON).content(invalid))
+            perform(put("/api/users/{id}", teacher.getId()).contentType(MediaType.APPLICATION_JSON).content(invalid))
                     .andExpect(status().isBadRequest());
             assertTrue(users.findById(teacher.getId()).orElseThrow().getIsActive());
         }
         for (User target : java.util.List.of(teacher, student)) {
-            mvc.perform(put("/api/users/{id}", target.getId()).contentType(MediaType.APPLICATION_JSON)
+            perform(put("/api/users/{id}", target.getId()).contentType(MediaType.APPLICATION_JSON)
                             .content("{\"isActive\":false}"))
                     .andExpect(status().isOk()).andExpect(jsonPath("$.isActive").value(false));
             assertFalse(users.findById(target.getId()).orElseThrow().getIsActive());
@@ -121,4 +124,11 @@ class PracticeAndAdminControllerTest {
         q.setOptionA("A"); q.setOptionB("B"); q.setCorrectOption("A"); q.setMarks(1);
         return q;
     }
+
+    private final RequestPostProcessor clientAddress = IsolatedMockClient.address();
+
+    private ResultActions perform(MockHttpServletRequestBuilder request) throws Exception {
+        return mvc.perform(request.with(clientAddress));
+    }
+
 }

@@ -15,6 +15,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
@@ -38,26 +41,26 @@ class AdminDirectoryTest {
         User newer = user("scope-paging-two@example.test", "Directory match two", "student_self", false);
         user("scope-paging-three@example.test", "Directory match three", "teacher", true);
 
-        mvc.perform(get("/api/users").param("query", "DIRECTORY MATCH").param("role","student").param("size","1").param("page","0"))
+        perform(get("/api/users").param("query", "DIRECTORY MATCH").param("role","student").param("size","1").param("page","0"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(2))
                 .andExpect(jsonPath("$.totalPages").value(2)).andExpect(jsonPath("$.content[0].id").value(newer.getId()))
                 .andExpect(jsonPath("$.content[0].role").value("student"))
                 .andExpect(jsonPath("$.content[0].phone").doesNotExist()).andExpect(jsonPath("$.content[0].avatarUrl").doesNotExist())
                 .andExpect(jsonPath("$.content[0].passwordHash").doesNotExist());
-        mvc.perform(get("/api/users").param("query","DIRECTORY MATCH").param("role","student").param("size","1").param("page","1"))
+        perform(get("/api/users").param("query","DIRECTORY MATCH").param("role","student").param("size","1").param("page","1"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.content[0].id").value(older.getId()));
-        mvc.perform(get("/api/users").param("query","% literal").param("status","active"))
+        perform(get("/api/users").param("query","% literal").param("status","active"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(1))
                 .andExpect(jsonPath("$.content[0].id").value(older.getId()));
-        mvc.perform(get("/api/users").param("query","DIRECTORY MATCH").param("status","inactive"))
+        perform(get("/api/users").param("query","DIRECTORY MATCH").param("status","inactive"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(1))
                 .andExpect(jsonPath("$.content[0].id").value(newer.getId()));
-        mvc.perform(get("/api/users/summary")).andExpect(status().isOk())
+        perform(get("/api/users/summary")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.total").value(users.count()))
                 .andExpect(jsonPath("$.active").value(users.countByIsActiveTrue()))
                 .andExpect(jsonPath("$.students", greaterThanOrEqualTo(2)));
-        mvc.perform(get("/api/users").param("sort","passwordHash,asc")).andExpect(status().isBadRequest());
-        mvc.perform(get("/api/users").param("status","unknown")).andExpect(status().isBadRequest());
+        perform(get("/api/users").param("sort","passwordHash,asc")).andExpect(status().isBadRequest());
+        perform(get("/api/users").param("status","unknown")).andExpect(status().isBadRequest());
     }
 
     @Test @WithMockUser(roles = "ADMIN")
@@ -69,14 +72,14 @@ class AdminDirectoryTest {
                 "{\"fullName\":\"   \"}",
                 "{\"phone\":{} }",
                 "{}"}) {
-            mvc.perform(put("/api/users/{id}",learner.getId()).contentType(MediaType.APPLICATION_JSON).content(update))
+            perform(put("/api/users/{id}",learner.getId()).contentType(MediaType.APPLICATION_JSON).content(update))
                     .andExpect(status().isBadRequest());
             User saved = users.findById(learner.getId()).orElseThrow();
             assertEquals("student", saved.getRole());
             assertEquals("Unchanged", saved.getFullName());
             assertTrue(saved.getIsActive());
         }
-        mvc.perform(put("/api/users/{id}",learner.getId()).contentType(MediaType.APPLICATION_JSON)
+        perform(put("/api/users/{id}",learner.getId()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"fullName\":\"Updated learner\",\"isActive\":false}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.fullName").value("Updated learner"))
                 .andExpect(jsonPath("$.isActive").value(false)).andExpect(jsonPath("$.phone").doesNotExist());
@@ -84,11 +87,11 @@ class AdminDirectoryTest {
 
     @Test @WithMockUser(roles = "TEACHER")
     void teacherCannotReadAdminDirectoryOrClassRoster() throws Exception {
-        mvc.perform(get("/api/users")).andExpect(status().isForbidden());
-        mvc.perform(get("/api/users/summary")).andExpect(status().isForbidden());
-        mvc.perform(get("/api/admin/classes")).andExpect(status().isForbidden());
-        mvc.perform(get("/api/admin/classes/1/roster")).andExpect(status().isForbidden());
-        mvc.perform(get("/api/admin/classes/1/subjects")).andExpect(status().isForbidden());
+        perform(get("/api/users")).andExpect(status().isForbidden());
+        perform(get("/api/users/summary")).andExpect(status().isForbidden());
+        perform(get("/api/admin/classes")).andExpect(status().isForbidden());
+        perform(get("/api/admin/classes/1/roster")).andExpect(status().isForbidden());
+        perform(get("/api/admin/classes/1/subjects")).andExpect(status().isForbidden());
     }
 
     @Test @WithMockUser(roles = "ADMIN")
@@ -104,30 +107,37 @@ class AdminDirectoryTest {
         subjects.saveAndFlush(Subject.builder().classId(one.getId()).name("Class 1 unassigned").build());
         subjects.saveAndFlush(Subject.builder().classId(two.getId()).name("Other subject").build());
 
-        mvc.perform(get("/api/admin/classes").param("query","Directory class !").param("size","1"))
+        perform(get("/api/admin/classes").param("query","Directory class !").param("size","1"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(1))
                 .andExpect(jsonPath("$.content[0].id").value(one.getId()))
                 .andExpect(jsonPath("$.content[0].enrolledStudents").value(1))
                 .andExpect(jsonPath("$.content[0].subjects").value(2))
                 .andExpect(jsonPath("$.content[0].activeTeachers").value(1));
-        mvc.perform(get("/api/admin/classes/{id}/roster",one.getId()))
+        perform(get("/api/admin/classes/{id}/roster",one.getId()))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(1))
                 .andExpect(jsonPath("$.content[0].id").value(s1.getId()))
                 .andExpect(jsonPath("$.content[0].fullName").value("Enrolled only here"))
                 .andExpect(jsonPath("$.content[0].email").doesNotExist())
                 .andExpect(jsonPath("$.content[0].phone").doesNotExist());
-        mvc.perform(get("/api/admin/classes/{id}/subjects",one.getId()))
+        perform(get("/api/admin/classes/{id}/subjects",one.getId()))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(2))
                 .andExpect(jsonPath("$.content[0].teacherName").value("Assigned staff"))
                 .andExpect(jsonPath("$.content[0].teacherActive").value(true))
                 .andExpect(jsonPath("$.content[0].teacherEmail").doesNotExist());
-        mvc.perform(get("/api/admin/classes/{id}/roster",Long.MAX_VALUE))
+        perform(get("/api/admin/classes/{id}/roster",Long.MAX_VALUE))
                 .andExpect(status().isNotFound());
-        mvc.perform(get("/api/admin/classes").param("size","101")).andExpect(status().isBadRequest());
+        perform(get("/api/admin/classes").param("size","101")).andExpect(status().isBadRequest());
     }
 
     private User user(String email, String name, String role, boolean active) {
         return users.saveAndFlush(User.builder().email(email).fullName(name).role(role)
                 .phone("private fixture phone").avatarUrl("private fixture avatar").isActive(active).build());
     }
+
+    private final RequestPostProcessor clientAddress = IsolatedMockClient.address();
+
+    private ResultActions perform(MockHttpServletRequestBuilder request) throws Exception {
+        return mvc.perform(request.with(clientAddress));
+    }
+
 }

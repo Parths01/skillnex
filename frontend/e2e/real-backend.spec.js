@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto'
-import { expect, test } from '@playwright/test'
+import { expect as playwrightExpect, test } from '@playwright/test'
 import process from 'node:process'
 
 const seedPassword = process.env.SKILLNEX_DEV_SEED_PASSWORD
@@ -7,6 +7,72 @@ if (!seedPassword) throw new Error('Real backend test seed password must come fr
 
 
 const API_URL = 'http://127.0.0.1:8080'
+
+// All real-browser contexts and direct fixture requests share localhost.
+// Keep actual production rate limiting enabled. The conservative rolling
+// budget leaves headroom below 60 API requests per 60-second server window.
+// No request is mocked, retried on 429, or given a spoofed client address.
+const WINDOW_MS = 61_000
+const MAX_API_STARTS = 42
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms))
+const expect = playwrightExpect.configure({ timeout: WINDOW_MS + 10_000 })
+let starts = []
+let queue = Promise.resolve()
+let initialized = false
+let rateFailures = []
+
+function reserveApiSlot() {
+  const next = queue.then(async () => {
+    for (;;) {
+      const now = Date.now()
+      starts = starts.filter(start => now - start < WINDOW_MS)
+      if (starts.length < MAX_API_STARTS) { starts.push(now); return }
+      await pause(Math.max(1, starts[0] + WINDOW_MS - now))
+    }
+  })
+  queue = next.catch(() => {})
+  return next
+}
+
+function recordRateFailure(response) {
+  if (response.url().startsWith(API_URL + '/api/') && response.status() === 429) {
+    rateFailures.push(new URL(response.url()).pathname)
+  }
+}
+
+async function paceContext(context) {
+  context.on('response', recordRateFailure)
+  await context.route(API_URL + '/api/**', async route => {
+    await reserveApiSlot()
+    // A navigation or context teardown may cancel an earlier queued request.
+    // Do not fail the next test for that expected disposal.
+    try { await route.continue() }
+    catch (error) {
+      if (!/closed|disposed|interception.*invalid/i.test(error.message)) throw error
+    }
+  })
+}
+
+async function apiCall(request, method, url, options) {
+  await reserveApiSlot()
+  const response = await request[method](url, options)
+  recordRateFailure(response)
+  return response
+}
+
+// Keep the shared budget within one worker. If Playwright starts a fresh
+// worker following a failure/retry, the previous server window still exists.
+test.describe.configure({ mode: 'default' })
+test.beforeEach(async ({ context }, testInfo) => {
+  testInfo.setTimeout(300_000)
+  if (!initialized) {
+    initialized = true
+    if (testInfo.workerIndex > 0) await pause(WINDOW_MS)
+  }
+  rateFailures = []
+  await paceContext(context)
+})
+test.afterEach(() => expect(rateFailures, 'Real backend returned HTTP 429').toEqual([]))
 
 async function registerLearner(request, fullName = 'Playwright E2E Student') {
   const credentials = {
@@ -16,13 +82,13 @@ async function registerLearner(request, fullName = 'Playwright E2E Student') {
     role: 'student',
     ageConfirmed: true,
   }
-  const registration = await request.post(API_URL + '/api/auth/register', { data: credentials })
+  const registration = await apiCall(request, 'post', API_URL + '/api/auth/register', { data: credentials })
   expect(registration.status()).toBe(201)
   return { credentials, learner: await registration.json() }
 }
 
 async function sessionFor(request, credentials) {
-  const response = await request.post(API_URL + '/api/auth/login', { data: credentials })
+  const response = await apiCall(request, 'post', API_URL + '/api/auth/login', { data: credentials })
   expect(response.status()).toBe(200)
   const session = await response.json()
   return { session, headers: { Authorization: `Bearer ${session.token}` } }
@@ -33,7 +99,7 @@ async function seedAdmin(request) {
 }
 
 async function enrollLearner(request, headers, learner, classId) {
-  const enrollment = await request.post(API_URL + '/api/classes/enroll', {
+  const enrollment = await apiCall(request, 'post', API_URL + '/api/classes/enroll', {
     headers, data: { studentId: learner.id, classId },
   })
   expect(enrollment.status()).toBe(201)
@@ -52,7 +118,7 @@ test('student logs in, completes a seeded exam, and reloads the saved result', a
 
   // Provision actual enrollment as the dev-only fixture admin.
   const { headers } = await seedAdmin(request)
-  const classes = await request.get(API_URL + '/api/classes', { headers })
+  const classes = await apiCall(request, 'get', API_URL + '/api/classes', { headers })
   expect(classes.status()).toBe(200)
   const schoolClass = (await classes.json()).find(item => item.name === 'Class 10 - A')
   expect(schoolClass).toBeTruthy()
@@ -89,12 +155,12 @@ test('student logs in, completes a seeded exam, and reloads the saved result', a
 test('teacher sees assigned classes and analytics and publishes a reviewed draft', async ({ page, request }) => {
   const credentials = { email: 'amit.teacher@skillnex.com', password: seedPassword }
   const { session, headers } = await sessionFor(request, credentials)
-  const subjectsResponse = await request.get('http://127.0.0.1:8080/api/subjects', { headers })
+  const subjectsResponse = await apiCall(request, 'get', 'http://127.0.0.1:8080/api/subjects', { headers })
   expect(subjectsResponse.status()).toBe(200)
   const subject = (await subjectsResponse.json()).find(item => item.teacherId === session.id)
   expect(subject).toBeTruthy()
   const title = `Teacher review ${randomUUID()}`
-  const draftResponse = await request.post('http://127.0.0.1:8080/api/exams', {
+  const draftResponse = await apiCall(request, 'post', 'http://127.0.0.1:8080/api/exams', {
     headers, data: { subjectId: subject.id, title, scheduledAt: '2090-01-01T00:00:00',
       durationMinutes: 15, publish: false, questions: [{ questionText: 'Which is first?', optionA: 'One', optionB: 'Two',
         correctOption: 'A', marks: 2 }] },
@@ -117,7 +183,7 @@ test('teacher sees assigned classes and analytics and publishes a reviewed draft
   await expect(page.getByLabel('Question 1, correct option')).toHaveValue('A')
   await page.getByRole('button', { name: 'Publish exam' }).click()
   await expect(page).toHaveURL(/\/exams$/)
-  const publishedResponse = await request.get(`http://127.0.0.1:8080/api/exams/${draft.id}`, { headers })
+  const publishedResponse = await apiCall(request, 'get', `http://127.0.0.1:8080/api/exams/${draft.id}`, { headers })
   expect(publishedResponse.status()).toBe(200)
   expect((await publishedResponse.json()).status).toBe('scheduled')
 })
@@ -126,11 +192,11 @@ test('teacher sees assigned classes and analytics and publishes a reviewed draft
 test('teacher shares approved class material, homework and announcements only with enrolled learners', async ({ page, browser, request, baseURL }) => {
   // The existing dev fixture supplies a teacher and assigned class. Only the
   // two randomized test learners and synthetic academic records are created.
-  test.setTimeout(120_000)
+  test.setTimeout(300_000)
   const teacherCredentials = { email: 'amit.teacher@skillnex.com', password: seedPassword }
   const { session: teacher, headers: teacherHeaders } = await sessionFor(request, teacherCredentials)
   const { headers: adminHeaders } = await seedAdmin(request)
-  const subjectsResponse = await request.get(API_URL + '/api/subjects', { headers: teacherHeaders })
+  const subjectsResponse = await apiCall(request, 'get', API_URL + '/api/subjects', { headers: teacherHeaders })
   expect(subjectsResponse.status()).toBe(200)
   const subject = (await subjectsResponse.json()).find(item => item.teacherId === teacher.id && item.classId != null)
   expect(subject).toBeTruthy()
@@ -142,6 +208,8 @@ test('teacher shares approved class material, homework and announcements only wi
   // Isolated browser contexts ensure no JWT/session crosses actor boundaries.
   const studentContext = await browser.newContext({ baseURL })
   const outsideContext = await browser.newContext({ baseURL })
+  await paceContext(studentContext)
+  await paceContext(outsideContext)
   try {
     const studentPage = await studentContext.newPage()
     const outsidePage = await outsideContext.newPage()
@@ -185,12 +253,12 @@ test('teacher shares approved class material, homework and announcements only wi
       await outsidePage.goto('/student/materials')
       await expect(outsidePage.getByRole('heading', { name: 'Class study materials' })).toBeVisible()
       await expect(outsidePage.getByText('No published materials on this page')).toBeVisible()
-      const publicationList = await request.get(API_URL + '/api/material-publications/teacher', { headers: teacherHeaders })
+      const publicationList = await apiCall(request, 'get', API_URL + '/api/material-publications/teacher', { headers: teacherHeaders })
       expect(publicationList.status()).toBe(200)
       const publication = (await publicationList.json()).content.find(item => item.title === title)
       expect(publication).toBeTruthy()
       const { headers: outsideHeaders } = await sessionFor(request, outside.credentials)
-      const denied = await request.get(API_URL + '/api/material-publications/student/' + publication.materialId, { headers: outsideHeaders })
+      const denied = await apiCall(request, 'get', API_URL + '/api/material-publications/student/' + publication.materialId, { headers: outsideHeaders })
       expect(denied.status()).toBe(404)
 
       await page.getByRole('button', { name: 'Unpublish', exact: true }).click()
@@ -202,7 +270,7 @@ test('teacher shares approved class material, homework and announcements only wi
       await expect(studentPage.getByRole('heading', { name: title, exact: true })).toHaveCount(0)
       await expect(studentPage.getByText(content, { exact: true })).toHaveCount(0)
       const { headers: enrolledHeaders } = await sessionFor(request, enrolled.credentials)
-      const withdrawn = await request.get(API_URL + '/api/material-publications/student/' + publication.materialId, { headers: enrolledHeaders })
+      const withdrawn = await apiCall(request, 'get', API_URL + '/api/material-publications/student/' + publication.materialId, { headers: enrolledHeaders })
       expect(withdrawn.status()).toBe(404)
     })
 
