@@ -126,7 +126,8 @@ class AIAssistantServiceTest {
         verify(curriculum).retrieve("Explain relational databases", null, "POSTGRADUATE", null, null, null);
         verify(geminiService).chatWithHistory(anyString(), argThat(messages ->
                 messages.getFirst().get("content").contains("postgraduate — Computer Applications, year 2")
-                && messages.getFirst().get("content").contains("grades 1–12 only")), eq(false));
+                && messages.getFirst().get("content").contains("limited computer-science starter topics")
+                && messages.getFirst().get("content").contains("not a complete or institution-specific syllabus")), eq(false));
     }
 
     @Test
