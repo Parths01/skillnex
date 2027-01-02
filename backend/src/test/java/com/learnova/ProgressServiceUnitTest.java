@@ -6,6 +6,9 @@ import com.learnova.model.Subject;
 import com.learnova.model.Topic;
 import com.learnova.model.TopicCompletion;
 import com.learnova.repository.ExamAttemptRepository;
+import com.learnova.repository.EnrollmentRepository;
+import com.learnova.model.Enrollment;
+import org.springframework.security.access.AccessDeniedException;
 import com.learnova.repository.ProgressTrackingRepository;
 import com.learnova.repository.SubjectRepository;
 import com.learnova.repository.TopicRepository;
@@ -33,6 +36,7 @@ class ProgressServiceUnitTest {
     @Mock private TopicRepository topicRepository;
     @Mock private ExamAttemptRepository attemptRepository;
     @Mock private TopicCompletionRepository completionRepository;
+    @Mock private EnrollmentRepository enrollmentRepository;
     @InjectMocks private ProgressService progressService;
 
     @Test
@@ -75,6 +79,7 @@ class ProgressServiceUnitTest {
         ProgressTracking tracking = ProgressTracking.builder().studentId(34L).subjectId(12L).build();
         when(completionRepository.lockStudent(34L)).thenReturn(Optional.of(34L));
         when(topicRepository.findById(1L)).thenReturn(Optional.of(first));
+        when(subjectRepository.findById(12L)).thenReturn(Optional.of(Subject.builder().id(12L).build()));
         when(topicRepository.findById(2L)).thenReturn(Optional.of(second));
         when(topicRepository.findBySubjectId(12L)).thenReturn(List.of(first, second));
         when(progressRepository.findByStudentIdAndSubjectId(34L, 12L)).thenReturn(Optional.of(tracking));
@@ -136,6 +141,26 @@ class ProgressServiceUnitTest {
     @Test
     void noCompletionDatesMeansNoStreak() {
         assertEquals(0, progressService.getStudentOverview(34L).get("studyStreakDays"));
+    }
+
+    @Test
+    void classUnrelatedProgressIsNotDisclosedOrWritable() {
+        var visible = Subject.builder().id(12L).classId(2L).build();
+        var unrelated = Subject.builder().id(99L).classId(3L).build();
+        when(enrollmentRepository.findByStudentId(34L)).thenReturn(List.of(Enrollment.builder().studentId(34L).classId(2L).build()));
+        when(subjectRepository.findAll()).thenReturn(List.of(visible, unrelated));
+        when(topicRepository.findBySubjectId(12L)).thenReturn(List.of(topic(1L,12L)));
+        when(completionRepository.findByStudentId(34L)).thenReturn(List.of(new TopicCompletion(34L,1L,LocalDateTime.now()),new TopicCompletion(34L,2L,LocalDateTime.now())));
+        var overview=progressService.getStudentOverview(34L);
+        assertEquals(List.of(1L),overview.get("completedTopicIds"));
+        assertEquals(1,overview.get("subjectsEnrolled"));
+        verify(topicRepository,never()).findBySubjectId(99L);
+        when(completionRepository.lockStudent(34L)).thenReturn(Optional.of(34L));
+        when(topicRepository.findById(2L)).thenReturn(Optional.of(topic(2L,99L)));
+        when(subjectRepository.findById(99L)).thenReturn(Optional.of(unrelated));
+        assertThrows(AccessDeniedException.class,()->progressService.markTopicComplete(34L,99L,2L));
+        assertThrows(AccessDeniedException.class,()->progressService.updateProgress(34L,99L,1));
+        verify(completionRepository,never()).saveAndFlush(any());
     }
 
     private Topic topic(Long id, Long subjectId) {

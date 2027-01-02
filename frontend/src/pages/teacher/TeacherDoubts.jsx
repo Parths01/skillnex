@@ -1,11 +1,8 @@
 import AiPrivacyNotice from '../../components/ui/AiPrivacyNotice'
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '../../context/auth-context'
-import { getSubjects } from '../../services/apiService'
 import {
-  HelpCircle, CheckCircle2, Clock, MessageSquare,
-  ChevronRight, Filter, Search, Send, Sparkles
+  HelpCircle, CheckCircle2, Clock, Search, Send, Sparkles
 } from 'lucide-react'
 import EmptyState from '../../components/ui/EmptyState'
 import toast from 'react-hot-toast'
@@ -22,23 +19,29 @@ export default function TeacherDoubts() {
   const [solvingWithAI, setSolvingWithAI] = useState(false)
   const [loading, setLoading]       = useState(true)
 
-  // Teachers see all doubts from all students for their subjects
-  useEffect(() => {
-    Promise.all([api.get('/api/doubts'), getSubjects()])
-      .then(([doubtsResponse, subjectsResponse]) => {
-        const subjectIds = new Set(
-          (subjectsResponse.data || [])
-            .filter(subject => subject.teacherId === user?.id)
-            .map(subject => subject.id)
-        )
-        setDoubts((doubtsResponse.data || []).filter(doubt => subjectIds.has(doubt.subjectId)))
-      })
-      .catch(() => {})
-      .finally(() => setLoading(false))
+  const [error, setError] = useState(false)
+  const [draft, setDraft] = useState('')
+  const load = useCallback(async () => {
+    if (!user?.id) return
+    setLoading(true)
+    setError(false)
+    try {
+      const { data } = await api.get('/api/doubts')
+      const scoped = Array.isArray(data) ? data : []
+      setDoubts(scoped)
+      setSelected(current => current ? scoped.find(item => item.id === current.id) || null : null)
+    } catch {
+      setDoubts([])
+      setSelected(null)
+      setDraft('')
+      setAnswer('')
+      setError(true)
+    } finally { setLoading(false) }
   }, [user?.id])
+  useEffect(() => { load() }, [load])
 
   const filtered = doubts.filter(d => {
-    const matchFilter = filter === 'all' || d.status === filter
+    const matchFilter = filter === 'all' || (filter === 'answered' ? Boolean(d.teacherAnswer) : !d.teacherAnswer)
     const matchSearch = !search || d.question?.toLowerCase().includes(search.toLowerCase())
     return matchFilter && matchSearch
   })
@@ -47,13 +50,14 @@ export default function TeacherDoubts() {
     if (!answer.trim() || !selected) return
     setSubmitting(true)
     try {
-      await api.put(`/api/doubts/${selected.id}/answer`, { teacherAnswer: answer, teacherId: user?.id })
-      setDoubts(prev => prev.map(d => d.id === selected.id ? { ...d, teacherAnswer: answer, status: 'answered' } : d))
-      setSelected(prev => ({ ...prev, teacherAnswer: answer, status: 'answered' }))
+      const { data } = await api.put(`/api/doubts/${selected.id}/answer`, { teacherAnswer: answer.trim() })
+      setDoubts(prev => prev.map(d => d.id === data.id ? data : d))
+      setSelected(data)
+      setDraft('')
       setAnswer('')
       toast.success('Answer submitted!')
     } catch {
-      toast.error('Failed to submit answer.')
+      toast.error('Could not submit the answer. Access or an active assessment may prevent replies.')
     } finally {
       setSubmitting(false)
     }
@@ -64,11 +68,10 @@ export default function TeacherDoubts() {
     setSolvingWithAI(true)
     try {
       const { data } = await api.put(`/api/doubts/${selected.id}/ai-solve`)
-      setDoubts(prev => prev.map(d => d.id === selected.id ? data : d))
-      setSelected(data)
-      toast.success('AI answer generated for your review.')
+      setDraft(data.aiAnswer || '')
+      toast.success('Private AI draft ready for review.')
     } catch {
-      toast.error('Could not generate an AI answer.')
+      toast.error('AI draft unavailable. Review the academic/privacy requirements or try later.')
     } finally {
       setSolvingWithAI(false)
     }
@@ -76,8 +79,8 @@ export default function TeacherDoubts() {
 
   if (loading) return <div className="page-loading"><div className="spinner" /><p>Loading doubts…</p></div>
 
-  const open     = doubts.filter(d => d.status !== 'answered').length
-  const answered = doubts.filter(d => d.status === 'answered').length
+  const open = doubts.filter(d => !d.teacherAnswer).length
+  const answered = doubts.filter(d => Boolean(d.teacherAnswer)).length
 
   return (
     <div className="page-container teacher-doubts-page">
@@ -87,6 +90,7 @@ export default function TeacherDoubts() {
           <p className="page-subtitle">Review AI-assisted suggestions, then add the human context each learner needs.</p>
         </div>
         <div style={{ display: 'flex', gap: '10px' }}>
+          <button type="button" className="btn-secondary" onClick={load} disabled={submitting || solvingWithAI}>Refresh</button>
           <div className="stats-chip"><Clock size={14} /><span>{open} Pending</span></div>
           <div className="stats-chip" style={{ background: 'rgba(5,150,105,0.12)', color: '#059669' }}>
             <CheckCircle2 size={14} /><span>{answered} Answered</span>
@@ -114,23 +118,25 @@ export default function TeacherDoubts() {
       <div className={`teacher-doubts-layout ${selected ? 'has-selection' : ''}`}>
         {/* Doubts List */}
         <div className="teacher-panel teacher-doubts-list">
-          {filtered.length === 0 ? (
-            <EmptyState icon={HelpCircle} title={filter === 'open' ? 'No pending doubts!' : 'No doubts found'} message="All student questions will appear here." />
+          {error ? <div role="alert"><p>Could not load your assigned student doubts.</p><button type="button" className="btn-secondary" onClick={load}>Try again</button></div> : filtered.length === 0 ? (
+            <EmptyState icon={HelpCircle} title={filter === 'open' ? 'No pending doubts!' : 'No doubts found'} message="Questions from enrolled students in your assigned subjects will appear here." />
           ) : (
             <div className="teacher-doubt-cards">
               {filtered.map(d => (
-                <div
+                <button type="button"
                   key={d.id}
                   className={`card doubt-card ${selected?.id === d.id ? 'doubt-card-active' : ''}`}
-                  onClick={() => { setSelected(d); setAnswer('') }}
+                  onClick={() => { setSelected(d); setAnswer(''); setDraft('') }}
+                  disabled={submitting || solvingWithAI}
+                  aria-pressed={selected?.id === d.id}
                   style={{ cursor: 'pointer' }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px' }}>
                     <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--primary)', background: 'var(--primary-subtle)', padding: '2px 8px', borderRadius: '99px' }}>
                       {d.subjectName || 'General'}
                     </span>
-                    <span className={`status-badge ${d.status === 'answered' ? 'success' : 'warning'}`}>
-                      {d.status === 'answered' ? '✓ Answered' : 'Pending'}
+                    <span className={`status-badge ${d.teacherAnswer ? 'success' : 'warning'}`}>
+                      {d.teacherAnswer ? '✓ Answered' : 'Pending'}
                     </span>
                   </div>
                   <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '4px' }}>
@@ -139,7 +145,7 @@ export default function TeacherDoubts() {
                   <div style={{ fontSize: '11px', color: 'var(--text-subtle)' }}>
                     Student #{d.studentId} · {d.createdAt ? new Date(d.createdAt).toLocaleDateString() : '—'}
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           )}
@@ -157,20 +163,21 @@ export default function TeacherDoubts() {
 
             {selected.aiAnswer && (
               <div className="teacher-doubt-ai-answer">
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#059669', marginBottom: '6px' }}>AI Answer</div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#059669', marginBottom: '6px' }}>Existing study explanation</div>
                 <p style={{ fontSize: '13px', color: 'var(--text-main)', whiteSpace: 'pre-line' }}>{selected.aiAnswer}</p>
               </div>
             )}
 
             <AiPrivacyNotice />
-            <button className="teacher-outline-btn teacher-doubt-ai-btn" onClick={handleSolveWithAI} disabled={solvingWithAI}>
-              <Sparkles size={15} /> {solvingWithAI ? 'Solving with AI…' : selected.aiAnswer ? 'Regenerate AI answer' : 'Solve with AI'}
+            <button type="button" className="teacher-outline-btn teacher-doubt-ai-btn" onClick={handleSolveWithAI} disabled={solvingWithAI || submitting}>
+              <Sparkles size={15} /> {solvingWithAI ? 'Generating draft…' : 'Generate private AI draft'}
             </button>
+            {draft && <div className="teacher-doubt-ai-answer"><strong>Draft — not shared with student</strong><p style={{ whiteSpace: 'pre-wrap' }}>{draft}</p>{!selected.teacherAnswer && <button type="button" className="btn-secondary" onClick={() => setAnswer(draft.slice(0, 4000))}>Use draft in editor</button>}</div>}
 
             {selected.teacherAnswer ? (
               <div className="teacher-doubt-teacher-answer">
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#0891B2', marginBottom: '6px' }}>Your Answer</div>
-                <p style={{ fontSize: '13px', color: 'var(--text-main)' }}>{selected.teacherAnswer}</p>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#0891B2', marginBottom: '6px' }}>Teacher answer</div>
+                <p style={{ fontSize: '13px', color: 'var(--text-main)', whiteSpace: 'pre-wrap' }}>{selected.teacherAnswer}</p>
               </div>
             ) : (
               <div>
@@ -178,12 +185,12 @@ export default function TeacherDoubts() {
                   Add Your Expert Answer
                 </label>
                 <textarea
-                  className="form-input" rows={5} value={answer}
+                  className="form-input" rows={5} value={answer} maxLength={4000} disabled={submitting || solvingWithAI} aria-label="Teacher answer"
                   onChange={e => setAnswer(e.target.value)}
                   placeholder="Write a clear, helpful answer for the student…"
                   style={{ resize: 'vertical', marginBottom: '12px' }}
                 />
-                <button className="btn-primary" onClick={handleAnswer} disabled={submitting || !answer.trim()}>
+                <button className="btn-primary" onClick={handleAnswer} disabled={submitting || solvingWithAI || !answer.trim()}>
                   <Send size={15} /> {submitting ? 'Submitting…' : 'Submit Answer'}
                 </button>
               </div>

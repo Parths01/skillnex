@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
+import TeacherAssessments from './teacher/TeacherAssessments'
 import {
   getExams, getMyExamAttempts, getTeacherExamResults, getSubjects
 } from '../services/apiService'
@@ -10,6 +11,8 @@ import {
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { exportCsv } from '../utils/exportCsv'
+
+const examScheduleDate = value => new Date(/Z$|[+-]\d\d:\d\d$/.test(value) ? value : `${value}Z`)
 
 const statusBadge = {
   completed: { bg: 'var(--success-bg)', text: 'var(--success-text)', icon: CheckCircle2, label: 'Completed' },
@@ -81,7 +84,7 @@ export default function ExamsPage() {
     const attempt = attempts[exam.id]
     if (['completed', 'terminated', 'expired'].includes(attempt?.status)) return 'completed'
     if (attempt?.status === 'in_progress') return 'in_progress'
-    if (exam.scheduledAt && new Date(exam.scheduledAt) > new Date()) return 'upcoming'
+    if (exam.scheduledAt && examScheduleDate(exam.scheduledAt) > new Date()) return 'upcoming'
     return ['active', 'scheduled'].includes(exam.status) ? 'active' : 'upcoming'
   }
 
@@ -93,25 +96,25 @@ export default function ExamsPage() {
   )
 
   if (isTeacher) {
-    const average = visibleTeacherResults.length
-      ? visibleTeacherResults.reduce((sum, result) => sum + Number(result.percentage || 0), 0) / visibleTeacherResults.length
-      : 0
+    const scored = visibleTeacherResults.filter(result => result.status === 'completed' && result.percentage != null)
+    const average = scored.length ? scored.reduce((sum, result) => sum + Number(result.percentage), 0) / scored.length : null
     return (
       <div className="teacher-question-bank page-container teacher-exam-results-page">
         <div className="page-header">
           <div>
             <div className="teacher-eyebrow"><BarChart3 size={13} /><span>TEACHING / ASSESSMENT</span></div>
-            <h1 className="page-title">Exam Results</h1>
-            <p className="page-subtitle">Create AI-powered exams, automatically check answers, and review student scores.</p>
+            <h1 className="page-title">Assessments &amp; Results</h1>
+            <p className="page-subtitle">Manage private drafts, publish assessments, and review actual student results.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-            <button className="teacher-outline-btn" onClick={() => navigate('/exams/create')}><Wand2 size={15} /> Create AI exam</button>
+            <button className="teacher-outline-btn" onClick={() => navigate('/exams/create')}><Wand2 size={15} /> Create assessment</button>
             <button className="teacher-primary-btn" onClick={downloadTeacherResults}><Download size={15} /> Export CSV</button>
           </div>
         </div>
+        <TeacherAssessments />
         <div className="teacher-results-summary">
-          <div className="teacher-panel"><span>Submissions</span><strong>{visibleTeacherResults.length}</strong></div>
-          <div className="teacher-panel"><span>Average score</span><strong>{average.toFixed(1)}%</strong></div>
+          <div className="teacher-panel"><span>Completed submissions</span><strong>{visibleTeacherResults.filter(result => result.status === 'completed').length}</strong></div>
+          <div className="teacher-panel"><span>Average score</span><strong>{average == null ? '—' : average.toFixed(1) + '%'}</strong></div>
           <div className="teacher-panel"><span>Subjects covered</span><strong>{new Set(visibleTeacherResults.map(result => result.subjectId)).size}</strong></div>
         </div>
         <section className="teacher-panel teacher-results-panel">
@@ -128,7 +131,7 @@ export default function ExamsPage() {
                 <thead><tr><th>Student</th><th>Subject</th><th>Exam</th><th>Score</th><th>Percentage</th><th>Status</th></tr></thead>
                 <tbody>{visibleTeacherResults.map(result => <tr key={result.attemptId}>
                   <td><strong>{result.studentName}</strong></td><td>{result.subjectName}</td><td>{result.examTitle}</td>
-                  <td>{result.score}/{result.totalMarks}</td><td><strong>{Number(result.percentage || 0).toFixed(1)}%</strong></td>
+                  <td>{result.status === 'completed' && result.totalMarks != null ? `${result.score}/${result.totalMarks}` : '—'}</td><td><strong>{result.status === 'completed' && result.percentage != null ? Number(result.percentage).toFixed(1) + '%' : '—'}</strong></td>
                   <td><span className="status-badge success">{result.status || 'completed'}</span></td>
                 </tr>)}</tbody>
               </table>
@@ -215,7 +218,7 @@ export default function ExamsPage() {
             </section>
           )}
 
-          {grouped.upcoming.length > 0 && <section><h2 className="section-heading">Not available yet</h2><div className="exam-grid">{grouped.upcoming.map(exam => <div key={exam.id} className="exam-card"><h3 className="exam-card-title">{exam.title}</h3><p>{exam.scheduledAt ? new Date(exam.scheduledAt).toLocaleString() : 'Not open for attempts'}</p></div>)}</div></section>}
+          {grouped.upcoming.length > 0 && <section><h2 className="section-heading">Not available yet</h2><div className="exam-grid">{grouped.upcoming.map(exam => <div key={exam.id} className="exam-card"><h3 className="exam-card-title">{exam.title}</h3><p>{exam.scheduledAt ? examScheduleDate(exam.scheduledAt).toLocaleString() : 'Not open for attempts'}</p></div>)}</div></section>}
           {grouped.completed.length > 0 && (
             <section>
               <h2 className="section-heading">Completed Exams</h2>

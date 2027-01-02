@@ -62,6 +62,10 @@ The backend indexes curated curriculum records and uses bounded, lexical relevan
 
 **Saved study answers:** Safe, successfully generated public curriculum explanations may be reused for normalized exact or confidently equivalent questions with compatible education level and chapter context. Cached results are labeled and include genuine chapter citations; no fresh Gemini call is needed on a hit. The PostgreSQL cache expires after 30 days and holds up to 5,000 entries, never stores raw private prompts or user identities, and still enforces exam and academic policy checks. Authenticated learners can rate actual saved study answers; repeated credible negative votes temporarily hold reuse and an explicitly labeled curated excerpt is served instead. Feedback is not independent fact checking.
 
+## Teacher workspace
+
+The Studio teacher dashboard uses real scoped counts and links to assigned classes and rosters, subjects and topics, assessments, analytics and learner doubts. Teachers see only authorized class and subject records; first class assignment and enrollment remain administrator-controlled. Private staff notes and bounded local PDF extraction are not transmitted to the free AI provider. AI study material and assessment suggestions are drafts requiring human review. New exams and quizzes must be explicitly published after authoring valid questions; published answer keys are protected and existing learner deadlines/results are preserved. Analytics distinguishes scored submissions from other attempt states and only shows reported browser-focus events, not identity or cheating determinations. Class-routed teacher replies persist and produce private in-app learner notifications.
+
 ## ✨ Key Features
 
 ### 1. 📚 Smart Learning & Curriculum Browser

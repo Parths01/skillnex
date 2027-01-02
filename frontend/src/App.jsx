@@ -21,6 +21,7 @@ const MyLearning = lazy(() => import('./pages/student-self/MyLearning'))
 const SelfProgress = lazy(() => import('./pages/student-self/SelfProgress'))
 const StudentProfile = lazy(() => import('./pages/student-self/StudentProfile'))
 const TeacherDashboard = lazy(() => import('./pages/teacher/TeacherDashboard'))
+const TeacherClasses = lazy(() => import('./pages/teacher/TeacherClasses'))
 const QuestionBank = lazy(() => import('./pages/teacher/QuestionBank'))
 const CreateExam = lazy(() => import('./pages/teacher/CreateExam'))
 const StudentAnalytics = lazy(() => import('./pages/teacher/StudentAnalytics'))
@@ -134,6 +135,7 @@ export default function App() {
                 <Route path="/progress"          element={restrictTo(STUDENT_ROLES, <SelfProgress />)} />
 
                 {/* Teacher routes */}
+                <Route path="/classes" element={restrictTo(['teacher'], <TeacherClasses />)} />
                 <Route path="/question-bank"     element={restrictTo(['teacher'], <QuestionBank />)} />
                 <Route path="/exams/create"      element={restrictTo(['teacher'], <CreateExam />)} />
                 <Route path="/analytics"         element={restrictTo(['teacher'], <StudentAnalytics />)} />

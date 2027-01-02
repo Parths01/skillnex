@@ -1,6 +1,9 @@
 package com.learnova.service;
 
 import com.learnova.model.Exam;
+import com.learnova.dto.CreateExamRequest;
+import com.learnova.dto.CreateQuestionRequest;
+import com.learnova.exception.ResourceNotFoundException;
 import com.learnova.model.ExamAttempt;
 import com.learnova.model.Question;
 import com.learnova.model.ProctoringLog;
@@ -64,6 +67,91 @@ public class ExamService {
         return examRepository.save(exam);
     }
 
+    /** Create or replace an unpublished assessment atomically, including its reviewed questions. */
+    @Transactional
+    public Exam createDraft(CreateExamRequest request, Long teacherId) {
+        Exam exam = new Exam();
+        exam.setCreatedBy(teacherId);
+        exam.setStatus("draft");
+        return saveDraft(exam, request);
+    }
+
+    @Transactional
+    public Exam updateDraft(Long id, CreateExamRequest request) {
+        Exam exam = examRepository.findByIdForUpdate(id).orElseThrow(ResourceNotFoundException::new);
+        if (!"draft".equals(exam.getStatus())) throw new ResponseStatusException(HttpStatus.CONFLICT, "Only drafts can be edited");
+        return saveDraft(exam, request);
+    }
+
+    private Exam saveDraft(Exam exam, CreateExamRequest request) {
+        if (exam.getId() != null && !Objects.equals(exam.getSubjectId(), request.subjectId()) && request.questions() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Changing subject requires replacing the draft questions");
+        }
+        exam.setSubjectId(request.subjectId());
+        exam.setTitle(request.title());
+        exam.setDescription(request.description());
+        exam.setDurationMinutes(request.durationMinutes() == null ? 30 : request.durationMinutes());
+        exam.setScheduledAt(request.scheduledAt());
+        exam.setIsProctored(Boolean.TRUE.equals(request.isProctored()));
+        exam.setTotalMarks(0);
+        Exam saved = examRepository.saveAndFlush(exam);
+        List<CreateQuestionRequest> requestQuestions = request.questions();
+        if (requestQuestions != null) {
+            List<Question> reviewed = requestQuestions.stream().map(q ->
+                    AssessmentQuestionService.nested(q, saved.getId(), null, saved.getSubjectId())).toList();
+            questionRepository.deleteForExam(saved.getId());
+            questionRepository.saveAllAndFlush(reviewed);
+        }
+        var items = questionRepository.findByExamId(saved.getId());
+        // Avoid reserving misleading marks: derive from the questions, not a separately entered total.
+        saved.setTotalMarks(items.stream().mapToInt(q -> q.getMarks() == null ? 1 : q.getMarks()).sum());
+        if (Boolean.TRUE.equals(request.publish())) applyPublish(saved, items);
+        return examRepository.save(saved);
+    }
+
+    @Transactional
+    public Exam publish(Long id) {
+        Exam exam = examRepository.findByIdForUpdate(id).orElseThrow(ResourceNotFoundException::new);
+        if ("active".equals(exam.getStatus()) || "scheduled".equals(exam.getStatus())) return exam;
+        if (!"draft".equals(exam.getStatus())) throw new ResponseStatusException(HttpStatus.CONFLICT, "Only drafts can be published");
+        applyPublish(exam, questionRepository.findByExamId(id));
+        return examRepository.save(exam);
+    }
+
+    @Transactional
+    public Exam close(Long id) {
+        Exam exam = examRepository.findByIdForUpdate(id).orElseThrow(ResourceNotFoundException::new);
+        if ("completed".equals(exam.getStatus())) return exam;
+        if (!"active".equals(exam.getStatus()) && !"scheduled".equals(exam.getStatus())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Only published exams can be closed");
+        }
+        exam.setStatus("completed");
+        // Existing attempts may still resume or submit until their original server-owned deadline.
+        return examRepository.save(exam);
+    }
+
+    private void applyPublish(Exam exam, List<Question> items) {
+        exam.setTotalMarks(AssessmentQuestionService.validateAndTotal(items));
+        exam.setStatus(exam.getScheduledAt() != null && exam.getScheduledAt().isAfter(LocalDateTime.now(java.time.ZoneOffset.UTC)) ? "scheduled" : "active");
+    }
+
+    public Page<Exam> findTeacherVisible(Long teacher, Long subject, Pageable pageable) {
+        return examRepository.findTeacherVisible(teacher, subject, pageable);
+    }
+
+    public Page<Exam> findStudentVisible(Long student, Long subject, Pageable pageable) {
+        return examRepository.findStudentVisible(student, subject, pageable);
+    }
+
+    public void requireActiveAttemptForQuestions(Long examId, Long studentId) {
+        var attempt = attemptRepository.findFirstByExamIdAndStudentIdOrderByIdDesc(examId, studentId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN, "Start the exam before reading its questions"));
+        if (!"in_progress".equals(attempt.getStatus()) || attempt.getDeadlineAt() == null
+                || !LocalDateTime.now().isBefore(attempt.getDeadlineAt())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Exam attempt is no longer active");
+        }
+    }
+
     public Optional<Exam> getById(Long id) {
         return examRepository.findById(id);
     }
@@ -82,6 +170,14 @@ public class ExamService {
 
     public Page<Map<String, Object>> getQuestionsForExam(Long examId, Pageable pageable) {
         return questionRepository.findByExamId(examId, pageable).map(this::questionResponse);
+    }
+
+    public Page<Map<String, Object>> getStaffQuestionsForExam(Long examId, Pageable pageable) {
+        return questionRepository.findByExamId(examId, pageable).map(q -> {
+            var item = questionResponse(q);
+            item.put("correctOption", q.getCorrectOption());
+            return item;
+        });
     }
 
     private Map<String, Object> questionResponse(Question q) {
@@ -122,9 +218,12 @@ public class ExamService {
         }
         LocalDateTime now = LocalDateTime.now();
         if (!("active".equals(exam.getStatus()) || "scheduled".equals(exam.getStatus()))
-                || (exam.getScheduledAt() != null && exam.getScheduledAt().isAfter(now))
+                || (exam.getScheduledAt() != null && exam.getScheduledAt().isAfter(LocalDateTime.now(java.time.ZoneOffset.UTC)))
                 || ("scheduled".equals(exam.getStatus()) && exam.getScheduledAt() == null)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Exam is not open");
+        }
+        if (questionRepository.findByExamId(examId).isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Exam has no questions");
         }
         ExamAttempt attempt = ExamAttempt.builder()
                 .examId(examId)
@@ -290,45 +389,12 @@ public class ExamService {
     }
 
     public List<Map<String, Object>> getTeacherResults(Long teacherId) {
-        Map<Long, String> subjectNames = new HashMap<>();
-        for (Subject subject : subjectRepository.findByTeacherId(teacherId)) {
-            subjectNames.put(subject.getId(), subject.getName());
-        }
-
-        List<Map<String, Object>> results = new ArrayList<>();
-        for (Exam exam : examRepository.findByCreatedBy(teacherId)) {
-            String subjectName = subjectNames.getOrDefault(exam.getSubjectId(), "Unknown subject");
-            List<Question> questions = questionRepository.findByExamId(exam.getId());
-            int totalMarks = questions.stream().mapToInt(q -> q.getMarks() != null ? q.getMarks() : 1).sum();
-            if (totalMarks == 0 && exam.getTotalMarks() != null) totalMarks = exam.getTotalMarks();
-
-            for (ExamAttempt attempt : attemptRepository.findByExamId(exam.getId())) {
-                User student = attempt.getStudentId() == null ? null : userRepository.findById(attempt.getStudentId()).orElse(null);
-                int score = attempt.getScore() != null ? attempt.getScore() : 0;
-                Map<String, Object> row = new LinkedHashMap<>();
-                row.put("attemptId", attempt.getId());
-                row.put("examId", exam.getId());
-                row.put("examTitle", exam.getTitle());
-                row.put("subjectId", exam.getSubjectId());
-                row.put("subjectName", subjectName);
-                row.put("studentId", attempt.getStudentId());
-                row.put("studentName", student != null && student.getFullName() != null ? student.getFullName() : "Student " + attempt.getStudentId());
-                row.put("score", score);
-                row.put("totalMarks", totalMarks);
-                row.put("percentage", totalMarks > 0 ? Math.round(score * 10000.0 / totalMarks) / 100.0 : 0);
-                row.put("status", attempt.getStatus());
-                row.put("completedAt", attempt.getCompletedAt());
-                results.add(row);
-            }
-        }
-        return results;
+        return getTeacherResults(teacherId, Pageable.unpaged()).getContent();
     }
 
     public Page<Map<String, Object>> getTeacherResults(Long teacherId, Pageable pageable) {
-        List<Exam> exams = examRepository.findByCreatedBy(teacherId);
-        if (exams.isEmpty()) {
-            return Page.empty(pageable);
-        }
+        List<Exam> exams = examRepository.findTeacherOwnedForResults(teacherId);
+        if (exams.isEmpty()) return Page.empty(pageable);
 
         Map<Long, Exam> examsById = new HashMap<>();
         exams.forEach(exam -> examsById.put(exam.getId(), exam));
@@ -336,35 +402,35 @@ public class ExamService {
         for (Subject subject : subjectRepository.findByTeacherId(teacherId)) {
             subjectNames.put(subject.getId(), subject.getName());
         }
-
-        Page<ExamAttempt> attempts = attemptRepository.findByExamIdIn(
+        Page<ExamAttempt> attempts = attemptRepository.findVisibleClosedAttempts(
                 exams.stream().map(Exam::getId).toList(), pageable);
         return attempts.map(attempt -> {
             Exam exam = examsById.get(attempt.getExamId());
-            if (exam == null) {
-                throw new IllegalStateException("Attempt references an exam outside the teacher result set");
+            if (exam == null) throw new IllegalStateException("Attempt references an exam outside the teacher result set");
+            Integer totalMarks = null;
+            // Historical result percentages are based on the immutable submitted snapshot only.
+            if ("completed".equals(attempt.getStatus()) && attempt.getReviewJson() != null) {
+                try {
+                    List<Map<String, Object>> review = REVIEW_MAPPER.readValue(attempt.getReviewJson(), new TypeReference<>() {});
+                    totalMarks = review.stream().mapToInt(item -> ((Number) item.get("marks")).intValue()).sum();
+                } catch (JsonProcessingException | RuntimeException invalid) {
+                    // A legacy or invalid snapshot must not result in a fabricated percentage.
+                    totalMarks = null;
+                }
             }
-            int totalMarks = questionRepository.findByExamId(exam.getId()).stream()
-                    .mapToInt(question -> question.getMarks() == null ? 1 : question.getMarks())
-                    .sum();
-            if (totalMarks == 0 && exam.getTotalMarks() != null) {
-                totalMarks = exam.getTotalMarks();
-            }
-            User student = attempt.getStudentId() == null
-                    ? null : userRepository.findById(attempt.getStudentId()).orElse(null);
-            int score = attempt.getScore() == null ? 0 : attempt.getScore();
+            User student = attempt.getStudentId() == null ? null : userRepository.findById(attempt.getStudentId()).orElse(null);
+            Integer score = "completed".equals(attempt.getStatus()) ? attempt.getScore() : null;
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("attemptId", attempt.getId());
             row.put("examId", exam.getId());
             row.put("examTitle", exam.getTitle());
             row.put("subjectId", exam.getSubjectId());
-            row.put("subjectName", subjectNames.getOrDefault(exam.getSubjectId(), "Unknown subject"));
+            row.put("subjectName", subjectNames.getOrDefault(exam.getSubjectId(), "Standalone exam"));
             row.put("studentId", attempt.getStudentId());
-            row.put("studentName", student != null && student.getFullName() != null
-                    ? student.getFullName() : "Student " + attempt.getStudentId());
+            row.put("studentName", student != null && student.getFullName() != null ? student.getFullName() : "Student " + attempt.getStudentId());
             row.put("score", score);
             row.put("totalMarks", totalMarks);
-            row.put("percentage", totalMarks > 0 ? Math.round(score * 10000.0 / totalMarks) / 100.0 : 0);
+            row.put("percentage", totalMarks != null && totalMarks > 0 && score != null ? Math.round(score * 10000.0 / totalMarks) / 100.0 : null);
             row.put("status", attempt.getStatus());
             row.put("completedAt", attempt.getCompletedAt());
             return row;

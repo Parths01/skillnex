@@ -5,11 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import SubjectPage from './SubjectPage'
 import { useAuth } from '../context/auth-context'
-import api, { getSubject, getTopics, getSubjectMaterials, getPracticeQuestions, getQuizzes, getProgressOverview, markTopicComplete, generateNotes } from '../services/apiService'
+import api, { getSubject, getTopics, getSubjectMaterials, getSubjectMaterialContent, getPracticeQuestions, getQuizzes, getProgressOverview, markTopicComplete, generateNotes } from '../services/apiService'
 
 vi.mock('../context/auth-context', () => ({ useAuth: vi.fn() }))
 vi.mock('../services/apiService', () => ({
-  default: { post: vi.fn() }, getSubject: vi.fn(), getTopics: vi.fn(), getQuizzes: vi.fn(),
+  default: { post: vi.fn(), put: vi.fn(), delete: vi.fn() }, getSubject: vi.fn(), getTopics: vi.fn(), getQuizzes: vi.fn(),
   getPracticeQuestions: vi.fn(), getProgressOverview: vi.fn(), generateNotes: vi.fn(), simplifyNotes: vi.fn(), expandNotes: vi.fn(),
   summarizeNotes: vi.fn(), markTopicComplete: vi.fn(), getSubjectMaterials: vi.fn(),
   getSubjectMaterialContent: vi.fn(), uploadSubjectMaterial: vi.fn(),
@@ -46,6 +46,7 @@ describe('Academic topic management', () => {
     await screen.findByText('No topics added yet.')
     expect(screen.queryByRole('button', { name: 'Create topic' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Upload PDF' })).not.toBeInTheDocument()
+    expect(getSubjectMaterials).not.toHaveBeenCalled()
   })
   it('lets a student mark a topic done once, then shows a disabled Completed button', async () => {
     getTopics.mockResolvedValue({ data: [{ id: 5, title: 'Arrays' }] })
@@ -62,6 +63,37 @@ describe('Academic topic management', () => {
     renderSubject('admin', 7)
     expect(await screen.findByRole('button', { name: 'Create topic' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Upload PDF' })).not.toBeInTheDocument()
+  })
+  it('lets an assigned teacher edit topic and save a private note with explicit association', async () => {
+    getTopics.mockResolvedValue({ data: [{ id: 5, title: 'Arrays', description: 'Basics', orderIndex: 0 }] })
+    api.put.mockResolvedValue({ data: { id: 5, title: 'Updated arrays', description: 'Basics', orderIndex: 0 } })
+    api.post.mockResolvedValue({ data: { id: 7, title: 'Private note', fileName: 'Teacher note', textNote: true, topicId: 5 } })
+    renderSubject('teacher', 2)
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit topic' }))
+    fireEvent.change(screen.getByLabelText('Edit title'), { target: { value: 'Updated arrays' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Updated arrays' })).toBeInTheDocument())
+    expect(api.put).toHaveBeenCalledWith('/api/subjects/10/topics/5', { title: 'Updated arrays', description: 'Basics', orderIndex: 0 })
+    fireEvent.change(screen.getByLabelText('Note title'), { target: { value: 'Private note' } })
+    fireEvent.change(screen.getByLabelText('Note content'), { target: { value: 'Original notes about arrays' } })
+    fireEvent.change(screen.getByLabelText('Note topic'), { target: { value: '5' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save private note' }))
+    await waitFor(() => expect(screen.getByText('Private note')).toBeInTheDocument())
+    expect(api.post).toHaveBeenCalledWith('/api/subjects/10/materials/notes', { title: 'Private note', content: 'Original notes about arrays', topicId: 5 })
+    expect(generateNotes).not.toHaveBeenCalled()
+  })
+  it('previews private text and requires explicit deletion confirmation', async () => {
+    getSubjectMaterials.mockResolvedValue({ data: [{ id: 7, title: 'Private PDF', fileName: 'notes.pdf' }] })
+    getSubjectMaterialContent.mockResolvedValue({ data: 'Private extracted text' })
+    api.delete.mockResolvedValue({})
+    renderSubject('teacher', 2)
+    fireEvent.click(await screen.findByRole('button', { name: 'View' }))
+    expect(await screen.findByText('Private extracted text')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Delete material' }))
+    expect(api.delete).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm delete' }))
+    await waitFor(() => expect(screen.queryByText('Private extracted text')).not.toBeInTheDocument())
+    expect(api.delete).toHaveBeenCalledWith('/api/subjects/10/materials/7')
   })
   it('uses the saved education profile by default and sends only explicit level overrides', async () => {
     getTopics.mockResolvedValue({ data: [{ id: 5, title: 'Arrays' }] })

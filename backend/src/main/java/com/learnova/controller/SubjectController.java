@@ -4,7 +4,7 @@ import com.learnova.model.Subject;
 import com.learnova.model.Topic;
 import com.learnova.dto.CreateSubjectRequest;
 import com.learnova.dto.CreateTopicRequest;
-import com.learnova.exception.ResourceNotFoundException;
+import com.learnova.dto.UpdateSubjectRequest;
 import com.learnova.service.SubjectService;
 import com.learnova.service.ResourceAuthorizationService;
 import org.springframework.http.HttpStatus;
@@ -38,24 +38,58 @@ public class SubjectController {
                 .build();
         if (authentication.getAuthorities().stream()
                 .anyMatch(authority -> "ROLE_TEACHER".equals(authority.getAuthority()))) {
+            if (request.classId() != null) authorizationService.requireClassStaff(authentication, request.classId());
             subject.setTeacherId(authorizationService.currentUser(authentication).getId());
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(subjectService.create(subject));
     }
 
+    @PutMapping("/{id}")
+    public Subject edit(@PathVariable Long id, @Valid @RequestBody UpdateSubjectRequest request,
+                        Authentication authentication) {
+        authorizationService.requireSubjectStaff(authentication, id);
+        return subjectService.edit(id, request.name(), request.description());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id, Authentication authentication) {
+        authorizationService.requireSubjectStaff(authentication, id);
+        subjectService.deleteUnusedSubject(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}/topics/{topicId}")
+    public Topic editTopic(@PathVariable Long id, @PathVariable Long topicId,
+                           @Valid @RequestBody CreateTopicRequest request, Authentication authentication) {
+        authorizationService.requireSubjectStaff(authentication, id);
+        return subjectService.editTopic(id, topicId, request);
+    }
+
+    @DeleteMapping("/{id}/topics/{topicId}")
+    public ResponseEntity<Void> deleteTopic(@PathVariable Long id, @PathVariable Long topicId, Authentication authentication) {
+        authorizationService.requireSubjectStaff(authentication, id);
+        subjectService.deleteUnusedTopic(id, topicId);
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping
-    public ResponseEntity<List<Subject>> getAll() {
-        return ResponseEntity.ok(subjectService.getAll());
+    public ResponseEntity<List<Subject>> getAll(Authentication authentication) {
+        return ResponseEntity.ok(subjectService.getVisibleSubjects(authorizationService.currentUser(authentication), admin(authentication)));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Subject> getById(@PathVariable Long id) {
-        return subjectService.getById(id).map(ResponseEntity::ok).orElseThrow(ResourceNotFoundException::new);
+    public ResponseEntity<Subject> getById(@PathVariable Long id, Authentication authentication) {
+        return ResponseEntity.ok(authorizationService.requireSubjectReader(authentication, id));
     }
 
     @GetMapping("/{id}/topics")
-    public ResponseEntity<List<Topic>> getTopics(@PathVariable Long id) {
+    public ResponseEntity<List<Topic>> getTopics(@PathVariable Long id, Authentication authentication) {
+        authorizationService.requireSubjectReader(authentication, id);
         return ResponseEntity.ok(subjectService.getTopics(id));
+    }
+
+    private boolean admin(Authentication authentication) {
+        return authentication.getAuthorities().stream().anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
     }
 
     @PostMapping("/{id}/topics")

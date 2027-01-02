@@ -20,6 +20,7 @@ public class DataInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;
     private final ClassRepository classRepository;
+    private final EnrollmentRepository enrollmentRepository;
     private final SubjectRepository subjectRepository;
     private final TopicRepository topicRepository;
     private final QuizRepository quizRepository;
@@ -34,6 +35,7 @@ public class DataInitializer implements CommandLineRunner {
 
     public DataInitializer(UserRepository userRepository,
                            ClassRepository classRepository,
+                           EnrollmentRepository enrollmentRepository,
                            SubjectRepository subjectRepository,
                            TopicRepository topicRepository,
                            QuizRepository quizRepository,
@@ -47,6 +49,7 @@ public class DataInitializer implements CommandLineRunner {
                            PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.classRepository = classRepository;
+        this.enrollmentRepository = enrollmentRepository;
         this.subjectRepository = subjectRepository;
         this.topicRepository = topicRepository;
         this.quizRepository = quizRepository;
@@ -67,7 +70,7 @@ public class DataInitializer implements CommandLineRunner {
             return;
         }
 
-        log.info("Seeding comprehensive production-grade data for Skillnex platform...");
+        log.info("Seeding synthetic local development and test data for Skillnex...");
         String encodedPass = passwordEncoder.encode("Parth123");
 
         // 1. USERS
@@ -154,6 +157,14 @@ public class DataInitializer implements CommandLineRunner {
 
         ClassEntity class9A = classRepository.save(ClassEntity.builder()
                 .name("Class 9 - A").gradeLevel("9").academicYear("2026-27").build());
+
+        // 3. SYNTHETIC ENROLLMENTS (non-production only)
+        for (User learner : List.of(student1, student2, student3, student4, studentDemo)) {
+            enrollmentRepository.save(Enrollment.builder().studentId(learner.getId()).classId(class10A.getId()).build());
+        }
+        for (User learner : List.of(student5, student6, student7, student8)) {
+            enrollmentRepository.save(Enrollment.builder().studentId(learner.getId()).classId(class10B.getId()).build());
+        }
 
         // 4. SUBJECTS
         Subject math = subjectRepository.save(Subject.builder()

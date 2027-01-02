@@ -40,6 +40,8 @@ class OwnershipAuthorizationTest {
     private UserRepository userRepository;
     @Autowired
     private ExamAttemptRepository attemptRepository;
+    @Autowired private com.learnova.repository.ExamRepository exams;
+    @Autowired private com.learnova.repository.QuestionRepository questions;
     @Autowired
     private DoubtRepository doubtRepository;
     @Autowired
@@ -51,7 +53,10 @@ class OwnershipAuthorizationTest {
         User caller = user("student1@gmail.com");
         User other = user("student2@gmail.com");
 
-        perform(post("/api/exams/1/start")
+        var exam = exams.save(com.learnova.model.Exam.builder().title("Ownership standalone fixture").durationMinutes(30).status("active").build());
+        questions.save(com.learnova.model.Question.builder().examId(exam.getId()).questionText("Ownership question")
+                .optionA("One").optionB("Two").correctOption("A").marks(1).build());
+        perform(post("/api/exams/{id}/start", exam.getId())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of("studentId", other.getId()))))
                 .andExpect(status().isCreated())

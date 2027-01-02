@@ -41,6 +41,10 @@ public class DoubtControllerTest {
     @Autowired private ExamRepository exams;
     @Autowired private ExamAttemptRepository attempts;
     @Autowired private DoubtRepository doubts;
+    @Autowired private com.learnova.repository.SubjectRepository subjects;
+    @Autowired private com.learnova.repository.ClassRepository classes;
+    @Autowired private com.learnova.repository.EnrollmentRepository enrollments;
+    @Autowired private com.learnova.repository.NotificationRepository notifications;
 
     @Test
     @WithMockUser(username = "student@skillnex.com", roles = "STUDENT")
@@ -58,7 +62,6 @@ public class DoubtControllerTest {
         User student = createIsolatedStudent();
         Map<String, Object> body = Map.of(
                 "studentId", student.getId(),
-                "subjectId", 1,
                 "subjectName", "Mathematics",
                 "question", "How does the quadratic formula work?"
         );
@@ -95,6 +98,42 @@ public class DoubtControllerTest {
                 .role("student")
                 .isActive(true)
                 .build());
+    }
+
+    @Test
+    @Transactional
+    void teacherSeesAndAnswersOnlyEnrolledStudentsInAssignedSubject() throws Exception {
+        User learner = createIsolatedStudent(), outsider = createIsolatedStudent();
+        User teacher = userRepository.saveAndFlush(User.builder().email("teacher-" + UUID.randomUUID() + "@example.test").fullName("Teacher").role("teacher").isActive(true).build());
+        var classroom = classes.saveAndFlush(com.learnova.model.ClassEntity.builder().name("Doubt test class").build());
+        var subject = subjects.saveAndFlush(com.learnova.model.Subject.builder().name("Algorithms").classId(classroom.getId()).teacherId(teacher.getId()).build());
+        enrollments.saveAndFlush(com.learnova.model.Enrollment.builder().studentId(learner.getId()).classId(classroom.getId()).build());
+        var allowed = doubts.saveAndFlush(com.learnova.model.Doubt.builder().studentId(learner.getId()).subjectId(subject.getId()).question("Explain BFS").build());
+        var blocked = doubts.saveAndFlush(com.learnova.model.Doubt.builder().studentId(outsider.getId()).subjectId(subject.getId()).question("Private unrelated question").build());
+        mockMvc.perform(get("/api/doubts").with(user(teacher.getEmail()).roles("TEACHER")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1)).andExpect(jsonPath("$[0].id").value(allowed.getId()));
+        mockMvc.perform(get("/api/doubts/{id}", blocked.getId()).with(user(teacher.getEmail()).roles("TEACHER")))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/ai-solve", blocked.getId()).with(user(teacher.getEmail()).roles("TEACHER")))
+                .andExpect(status().isForbidden());
+        var put = org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/answer", blocked.getId());
+        mockMvc.perform(put.with(user(teacher.getEmail()).roles("TEACHER")).contentType(MediaType.APPLICATION_JSON).content("{\"teacherAnswer\":\"BFS visits layers.\"}"))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/answer", allowed.getId())
+                .with(user(teacher.getEmail()).roles("TEACHER")).contentType(MediaType.APPLICATION_JSON).content("{\"teacherAnswer\":\"BFS visits layers.\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.teacherAnswer").value("BFS visits layers."));
+        assertTrue(notifications.findByUserIdOrderByCreatedAtDesc(learner.getId()).stream().anyMatch(n -> "doubt".equals(n.getType())));
+        assertTrue(notifications.findByUserIdOrderByCreatedAtDesc(outsider.getId()).isEmpty());
+        var exam = exams.saveAndFlush(Exam.builder().title("Active learner assessment").durationMinutes(30).status("active").build());
+        var active = ExamAttempt.builder().examId(exam.getId()).studentId(learner.getId()).status("in_progress").build();
+        active.setDeadlineAt(LocalDateTime.now().plusMinutes(15));
+        attempts.saveAndFlush(active);
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/ai-solve", allowed.getId()).with(user(teacher.getEmail()).roles("TEACHER")))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/answer", allowed.getId()).with(user(teacher.getEmail()).roles("TEACHER"))
+                .contentType(MediaType.APPLICATION_JSON).content("{\"teacherAnswer\":\"Do not replace during assessment.\"}")).andExpect(status().isForbidden());
+        mockMvc.perform(post("/api/doubts").with(user(outsider.getEmail()).roles("STUDENT")).contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(Map.of("question", "Explain BFS", "subjectId", subject.getId())))).andExpect(status().isForbidden());
     }
 
     @Test

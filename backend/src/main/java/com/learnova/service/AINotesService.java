@@ -31,17 +31,8 @@ public class AINotesService {
         String prompt = buildNotesPrompt(request, depth);
         String content = geminiService.chat(prompt);
 
-        if (request.getTopicId() != null) {
-            try {
-                Long tid = Long.valueOf(request.getTopicId());
-                aiNoteRepository.save(AINote.builder()
-                        .topicId(tid)
-                        .noteType(request.getNoteType())
-                        .gradeLevel(depth)
-                        .content(content)
-                        .build());
-            } catch (Exception ignored) {}
-        }
+        // Never persist generated text to a shared topic automatically. A teacher
+        // can review and save it manually in their private subject workspace.
 
         return new AINotesResponse(content, request.getNoteType(), request.getTopicId(), true, null);
     }

@@ -12,20 +12,24 @@ export default function SubjectsPage() {
   const [subjects, setSubjects] = useState([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
+  const [error, setError] = useState(false)
+  const [retry, setRetry] = useState(0)
+  const [showCatalog, setShowCatalog] = useState(false)
 
   useEffect(() => {
+    let active = true
     getSubjects()
       .then(({ data }) => {
-        // The Subjects page is the shared curriculum catalog. Teachers can
-        // browse every published subject; ownership is enforced on actions
-        // such as creating exams and managing questions.
-        setSubjects(data || [])
+        if (active) { setSubjects(data || []); setError(false) }
       })
-      .catch(() => toast.error('Failed to load subjects'))
-      .finally(() => setLoading(false))
-  }, [userRole, user?.id])
+      .catch(() => { if (active) { setError(true); toast.error('Failed to load subjects') } })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [userRole, user?.id, retry])
 
-  const filtered = subjects.filter(s =>
+  const ownSubjects = subjects.filter(subject => subject.teacherId != null && String(subject.teacherId) === String(user?.id))
+  const visibleSubjects = userRole === 'teacher' && !showCatalog ? ownSubjects : subjects
+  const filtered = visibleSubjects.filter(s =>
     s.name?.toLowerCase().includes(search.toLowerCase())
   )
   const uniqueSubjects = new Set(subjects.map(subject => subject.name)).size
@@ -43,34 +47,36 @@ export default function SubjectsPage() {
         <div>
           <div className="subjects-eyebrow"><BookOpen size={14} /> {userRole === 'admin' ? 'Administration' : 'Learning'} <span>/</span> Curriculum</div>
           <h1>Subjects</h1>
-          <p>{userRole === 'admin' ? 'Review and organize the learning catalog across your platform.' : 'Browse all subjects and explore AI-generated notes for each topic.'}</p>
+          <p>{userRole === 'admin' ? 'Review and organize the learning catalog across your platform.' : userRole === 'teacher' ? 'Manage your teaching subjects, topics and private study materials.' : 'Browse available subjects and explore AI-generated notes for each topic.'}</p>
         </div>
         {userRole === 'admin' && <span className="subjects-admin-badge"><ShieldCheck size={13} /> Admin view</span>}
       </div>
 
       <div className="subjects-stats">
-        <div><span>Total subjects</span><strong>{subjects.length}</strong><small>Published in catalog</small></div>
+        <div><span>Total subjects</span><strong>{userRole === 'teacher' ? ownSubjects.length : subjects.length}</strong><small>{userRole === 'teacher' ? 'Assigned to you' : 'Available to you'}</small></div>
         <div><span>Unique courses</span><strong>{uniqueSubjects}</strong><small>Across all classes</small></div>
-        <div><span>AI learning</span><strong><Sparkles size={17} /> Ready</strong><small>Notes available by topic</small></div>
+        <div><span>AI learning</span><strong><Sparkles size={17} /> Study tools</strong><small>AI subject to quota</small></div>
       </div>
 
       {(userRole === 'admin' || userRole === 'teacher') && (
         <AcademicManagement isAdmin={userRole === 'admin'} onSubjectCreated={subject => setSubjects(current => [...current, subject])} />
       )}
 
+      {error && <div role="alert"><p>Subjects could not be loaded.</p><button className="btn-outline" onClick={() => { setLoading(true); setRetry(value => value + 1) }}>Retry subjects</button></div>}
+      {userRole === 'teacher' && <button className="btn-outline" aria-pressed={showCatalog} onClick={() => setShowCatalog(value => !value)}>{showCatalog ? 'Show my teaching subjects' : 'Browse available catalog'}</button>}
       <div className="subjects-toolbar">
         <div className="subjects-search search-bar">
           <Search size={16} />
           <input type="text" placeholder="Search subjects…" value={search} onChange={e => setSearch(e.target.value)} />
         </div>
-        <span className="subjects-results"><SlidersHorizontal size={14} /> Showing {filtered.length} of {subjects.length}</span>
+        <span className="subjects-results"><SlidersHorizontal size={14} /> Showing {filtered.length} of {visibleSubjects.length}</span>
       </div>
 
       {filtered.length === 0 ? (
         <div className="empty-state">
           <BookOpen size={48} />
           <h3>No subjects found</h3>
-          <p>{subjects.length === 0 ? 'No subjects have been added yet.' : 'Try a different search term.'}</p>
+          <p>{error ? 'Unable to load subjects.' : visibleSubjects.length === 0 ? (userRole === 'teacher' && !showCatalog ? 'No teaching subjects assigned yet. Create a standalone subject or ask an administrator to assign you.' : 'No subjects are available yet.') : 'Try a different search term.'}</p>
         </div>
       ) : (
         <div className="subjects-grid subjects-workspace-grid">
@@ -82,7 +88,7 @@ export default function SubjectsPage() {
               <div className="subject-info">
                 <h3>{subject.name}</h3>
                 <p>{subject.description || 'Explore topics, notes, quizzes, and learning resources.'}</p>
-                <span className="subject-card-meta"><Sparkles size={12} /> AI-assisted learning <ChevronRight size={14} /></span>
+                <span className="subject-card-meta"><Sparkles size={12} /> {userRole === 'teacher' && ownSubjects.some(item => item.id === subject.id) ? 'Manage subject' : 'Browse subject'} <ChevronRight size={14} /></span>
               </div>
             </Link>
           ))}

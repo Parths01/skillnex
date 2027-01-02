@@ -141,16 +141,16 @@ class ExamServiceTest {
     @Test
     void pagesTeacherResultsAndReturnsAnEmptyPageWhenTeacherHasNoExams() {
         PageRequest pageable = PageRequest.of(0, 10);
-        when(examRepository.findByCreatedBy(7L)).thenReturn(List.of());
+        when(examRepository.findTeacherOwnedForResults(7L)).thenReturn(List.of());
         assertTrue(examService.getTeacherResults(7L, pageable).isEmpty());
 
         Exam exam = Exam.builder().id(4L).subjectId(6L).title("Midterm").createdBy(7L).totalMarks(10).build();
         ExamAttempt attempt = ExamAttempt.builder().id(8L).examId(4L).studentId(3L).score(4).status("completed").build();
-        when(examRepository.findByCreatedBy(7L)).thenReturn(List.of(exam));
+        when(examRepository.findTeacherOwnedForResults(7L)).thenReturn(List.of(exam));
         when(subjectRepository.findByTeacherId(7L)).thenReturn(List.of(
                 Subject.builder().id(6L).name("Math").build()));
-        when(attemptRepository.findByExamIdIn(List.of(4L), pageable)).thenReturn(new PageImpl<>(List.of(attempt)));
-        when(questionRepository.findByExamId(4L)).thenReturn(List.of(question(1L, 4L, "A", 5)));
+        when(attemptRepository.findVisibleClosedAttempts(List.of(4L), pageable)).thenReturn(new PageImpl<>(List.of(attempt)));
+        attempt.setReviewJson("[{\"marks\":5}]");
         when(userRepository.findById(3L)).thenReturn(Optional.empty());
 
         Map<String, Object> result = examService.getTeacherResults(7L, pageable).getContent().get(0);
@@ -165,9 +165,9 @@ class ExamServiceTest {
         PageRequest pageable = PageRequest.of(0, 10);
         Exam exam = Exam.builder().id(4L).createdBy(7L).build();
         ExamAttempt attempt = ExamAttempt.builder().id(8L).examId(9L).build();
-        when(examRepository.findByCreatedBy(7L)).thenReturn(List.of(exam));
+        when(examRepository.findTeacherOwnedForResults(7L)).thenReturn(List.of(exam));
         when(subjectRepository.findByTeacherId(7L)).thenReturn(List.of());
-        when(attemptRepository.findByExamIdIn(List.of(4L), pageable)).thenReturn(new PageImpl<>(List.of(attempt)));
+        when(attemptRepository.findVisibleClosedAttempts(List.of(4L), pageable)).thenReturn(new PageImpl<>(List.of(attempt)));
 
         assertThrows(IllegalStateException.class, () -> examService.getTeacherResults(7L, pageable));
     }

@@ -38,7 +38,7 @@ class AINotesServiceTest {
     }
 
     @Test
-    void generatesAndPersistsNotesForValidTopicIds() {
+    void generatesUnsavedNotesEvenForValidTopicIds() {
         when(geminiService.chat(any(String.class))).thenReturn("Generated notes");
 
         AINotesResponse response = aiNotesService.generateNotes(
@@ -47,7 +47,7 @@ class AINotesServiceTest {
         assertEquals("Generated notes", response.getContent());
         assertEquals("summary", response.getNoteType());
         assertEquals("12", response.getTopicId());
-        verify(aiNoteRepository).save(any(AINote.class));
+        verify(aiNoteRepository, org.mockito.Mockito.never()).save(any(AINote.class));
     }
 
     @Test

@@ -117,6 +117,7 @@ class PostgresIntegrationTest {
                 Map.class);
         assertThat(examResponse.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         Long examId = number(examResponse.getBody(), "id");
+        assertThat(examResponse.getBody()).containsEntry("status", "draft");
 
         ResponseEntity<Map> questionResponse = post(
                 "/api/questions",
@@ -132,6 +133,10 @@ class PostgresIntegrationTest {
                 Map.class);
         assertThat(questionResponse.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         Long questionId = number(questionResponse.getBody(), "id");
+        assertThat(post("/api/exams/" + examId + "/start", studentToken, Map.of(), Map.class).getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
+        var published = post("/api/exams/" + examId + "/publish", teacherToken, Map.of(), Map.class);
+        assertThat(published.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(published.getBody()).containsEntry("status", "active").containsEntry("totalMarks", 2);
 
         ResponseEntity<Map> attemptResponse = post(
                 "/api/exams/" + examId + "/start", studentToken, Map.of(), Map.class);

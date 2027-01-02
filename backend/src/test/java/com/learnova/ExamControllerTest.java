@@ -29,7 +29,7 @@ public class ExamControllerTest {
     @Autowired com.learnova.repository.QuestionRepository questions;
 
     @Test
-    @WithMockUser(roles = "STUDENT")
+    @WithMockUser(username = "student1@gmail.com", roles = "STUDENT")
     public void testGetExams() throws Exception {
         mockMvc.perform(get("/api/exams").param("size", "5000")
                         .contentType(MediaType.APPLICATION_JSON))

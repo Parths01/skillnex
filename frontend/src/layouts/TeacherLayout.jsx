@@ -5,52 +5,33 @@ import { useTheme } from '../context/theme-context'
 import {
   LayoutDashboard, BookOpen, Brain, ClipboardList,
   BarChart2, HelpCircle, Bell, LogOut, Menu, X,
-  ChevronRight, Sun, Moon, PenSquare, FlaskConical, Layers, GraduationCap
+  ChevronRight, Sun, Moon, PenSquare, Users, GraduationCap
 } from 'lucide-react'
 
 const NAV_GROUPS = [
   {
-    label: 'OVERVIEW',
+    label: 'Teaching',
     items: [
-      { to: '/dashboard',     label: 'Dashboard',        icon: LayoutDashboard },
-    ]
+      { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+      { to: '/subjects', label: 'My Subjects', icon: BookOpen },
+      { to: '/classes', label: 'My Classes & Rosters', icon: Users },
+      { to: '/curriculum', label: 'Study Library', icon: BookOpen },
+    ],
   },
   {
-    label: 'TEACHING',
+    label: 'Assessment',
     items: [
-      { to: '/subjects',      label: 'Subjects',         icon: BookOpen },
-    ]
+      { to: '/question-bank', label: 'Question Bank', icon: PenSquare },
+      { to: '/exams', label: 'Exams', icon: ClipboardList },
+      { to: '/analytics', label: 'Student Analytics', icon: BarChart2 },
+    ],
   },
   {
-    label: 'ASSESSMENT',
+    label: 'Learner support',
     items: [
-      { to: '/question-bank', label: 'Question Bank',    icon: PenSquare },
-      { to: '/exams',         label: 'Exams',            icon: ClipboardList },
-    ]
-  },
-  {
-    label: 'SUPPORT',
-    items: [
-      { to: '/doubts',        label: 'Student Doubts',   icon: HelpCircle },
-    ]
-  },
-  {
-    label: 'ANALYTICS',
-    items: [
-      { to: '/analytics',     label: 'Analytics',        icon: BarChart2 },
-    ]
-  },
-  {
-    label: 'AI TOOLS',
-    items: [
-      { to: '/assistant',     label: 'AI Workspace',     icon: Brain },
-    ]
-  },
-  {
-    label: 'ACCOUNT',
-    items: [
-      { to: '/notifications', label: 'Notifications',    icon: Bell },
-    ]
+      { to: '/doubts', label: 'Student Doubts', icon: HelpCircle },
+      { to: '/assistant', label: 'AI Study Workspace', icon: Brain },
+    ],
   },
 ]
 
@@ -66,7 +47,7 @@ export default function TeacherLayout({ children }) {
     <div className="role-layout layout-teacher" data-sidebar={sidebarOpen ? 'open' : 'closed'}>
       <header className="role-navbar">
         <div className="role-navbar-left">
-          <button className="role-menu-btn" onClick={() => setSidebarOpen(o => !o)}>
+          <button className="role-menu-btn" aria-label={sidebarOpen ? "Close navigation" : "Open navigation"} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(o => !o)}>
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
           <div className="role-brand">
@@ -76,10 +57,10 @@ export default function TeacherLayout({ children }) {
           </div>
         </div>
         <div className="role-navbar-right">
-          <button className="role-icon-btn" onClick={toggleTheme} title="Toggle theme">
+          <button className="role-icon-btn" onClick={toggleTheme} title="Toggle theme" aria-label="Toggle theme">
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <NavLink to="/notifications" className="role-icon-btn"><Bell size={18} /></NavLink>
+          <NavLink to="/notifications" className="role-icon-btn" aria-label="Notifications"><Bell size={18} /></NavLink>
           <div className="role-avatar teacher">{(userFullName || 'T')[0].toUpperCase()}</div>
         </div>
       </header>
@@ -94,7 +75,7 @@ export default function TeacherLayout({ children }) {
             </div>
           </div>
 
-          <nav className="role-nav">
+          <nav className="role-nav" aria-label="Teacher navigation">
             {NAV_GROUPS.map(group => (
               <div key={group.label} className="nav-group">
                 <div className="nav-group-label">{group.label}</div>
@@ -126,6 +107,19 @@ export default function TeacherLayout({ children }) {
           {children || <Outlet />}
         </main>
       </div>
+      <nav className="studio-mobile-nav" aria-label="Teacher quick navigation">
+        {[
+          { to: '/dashboard', label: 'Home', icon: LayoutDashboard },
+          { to: '/subjects', label: 'Subjects', icon: BookOpen },
+          { to: '/classes', label: 'Classes', icon: Users },
+          { to: '/exams', label: 'Exams', icon: ClipboardList },
+          { to: '/doubts', label: 'Doubts', icon: HelpCircle },
+        ].map(({ to, label, icon }) => (
+          <NavLink key={to} to={to} end={to === '/dashboard'} onClick={() => setSidebarOpen(false)}>
+            {createElement(icon, { size: 20 })}<span>{label}</span>
+          </NavLink>
+        ))}
+      </nav>
     </div>
   )
 }

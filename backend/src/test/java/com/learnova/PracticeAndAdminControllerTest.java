@@ -35,9 +35,9 @@ class PracticeAndAdminControllerTest {
     @Autowired PasswordEncoder encoder;
 
     @Test
-    @WithMockUser(roles = "STUDENT")
+    @WithMockUser(username = "student1@gmail.com", roles = "STUDENT")
     void studentCanBrowseStandalonePracticeButNotQuizAnswerKeysOrQuestionBank() throws Exception {
-        Long subjectId = subjects.findAll().getFirst().getId();
+        Long subjectId = subjects.saveAndFlush(com.learnova.model.Subject.builder().name("Standalone practice fixture").build()).getId();
         var practice = question(subjectId, null, "Standalone practice regression");
         var quizQuestion = question(subjectId, quizzes.findAll().getFirst().getId(), "Quiz answer key regression");
         questions.saveAndFlush(practice);

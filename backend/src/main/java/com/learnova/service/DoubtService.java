@@ -3,6 +3,16 @@ package com.learnova.service;
 import com.learnova.dto.DoubtRequest;
 import com.learnova.model.Doubt;
 import com.learnova.repository.DoubtRepository;
+import com.learnova.repository.SubjectRepository;
+import com.learnova.repository.EnrollmentRepository;
+import com.learnova.repository.ExamAttemptRepository;
+import com.learnova.repository.NotificationRepository;
+import com.learnova.model.Notification;
+import com.learnova.model.Subject;
+import com.learnova.model.User;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.transaction.annotation.Transactional;
+import java.time.LocalDateTime;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
@@ -16,15 +26,57 @@ public class DoubtService {
     private final EducationProfileService education;
     private final AcademicResponseCache cache;
     private final AcademicAnswerFeedbackService feedback;
+    private final SubjectRepository subjects;
+    private final EnrollmentRepository enrollments;
+    private final ExamAttemptRepository attempts;
+    private final NotificationRepository notifications;
     private record StudyAnswer(String text, String receipt) {}
 
-    public DoubtService(DoubtRepository doubtRepository, GeminiService geminiService, CurriculumService curriculum, EducationProfileService education, AcademicResponseCache cache, AcademicAnswerFeedbackService feedback) {
+    public DoubtService(DoubtRepository doubtRepository, GeminiService geminiService, CurriculumService curriculum, EducationProfileService education, AcademicResponseCache cache, AcademicAnswerFeedbackService feedback, SubjectRepository subjects, EnrollmentRepository enrollments, ExamAttemptRepository attempts, NotificationRepository notifications) {
         this.doubtRepository = doubtRepository;
         this.geminiService = geminiService;
         this.curriculum = curriculum;
         this.education = education;
         this.cache = cache;
         this.feedback = feedback;
+        this.subjects = subjects;
+        this.enrollments = enrollments;
+        this.attempts = attempts;
+        this.notifications = notifications;
+    }
+
+    public List<Subject> eligibleSubjects(Long studentId) {
+        return enrollments.findByStudentId(studentId).stream()
+                .flatMap(enrollment -> subjects.findByClassId(enrollment.getClassId()).stream())
+                .filter(subject -> subject.getTeacherId() != null).distinct().toList();
+    }
+
+    public void validateRouting(DoubtRequest request) {
+        assertNoActiveExam(request.getStudentId());
+        if (request.getSubjectId() == null) return;
+        var subject = subjects.findById(request.getSubjectId()).orElseThrow(() -> new AccessDeniedException("Access denied"));
+        if (subject.getClassId() == null || subject.getTeacherId() == null || !enrollments.existsByStudentIdAndClassId(request.getStudentId(), subject.getClassId()))
+            throw new AccessDeniedException("Access denied");
+        request.setSubjectName(subject.getName());
+    }
+
+    public List<Doubt> getTeacherDoubts(Long teacherId) {
+        return doubtRepository.findTeacherDoubts(teacherId);
+    }
+
+    public void requireTeacherEnrollment(User actor, Doubt doubt) {
+        if ("admin".equalsIgnoreCase(actor.getRole())) return;
+        if (!"teacher".equalsIgnoreCase(actor.getRole()) || doubt.getSubjectId() == null ||
+                subjects.findById(doubt.getSubjectId()).filter(subject -> actor.getId().equals(subject.getTeacherId()) && subject.getClassId() != null &&
+                enrollments.existsByStudentIdAndClassId(doubt.getStudentId(), subject.getClassId())).isEmpty()) {
+            throw new AccessDeniedException("Access denied");
+        }
+    }
+
+    private void assertNoActiveExam(Long studentId) {
+        if (studentId != null && attempts.findByStudentIdAndStatus(studentId, "in_progress").stream()
+                .anyMatch(attempt -> attempt.getDeadlineAt() == null || LocalDateTime.now().isBefore(attempt.getDeadlineAt())))
+            throw new com.learnova.exception.AcademicAiPolicyException();
     }
 
     public Doubt submitDoubt(DoubtRequest request) {
@@ -64,25 +116,34 @@ public class DoubtService {
         return doubtRepository.findByStudentId(studentId);
     }
 
+    @Transactional
     public Optional<Doubt> answerDoubt(Long id, String teacherAnswer) {
-        return doubtRepository.findById(id).map(doubt -> {
-            doubt.setTeacherAnswer(teacherAnswer);
+        return doubtRepository.findForAnswer(id).map(doubt -> {
+            assertNoActiveExam(doubt.getStudentId());
+            boolean firstAnswer = doubt.getTeacherAnswer() == null || doubt.getTeacherAnswer().isBlank();
+            doubt.setTeacherAnswer(teacherAnswer.strip());
             doubt.setStatus("answered");
-            return doubtRepository.save(doubt);
+            Doubt saved = doubtRepository.save(doubt);
+            if (firstAnswer && doubt.getStudentId() != null) {
+                notifications.save(Notification.builder().userId(doubt.getStudentId())
+                        .title("Teacher replied to your doubt")
+                        .message("A teacher's explanation is available in your doubt history.")
+                        .type("doubt").build());
+            }
+            return saved;
         });
     }
 
     public Optional<Doubt> solveWithAI(Long id) {
         return doubtRepository.findById(id).map(doubt -> {
+            assertNoActiveExam(doubt.getStudentId());
             String aiAnswer = solveWithAI(doubt.getQuestion(), doubt.getSubjectName(), null, null, education.getForStudent(doubt.getStudentId()).orElse(null), false, true).text();
             if (aiAnswer == null || aiAnswer.isBlank()) {
-                throw new IllegalStateException("AI could not generate an answer");
+                throw new com.learnova.exception.AcademicAiUnavailableException();
             }
-            doubt.setAiAnswer(aiAnswer);
-            if (doubt.getTeacherAnswer() == null || doubt.getTeacherAnswer().isBlank()) {
-                doubt.setStatus("open");
-            }
-            return doubtRepository.save(doubt);
+            // Return a detached draft; generated text is never published to the student without teacher review.
+            return new Doubt(doubt.getId(), doubt.getStudentId(), doubt.getSubjectId(), doubt.getSubjectName(),
+                    doubt.getQuestion(), doubt.getImageUrl(), aiAnswer, doubt.getTeacherAnswer(), doubt.getStatus(), doubt.getCreatedAt());
         });
     }
 

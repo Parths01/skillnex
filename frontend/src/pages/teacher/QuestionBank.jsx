@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '../../context/auth-context'
 import { getSubjects, getTopics, getPracticeQuestions, practiceQuestions } from '../../services/apiService'
 import api from '../../services/apiService'
-import { PenSquare, Plus, BookOpen, CheckCircle2, Sparkles, Wand2, ListChecks, Pencil, Save } from 'lucide-react'
+import { PenSquare, Plus, BookOpen, CheckCircle2, Sparkles, Wand2, ListChecks, Pencil, Save, Trash2 } from 'lucide-react'
 import EmptyState from '../../components/ui/EmptyState'
 import toast from 'react-hot-toast'
 
@@ -23,12 +23,14 @@ export default function QuestionBank() {
   const [suggestionsLoading, setSuggestionsLoading] = useState(false)
   const [loading, setLoading]   = useState(true)
   const [showForm, setShowForm] = useState(false)
+  const [editingSavedId, setEditingSavedId] = useState(null)
+  const [saving, setSaving] = useState(false)
   const [form, setForm] = useState({ questionText: '', optionA: '', optionB: '', optionC: '', optionD: '', correctOption: 'A', marks: 5 })
 
   useEffect(() => {
     getSubjects()
       .then(r => {
-        const subs = (r.data || []).filter(subject => subject.teacherId === user?.id)
+        const subs = (r.data || []).filter(subject => String(subject.teacherId) === String(user?.id))
         setSubjects(subs)
         if (subs.length > 0) setSelectedSubject(subs[0])
       })
@@ -41,8 +43,21 @@ export default function QuestionBank() {
     setGeneratedQuestions([])
     setSelectedTopics([])
     setQuestions([])
+    setShowForm(false)
+    setEditingSavedId(null)
     if (!selectedSubject) return
-    getPracticeQuestions(selectedSubject.id).then(({ data }) => setQuestions(data || [])).catch(() => toast.error('Could not load saved questions'))
+    const loadSaved = async () => {
+      try {
+        const first = await getPracticeQuestions(selectedSubject.id, { size: 100, page: 0, sort: 'id,desc' })
+        const items = [...(first.data || [])]
+        for (let page = 1; page < (first.page?.totalPages || 1); page++) {
+          const next = await getPracticeQuestions(selectedSubject.id, { size: 100, page, sort: 'id,desc' })
+          items.push(...(next.data || []))
+        }
+        setQuestions(items)
+      } catch { toast.error('Could not load saved questions') }
+    }
+    loadSaved()
     getTopics(selectedSubject.id)
       .then(({ data }) => {
         const nextTopics = data || []
@@ -58,7 +73,7 @@ export default function QuestionBank() {
     try {
       const { data } = await practiceQuestions({
         topicName: `${selectedSubject.name}: ${selectedTopics.map(topic => topic.title).join(', ')}`,
-        gradeLevel: 'Class 10',
+        gradeLevel: 'general',
         count: questionCount,
         difficulty,
         instructions: prompt,
@@ -73,6 +88,7 @@ export default function QuestionBank() {
       } catch {
         setGeneratedQuestions([])
         toast.error('AI returned an unreadable format. Please generate again.')
+        return
       }
       toast.success('AI suggestions generated')
     } catch (error) {
@@ -82,32 +98,68 @@ export default function QuestionBank() {
     }
   }
 
+  const resetForm = () => {
+    setForm({ questionText: '', optionA: '', optionB: '', optionC: '', optionD: '', correctOption: 'A', marks: 5 })
+    setEditingSavedId(null)
+    setShowForm(false)
+  }
+
   const handleCreate = async (e) => {
     e.preventDefault()
+    if (!selectedSubject || saving) return
+    setSaving(true)
     try {
-      const { data } = await api.post('/api/questions', { ...form, subjectId: selectedSubject?.id })
-      setQuestions(prev => [data, ...prev])
-      setForm({ questionText: '', optionA: '', optionB: '', optionC: '', optionD: '', correctOption: 'A', marks: 5 })
-      setShowForm(false)
-      toast.success('Question created!')
+      const body = { ...form, subjectId: selectedSubject.id }
+      const { data } = editingSavedId ? await api.put(`/api/questions/${editingSavedId}`, body) : await api.post('/api/questions', body)
+      setQuestions(prev => editingSavedId ? prev.map(q => q.id === data.id ? data : q) : [data, ...prev])
+      toast.success(editingSavedId ? 'Question updated.' : 'Question created.')
+      resetForm()
     } catch {
-      toast.error('Failed to create question')
-    }
+      toast.error('Question was not saved. Check the selected answer and options.')
+    } finally { setSaving(false) }
+  }
+
+  const editSaved = question => {
+    setEditingSavedId(question.id)
+    setForm({ questionText: question.questionText, optionA: question.optionA, optionB: question.optionB,
+      optionC: question.optionC || '', optionD: question.optionD || '', correctOption: question.correctOption, marks: question.marks || 1 })
+    setShowForm(true)
+  }
+
+  const removeSaved = async question => {
+    if (saving || !window.confirm('Remove this standalone practice question? Published exams and quizzes are unaffected.')) return
+    setSaving(true)
+    try {
+      await api.delete(`/api/questions/${question.id}`)
+      setQuestions(current => current.filter(item => item.id !== question.id))
+      if (editingSavedId === question.id) resetForm()
+      toast.success('Question removed.')
+    } catch { toast.error('Could not remove the practice question.') }
+    finally { setSaving(false) }
   }
 
   const handleSavePracticeQuestions = async () => {
-    if (!generatedQuestions.length || !selectedSubject) return
+    if (!generatedQuestions.length || !selectedSubject || saving) return
+    setSaving(true)
+    let savedCount = 0
     try {
-      const saved = await Promise.all(generatedQuestions.map(question => api.post('/api/questions', {
-        ...question,
-        subjectId: selectedSubject.id,
-        examId: null,
-        marks: Number(question.marks) || 1,
-      })))
-      setQuestions(prev => [...saved.map(response => response.data), ...prev])
-      toast.success(`${generatedQuestions.length} practice questions added to the bank`)
+      for (const question of generatedQuestions) {
+        const { data } = await api.post('/api/questions', {
+          questionText: question.questionText, optionA: question.optionA, optionB: question.optionB,
+          optionC: question.optionC, optionD: question.optionD, correctOption: question.correctOption,
+          subjectId: selectedSubject.id, marks: Number(question.marks) || 1,
+        })
+        savedCount += 1
+        setQuestions(prev => [data, ...prev])
+      }
+      toast.success(`${savedCount} questions added to the practice bank.`)
+      setSuggestions('')
     } catch {
-      toast.error('Could not save practice questions')
+      toast.error(`${savedCount} saved. Remaining questions were not confirmed; review the bank before retrying.`)
+    } finally {
+      setGeneratedQuestions(current => current.slice(savedCount))
+      setEditingQuestion(null)
+      setSaving(false)
     }
   }
 
@@ -121,7 +173,7 @@ export default function QuestionBank() {
           <h1 className="page-title">Question Bank</h1>
           <p className="page-subtitle">Create questions manually or use AI suggestions tailored to a subject topic.</p>
         </div>
-        <button className="teacher-primary-btn" onClick={() => setShowForm(s => !s)}>
+        <button className="teacher-primary-btn" onClick={() => showForm ? resetForm() : setShowForm(true)} disabled={!selectedSubject || saving}>
           <Plus size={16} /> {showForm ? 'Cancel' : 'New Question'}
         </button>
       </div>
@@ -216,7 +268,7 @@ export default function QuestionBank() {
                       </div>
                     ))}
                   </div>
-                  <button className="teacher-primary-btn ai-add-to-exam-btn" onClick={handleSavePracticeQuestions}>
+                  <button className="teacher-primary-btn ai-add-to-exam-btn" disabled={saving} onClick={handleSavePracticeQuestions}>
                     <CheckCircle2 size={14} /> Add to practice bank
                   </button>
                 </>
@@ -231,7 +283,7 @@ export default function QuestionBank() {
       {/* Create Question Form */}
       {showForm && (
         <div className="teacher-panel create-question-panel">
-          <h3 style={{ fontWeight: 700, marginBottom: '16px', fontSize: '16px' }}>Create New Question</h3>
+          <h3 style={{ fontWeight: 700, marginBottom: '16px', fontSize: '16px' }}>{editingSavedId ? 'Edit practice question' : 'Create New Question'}</h3>
           <form onSubmit={handleCreate}>
             <div className="form-group">
               <label>Question Text *</label>
@@ -244,7 +296,7 @@ export default function QuestionBank() {
               {['A', 'B', 'C', 'D'].map(opt => (
                 <div key={opt} className="form-group">
                   <label>Option {opt} {form.correctOption === opt && <span style={{ color: 'var(--success)', fontSize: '11px' }}>✓ Correct</span>}</label>
-                  <input className="form-input" required value={form[`option${opt}`]}
+                  <input className="form-input" required={opt === 'A' || opt === 'B' || opt === form.correctOption} value={form[`option${opt}`]}
                     onChange={e => setForm(f => ({ ...f, [`option${opt}`]: e.target.value }))}
                     placeholder={`Option ${opt}…`}
                   />
@@ -264,7 +316,7 @@ export default function QuestionBank() {
                   onChange={e => setForm(f => ({ ...f, marks: parseInt(e.target.value) }))} />
               </div>
             </div>
-            <button type="submit" className="btn-primary"><CheckCircle2 size={15} /> Save Question</button>
+            <button type="submit" className="btn-primary" disabled={saving}><CheckCircle2 size={15} /> {saving ? 'Saving…' : 'Save Question'}</button>
           </form>
         </div>
       )}
@@ -290,6 +342,10 @@ export default function QuestionBank() {
                 ))}
               </div>
               <div style={{ fontSize: '12px', color: 'var(--text-subtle)' }}>Marks: {q.marks}</div>
+              <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.6rem' }}>
+                <button type="button" className="teacher-outline-btn" disabled={saving} onClick={() => editSaved(q)}><Pencil size={13} /> Edit</button>
+                <button type="button" className="teacher-outline-btn" disabled={saving} onClick={() => removeSaved(q)}><Trash2 size={13} /> Remove</button>
+              </div>
             </div>
           ))}
         </div>

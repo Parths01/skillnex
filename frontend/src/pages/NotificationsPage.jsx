@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useAuth } from '../context/auth-context'
 import {
-  getNotifications, markNotificationRead, markAllNotificationsRead,
+  getNotifications, getUnreadCount, markNotificationRead, markAllNotificationsRead,
   getNotificationRecipients, createNotification
 } from '../services/apiService'
 import {
@@ -30,6 +30,12 @@ export default function NotificationsPage() {
   const { user, userRole } = useAuth()
   const [notifications, setNotifications] = useState([])
   const [loading, setLoading] = useState(true)
+  const [inboxError, setInboxError] = useState(false)
+  const [recipientError, setRecipientError] = useState(false)
+  const [unreadCount, setUnreadCount] = useState(0)
+  const [page, setPage] = useState(0)
+  const [pageInfo, setPageInfo] = useState(null)
+  const [marking, setMarking] = useState(false)
   const [recipients, setRecipients] = useState([])
   const [recipientSearch, setRecipientSearch] = useState('')
   const [recipientRole, setRecipientRole] = useState('all')
@@ -40,13 +46,19 @@ export default function NotificationsPage() {
   const [sending, setSending] = useState(false)
   const isAdmin = userRole === 'admin'
 
-  const fetchNotifications = useCallback(() => {
+  const fetchNotifications = useCallback(async () => {
     if (!user?.id) return
-    getNotifications(user.id)
-      .then(r => setNotifications(r.data || []))
-      .catch(() => toast.error('Failed to load notifications'))
-      .finally(() => setLoading(false))
-  }, [user?.id])
+    setLoading(true)
+    setInboxError(false)
+    try {
+      const [response, count] = await Promise.all([getNotifications(user.id, { page, size: 20 }), getUnreadCount(user.id)])
+      setNotifications(Array.isArray(response.data) ? response.data : response.data?.content || [])
+      setPageInfo(response.page || (response.data?.content ? response.data : null))
+      setUnreadCount(count.data.unreadCount)
+    } catch {
+      setInboxError(true)
+    } finally { setLoading(false) }
+  }, [user?.id, page])
 
   useEffect(() => {
     fetchNotifications()
@@ -56,7 +68,7 @@ export default function NotificationsPage() {
     if (!isAdmin) return
     getNotificationRecipients()
       .then(response => setRecipients(response.data || []))
-      .catch(() => toast.error('Failed to load notification recipients'))
+      .catch(() => setRecipientError(true))
   }, [isAdmin])
 
   const filteredRecipients = useMemo(() => recipients.filter(recipient => {
@@ -77,8 +89,8 @@ export default function NotificationsPage() {
 
   const handleSendNotification = async (event) => {
     event.preventDefault()
-    if (selectedUserIds.length === 0) {
-      toast.error('Select at least one recipient')
+    if (selectedUserIds.length === 0 || selectedUserIds.length > 500) {
+      toast.error('Select between 1 and 500 recipients')
       return
     }
 
@@ -94,6 +106,7 @@ export default function NotificationsPage() {
       setTitle('')
       setMessage('')
       setSelectedUserIds([])
+      await fetchNotifications()
     } catch (error) {
       toast.error(error.response?.data?.message || 'Failed to send notification')
     } finally {
@@ -102,25 +115,27 @@ export default function NotificationsPage() {
   }
 
   const handleMarkRead = async (id) => {
+    if (marking) return
+    setMarking(true)
     try {
       await markNotificationRead(id)
-      setNotifications(prev => prev.map(n => n.id === id ? { ...n, isRead: true } : n))
+      await fetchNotifications()
     } catch {
       toast.error('Failed to mark as read')
-    }
+    } finally { setMarking(false) }
   }
 
   const handleMarkAll = async () => {
+    if (marking) return
+    setMarking(true)
     try {
       await markAllNotificationsRead(user.id)
-      setNotifications(prev => prev.map(n => ({ ...n, isRead: true })))
+      await fetchNotifications()
       toast.success('All notifications marked as read')
     } catch {
-      toast.error('Failed')
-    }
+      toast.error('Failed to mark notifications as read')
+    } finally { setMarking(false) }
   }
-
-  const unreadCount = notifications.filter(n => !n.isRead).length
 
   if (loading) return (
     <div className="page-loading"><div className="spinner" /><p>Loading notifications…</p></div>
@@ -136,12 +151,13 @@ export default function NotificationsPage() {
             Notifications
           </h1>
           <p className="page-subtitle">
-            {unreadCount > 0 ? `${unreadCount} unread notification${unreadCount > 1 ? 's' : ''}` : 'All caught up!'}
+            {inboxError ? 'Inbox temporarily unavailable' : unreadCount > 0 ? `${unreadCount} unread notification${unreadCount > 1 ? 's' : ''}` : 'All caught up!'}
           </p>
           </div>
         </div>
-        {unreadCount > 0 && (
-          <button className="btn-secondary notifications-mark-all" onClick={handleMarkAll}>
+        <button type="button" className="btn-secondary" onClick={fetchNotifications} disabled={marking}>Refresh</button>
+        {!inboxError && unreadCount > 0 && (
+          <button className="btn-secondary notifications-mark-all" onClick={handleMarkAll} disabled={marking}>
             <CheckCheck size={15} /> Mark all read
           </button>
         )}
@@ -235,12 +251,12 @@ export default function NotificationsPage() {
                     <option value="all">All roles</option>
                     <option value="student">Students</option>
                     <option value="teacher">Teachers</option>
-                    <option value="teacher">Teachers</option>
                     <option value="admin">Admins</option>
                   </select>
                 </div>
 
                 <div className="notification-recipient-list">
+                  {recipientError && <p role="alert">Could not load recipients. Refresh before sending.</p>}
                   <label className="notification-recipient-select-all">
                     <input
                       type="checkbox"
@@ -281,7 +297,7 @@ export default function NotificationsPage() {
 
             <div className="notification-composer-footer">
               <span>{selectedUserIds.length > 0 ? `Ready to notify ${selectedUserIds.length} user${selectedUserIds.length === 1 ? '' : 's'}` : 'Select at least one recipient to continue'}</span>
-              <button className="btn-primary notification-send-button" type="submit" disabled={sending || selectedUserIds.length === 0}>
+              <button className="btn-primary notification-send-button" type="submit" disabled={sending || recipientError || selectedUserIds.length === 0 || selectedUserIds.length > 500}>
                 <Send size={15} /> {sending ? 'Sending…' : 'Send notification'}
               </button>
             </div>
@@ -293,10 +309,10 @@ export default function NotificationsPage() {
         <div className="notification-inbox-heading">
           <div>
             <h2>Your inbox</h2>
-            <p>{notifications.length} notification{notifications.length === 1 ? '' : 's'} sent to your account</p>
+            <p>{pageInfo?.totalElements ?? notifications.length} notification{(pageInfo?.totalElements ?? notifications.length) === 1 ? '' : 's'} sent to your account</p>
           </div>
         </div>
-        {notifications.length === 0 ? (
+        {inboxError ? <p role="alert">Could not retrieve notifications. Try refreshing.</p> : notifications.length === 0 ? (
           <div className="notification-empty-state">
             <span><BellOff size={22} /></span>
             <div>
@@ -314,7 +330,7 @@ export default function NotificationsPage() {
                   key={notif.id}
                   type="button"
                   className={`notification-item ${notif.isRead ? 'notif-read' : 'notif-unread'}`}
-                  onClick={() => !notif.isRead && handleMarkRead(notif.id)}
+                  onClick={() => !notif.isRead && handleMarkRead(notif.id)} disabled={marking}
                   aria-label={`${notif.isRead ? 'Read' : 'Mark as read'}: ${notif.title}`}
                 >
                   <span className="notif-icon-wrap" style={{ backgroundColor: 'var(--bg-section)', color }}>
@@ -336,6 +352,7 @@ export default function NotificationsPage() {
             })}
           </div>
         )}
+        {!inboxError && pageInfo && pageInfo.totalPages > 1 && <nav aria-label="Notification pages"><button type="button" className="btn-secondary" disabled={page === 0 || marking} onClick={() => setPage(current => current - 1)}>Previous</button><span> Page {page + 1} of {pageInfo.totalPages} </span><button type="button" className="btn-secondary" disabled={page + 1 >= pageInfo.totalPages || marking} onClick={() => setPage(current => current + 1)}>Next</button></nav>}
       </section>
     </div>
   )

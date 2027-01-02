@@ -139,7 +139,7 @@ export default function ExamTakePage() {
       <div className="exam-take-topbar">
         <div className="exam-topbar-title">
           <Shield size={18} color="#6366f1" />
-          <span>AI-Proctored Exam</span>
+          <span>{proctored ? 'Browser-monitored exam' : 'Timed exam'}</span>
         </div>
         <div className="exam-progress-wrap">
           <span style={{ fontSize: '13px', color: '#94a3b8' }}>
