@@ -9,6 +9,10 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.ResourceAccessException;
+import java.net.SocketTimeoutException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
 
@@ -111,6 +115,18 @@ class GeminiServiceTest {
         for (int i = 0; i < 5; i++) assertEquals("A study answer", service.chat("Explain vectors"));
         assertThrows(AcademicAiUnavailableException.class, () -> service.chat("Explain vectors"));
         verify(restTemplate, times(5)).postForEntity(eq("gemini-endpoint"), any(HttpEntity.class), eq(Map.class));
+    }
+
+    @Test
+    void providerRateLimitAndTimeoutFailWithoutRetryOrReturningProviderContent() {
+        useValidApiKey();
+        GeminiService service = new GeminiService(config, restTemplate, policy);
+        when(restTemplate.postForEntity(eq("gemini-endpoint"), any(HttpEntity.class), eq(Map.class)))
+                .thenThrow(new HttpClientErrorException(HttpStatus.TOO_MANY_REQUESTS))
+                .thenThrow(new ResourceAccessException("provider details suppressed", new SocketTimeoutException()));
+        assertThrows(AcademicAiUnavailableException.class, () -> service.chat("Explain vectors"));
+        assertThrows(AcademicAiUnavailableException.class, () -> service.chat("Explain vectors"));
+        verify(restTemplate, times(2)).postForEntity(eq("gemini-endpoint"), any(HttpEntity.class), eq(Map.class));
     }
 
     private void useValidApiKey() {

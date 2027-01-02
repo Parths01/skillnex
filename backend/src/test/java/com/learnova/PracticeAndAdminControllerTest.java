@@ -1,6 +1,7 @@
 package com.learnova;
 
 import com.learnova.model.Question;
+import com.learnova.model.User;
 import com.learnova.repository.QuestionRepository;
 import com.learnova.repository.SubjectRepository;
 import com.learnova.repository.QuizRepository;
@@ -18,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -76,6 +78,41 @@ class PracticeAndAdminControllerTest {
         mvc.perform(post("/api/users").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"blocked@example.test\",\"fullName\":\"Blocked\",\"password\":\"StrongPassword123!\",\"role\":\"admin\",\"ageConfirmed\":true}"))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(username = "self-status@example.test", roles = "ADMIN")
+    void administratorCannotChangeOwnOrOtherAdministratorStatus() throws Exception {
+        User self = makeUser("self-status@example.test", "admin");
+        User other = makeUser("other-status@example.test", "platform_admin");
+        for (User target : java.util.List.of(self, other)) {
+            mvc.perform(put("/api/users/{id}", target.getId()).contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"isActive\":false}"))
+                    .andExpect(status().isForbidden());
+            assertTrue(users.findById(target.getId()).orElseThrow().getIsActive());
+        }
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void administratorCanUpdateTeacherStudentStatusOnlyWithBooleanValue() throws Exception {
+        User teacher = makeUser("teacher-status@example.test", "teacher");
+        User student = makeUser("student-status@example.test", "student");
+        for (String invalid : java.util.List.of("{\"isActive\":\"false\"}", "{\"isActive\":null}", "{\"isActive\":0}")) {
+            mvc.perform(put("/api/users/{id}", teacher.getId()).contentType(MediaType.APPLICATION_JSON).content(invalid))
+                    .andExpect(status().isBadRequest());
+            assertTrue(users.findById(teacher.getId()).orElseThrow().getIsActive());
+        }
+        for (User target : java.util.List.of(teacher, student)) {
+            mvc.perform(put("/api/users/{id}", target.getId()).contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"isActive\":false}"))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.isActive").value(false));
+            assertFalse(users.findById(target.getId()).orElseThrow().getIsActive());
+        }
+    }
+
+    private User makeUser(String email, String role) {
+        return users.saveAndFlush(User.builder().email(email).role(role).fullName("Status Test").isActive(true).build());
     }
 
     private Question question(Long subject, Long quiz, String name) {

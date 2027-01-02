@@ -5,6 +5,8 @@ import com.learnova.dto.AuthRegisterRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.server.ResponseStatusException;
 import java.nio.charset.StandardCharsets;
 import com.learnova.model.User;
@@ -76,12 +78,23 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateUser(@PathVariable Long id, @RequestBody Map<String, Object> updates) {
+    public ResponseEntity<?> updateUser(@PathVariable Long id, @RequestBody Map<String, Object> updates, Authentication authentication) {
         Optional<User> opt = userRepository.findById(id);
         if (opt.isEmpty()) {
             throw new com.learnova.exception.ResourceNotFoundException();
         }
         User user = opt.get();
+        // Validate status requests before making any mutations; prevent administrator account lockout.
+        if (updates.containsKey("isActive")) {
+            if (!(updates.get("isActive") instanceof Boolean)) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "isActive must be a JSON boolean");
+            }
+            String role = user.getRole() == null ? "" : user.getRole().toLowerCase(Locale.ROOT);
+            if (List.of("admin", "platform_admin", "school_admin").contains(role)
+                    || (authentication != null && user.getEmail().equalsIgnoreCase(authentication.getName()))) {
+                throw new AccessDeniedException("Administrator account statuses cannot be changed");
+            }
+        }
         if (updates.containsKey("fullName")) {
             user.setFullName((String) updates.get("fullName"));
         }
@@ -89,7 +102,7 @@ public class UserController {
             user.setPhone((String) updates.get("phone"));
         }
         if (updates.containsKey("isActive")) {
-            user.setIsActive(Boolean.valueOf(updates.get("isActive").toString()));
+            user.setIsActive((Boolean) updates.get("isActive"));
         }
         User saved = userRepository.save(user);
         return ResponseEntity.ok(UserResponse.from(saved));

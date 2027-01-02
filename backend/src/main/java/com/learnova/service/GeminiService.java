@@ -8,6 +8,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClientResponseException;
+import org.springframework.web.client.ResourceAccessException;
+import java.net.SocketTimeoutException;
+import java.net.http.HttpTimeoutException;
 
 import java.util.*;
 import java.time.Instant;
@@ -87,6 +91,26 @@ public class GeminiService {
             return AcademicAiPolicy.validateReply(extractText(response.getBody()));
         } catch (AcademicAiPolicyException | AcademicAiUnavailableException exception) {
             throw exception;
+        } catch (RestClientResponseException exception) {
+            // The provider's response body, URI, headers and exception message can contain secrets.
+            int status = exception.getStatusCode().value();
+            if (status == 429) {
+                log.warn("Gemini study request rejected by provider quota/rate limit (HTTP 429)");
+            } else {
+                log.warn("Gemini study request rejected by provider (HTTP {})", status);
+            }
+            throw new AcademicAiUnavailableException();
+        } catch (ResourceAccessException exception) {
+            boolean timeout = false;
+            Throwable cause = exception;
+            for (int depth = 0; cause != null && depth < 12; depth++, cause = cause.getCause()) {
+                if (cause instanceof SocketTimeoutException || cause instanceof HttpTimeoutException) {
+                    timeout = true;
+                    break;
+                }
+            }
+            log.warn(timeout ? "Gemini study request timed out" : "Gemini study provider connection failed");
+            throw new AcademicAiUnavailableException();
         } catch (Exception exception) {
             // Avoid logging provider messages, generated content or prompts.
             log.warn("Gemini study request failed ({})", exception.getClass().getSimpleName());
@@ -106,6 +130,8 @@ public class GeminiService {
             recentRequests.removeFirst();
         }
         if (recentRequests.size() >= 5 || requestsToday >= 20) {
+            log.warn("Gemini study request skipped by local free quota guard ({})",
+                    requestsToday >= 20 ? "daily limit" : "rolling minute limit");
             throw new AcademicAiUnavailableException();
         }
         recentRequests.addLast(now);

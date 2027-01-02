@@ -173,7 +173,7 @@ export default function SelfDashboard() {
                   <div className="exam-list-body">
                     <div className="exam-list-title">{exam.title}</div>
                     <div className="exam-list-meta">{exam.durationMinutes} min · {exam.totalMarks} marks
-                      {exam.isProctored && <span className="proctored-tag">AI Proctored</span>}
+                      {exam.isProctored && <span className="proctored-tag">Monitored</span>}
                     </div>
                   </div>
                   <Link to="/exams" className="exam-list-cta">Take <ArrowRight size={13} /></Link>
@@ -194,7 +194,7 @@ export default function SelfDashboard() {
           ) : loadError ? (
             <div className="section-empty"><p>Doubt information is unavailable.</p></div>
           ) : doubts.length === 0 ? (
-            <div className="section-empty"><HelpCircle size={32} /><p>No doubts yet. Ask AI anything!</p>
+            <div className="section-empty"><HelpCircle size={32} /><p>No doubts yet. Ask an academic question!</p>
               <Link to="/doubts" className="btn-primary-sm" style={{ marginTop: '10px' }}>Ask AI</Link>
             </div>
           ) : (
@@ -219,7 +219,7 @@ export default function SelfDashboard() {
         <div className="quick-actions-grid">
           {[
             { to: '/subjects',    icon: BookOpen,      label: 'Browse Subjects',   color: '#4F46E5', desc: 'Explore AI notes & topics' },
-            { to: '/exams',       icon: ClipboardList, label: 'Take an Exam',      color: '#059669', desc: 'AI-proctored assessments' },
+            { to: '/exams',       icon: ClipboardList, label: 'Take an Exam',      color: '#059669', desc: 'Timed assessments' },
             { to: '/assistant',   icon: Brain,         label: 'AI Chat',           color: '#0EA5E9', desc: 'Chat with AI tutor' },
             { to: '/doubts',      icon: HelpCircle,    label: 'Ask a Doubt',       color: '#7C3AED', desc: 'Get step-by-step answers' },
           ].map(item => (

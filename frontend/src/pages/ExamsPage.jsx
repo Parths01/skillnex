@@ -153,7 +153,7 @@ export default function ExamsPage() {
             <ClipboardList size={26} />
             Examinations
           </h1>
-          <p className="page-subtitle">AI-proctored assessments to test your knowledge</p>
+          <p className="page-subtitle">Timed assessments to test your knowledge</p>
         </div>
         <div className="stats-chip">
           <Award size={16} />
@@ -185,7 +185,7 @@ export default function ExamsPage() {
                         {exam.isProctored && (
                           <div className="proctor-badge">
                             <Shield size={11} />
-                            <span>AI Proctored</span>
+                            <span>Monitored</span>
                           </div>
                         )}
                       </div>

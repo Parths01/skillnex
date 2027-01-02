@@ -169,7 +169,7 @@ export default function CreateExam() {
             <div style={{ flex: 1 }}>
               <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '14px' }}>AI Proctoring</div>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                {form.isProctored ? 'Enabled — Tab switching, face detection, and fullscreen monitoring active.' : 'Disabled — Standard exam without proctoring.'}
+                {form.isProctored ? 'Enabled — browser tab and focus warnings active.' : 'Disabled — Standard exam without proctoring.'}
               </div>
             </div>
             <div style={{ width: '44px', height: '24px', borderRadius: '12px', background: form.isProctored ? '#7C3AED' : 'var(--border)', position: 'relative', transition: 'background 0.2s' }}>

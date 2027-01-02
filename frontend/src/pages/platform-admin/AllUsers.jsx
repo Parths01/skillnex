@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import api from '../../services/apiService'
+import { useAuth } from '../../context/auth-context'
 import {
   CheckCircle2, Filter, Mail, Search, ShieldCheck, UserPlus, Users, XCircle
 } from 'lucide-react'
@@ -10,6 +11,8 @@ import toast from 'react-hot-toast'
 const ROLES = ['all', 'student', 'teacher', 'admin']
 
 export default function AllUsers() {
+  const { user: currentUser } = useAuth()
+  const [updatingId, setUpdatingId] = useState(null)
   const [users, setUsers] = useState([])
   const [search, setSearch] = useState('')
   const [roleFilter, setRoleFilter] = useState('all')
@@ -42,6 +45,29 @@ export default function AllUsers() {
     } catch (error) {
       toast.error(error.response?.data?.message || 'Could not create user')
     } finally { setCreating(false) }
+  }
+
+  const canToggle = account => currentUser?.id != null
+    && String(account.id) !== String(currentUser.id)
+    && ['student', 'teacher'].includes(account.role)
+
+  const handleToggle = async account => {
+    if (!canToggle(account) || updatingId !== null) return
+    const nextActive = account.isActive === false
+    const label = account.fullName || account.email || 'this account'
+    if (!window.confirm(`${nextActive ? 'Re-enable' : 'Deactivate'} ${label}?${nextActive ? ' The account will regain access.' : ' The account will lose access.'}`)) return
+    setUpdatingId(account.id)
+    try {
+      const { data } = await api.put(`/api/users/${account.id}`, { isActive: nextActive })
+      setUsers(current => current.map(user => String(user.id) === String(account.id)
+        ? { ...user, ...data, isActive: data?.isActive ?? nextActive }
+        : user))
+      toast.success(nextActive ? 'Account re-enabled' : 'Account deactivated')
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Could not update account status')
+    } finally {
+      setUpdatingId(null)
+    }
   }
 
   const counts = useMemo(() => ({
@@ -135,7 +161,7 @@ export default function AllUsers() {
         {filtered.length === 0 ? <EmptyState icon={Users} title="No users found" message="Try adjusting the search or filters." /> : (
           <div className="users-table-wrap">
             <table className="users-table">
-              <thead><tr><th>User</th><th>Role</th><th>Contact</th><th>Account status</th><th>Access</th></tr></thead>
+              <thead><tr><th>User</th><th>Role</th><th>Contact</th><th>Account status</th><th>Access</th><th>Action</th></tr></thead>
               <tbody>{filtered.map(user => {
                 const initials = (user.fullName || user.email || '?').split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase()
                 const isActive = user.isActive !== false
@@ -145,6 +171,13 @@ export default function AllUsers() {
                   <td><div className="users-contact"><span><Mail size={13} /> {user.email}</span>{user.phone && <span>{user.phone}</span>}</div></td>
                   <td><span className={`users-status ${isActive ? 'active' : 'inactive'}`}>{isActive ? <CheckCircle2 size={13} /> : <XCircle size={13} />} {isActive ? 'Active' : 'Inactive'}</span></td>
                   <td><span className="users-access">{isActive ? 'Full access' : 'Suspended'}</span></td>
+                  <td>{canToggle(user) ? (
+                    <button type="button" className="teacher-outline-btn"
+                      aria-label={`${isActive ? 'Deactivate' : 'Re-enable'} ${user.fullName || user.email || 'account'}`}
+                      disabled={updatingId !== null} onClick={() => handleToggle(user)}>
+                      {updatingId === user.id ? 'Updating…' : isActive ? 'Deactivate' : 'Re-enable'}
+                    </button>
+                  ) : <span className="users-access">Protected</span>}</td>
                 </tr>
               })}</tbody>
             </table>
