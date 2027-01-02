@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
+import PasswordInput from '../components/ui/PasswordInput'
 import { BookOpen, UserPlus } from 'lucide-react'
 
 export default function SignupPage() {
@@ -70,9 +71,9 @@ export default function SignupPage() {
           </div>
           <div className="form-group">
             <label htmlFor="signup-password">Password</label>
-            <input
+            <PasswordInput
               id="signup-password"
-              type="password"
+              autoComplete="new-password"
               placeholder="Minimum 8 characters"
               value={form.password}
               onChange={e => setForm(f => ({ ...f, password: e.target.value }))}

@@ -1151,6 +1151,39 @@ input::placeholder, textarea::placeholder {
   gap: 1.1rem;
 }
 
+/* Password visibility controls: keep space for the keyboard-accessible button. */
+.auth-password-field {
+  position: relative;
+  width: 100%;
+}
+
+.auth-password-field input {
+  padding-inline-end: 3.25rem;
+}
+
+.auth-password-toggle {
+  position: absolute;
+  inset-inline-end: 0.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.5rem;
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+}
+
+.auth-password-toggle:hover {
+  color: var(--primary);
+  background: var(--primary-subtle);
+}
+
+.auth-password-toggle:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+}
+
 .auth-switch {
   text-align: center;
   margin-top: 1.5rem;

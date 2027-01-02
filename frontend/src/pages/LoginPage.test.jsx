@@ -1,9 +1,9 @@
 // Runtime validation coverage for: login form behavior
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import toast from 'react-hot-toast'
 import LoginPage from './LoginPage'
 import { useAuth } from '../context/auth-context'
@@ -26,7 +26,28 @@ function renderLogin(signIn) {
 }
 
 describe('LoginPage', () => {
+  afterEach(cleanup)
   beforeEach(() => vi.clearAllMocks())
+
+  it('shows and hides the password without changing it or submitting the form', () => {
+    const signIn = vi.fn()
+    renderLogin(signIn)
+    const field = screen.getByLabelText('Password', { exact: true })
+    expect(field).toHaveAttribute('type', 'password')
+    expect(field).toHaveAttribute('autocomplete', 'current-password')
+    fireEvent.change(field, { target: { value: 'visibility-check' } })
+    const show = screen.getByRole('button', { name: 'Show password' })
+    expect(show).toHaveAttribute('type', 'button')
+    fireEvent.click(show)
+    expect(field).toHaveAttribute('type', 'text')
+    expect(field).toHaveValue('visibility-check')
+    const hide = screen.getByRole('button', { name: 'Hide password' })
+    expect(hide).toHaveAttribute('aria-controls', field.id)
+    fireEvent.click(hide)
+    expect(field).toHaveAttribute('type', 'password')
+    expect(field).toHaveValue('visibility-check')
+    expect(signIn).not.toHaveBeenCalled()
+  })
 
   it('submits labelled credentials and navigates after successful sign-in', async () => {
     const signIn = vi.fn().mockResolvedValue({ error: null })

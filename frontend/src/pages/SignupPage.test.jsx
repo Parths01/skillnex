@@ -34,6 +34,26 @@ describe('SignupPage', () => {
   afterEach(cleanup)
   beforeEach(() => vi.clearAllMocks())
 
+  it('shows and hides the password without changing it or submitting the form', () => {
+    const signUp = vi.fn()
+    renderSignup(signUp)
+    const field = screen.getByLabelText('Password', { exact: true })
+    expect(field).toHaveAttribute('type', 'password')
+    expect(field).toHaveAttribute('autocomplete', 'new-password')
+    fireEvent.change(field, { target: { value: 'visibility-check' } })
+    const show = screen.getByRole('button', { name: 'Show password' })
+    expect(show).toHaveAttribute('type', 'button')
+    fireEvent.click(show)
+    expect(field).toHaveAttribute('type', 'text')
+    expect(field).toHaveValue('visibility-check')
+    const hide = screen.getByRole('button', { name: 'Hide password' })
+    expect(hide).toHaveAttribute('aria-controls', field.id)
+    fireEvent.click(hide)
+    expect(field).toHaveAttribute('type', 'password')
+    expect(field).toHaveValue('visibility-check')
+    expect(signUp).not.toHaveBeenCalled()
+  })
+
   it('rejects passwords shorter than the backend minimum', () => {
     const signUp = vi.fn()
     renderSignup(signUp)

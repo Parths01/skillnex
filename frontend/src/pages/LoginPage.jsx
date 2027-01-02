@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
+import PasswordInput from '../components/ui/PasswordInput'
 import { BookOpen, LogIn } from 'lucide-react'
 
 export default function LoginPage() {
@@ -48,9 +49,8 @@ export default function LoginPage() {
           </div>
           <div className="form-group">
             <label htmlFor="login-password">Password</label>
-            <input
+            <PasswordInput
               id="login-password"
-              type="password"
               autoComplete="current-password"
               placeholder="••••••••"
               value={form.password}
