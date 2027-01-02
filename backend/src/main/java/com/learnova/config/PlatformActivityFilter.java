@@ -27,6 +27,10 @@ public class PlatformActivityFilter extends OncePerRequestFilter {
         if (path.startsWith("/api/ai/notes/")) return "AI notes";
         if (path.startsWith("/api/ai/assistant/")) return "AI assistant";
         if (path.matches("/api/doubts/[^/]+/ai-solve")) return "AI doubt solver";
+        if (path.equals("/api/material-publications") || path.startsWith("/api/material-publications/")) return "Material publications";
+        if (path.equals("/api/assignments") || path.startsWith("/api/assignments/")) return "Assignments";
+        if (path.equals("/api/class-announcements") || path.startsWith("/api/class-announcements/")) return "Class announcements";
+        if (path.equals("/api/teacher/plans") || path.startsWith("/api/teacher/plans/")) return "Teaching plans";
         for (String resource : Set.of("users","classes","subjects","exams","questions","quizzes","progress","doubts","notifications","proctor")) {
             if (path.equals("/api/" + resource) || path.startsWith("/api/" + resource + "/")) {
                 return resource.substring(0, 1).toUpperCase(java.util.Locale.ROOT) + resource.substring(1);

@@ -5,6 +5,7 @@ import api from '../../services/apiService'
 import { Activity, BarChart3, BookOpen, CheckCircle2, ClipboardList, Download, RefreshCw, Users } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { exportCsv } from '../../utils/exportCsv'
+import TeacherPerformanceInsights from './TeacherPerformanceInsights'
 
 function percentage(value) { return value == null ? '—' : Number(value).toFixed(1) + '%' }
 const COLORS = ['#059669','#2563EB','#7C3AED','#D97706','#F43F5E']
@@ -49,6 +50,7 @@ export default function StudentAnalytics() {
         </section>
         <section className="teacher-panel"><div className="teacher-panel-heading"><div><h2><ClipboardList size={17}/> Assessment snapshot</h2><p>Recorded outcomes for your own exams.</p></div></div><div className="teacher-analytics-snapshot">{[['Assigned learners',summary.assignedStudents],['Assigned subjects',summary.assignedSubjects],['My exams',summary.examCount],['Open exams',summary.activeExams],['Recorded attempts',summary.attempts],['In progress (recorded)',summary.inProgress],['Terminated',summary.terminated],['Expired',summary.expired]].map(([label,value])=><div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>{!summary.examCount&&<Link to="/exams/create">Create an exam</Link>}</section>
       </div>
+      <TeacherPerformanceInsights insights={data.insights}/>
       <section className="teacher-panel"><div className="teacher-panel-heading"><div><h2><Users size={17}/> Recent closed attempts</h2><p>Latest 20 completed, expired or terminated attempts. Older results without immutable scored marks have unknown percentages.</p></div></div>
         {recent.length?<div className="teacher-results-table-wrap"><table className="teacher-results-table"><thead><tr><th>Student</th><th>Subject</th><th>Exam</th><th>Score</th><th>Percentage</th><th>Status</th></tr></thead><tbody>{recent.map(r=><tr key={r.attemptId}><td>{r.studentName||'Learner'}</td><td>{r.subjectName||'Standalone exam'}</td><td>{r.examTitle}</td><td>{r.score==null||r.totalMarks==null?'—':r.score+'/'+r.totalMarks}</td><td>{percentage(r.percentage)}</td><td>{r.status.replaceAll('_',' ')}</td></tr>)}</tbody></table></div>:<p>No closed attempts recorded yet.</p>}
       </section>

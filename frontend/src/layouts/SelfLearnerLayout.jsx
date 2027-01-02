@@ -5,7 +5,7 @@ import { useTheme } from '../context/theme-context'
 import {
   LayoutDashboard, BookOpen, Brain, ClipboardList,
   HelpCircle, TrendingUp, Bell, ChevronRight, GraduationCap,
-  Sparkles, LogOut, Sun, Moon, Menu, X, UserCircle
+  Sparkles, LogOut, Sun, Moon, Menu, X, UserCircle, Files, Megaphone
 } from 'lucide-react'
 
 const NAV_GROUPS = [
@@ -22,11 +22,14 @@ const NAV_GROUPS = [
     items: [
       { to: '/my-learning', label: 'Course Subjects', icon: BookOpen },
       { to: '/subjects', label: 'Subject Notes', icon: Brain },
+      { to: '/student/materials', label: 'Shared Materials', icon: Files },
+      { to: '/announcements', label: 'Announcements & Deadlines', icon: Megaphone },
     ],
   },
   {
     label: 'Practice & progress',
     items: [
+      { to: '/assignments', label: 'Assignments', icon: ClipboardList },
       { to: '/doubts', label: 'Doubts & Teacher Help', icon: HelpCircle },
       { to: '/exams', label: 'Exams', icon: ClipboardList },
       { to: '/progress', label: 'My Progress', icon: TrendingUp },

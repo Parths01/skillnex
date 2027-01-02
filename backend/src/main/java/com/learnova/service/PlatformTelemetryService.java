@@ -41,7 +41,8 @@ public class PlatformTelemetryService {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("database", database);
         result.put("databaseMs", databaseMs);
-        result.put("aiConfigured", gemini.getApiKey() != null && !gemini.getApiKey().isBlank());
+        String key = gemini.getApiKey();
+        result.put("aiConfigured", key != null && !key.isBlank() && !"your-gemini-api-key".equals(key));
         result.put("model", gemini.getModel());
         result.put("checkedAt", Instant.now());
         return result;
@@ -55,19 +56,41 @@ public class PlatformTelemetryService {
     public Map<String, Object> overview() {
         LocalDate today = LocalDate.now(ZoneOffset.UTC);
         LocalDateTime from = today.minusDays(6).atStartOfDay();
+        LocalDateTime until = today.plusDays(1).atStartOfDay();
+        // One daily rollup rather than fourteen separate requests to the database.
+        Map<LocalDate, Map<String, Object>> recordedDays = new HashMap<>();
+        jdbc.query("SELECT CAST(created_at AS DATE) AS activity_day, COUNT(*) AS events, "
+                        + "SUM(CASE WHEN " + AI + " THEN 1 ELSE 0 END) AS ai FROM platform_activity "
+                        + "WHERE created_at >= ? AND created_at < ? GROUP BY CAST(created_at AS DATE)",
+                rs -> {
+                    LocalDate day = rs.getDate("activity_day").toLocalDate();
+                    recordedDays.put(day, Map.of("day", day.toString(), "events", rs.getLong("events"), "ai", rs.getLong("ai")));
+                }, from, until);
         List<Map<String, Object>> trend = new ArrayList<>();
         for (int i = 6; i >= 0; i--) {
             LocalDate day = today.minusDays(i);
-            LocalDateTime start = day.atStartOfDay();
-            LocalDateTime end = day.plusDays(1).atStartOfDay();
-            trend.add(Map.of("day", day.toString(),
-                    "events", count("SELECT COUNT(*) FROM platform_activity WHERE created_at >= ? AND created_at < ?", start, end),
-                    "ai", count("SELECT COUNT(*) FROM platform_activity WHERE " + AI + " AND created_at >= ? AND created_at < ?", start, end)));
+            trend.add(recordedDays.getOrDefault(day, Map.of("day", day.toString(), "events", 0L, "ai", 0L)));
         }
         Map<String, Long> aiBreakdown = new LinkedHashMap<>();
         for (String category : List.of("AI notes", "AI assistant", "Practice questions", "AI doubt solver")) {
-            aiBreakdown.put(category, count("SELECT COUNT(*) FROM platform_activity WHERE category = ? AND created_at >= ?", category, from));
+            aiBreakdown.put(category, 0L);
         }
+        jdbc.query("SELECT category,COUNT(*) AS requests FROM platform_activity WHERE " + AI
+                        + " AND created_at >= ? AND created_at < ? GROUP BY category",
+                rs -> { aiBreakdown.put(rs.getString("category"), rs.getLong("requests")); }, from, until);
+        Map<String, Object> outcomes = jdbc.queryForObject("SELECT "
+                        + "COALESCE(SUM(CASE WHEN http_status >= 200 AND http_status < 300 THEN 1 ELSE 0 END),0) AS ok_count, "
+                        + "COALESCE(SUM(CASE WHEN http_status >= 400 THEN 1 ELSE 0 END),0) AS error_count, "
+                        + "AVG(duration_ms) AS average_ms FROM platform_activity WHERE " + AI
+                        + " AND created_at >= ? AND created_at < ?",
+                (rs, row) -> {
+                    Map<String, Object> values = new LinkedHashMap<>();
+                    values.put("successfulResponses", rs.getLong("ok_count"));
+                    values.put("errorResponses", rs.getLong("error_count"));
+                    double average = rs.getDouble("average_ms");
+                    values.put("averageMs", rs.wasNull() ? null : average);
+                    return values;
+                }, from, until);
         List<Map<String, Object>> recent = jdbc.query("SELECT id,category,request_method,actor_role,http_status,duration_ms,created_at FROM platform_activity WHERE created_at >= ? ORDER BY created_at DESC,id DESC LIMIT 100", (rs, row) ->
                 Map.of("id", rs.getLong("id"), "category", rs.getString("category"), "method", rs.getString("request_method"),
                         "role", rs.getString("actor_role"), "status", rs.getInt("http_status"), "durationMs", rs.getLong("duration_ms"),
@@ -83,6 +106,11 @@ public class PlatformTelemetryService {
             };
             counts.put(role, count("SELECT COUNT(*) FROM users WHERE LOWER(role) IN " + aliases));
         }
+        counts.put("classes", count("SELECT COUNT(*) FROM classes"));
+        counts.put("enrollments", count("SELECT COUNT(*) FROM enrollments"));
+        counts.put("enrolledLearners", count("SELECT COUNT(DISTINCT e.student_id) FROM enrollments e "
+                + "JOIN users u ON u.id = e.student_id WHERE u.is_active = TRUE "
+                + "AND LOWER(u.role) IN ('student','student_self','student_school')"));
         counts.put("subjects", count("SELECT COUNT(*) FROM subjects"));
         counts.put("exams", count("SELECT COUNT(*) FROM exams"));
         counts.put("activeExams", count("SELECT COUNT(*) FROM exams WHERE LOWER(status) = 'active'"));
@@ -91,7 +119,9 @@ public class PlatformTelemetryService {
         result.put("trend", trend);
         result.put("aiRequests", aiBreakdown.values().stream().mapToLong(Long::longValue).sum());
         result.put("aiBreakdown", aiBreakdown);
-        result.put("averageAiMs", jdbc.queryForObject("SELECT AVG(duration_ms) FROM platform_activity WHERE " + AI + " AND created_at >= ?", Double.class, from));
+        result.put("averageAiMs", outcomes.get("averageMs"));
+        result.put("aiSuccessfulResponses", outcomes.get("successfulResponses"));
+        result.put("aiErrorResponses", outcomes.get("errorResponses"));
         result.put("recentEvents", recent);
         result.put("health", health());
         return result;

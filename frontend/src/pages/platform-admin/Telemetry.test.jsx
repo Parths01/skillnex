@@ -11,7 +11,7 @@ import SystemMonitor from './SystemMonitor'
 vi.mock('../../services/apiService', () => ({ default: { get: vi.fn() } }))
 vi.mock('../../context/auth-context', () => ({ useAuth: () => ({ userFullName: 'Admin Example' }) }))
 const health = { database: true, databaseMs: 3, aiConfigured: false, model: 'gemini-example', checkedAt: '2027-01-01T00:00:00Z' }
-const telemetry = { counts: {users: 9, activeUsers: 7, student: 6, teacher: 2, admin: 1, subjects: 4, exams: 5, activeExams: 2}, trend: [{day: '2027-01-01', events: 4, ai: 2}], aiRequests: 2, aiBreakdown: {'AI notes': 2}, averageAiMs: 117, recentEvents: [{id: 1, category: 'AI notes', role: 'student', method: 'POST', status: 200, durationMs: 117, timestamp: '2027-01-01T00:00:00Z'}], health }
+const telemetry = { counts: {users: 9, activeUsers: 7, student: 6, teacher: 2, admin: 1, subjects: 4, exams: 5, activeExams: 2, classes: 2, enrolledLearners: 4, enrollments: 5}, trend: [{day: '2027-01-01', events: 4, ai: 2}], aiRequests: 2, aiSuccessfulResponses: 1, aiErrorResponses: 1, aiBreakdown: {'AI notes': 2}, averageAiMs: 117, recentEvents: [{id: 1, category: 'AI notes', role: 'student', method: 'POST', status: 200, durationMs: 117, timestamp: '2027-01-01T00:00:00Z'}], health }
 describe('admin telemetry', () => {
   beforeEach(() => { api.get.mockReset(); api.get.mockImplementation(url => Promise.resolve({ data: url.endsWith('/health') ? health : telemetry })) })
   afterEach(cleanup)
@@ -20,6 +20,7 @@ describe('admin telemetry', () => {
     expect(await screen.findByText('117 ms')).toBeInTheDocument()
     expect(screen.getByText('Not configured')).toBeInTheDocument()
     expect(screen.getByText('Provider availability not tested')).toBeInTheDocument()
+    expect(within(screen.getByText('HTTP error responses').closest('.ai-kpi-card')).getByText('1')).toBeInTheDocument()
     expect(screen.queryByText('99.5%')).not.toBeInTheDocument()
   })
   it('filters recorded events by request category or role', async () => {
@@ -32,6 +33,7 @@ describe('admin telemetry', () => {
     render(<MemoryRouter><PlatformDashboard/></MemoryRouter>)
     expect(await screen.findByText('Active accounts: 7')).toBeInTheDocument()
     expect(screen.getByText('9')).toBeInTheDocument()
+    expect(screen.getByText('Active enrolled learners: 4')).toBeInTheDocument()
   })
   it('checks only admin health and does not infer API provider availability', async () => {
     render(<SystemMonitor/>)

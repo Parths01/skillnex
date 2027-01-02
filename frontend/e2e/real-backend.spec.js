@@ -5,41 +5,60 @@ import process from 'node:process'
 const seedPassword = process.env.SKILLNEX_DEV_SEED_PASSWORD
 if (!seedPassword) throw new Error('Real backend test seed password must come from the Playwright configuration')
 
-test('student logs in, completes a seeded exam, and reloads the saved result', async ({ page, request }) => {
+
+const API_URL = 'http://127.0.0.1:8080'
+
+async function registerLearner(request, fullName = 'Playwright E2E Student') {
   const credentials = {
     email: `playwright-${randomUUID()}@example.test`,
     password: randomBytes(18).toString('base64url'),
-    fullName: 'Playwright E2E Student',
+    fullName,
     role: 'student',
     ageConfirmed: true,
   }
-  const registration = await request.post('http://127.0.0.1:8080/api/auth/register', {
-    data: credentials,
-  })
+  const registration = await request.post(API_URL + '/api/auth/register', { data: credentials })
   expect(registration.status()).toBe(201)
-  const learner = await registration.json()
+  return { credentials, learner: await registration.json() }
+}
 
-  // The seeded exam belongs to a class. Provision actual enrollment as the dev-only fixture admin.
-  const adminLogin = await request.post('http://127.0.0.1:8080/api/auth/login', {
-    data: { email: 'admin@skillnex.com', password: seedPassword },
-  })
-  expect(adminLogin.status()).toBe(200)
-  const admin = await adminLogin.json()
-  const headers = { Authorization: `Bearer ${admin.token}` }
-  const classes = await request.get('http://127.0.0.1:8080/api/classes', { headers })
-  expect(classes.status()).toBe(200)
-  const schoolClass = (await classes.json()).find(item => item.name === 'Class 10 - A')
-  expect(schoolClass).toBeTruthy()
-  const enrollment = await request.post('http://127.0.0.1:8080/api/classes/enroll', {
-    headers, data: { studentId: learner.id, classId: schoolClass.id },
+async function sessionFor(request, credentials) {
+  const response = await request.post(API_URL + '/api/auth/login', { data: credentials })
+  expect(response.status()).toBe(200)
+  const session = await response.json()
+  return { session, headers: { Authorization: `Bearer ${session.token}` } }
+}
+
+async function seedAdmin(request) {
+  return sessionFor(request, { email: 'admin@skillnex.com', password: seedPassword })
+}
+
+async function enrollLearner(request, headers, learner, classId) {
+  const enrollment = await request.post(API_URL + '/api/classes/enroll', {
+    headers, data: { studentId: learner.id, classId },
   })
   expect(enrollment.status()).toBe(201)
+}
 
+async function browserSignIn(page, credentials) {
   await page.goto('/login')
   await page.getByLabel('Email').fill(credentials.email)
   await page.getByLabel('Password').fill(credentials.password)
   await page.getByRole('button', { name: 'Sign In' }).click()
+  await expect(page).not.toHaveURL(/\/login(?:\?.*)?$/)
+}
 
+test('student logs in, completes a seeded exam, and reloads the saved result', async ({ page, request }) => {
+  const { credentials, learner } = await registerLearner(request)
+
+  // Provision actual enrollment as the dev-only fixture admin.
+  const { headers } = await seedAdmin(request)
+  const classes = await request.get(API_URL + '/api/classes', { headers })
+  expect(classes.status()).toBe(200)
+  const schoolClass = (await classes.json()).find(item => item.name === 'Class 10 - A')
+  expect(schoolClass).toBeTruthy()
+  await enrollLearner(request, headers, learner, schoolClass.id)
+
+  await browserSignIn(page, credentials)
   await page.getByRole('navigation').getByRole('link', { name: 'Exams', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Examinations' })).toBeVisible()
   await page.getByRole('button', { name: 'Start Exam' }).first().click()
@@ -69,10 +88,7 @@ test('student logs in, completes a seeded exam, and reloads the saved result', a
 
 test('teacher sees assigned classes and analytics and publishes a reviewed draft', async ({ page, request }) => {
   const credentials = { email: 'amit.teacher@skillnex.com', password: seedPassword }
-  const login = await request.post('http://127.0.0.1:8080/api/auth/login', { data: credentials })
-  expect(login.status()).toBe(200)
-  const session = await login.json()
-  const headers = { Authorization: `Bearer ${session.token}` }
+  const { session, headers } = await sessionFor(request, credentials)
   const subjectsResponse = await request.get('http://127.0.0.1:8080/api/subjects', { headers })
   expect(subjectsResponse.status()).toBe(200)
   const subject = (await subjectsResponse.json()).find(item => item.teacherId === session.id)
@@ -86,10 +102,7 @@ test('teacher sees assigned classes and analytics and publishes a reviewed draft
   expect(draftResponse.status()).toBe(201)
   const draft = await draftResponse.json()
   expect(draft.status).toBe('draft')
-  await page.goto('/login')
-  await page.getByLabel('Email').fill(credentials.email)
-  await page.getByLabel('Password').fill(credentials.password)
-  await page.getByRole('button', { name: 'Sign In' }).click()
+  await browserSignIn(page, credentials)
   await page.getByRole('link', { name: 'My Classes & Rosters' }).click()
   await expect(page.getByRole('heading', { name: 'Assigned classes' })).toBeVisible()
   await expect(page.getByText('Class 10 - A', { exact: true }).first()).toBeVisible()
@@ -107,4 +120,179 @@ test('teacher sees assigned classes and analytics and publishes a reviewed draft
   const publishedResponse = await request.get(`http://127.0.0.1:8080/api/exams/${draft.id}`, { headers })
   expect(publishedResponse.status()).toBe(200)
   expect((await publishedResponse.json()).status).toBe('scheduled')
+})
+
+
+test('teacher shares approved class material, homework and announcements only with enrolled learners', async ({ page, browser, request, baseURL }) => {
+  // The existing dev fixture supplies a teacher and assigned class. Only the
+  // two randomized test learners and synthetic academic records are created.
+  test.setTimeout(120_000)
+  const teacherCredentials = { email: 'amit.teacher@skillnex.com', password: seedPassword }
+  const { session: teacher, headers: teacherHeaders } = await sessionFor(request, teacherCredentials)
+  const { headers: adminHeaders } = await seedAdmin(request)
+  const subjectsResponse = await request.get(API_URL + '/api/subjects', { headers: teacherHeaders })
+  expect(subjectsResponse.status()).toBe(200)
+  const subject = (await subjectsResponse.json()).find(item => item.teacherId === teacher.id && item.classId != null)
+  expect(subject).toBeTruthy()
+  const run = randomUUID()
+  const enrolled = await registerLearner(request, `E2E enrolled ${run}`)
+  const outside = await registerLearner(request, `E2E outside ${run}`)
+  await enrollLearner(request, adminHeaders, enrolled.learner, subject.classId)
+
+  // Isolated browser contexts ensure no JWT/session crosses actor boundaries.
+  const studentContext = await browser.newContext({ baseURL })
+  const outsideContext = await browser.newContext({ baseURL })
+  try {
+    const studentPage = await studentContext.newPage()
+    const outsidePage = await outsideContext.newPage()
+    await browserSignIn(page, teacherCredentials)
+    await browserSignIn(studentPage, enrolled.credentials)
+    await browserSignIn(outsidePage, outside.credentials)
+
+    await test.step('review and publish a private teacher note', async () => {
+      const title = `Class material ${run}`
+      const content = 'Synthetic original revision notes: an even integer can be written as two times an integer.'
+      await page.goto('/subjects/' + subject.id)
+      await page.getByLabel('Note title', { exact: true }).fill(title)
+      await page.getByLabel('Note content', { exact: true }).fill(content)
+      await page.getByRole('button', { name: 'Save private note' }).click()
+      await expect(page.getByText(title, { exact: true })).toBeVisible()
+
+      await page.goto('/teacher/materials')
+      await expect(page.getByRole('heading', { name: 'Publish study materials' })).toBeVisible()
+      const teacherCard = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title, exact: true }) })
+      await teacherCard.getByRole('button', { name: 'Review material' }).click()
+      await expect(page.getByText(content, { exact: true })).toBeVisible()
+      const publish = page.getByRole('button', { name: 'Publish reviewed material' })
+      await expect(publish).toBeDisabled()
+
+      // The draft is invisible to a genuinely enrolled learner before review.
+      await studentPage.goto('/student/materials')
+      await expect(studentPage.getByRole('heading', { name: 'Class study materials' })).toBeVisible()
+      await expect(studentPage.getByText('Loading materials…', { exact: true })).toHaveCount(0)
+      await expect(studentPage.getByText('Materials could not be loaded.')).toHaveCount(0)
+      await expect(studentPage.getByRole('heading', { name: title, exact: true })).toHaveCount(0)
+
+      await page.getByRole('checkbox').check()
+      await publish.click()
+      await expect(page.getByText('Published to enrolled students.')).toBeVisible()
+      await studentPage.reload()
+      const studentCard = studentPage.getByRole('article').filter({ has: studentPage.getByRole('heading', { name: title, exact: true }) })
+      await studentCard.getByRole('button', { name: 'Read material' }).click()
+      await expect(studentPage.getByText(content, { exact: true })).toBeVisible()
+
+      // Outside learner has no enrolled class and cannot list or directly read the publication.
+      await outsidePage.goto('/student/materials')
+      await expect(outsidePage.getByRole('heading', { name: 'Class study materials' })).toBeVisible()
+      await expect(outsidePage.getByText('No published materials on this page')).toBeVisible()
+      const publicationList = await request.get(API_URL + '/api/material-publications/teacher', { headers: teacherHeaders })
+      expect(publicationList.status()).toBe(200)
+      const publication = (await publicationList.json()).content.find(item => item.title === title)
+      expect(publication).toBeTruthy()
+      const { headers: outsideHeaders } = await sessionFor(request, outside.credentials)
+      const denied = await request.get(API_URL + '/api/material-publications/student/' + publication.materialId, { headers: outsideHeaders })
+      expect(denied.status()).toBe(404)
+
+      await page.getByRole('button', { name: 'Unpublish', exact: true }).click()
+      await page.getByRole('button', { name: 'Confirm withdrawal' }).click()
+      await expect(page.getByText('Publication withdrawn. Students cannot open it again.')).toBeVisible()
+      await studentPage.reload()
+      await expect(studentPage.getByText('Loading materials…', { exact: true })).toHaveCount(0)
+      await expect(studentPage.getByText('Materials could not be loaded.')).toHaveCount(0)
+      await expect(studentPage.getByRole('heading', { name: title, exact: true })).toHaveCount(0)
+      await expect(studentPage.getByText(content, { exact: true })).toHaveCount(0)
+      const { headers: enrolledHeaders } = await sessionFor(request, enrolled.credentials)
+      const withdrawn = await request.get(API_URL + '/api/material-publications/student/' + publication.materialId, { headers: enrolledHeaders })
+      expect(withdrawn.status()).toBe(404)
+    })
+
+    await test.step('publish homework, receive a response, and return private feedback', async () => {
+      const title = `Homework ${run}`
+      const answer = 'Twelve is even because it is two multiplied by six.'
+      const feedback = 'Good use of the definition and a valid example.'
+      await page.goto('/assignments')
+      await expect(page.getByRole('heading', { name: 'Homework assignments' })).toBeVisible()
+      await page.getByRole('button', { name: 'Create homework' }).click()
+      await page.getByLabel('Class', { exact: true }).selectOption(String(subject.classId))
+      await page.getByLabel('Subject', { exact: true }).selectOption(String(subject.id))
+      await page.getByLabel('Title', { exact: true }).fill(title)
+      await page.getByLabel('Instructions', { exact: true }).fill('Explain why twelve is an even integer.')
+      const nextDay = new Date(Date.now() + 24 * 60 * 60 * 1000)
+      const due = new Date(nextDay.getTime() - nextDay.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
+      await page.getByLabel('Due date and time (local)', { exact: true }).fill(due)
+      await page.getByLabel('Maximum marks', { exact: true }).fill('10')
+      await page.getByRole('button', { name: 'Save draft' }).click()
+      const teacherCard = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title, exact: true }) })
+      await expect(teacherCard.getByText('Draft', { exact: true })).toBeVisible()
+      await studentPage.goto('/assignments')
+      await expect(studentPage.getByRole('heading', { name: 'Homework', exact: true })).toBeVisible()
+      await expect(studentPage.getByText('Loading homework…')).toHaveCount(0)
+      await expect(studentPage.getByText('Could not load your homework assignments.')).toHaveCount(0)
+      await expect(studentPage.getByRole('heading', { name: title, exact: true })).toHaveCount(0)
+      await teacherCard.getByRole('button', { name: 'Publish homework' }).click()
+      await expect(teacherCard.getByText('Published', { exact: true })).toBeVisible()
+
+      await studentPage.reload()
+      const studentCard = studentPage.getByRole('article').filter({ has: studentPage.getByRole('heading', { name: title, exact: true }) })
+      await studentCard.getByLabel('Your homework response').fill(answer)
+      await studentCard.getByRole('button', { name: 'Submit homework' }).click()
+      await expect(studentCard.getByText('Waiting for teacher review.')).toBeVisible()
+      await expect(studentCard.getByText(answer, { exact: true })).toBeVisible()
+
+      await page.reload()
+      await teacherCard.getByRole('button', { name: /Review submissions/ }).click()
+      const gradeCard = page.getByRole('article').filter({ has: page.getByRole('heading', { name: enrolled.credentials.fullName, exact: true }) })
+      await expect(gradeCard.getByText(answer, { exact: true })).toBeVisible()
+      await gradeCard.getByLabel('Marks for ' + enrolled.credentials.fullName).fill('8')
+      await gradeCard.getByLabel('Private feedback').fill(feedback)
+      await gradeCard.getByRole('button', { name: 'Save grade and feedback' }).click()
+      await expect(gradeCard.getByText(/8 \/ 10 marks/)).toBeVisible()
+      await studentPage.reload()
+      await expect(studentCard.getByText('Marks: 8 / 10')).toBeVisible()
+      await expect(studentCard.getByText(feedback, { exact: true })).toBeVisible()
+      await outsidePage.goto('/assignments')
+      await expect(outsidePage.getByText('No homework on this page')).toBeVisible()
+      await expect(outsidePage.getByText(title, { exact: true })).toHaveCount(0)
+      await expect(outsidePage.getByText(feedback, { exact: true })).toHaveCount(0)
+    })
+
+    await test.step('publish a class deadline announcement and withdraw it', async () => {
+      const title = `Revision deadline ${run}`
+      const message = 'Revise the definition of even integers before the next class.'
+      await page.goto('/announcements')
+      await expect(page.getByRole('heading', { name: 'Announcements & deadlines' })).toBeVisible()
+      await page.getByRole('button', { name: 'New announcement' }).click()
+      await page.getByLabel('Class *', { exact: true }).selectOption(String(subject.classId))
+      await page.getByLabel('Title *', { exact: true }).fill(title)
+      await page.getByLabel('Message *', { exact: true }).fill(message)
+      const tomorrowIST = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' })
+        .format(new Date(Date.now() + 24 * 60 * 60 * 1000))
+      await page.getByLabel(/Due date \(optional, IST\)/).fill(tomorrowIST)
+      await page.getByRole('button', { name: 'Publish announcement' }).click()
+      await expect(page.getByText('Announcement published in the class feed.')).toBeVisible()
+      const announcement = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title, exact: true }) })
+      await expect(announcement.getByText(message, { exact: true })).toBeVisible()
+
+      await studentPage.goto('/announcements')
+      const studentAnnouncement = studentPage.getByRole('article').filter({ has: studentPage.getByRole('heading', { name: title, exact: true }) })
+      await expect(studentAnnouncement.getByText(message, { exact: true })).toBeVisible()
+      await expect(studentAnnouncement.getByText(/Due in 1 day/)).toBeVisible()
+      await expect(studentPage.getByRole('button', { name: 'New announcement' })).toHaveCount(0)
+      await outsidePage.goto('/announcements')
+      await expect(outsidePage.getByRole('heading', { name: 'No announcements yet' })).toBeVisible()
+      await expect(outsidePage.getByText(title, { exact: true })).toHaveCount(0)
+
+      page.once('dialog', dialog => dialog.accept())
+      await announcement.getByRole('button', { name: 'Withdraw announcement' }).click()
+      await expect(page.getByText('Announcement withdrawn from the class feed.')).toBeVisible()
+      await studentPage.reload()
+      await expect(studentPage.getByRole('heading', { name: 'Announcements & deadlines' })).toBeVisible()
+      await expect(studentPage.getByText('Loading class announcements…')).toHaveCount(0)
+      await expect(studentPage.getByRole('heading', { name: 'Announcements are unavailable' })).toHaveCount(0)
+      await expect(studentPage.getByRole('heading', { name: title, exact: true })).toHaveCount(0)
+    })
+  } finally {
+    await studentContext.close()
+    await outsideContext.close()
+  }
 })

@@ -71,6 +71,44 @@ class TeacherAnalyticsTest {
             .andExpect(content().string(not(containsString("Foreign Exam"))))
             .andExpect(content().string(not(containsString("https://private.example.test/"))));
     }
+    @Test @WithMockUser(username="analytics-teacher@example.test", roles="TEACHER")
+    void classInsightsUseScoredSamplesAndActualEnrollmentWithoutGuessingMastery() throws Exception {
+        var teacher=user("analytics-teacher@example.test","Analytics Teacher","teacher");
+        var learner=user("insight-learner@example.test","Needs Review","student");
+        var pending=user("insight-pending@example.test","No Attempt Yet","student");
+        var outsider=user("insight-outsider@example.test","Outside Class","student");
+        var classroom=classes.saveAndFlush(ClassEntity.builder().name("Insight Class").build());
+        var subject=subjects.saveAndFlush(Subject.builder().name("Insight Math").classId(classroom.getId()).teacherId(teacher.getId()).build());
+        enrollments.saveAndFlush(Enrollment.builder().studentId(learner.getId()).classId(classroom.getId()).build());
+        enrollments.saveAndFlush(Enrollment.builder().studentId(pending.getId()).classId(classroom.getId()).build());
+        var topic=topics.saveAndFlush(Topic.builder().title("Fractions").subjectId(subject.getId()).build());
+        completions.saveAndFlush(new TopicCompletion(learner.getId(),topic.getId(),LocalDateTime.now()));
+        completions.saveAndFlush(new TopicCompletion(outsider.getId(),topic.getId(),LocalDateTime.now()));
+        var now=LocalDateTime.now(java.time.ZoneOffset.UTC);
+        var scheduled=exams.saveAndFlush(Exam.builder().subjectId(subject.getId()).createdBy(teacher.getId()).title("Scheduled Fractions").durationMinutes(30).scheduledAt(now.minusDays(1)).status("active").build());
+        var prior=exams.saveAndFlush(Exam.builder().subjectId(subject.getId()).createdBy(teacher.getId()).title("Prior Exam").durationMinutes(30).status("active").build());
+        var good=attempt(prior.getId(),learner.getId(),"completed",2,"[{\"marks\":2}]");
+        good.setCompletedAt(now.minusDays(2)); attempts.saveAndFlush(good);
+        attempt(scheduled.getId(),learner.getId(),"completed",0,"[{\"marks\":2}]");
+        var waiting=attempt(prior.getId(),pending.getId(),"in_progress",0,null);
+        waiting.setDeadlineAt(now.minusMinutes(10)); attempts.saveAndFlush(waiting);
+        attempt(scheduled.getId(),outsider.getId(),"completed",1,"[{\"marks\":1}]");
+        mvc.perform(get("/api/teacher/analytics").with(IsolatedMockClient.address()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.insights.scoredClassSubmissions").value(2))
+                .andExpect(jsonPath("$.insights.scoreDistribution[0].count").value(1))
+                .andExpect(jsonPath("$.insights.scoreDistribution[3].count").value(1))
+                .andExpect(jsonPath("$.insights.learnerFollowUps.length()").value(1))
+                .andExpect(jsonPath("$.insights.learnerFollowUps[0].studentName").value("Needs Review"))
+                .andExpect(jsonPath("$.insights.learnerFollowUps[0].scoredAttempts").value(2))
+                .andExpect(jsonPath("$.insights.topicCoverageGaps[0].coveragePercent").value(50))
+                .andExpect(jsonPath("$.insights.topicCoverageGaps[0].enrolledLearners").value(2))
+                .andExpect(jsonPath("$.insights.scheduledExamCoverage[0].learnersWithCompletion").value(1))
+                .andExpect(jsonPath("$.insights.scheduledExamCoverage[0].learnersWithAttempt").value(1))
+                .andExpect(jsonPath("$.insights.scheduledExamCoverage[0].enrolledLearners").value(2))
+                .andExpect(jsonPath("$.insights.elapsedInProgressDeadlines").value(1))
+                .andExpect(content().string(not(containsString("Outside Class"))));
+    }
     @Test @WithMockUser(roles="STUDENT") void studentCannotReadTeacherAnalytics() throws Exception {
         mvc.perform(get("/api/teacher/analytics").with(IsolatedMockClient.address())).andExpect(status().isForbidden());
     }

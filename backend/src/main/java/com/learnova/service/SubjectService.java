@@ -93,7 +93,7 @@ public class SubjectService {
         Subject subject = subjectRepository.lockById(subjectId).orElseThrow(ResourceNotFoundException::new);
         // Retain assessment, doubt, progress, and study history. Restrict deletion
         // even where the original schema allows cascading deletes or nulling FKs.
-        if (hasReferences(subjectId, "subject_id", List.of("topics", "exams", "questions", "doubts", "progress_tracking", "subject_materials"))) {
+        if (hasReferences(subjectId, "subject_id", List.of("topics", "exams", "questions", "doubts", "progress_tracking", "subject_materials", "assignments"))) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Remove unused study materials and topics first; subjects linked to learning history cannot be deleted.");
         }
         subjectRepository.delete(subject);

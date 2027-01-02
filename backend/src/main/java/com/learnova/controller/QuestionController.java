@@ -9,6 +9,11 @@ import com.learnova.service.AssessmentQuestionService;
 import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.web.server.ResponseStatusException;
+import java.util.Locale;
+import java.util.List;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -43,6 +48,27 @@ public class QuestionController {
     public ResponseEntity<Page<Question>> getPractice(@PathVariable Long subjectId, Pageable pageable, Authentication authentication) {
         authorizationService.requireSubjectReader(authentication, subjectId);
         return ResponseEntity.ok(questionRepository.findBySubjectIdAndExamIdIsNullAndQuizIdIsNull(subjectId, pageable));
+    }
+
+    @GetMapping("/bank/{subjectId}")
+    public ResponseEntity<Page<Question>> getPracticeBank(
+            @PathVariable Long subjectId, Authentication authentication,
+            @RequestParam(defaultValue = "0") Long topicId,
+            @RequestParam(defaultValue = "") String difficulty,
+            @RequestParam(defaultValue = "0") Integer marks,
+            @RequestParam(defaultValue = "") String search,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        authorizationService.requireSubjectStaff(authentication, subjectId);
+        if (topicId < -1 || !List.of("", "unrated", "easy", "medium", "hard").contains(difficulty)
+                || marks < 0 || marks > 1000 || search.length() > 200 || page < 0 || page > 100000
+                || size < 1 || size > 100) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid practice bank filter");
+        }
+        String escaped = search.trim().toLowerCase(Locale.ROOT)
+                .replace("!", "!!").replace("%", "!%").replace("_", "!_");
+        return ResponseEntity.ok(questionRepository.findPracticeBank(subjectId, topicId, difficulty, marks,
+                "%" + escaped + "%", PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id"))));
     }
 
     @PostMapping

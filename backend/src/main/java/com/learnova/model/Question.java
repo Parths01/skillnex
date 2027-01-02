@@ -19,6 +19,12 @@ public class Question {
     @Column(name = "subject_id")
     private Long subjectId;
 
+    @Column(name = "practice_topic_id")
+    private Long practiceTopicId;
+
+    @Column(name = "practice_difficulty", length = 12)
+    private String practiceDifficulty;
+
     @Column(name = "question_text", nullable = false, length = 4000)
     private String questionText;
 
@@ -103,6 +109,11 @@ public class Question {
 
     public Long getSubjectId() { return subjectId; }
     public void setSubjectId(Long subjectId) { this.subjectId = subjectId; }
+
+    public Long getPracticeTopicId() { return practiceTopicId; }
+    public void setPracticeTopicId(Long practiceTopicId) { this.practiceTopicId = practiceTopicId; }
+    public String getPracticeDifficulty() { return practiceDifficulty; }
+    public void setPracticeDifficulty(String practiceDifficulty) { this.practiceDifficulty = practiceDifficulty; }
 
     public String getQuestionText() { return questionText; }
     public void setQuestionText(String questionText) { this.questionText = questionText; }

@@ -35,7 +35,9 @@ public class AssessmentQuestionService {
         if (request.examId() != null && request.quizId() != null) throw bad("Choose a single assessment");
         Long subject = lockDraftAndResolveSubject(request.examId(), request.quizId(), request.subjectId(), true);
         if (subject == null && request.examId() == null && request.quizId() == null) throw bad("Choose a subject");
-        return questions.save(build(request, request.examId(), request.quizId(), subject));
+        Question question = build(request, request.examId(), request.quizId(), subject);
+        applyPracticeMetadata(question, request);
+        return questions.save(question);
     }
 
     @Transactional
@@ -48,6 +50,7 @@ public class AssessmentQuestionService {
             throw bad("A question cannot change its assessment or subject");
         }
         applyContent(existing, request);
+        applyPracticeMetadata(existing, request);
         return questions.save(existing);
     }
 
@@ -87,10 +90,30 @@ public class AssessmentQuestionService {
     }
 
     public static Question nested(CreateQuestionRequest request, Long examId, Long quizId, Long subjectId) {
-        if (request == null || request.examId() != null || request.quizId() != null || request.subjectId() != null) {
-            throw bad("Embedded questions cannot reference another assessment");
+        if (request == null || request.examId() != null || request.quizId() != null || request.subjectId() != null
+                || request.practiceTopicId() != null || request.practiceDifficulty() != null) {
+            throw bad("Embedded questions cannot reference another assessment or standalone practice tags");
         }
         return build(request, examId, quizId, subjectId);
+    }
+
+    /** Optional, teacher-assigned tags describe standalone practice-bank items only. */
+    private void applyPracticeMetadata(Question question, CreateQuestionRequest request) {
+        if (question.getExamId() != null || question.getQuizId() != null) {
+            if (request.practiceTopicId() != null || request.practiceDifficulty() != null) {
+                throw bad("Practice tags are only supported for standalone practice questions");
+            }
+            return;
+        }
+        if (request.practiceTopicId() != null && topics.findById(request.practiceTopicId())
+                .filter(t -> Objects.equals(t.getSubjectId(), question.getSubjectId())).isEmpty()) {
+            throw bad("Practice topic must belong to the question subject");
+        }
+        if (request.practiceDifficulty() != null && !List.of("easy", "medium", "hard").contains(request.practiceDifficulty())) {
+            throw bad("Choose easy, medium or hard difficulty");
+        }
+        question.setPracticeTopicId(request.practiceTopicId());
+        question.setPracticeDifficulty(request.practiceDifficulty());
     }
 
     public static int validateAndTotal(List<Question> items) {

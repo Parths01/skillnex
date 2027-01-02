@@ -19,4 +19,10 @@ describe('teacher analytics',()=>{
   api.get.mockRejectedValueOnce(new Error('offline'));render(<MemoryRouter><StudentAnalytics/></MemoryRouter>)
   expect(await screen.findByRole('alert')).toHaveTextContent('could not be loaded');expect(screen.queryByText('Average score')).not.toBeInTheDocument()
  })
+ it('renders class-only scored evidence, coverage gap, and scheduled completion with no unsupported weakness claim',async()=>{
+  const insights={scoredClassSubmissions:2,scoreDistribution:[{label:'Below 40%',count:1},{label:'80–100%',count:1}],topicCoverageGaps:[{topicId:7,topicTitle:'Fractions',subjectName:'Math',className:'Class A',recordedCompletions:1,enrolledLearners:2,coveragePercent:50}],learnerFollowUps:[{studentName:'Needs Review',subjectName:'Math',className:'Class A',scoredAttempts:2,belowThresholdCount:1,latestScorePercent:0}],scheduledExamCoverage:[{examId:9,examTitle:'Scheduled Exam',subjectName:'Math',className:'Class A',scheduledAt:'2027-01-01T10:00:00',status:'active',enrolledLearners:2,learnersWithAttempt:1,learnersWithCompletion:1}],elapsedInProgressDeadlines:1}
+  api.get.mockResolvedValue({data:{...empty,insights}});render(<MemoryRouter><StudentAnalytics/></MemoryRouter>)
+  expect(await screen.findByText('Class performance insights')).toBeInTheDocument();expect(screen.getByText('2 scored class submissions')).toBeInTheDocument();expect(screen.getByText('Needs Review')).toBeInTheDocument();expect(screen.getByText('Fractions')).toBeInTheDocument();expect(screen.getByText('Scheduled Exam · active')).toBeInTheDocument();expect(screen.getByText(/not a weak topic/)).toBeInTheDocument();expect(screen.getByText(/not a submission due date/)).toBeInTheDocument()
+ })
+
 })

@@ -16,7 +16,7 @@ export default function AuditLogs() {
   const filtered = events.filter(e => (filter === 'all' || level(e.status) === filter) &&
      [e.category, e.role, e.method, String(e.status)].some(text => text.toLowerCase().includes(search.trim().toLowerCase())))
   return <div className="audit-page">
-    <div className="audit-header"><div><div className="audit-eyebrow"><Shield size={14}/> System / Activity</div><h1 className="page-title">Audit Logs</h1><p className="page-subtitle">Most recent 100 recorded application mutations. Request bodies, account identities and credentials are not recorded; security-layer denials may not appear.</p></div><button className="btn-secondary" onClick={refresh}><RefreshCw size={14}/> Refresh</button></div>
+    <div className="audit-header"><div><div className="audit-eyebrow"><Shield size={14}/> System / Activity</div><h1 className="page-title">Audit Logs</h1><p className="page-subtitle">Most recent 100 tracked application mutations, not a complete security or user-action audit. Request bodies, account identities and credentials are not recorded; security-layer denials may not appear.</p></div><button className="btn-secondary" onClick={refresh} disabled={loading}><RefreshCw size={14}/> Refresh</button></div>
     {loading && <p role="status">Loading events…</p>}
     {error && <p role="alert">Activity logs are unavailable. Try refreshing.</p>}
     {data && <section className="audit-panel">
@@ -26,7 +26,7 @@ export default function AuditLogs() {
       <div className="audit-list">{filtered.map(event => {
         const severity = level(event.status)
         const Icon = LEVELS[severity].icon
-        return <article className="audit-event" key={event.id}><div className="audit-event-line"><span className={'audit-event-icon ' + severity}><Icon size={16}/></span></div><div className="audit-event-body"><div className="audit-event-title"><strong>{event.category}</strong><span className={'audit-level ' + severity}>{LEVELS[severity].label}</span></div><p>{event.method} · HTTP {event.status} · {event.durationMs} ms</p><div className="audit-event-meta"><span>{event.role}</span><time>{new Date(event.timestamp).toLocaleString()}</time></div></div></article>
+        return <article className="audit-event" key={event.id}><div className="audit-event-line"><span className={'audit-event-icon ' + severity}><Icon size={16}/></span></div><div className="audit-event-body"><div className="audit-event-title"><strong>{event.category}</strong><span className={'audit-level ' + severity}>{LEVELS[severity].label}</span></div><p>{event.method} · HTTP {event.status} · {event.durationMs} ms</p><div className="audit-event-meta"><span>{event.role}</span><time dateTime={event.timestamp}>{new Date(event.timestamp).toLocaleString()}</time></div></div></article>
       })}{!filtered.length && <div className="audit-empty"><Search size={24}/><strong>{events.length ? 'No matching events' : 'No activity recorded yet'}</strong></div>}</div>
     </section>}
   </div>

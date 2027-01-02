@@ -18,6 +18,17 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
     List<Question> findBySubjectIdAndExamIdIsNull(Long subjectId);
     Page<Question> findBySubjectIdAndExamIdIsNull(Long subjectId, Pageable pageable);
     Page<Question> findBySubjectIdAndExamIdIsNullAndQuizIdIsNull(Long subjectId, Pageable pageable);
+    @Query("""
+        SELECT q FROM Question q WHERE q.subjectId = :subject AND q.examId IS NULL AND q.quizId IS NULL
+        AND (:topic = 0 OR (:topic = -1 AND q.practiceTopicId IS NULL) OR q.practiceTopicId = :topic)
+        AND (:difficulty = '' OR (:difficulty = 'unrated' AND q.practiceDifficulty IS NULL)
+            OR q.practiceDifficulty = :difficulty)
+        AND (:marks = 0 OR q.marks = :marks)
+        AND LOWER(q.questionText) LIKE :pattern ESCAPE '!'
+        """)
+    Page<Question> findPracticeBank(@Param("subject") Long subjectId, @Param("topic") Long topic,
+            @Param("difficulty") String difficulty, @Param("marks") Integer marks, @Param("pattern") String pattern,
+            Pageable pageable);
     long countByExamId(Long examId);
     long countByQuizId(Long quizId);
 

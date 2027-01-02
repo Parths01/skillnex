@@ -31,6 +31,12 @@ class PlatformTelemetryTest {
         perform(get("/api/admin/health")).andExpect(status().isForbidden());
     }
 
+    @Test @WithMockUser(roles="TEACHER")
+    void rejectsTeacher() throws Exception {
+        perform(get("/api/admin/telemetry")).andExpect(status().isForbidden());
+        perform(get("/api/admin/health")).andExpect(status().isForbidden());
+    }
+
     @Test @WithMockUser(roles="ADMIN")
     void adminObtainsRecordedActivityAndRealDatabaseHealth() throws Exception {
         telemetry.record("AI notes","POST","student",200,120);
@@ -38,6 +44,10 @@ class PlatformTelemetryTest {
                 .andExpect(jsonPath("$.aiRequests", greaterThanOrEqualTo(1)))
                 .andExpect(jsonPath("$.trend.length()").value(7))
                 .andExpect(jsonPath("$.counts.users").isNumber())
+                .andExpect(jsonPath("$.counts.classes").isNumber())
+                .andExpect(jsonPath("$.counts.enrolledLearners").isNumber())
+                .andExpect(jsonPath("$.aiSuccessfulResponses", greaterThanOrEqualTo(1)))
+                .andExpect(jsonPath("$.aiErrorResponses").isNumber())
                 .andExpect(jsonPath("$.recentEvents[0].category").value("AI notes"))
                 .andExpect(jsonPath("$.recentEvents[0].durationMs").value(120))
                 .andExpect(jsonPath("$.health.database").value(true))

@@ -21,6 +21,7 @@ describe('Teacher navigation', () => {
     const expected = {
       'Dashboard': '/dashboard', 'My Subjects': '/subjects', 'My Classes & Rosters': '/classes',
       'Study Library': '/curriculum', 'Question Bank': '/question-bank', 'Exams': '/exams',
+      'Lesson Planner': '/planner', 'Shared Materials': '/teacher/materials', 'Assignments': '/assignments', 'Announcements & Deadlines': '/announcements',
       'Student Analytics': '/analytics', 'Student Doubts': '/doubts', 'AI Study Workspace': '/assistant',
     }
     for (const [name, path] of Object.entries(expected)) {

@@ -5,7 +5,7 @@ import { useTheme } from '../context/theme-context'
 import {
   LayoutDashboard, BookOpen, Brain, ClipboardList,
   BarChart2, HelpCircle, Bell, LogOut, Menu, X,
-  ChevronRight, Sun, Moon, PenSquare, Users, GraduationCap
+  ChevronRight, Sun, Moon, PenSquare, Users, GraduationCap, CalendarDays, Megaphone, Files
 } from 'lucide-react'
 
 const NAV_GROUPS = [
@@ -15,6 +15,8 @@ const NAV_GROUPS = [
       { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
       { to: '/subjects', label: 'My Subjects', icon: BookOpen },
       { to: '/classes', label: 'My Classes & Rosters', icon: Users },
+      { to: '/planner', label: 'Lesson Planner', icon: CalendarDays },
+      { to: '/teacher/materials', label: 'Shared Materials', icon: Files },
       { to: '/curriculum', label: 'Study Library', icon: BookOpen },
     ],
   },
@@ -22,6 +24,7 @@ const NAV_GROUPS = [
     label: 'Assessment',
     items: [
       { to: '/question-bank', label: 'Question Bank', icon: PenSquare },
+      { to: '/assignments', label: 'Assignments', icon: ClipboardList },
       { to: '/exams', label: 'Exams', icon: ClipboardList },
       { to: '/analytics', label: 'Student Analytics', icon: BarChart2 },
     ],
@@ -29,6 +32,7 @@ const NAV_GROUPS = [
   {
     label: 'Learner support',
     items: [
+      { to: '/announcements', label: 'Announcements & Deadlines', icon: Megaphone },
       { to: '/doubts', label: 'Student Doubts', icon: HelpCircle },
       { to: '/assistant', label: 'AI Study Workspace', icon: Brain },
     ],

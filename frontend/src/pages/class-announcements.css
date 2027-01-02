@@ -1,0 +1,22 @@
+.announcements-page{max-width:1120px;padding:28px 30px 42px;margin:0 auto;display:grid;gap:20px;color:var(--text-main)}
+.announcements-hero{display:flex;justify-content:space-between;align-items:center;gap:20px;border:1px solid var(--studio-hero-border);border-left:5px solid var(--studio-ring-fill);border-radius:var(--radius-lg);padding:26px;background:var(--studio-hero);color:var(--studio-hero-text)}
+.announcements-title{display:flex;flex-direction:column;gap:12px;min-width:0}.announcements-title>span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.announcements-title h1{font-size:clamp(27px,4vw,40px);line-height:1.12;letter-spacing:-.04em}.announcements-title p{max-width:64ch;line-height:1.65;font-size:14px}
+.announcements-hero>.btn-primary{flex-shrink:0}
+.announcements-panel{padding:22px;border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius-lg)}
+.announcements-panel h2{font-size:20px;letter-spacing:-.025em}.announcements-form{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.announcements-form label,.announcements-toolbar label{display:grid;gap:6px;font-weight:600;color:var(--text-muted);font-size:13px;min-width:0}
+.announcements-form label small{font-weight:400;font-size:11px}.announcement-body-field{grid-column:1/-1}.announcements-form textarea{resize:vertical}.announcements-form>.btn-primary{justify-self:end;align-self:end}
+.announcements-toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.announcements-toolbar>div{flex:1;min-width:180px}.announcements-toolbar>div p{font-size:12px;color:var(--text-muted);margin-top:4px}.announcements-toolbar label select{min-width:160px}
+.announcements-list{display:grid;gap:14px}.announcement-item{border:1px solid var(--border);background:var(--bg-section);border-radius:var(--radius-md);padding:18px;min-width:0;overflow-wrap:anywhere}
+.announcement-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);margin-bottom:10px}
+.announcement-class,.announcement-status{border-radius:var(--radius-sm);padding:4px 7px;font-size:11px;font-weight:700;background:var(--primary-subtle);color:var(--primary-text)}
+.announcement-status.due-today,.announcement-status.upcoming{background:var(--warning-bg);color:var(--warning-text)}.announcement-status.past-due,.announcement-status.withdrawn{background:var(--bg-badge);color:var(--text-muted)}
+.announcement-item h3{font-size:18px;line-height:1.35}.announcement-message{white-space:pre-wrap;font-size:14px;line-height:1.7;margin:10px 0}
+.announcement-deadline{display:flex;align-items:center;gap:7px;color:var(--primary);font-size:13px;font-weight:600}.announcement-withdraw{margin-top:14px}
+.announcements-pagination{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px}.announcements-pagination span{font-size:13px;color:var(--text-muted)}
+.announcements-empty{min-height:120px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;color:var(--text-muted)}.announcements-empty h3{color:var(--text-main);font-size:18px}
+.announcements-notice,.announcements-error,.announcements-success{border-radius:var(--radius-md);padding:12px 15px;font-size:13px;line-height:1.5}
+.announcements-notice{background:var(--primary-subtle);color:var(--primary-text)}.announcements-error{background:var(--danger-bg);color:var(--danger-text);border:1px solid var(--danger)}.announcements-success{background:var(--success-bg);color:var(--success-text);border:1px solid var(--success)}
+@media(max-width:768px){.announcements-page{padding:18px 12px 30px;gap:14px}.announcements-hero{padding:18px;align-items:flex-start;flex-direction:column}.announcements-panel{padding:15px}.announcements-form{grid-template-columns:1fr}.announcements-form>.btn-primary{justify-self:stretch}.announcements-toolbar>div{flex-basis:100%}.announcements-toolbar label{flex:1}.announcement-item{padding:14px}.announcements-pagination{gap:6px}.announcements-pagination button{padding:.6rem .8rem}}

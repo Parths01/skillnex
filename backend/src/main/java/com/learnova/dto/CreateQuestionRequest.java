@@ -16,5 +16,7 @@ public record CreateQuestionRequest(
         @Size(max = 1000) String optionC,
         @Size(max = 1000) String optionD,
         @NotBlank @jakarta.validation.constraints.Pattern(regexp = "[A-Da-d]") String correctOption,
-        @Min(1) @Max(1000) Integer marks) {
+        @Min(1) @Max(1000) Integer marks,
+        @Positive Long practiceTopicId,
+        @jakarta.validation.constraints.Pattern(regexp = "easy|medium|hard") String practiceDifficulty) {
 }

@@ -21,6 +21,7 @@ describe('Student navigation', () => {
     const expected = {
       'Dashboard': '/dashboard', 'Study Library': '/curriculum', 'AI Chat': '/assistant',
       'Course Subjects': '/my-learning', 'Subject Notes': '/subjects',
+      'Shared Materials': '/student/materials', 'Announcements & Deadlines': '/announcements', 'Assignments': '/assignments',
       'Doubts & Teacher Help': '/doubts', 'Exams': '/exams', 'My Progress': '/progress',
       'Profile': '/profile',
     }

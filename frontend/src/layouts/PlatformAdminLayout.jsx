@@ -4,43 +4,32 @@ import { useAuth } from '../context/auth-context'
 import { useTheme } from '../context/theme-context'
 import {
   LayoutDashboard, Users, BookOpen,
-  BarChart2, Bell, LogOut, Menu, X, ChevronRight, Sun, Moon,
-  Shield, Activity, Settings, FileText, Cpu, Zap
+  Bell, LogOut, Menu, X, ChevronRight, Sun, Moon,
+  Shield, Activity, FileText, Zap
 } from 'lucide-react'
 
 const NAV_GROUPS = [
   {
-    label: 'PLATFORM',
+    label: 'Platform',
     items: [
-      { to: '/dashboard',        label: 'Platform Overview',  icon: LayoutDashboard },
-      { to: '/system',           label: 'System Monitor',     icon: Activity },
-    ]
+      { to: '/dashboard', label: 'Platform Overview', icon: LayoutDashboard },
+      { to: '/system', label: 'System Monitor', icon: Activity },
+    ],
   },
   {
-    label: 'USERS',
+    label: 'Academic administration',
     items: [
-      { to: '/all-users',        label: 'All Users',          icon: Users },
-    ]
+      { to: '/all-users', label: 'All Users', icon: Users },
+      { to: '/admin-classes', label: 'Classes & rosters', icon: Users },
+      { to: '/subjects', label: 'Subjects & enrollment', icon: BookOpen },
+    ],
   },
   {
-    label: 'ACADEMICS',
+    label: 'AI & oversight',
     items: [
-      { to: '/subjects',         label: 'Subjects',           icon: BookOpen },
-    ]
-  },
-  {
-    label: 'AI & ANALYTICS',
-    items: [
-      { to: '/assistant',        label: 'AI Usage',           icon: Zap },
-      { to: '/platform-analytics', label: 'Analytics',        icon: BarChart2 },
-    ]
-  },
-  {
-    label: 'SYSTEM',
-    items: [
-      { to: '/audit-logs',       label: 'Audit Logs',         icon: FileText },
-      { to: '/notifications',    label: 'Notifications',      icon: Bell },
-    ]
+      { to: '/assistant', label: 'AI Usage', icon: Zap },
+      { to: '/audit-logs', label: 'Audit Logs', icon: FileText },
+    ],
   },
 ]
 
@@ -56,7 +45,7 @@ export default function PlatformAdminLayout({ children }) {
     <div className="role-layout layout-platform" data-sidebar={sidebarOpen ? 'open' : 'closed'}>
       <header className="role-navbar">
         <div className="role-navbar-left">
-          <button className="role-menu-btn" onClick={() => setSidebarOpen(o => !o)}>
+          <button className="role-menu-btn" aria-label={sidebarOpen ? "Close navigation" : "Open navigation"} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(o => !o)}>
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
           <div className="role-brand">
@@ -66,10 +55,10 @@ export default function PlatformAdminLayout({ children }) {
           </div>
         </div>
         <div className="role-navbar-right">
-          <button className="role-icon-btn" onClick={toggleTheme} title="Toggle theme">
+          <button className="role-icon-btn" onClick={toggleTheme} title="Toggle theme" aria-label="Toggle theme">
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <NavLink to="/notifications" className="role-icon-btn"><Bell size={18} /></NavLink>
+          <NavLink to="/notifications" className="role-icon-btn" aria-label="Notifications"><Bell size={18} /></NavLink>
           <div className="role-avatar platform">{(userFullName || 'P')[0].toUpperCase()}</div>
         </div>
       </header>
@@ -84,7 +73,7 @@ export default function PlatformAdminLayout({ children }) {
             </div>
           </div>
 
-          <nav className="role-nav">
+          <nav className="role-nav" aria-label="Administrator navigation">
             {NAV_GROUPS.map(group => (
               <div key={group.label} className="nav-group">
                 <div className="nav-group-label">{group.label}</div>
