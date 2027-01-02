@@ -1,4 +1,5 @@
 import AiPrivacyNotice from '../components/ui/AiPrivacyNotice'
+import AnswerFeedback from '../components/ui/AnswerFeedback'
 import CurriculumSources from '../components/ui/CurriculumSources'
 import CurriculumContext from '../components/ui/CurriculumContext'
 import EducationContext from '../components/ui/EducationContext'
@@ -47,7 +48,7 @@ function AssistantWorkspace({ curriculumId }) {
       const { data } = await sendChat({
         message: input,
         history,
-        ...(context.chapter ? { curriculumId: context.chapter.id, grade: context.chapter.grade } : {}),
+        ...(context.chapter ? { curriculumId: context.chapter.id, ...(Number.isInteger(context.chapter.grade) ? { grade: context.chapter.grade } : {}) } : {}),
       })
 
       setMessages(m => [...m, {
@@ -55,6 +56,7 @@ function AssistantWorkspace({ curriculumId }) {
         content: data.reply || data.message || 'I could not generate a response.',
         sourceMode: data.sourceMode,
         sources: data.sources,
+        feedbackReceipt: data.feedbackReceipt,
       }])
     } catch (error) {
       const policyRejected = [400, 403].includes(error.response?.status)
@@ -106,10 +108,11 @@ function AssistantWorkspace({ curriculumId }) {
                 {msg.role === 'assistant' && msg.sourceMode && (
                   <div className="assistant-source-badge" title={msg.sourceMode === 'cached study answer' ? 'Reused a matching saved study explanation.' : undefined}>
                     {msg.sourceMode === 'cached study answer' ? <BookmarkCheck size={13} /> : <BookOpen size={11} />}
-                    {msg.sourceMode === 'cached study answer' ? 'Saved study answer' : msg.sourceMode.includes('curriculum') || msg.sourceMode.includes('context') ? 'Curriculum context + study AI' : 'Study AI'}
+                    {msg.sourceMode === 'cached study answer' ? 'Saved study answer' : msg.sourceMode === 'curriculum excerpt' ? 'Curated study material' : msg.sourceMode.includes('curriculum') || msg.sourceMode.includes('context') ? 'Curriculum context + study AI' : 'Study AI'}
                   </div>
                 )}
                 {msg.role === 'assistant' && <CurriculumSources sources={msg.sources} />}
+                {userRole === 'student' && msg.role === 'assistant' && <AnswerFeedback receipt={msg.feedbackReceipt} />}
               </div>
           </div>
         ))}

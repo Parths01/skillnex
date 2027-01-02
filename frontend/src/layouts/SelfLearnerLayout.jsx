@@ -10,39 +10,33 @@ import {
 
 const NAV_GROUPS = [
   {
-    label: 'OVERVIEW',
+    label: 'Study',
     items: [
-      { to: '/dashboard',   label: 'Dashboard',     icon: LayoutDashboard },
-    ]
-  },
-  {
-    label: 'MY LEARNING',
-    items: [
-      { to: '/my-learning', label: 'Subjects & Topics', icon: BookOpen },
+      { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
       { to: '/curriculum', label: 'Study Library', icon: BookOpen },
-      { to: '/progress',    label: 'My Progress',    icon: TrendingUp },
-    ]
+      { to: '/assistant', label: 'AI Chat', icon: Sparkles },
+    ],
   },
   {
-    label: 'AI TOOLS',
+    label: 'Course resources',
     items: [
-      { to: '/subjects',    label: 'AI Notes',       icon: Brain },
-      { to: '/assistant',   label: 'AI Chat',        icon: Sparkles },
-    ]
+      { to: '/my-learning', label: 'Course Subjects', icon: BookOpen },
+      { to: '/subjects', label: 'Subject Notes', icon: Brain },
+    ],
   },
   {
-    label: 'PRACTICE & ASSESS',
+    label: 'Practice & progress',
     items: [
-      { to: '/exams',       label: 'Exams',          icon: ClipboardList },
-      { to: '/doubts',      label: 'Doubt Solver',   icon: HelpCircle },
-    ]
+      { to: '/doubts', label: 'Doubts & Teacher Help', icon: HelpCircle },
+      { to: '/exams', label: 'Exams', icon: ClipboardList },
+      { to: '/progress', label: 'My Progress', icon: TrendingUp },
+    ],
   },
   {
-    label: 'ACCOUNT',
+    label: 'Account',
     items: [
       { to: '/profile', label: 'Profile', icon: UserCircle },
-      { to: '/notifications', label: 'Notifications', icon: Bell },
-    ]
+    ],
   },
 ]
 
@@ -90,7 +84,7 @@ export default function SelfLearnerLayout({ children }) {
             </div>
           </div>
 
-          <nav className="role-nav">
+          <nav className="role-nav" aria-label="Student navigation">
             {NAV_GROUPS.map(group => (
               <div key={group.label} className="nav-group">
                 <div className="nav-group-label">{group.label}</div>
@@ -127,10 +121,10 @@ export default function SelfLearnerLayout({ children }) {
       <nav className="studio-mobile-nav" aria-label="Quick navigation">
         {[
           { to: '/dashboard', label: 'Home', icon: LayoutDashboard },
-          { to: '/my-learning', label: 'Subjects', icon: BookOpen },
           { to: '/curriculum', label: 'Library', icon: BookOpen },
           { to: '/assistant', label: 'AI chat', icon: Sparkles },
           { to: '/exams', label: 'Exams', icon: ClipboardList },
+          { to: '/progress', label: 'Progress', icon: TrendingUp },
         ].map(({ to, label, icon }) => (
           <NavLink key={to} to={to} end={to === '/dashboard'} onClick={() => setSidebarOpen(false)}>
             {createElement(icon, { size: 20 })}

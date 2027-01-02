@@ -1,4 +1,5 @@
 import AiPrivacyNotice from '../components/ui/AiPrivacyNotice'
+import AnswerFeedback from '../components/ui/AnswerFeedback'
 import CurriculumSources from '../components/ui/CurriculumSources'
 import CurriculumContext from '../components/ui/CurriculumContext'
 import EducationContext from '../components/ui/EducationContext'
@@ -49,15 +50,15 @@ function DoubtWorkspace({ curriculumId }) {
       const { data } = await submitDoubt({
         studentId: user?.id,
         question,
-        subjectName: subjectName || 'General',
+        subjectName: subjectName.trim() || null,
         subjectId: null,
         imageUrl: null,
-        ...(context.chapter ? { curriculumId: context.chapter.id, grade: context.chapter.grade } : {}),
+        ...(context.chapter ? { curriculumId: context.chapter.id, ...(Number.isInteger(context.chapter.grade) ? { grade: context.chapter.grade } : {}) } : {}),
       })
       setSubmitted(data)
       setPastDoubts(prev => [data, ...prev])
       setQuestion('')
-      toast.success('Doubt submitted! AI answered.')
+      toast.success(data.aiAnswer ? 'Doubt submitted. Study response ready.' : 'Doubt submitted for follow-up.')
     } catch (error) {
       toast.error([400, 403].includes(error.response?.status) ? 'Please submit an academic study question without personal details or active exam answers.' : 'Failed to submit doubt')
     } finally {
@@ -126,10 +127,11 @@ function DoubtWorkspace({ curriculumId }) {
             <div className="doubt-answer-box">
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--success)', fontWeight: 700, fontSize: '13px', marginBottom: '8px' }}>
                 <CheckCircle2 size={16} />
-                <span>AI Step-by-Step Answer</span>
+                <span>Study explanation</span>
               </div>
               <p style={{ color: 'var(--text-main)', whiteSpace: 'pre-line', lineHeight: 1.6, fontSize: '14px' }}>{submitted.aiAnswer}</p>
               <CurriculumSources sources={submitted.sources} />
+              {user?.role === 'student' && <AnswerFeedback receipt={submitted.feedbackReceipt} />}
             </div>
           )}
         </div>

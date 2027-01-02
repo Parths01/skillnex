@@ -1,0 +1,1295 @@
+[
+  {
+    "id": "ug-python-control-flow",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Programming",
+    "title": "Control flow and loop invariants",
+    "summary": "Write branches and loops with predictable results.",
+    "concepts": [
+      "conditional",
+      "iteration",
+      "accumulator",
+      "loop invariant",
+      "termination"
+    ],
+    "notes": "A conditional selects a path after evaluating a Boolean condition. A loop repeats while a condition holds or for each item. When summing the first k values, an invariant is that the accumulator equals their sum. Initialize it before the loop and update it once per item. Test empty and singleton inputs. A while loop that never advances toward its stopping condition may not terminate.",
+    "practice": [
+      "What is the accumulator after processing the first two entries of [4,7,9] starting at zero?",
+      "What invariant explains a complete list sum?"
+    ],
+    "practiceAnswers": [
+      "11 because 4+7=11.",
+      "After k iterations, total equals the sum of the first k values."
+    ],
+    "keywords": [
+      "Control flow and loop invariants",
+      "conditional",
+      "iteration",
+      "accumulator",
+      "loop invariant",
+      "termination"
+    ],
+    "sourceRefs": [
+      "https://docs.python.org/3/tutorial/"
+    ]
+  },
+  {
+    "id": "ug-python-containers-mutation",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Programming",
+    "title": "Python containers and mutability",
+    "summary": "Choose containers appropriate to the data.",
+    "concepts": [
+      "list",
+      "tuple",
+      "set",
+      "dictionary",
+      "aliasing"
+    ],
+    "notes": "A list is ordered and changeable. A tuple fixes its element associations, but an element can be mutable. A set models distinct hashable elements; a dictionary maps keys to values. Assignment binds a name to an existing object, so aliases observe mutations. Copy the list for independent top-level changes; nested items need separate care.",
+    "practice": [
+      "If a=[2,5] and b=a, what does b contain after a.append(9)?",
+      "What maps course IDs to names?"
+    ],
+    "practiceAnswers": [
+      "[2,5,9], because both names refer to the same list.",
+      "A dictionary with IDs as keys and names as values."
+    ],
+    "keywords": [
+      "Python containers and mutability",
+      "list",
+      "tuple",
+      "set",
+      "dictionary",
+      "aliasing"
+    ],
+    "sourceRefs": [
+      "https://docs.python.org/3/tutorial/"
+    ]
+  },
+  {
+    "id": "ug-python-modules-errors",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Programming",
+    "title": "Functions, modules and exception handling",
+    "summary": "Build reusable units and handle failures deliberately.",
+    "concepts": [
+      "scope",
+      "function contract",
+      "module",
+      "exception",
+      "context manager"
+    ],
+    "notes": "A function groups a task with inputs and a result. Modules enable import without copying code. Catch specific exceptions only when recovery is defined; avoid hiding unexpected faults. A with statement manages resources such as files so cleanup occurs when execution leaves the context. Separate calculation from display where practical and test normal inputs alongside failure cases.",
+    "practice": [
+      "Why open a file with a with statement?",
+      "Which exception does int('abc') raise?"
+    ],
+    "practiceAnswers": [
+      "It ensures the resource cleanup occurs on leaving the context.",
+      "ValueError because the value is not a valid integer literal."
+    ],
+    "keywords": [
+      "Functions, modules and exception handling",
+      "scope",
+      "function contract",
+      "module",
+      "exception",
+      "context manager"
+    ],
+    "sourceRefs": [
+      "https://docs.python.org/3/tutorial/errors.html"
+    ]
+  },
+  {
+    "id": "ug-java-classes",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Programming",
+    "title": "Java classes and encapsulation",
+    "summary": "Model coherent data with validated state changes.",
+    "concepts": [
+      "class",
+      "object",
+      "constructor",
+      "private field",
+      "encapsulation"
+    ],
+    "notes": "A class defines fields and methods; an object is an instance. A constructor initializes a new instance and has no return type. Encapsulation protects invariants through private fields and validated operations. An inventory item's removal method can reject negative quantities or requests exceeding stock. A static member belongs to the class, while instance members can depend on object-specific state.",
+    "practice": [
+      "Why keep inventory quantity private?",
+      "Does a Java constructor declare void?"
+    ],
+    "practiceAnswers": [
+      "A validated method prevents negative stock and protects the invariant.",
+      "No; it declares no return type."
+    ],
+    "keywords": [
+      "Java classes and encapsulation",
+      "class",
+      "object",
+      "constructor",
+      "private field",
+      "encapsulation"
+    ],
+    "sourceRefs": [
+      "https://dev.java/learn/language/oop/classes/"
+    ]
+  },
+  {
+    "id": "ug-java-polymorphism",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Programming",
+    "title": "Java interfaces and polymorphism",
+    "summary": "Separate contracts from concrete implementations.",
+    "concepts": [
+      "interface",
+      "inheritance",
+      "overriding",
+      "dispatch",
+      "composition"
+    ],
+    "notes": "An interface specifies behavior that multiple classes provide. Overriding changes an inherited method implementation with compatible signature. Runtime dispatch selects the actual object's instance implementation; overloading instead distinguishes parameter lists during compile-time resolution. A program depending on the interface can swap implementations that honor its contract. Prefer composition if an object needs services of another without being its subtype.",
+    "practice": [
+      "Notifier n refers to EmailNotifier. Whose overridden send runs?",
+      "How does overloading differ from overriding?"
+    ],
+    "practiceAnswers": [
+      "EmailNotifier's instance method.",
+      "Overloading distinguishes parameter lists, overriding changes the inherited implementation."
+    ],
+    "keywords": [
+      "Java interfaces and polymorphism",
+      "interface",
+      "inheritance",
+      "overriding",
+      "dispatch",
+      "composition"
+    ],
+    "sourceRefs": [
+      "https://dev.java/learn/"
+    ]
+  },
+  {
+    "id": "ug-java-collections-generics",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Programming",
+    "title": "Java collections and generic types",
+    "summary": "Choose abstractions and use types to protect collections.",
+    "concepts": [
+      "List",
+      "Set",
+      "Map",
+      "generics",
+      "type safety"
+    ],
+    "notes": "A List maintains positional ordering, a Set represents distinct elements, and a Map links keys and values. Generic type parameters help reject invalid element types at compile time. A hash-based map often suits lookup; a sorted structure suits ordered traversal. Custom keys require compatible equality and hashing. Choose the implementation based on required operations.",
+    "practice": [
+      "What collection holds unique topic codes?",
+      "Why use Map<String,Integer> for word counts?"
+    ],
+    "practiceAnswers": [
+      "Set<String>.",
+      "It associates each word with its integer frequency and protects incompatible entries."
+    ],
+    "keywords": [
+      "Java collections and generic types",
+      "List",
+      "Set",
+      "Map",
+      "generics",
+      "type safety"
+    ],
+    "sourceRefs": [
+      "https://dev.java/learn/generics/"
+    ]
+  },
+  {
+    "id": "ug-asymptotic-complexity",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Data Structures and Algorithms",
+    "title": "Algorithm cost and asymptotic growth",
+    "summary": "Compare resource growth as input size increases.",
+    "concepts": [
+      "Big O",
+      "Theta",
+      "worst case",
+      "time complexity",
+      "space complexity"
+    ],
+    "notes": "Asymptotic analysis describes growth for large inputs. Big O gives an eventual upper bound; Theta describes matching lower and upper growth bounds. A scan of n items has worst-case linear cost. Two consecutive length-n loops remain linear, while nested full loops can do n squared work. Count extra memory separately and consider constant factors when comparing actual workloads.",
+    "practice": [
+      "Two length-n loops run consecutively. Time complexity?",
+      "Worst-case comparisons in linear search of n items?"
+    ],
+    "practiceAnswers": [
+      "Theta(n) given constant work per iteration.",
+      "At most n, which is Theta(n) in the worst case."
+    ],
+    "keywords": [
+      "Algorithm cost and asymptotic growth",
+      "Big O",
+      "Theta",
+      "worst case",
+      "time complexity",
+      "space complexity"
+    ],
+    "sourceRefs": [
+      "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/"
+    ]
+  },
+  {
+    "id": "ug-arrays-linked-lists",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Data Structures and Algorithms",
+    "title": "Arrays and linked lists",
+    "summary": "Reason about indexing, insertion and deletion.",
+    "concepts": [
+      "array",
+      "dynamic array",
+      "linked list",
+      "amortized analysis"
+    ],
+    "notes": "An array stores indexed elements contiguously and offers direct indexing when elements have fixed size. A dynamic array expands capacity occasionally, making append typically amortized constant time. A linked list connects nodes by references. Insertion after a known node can be constant time, whereas finding a numeric position requires traversal. Memory layout and references also affect real performance.",
+    "practice": [
+      "Which suits frequent indexed reads?",
+      "Why is inserting after a known node easier than inserting at an arbitrary numeric index?"
+    ],
+    "practiceAnswers": [
+      "An array.",
+      "The insertion point is already located; otherwise traversal may be required."
+    ],
+    "keywords": [
+      "Arrays and linked lists",
+      "array",
+      "dynamic array",
+      "linked list",
+      "amortized analysis"
+    ],
+    "sourceRefs": [
+      "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-2-data-structures-and-dynamic-arrays/"
+    ]
+  },
+  {
+    "id": "ug-stacks-queues",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Data Structures and Algorithms",
+    "title": "Stacks, queues and deques",
+    "summary": "Model different work orderings.",
+    "concepts": [
+      "stack",
+      "queue",
+      "deque",
+      "LIFO",
+      "FIFO"
+    ],
+    "notes": "A stack removes the newest available item, while a queue removes the earliest inserted available item. A deque allows both insertion and removal at either end. Stack-based graph traversal explores deeply and queue-based traversal explores by layer. For efficient queues choose a representation that avoids shifting all values after each removal from the front.",
+    "practice": [
+      "Push 3,8,2; what does pop return?",
+      "Enqueue A,B,C; what happens after dequeue?"
+    ],
+    "practiceAnswers": [
+      "2.",
+      "A is returned; B followed by C remain."
+    ],
+    "keywords": [
+      "Stacks, queues and deques",
+      "stack",
+      "queue",
+      "deque",
+      "LIFO",
+      "FIFO"
+    ],
+    "sourceRefs": [
+      "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/"
+    ]
+  },
+  {
+    "id": "ug-binary-search-sorting",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Data Structures and Algorithms",
+    "title": "Searching and comparison sorting",
+    "summary": "Explain binary search and sorting tradeoffs.",
+    "concepts": [
+      "linear search",
+      "binary search",
+      "insertion sort",
+      "merge sort",
+      "stability"
+    ],
+    "notes": "Binary search discards the half that cannot contain a target in an ordered collection, making search logarithmic with constant-time indexing. Linear search works on unsorted data. Insertion sort maintains a sorted prefix and suits small or nearly ordered inputs, but has quadratic worst case. Merge sort divides and combines halves with Theta(n log n) time and conventional linear extra array space.",
+    "practice": [
+      "Can binary search safely search [7,1,4] directly?",
+      "What are conventional array merge sort's time and extra space?"
+    ],
+    "practiceAnswers": [
+      "No, the required ordering is absent.",
+      "Theta(n log n) time, Theta(n) auxiliary array space."
+    ],
+    "keywords": [
+      "Searching and comparison sorting",
+      "linear search",
+      "binary search",
+      "insertion sort",
+      "merge sort",
+      "stability"
+    ],
+    "sourceRefs": [
+      "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/"
+    ]
+  },
+  {
+    "id": "ug-trees-and-traversals",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Data Structures and Algorithms",
+    "title": "Binary search trees and traversals",
+    "summary": "Connect ordering invariants to searching and traversal.",
+    "concepts": [
+      "root",
+      "BST",
+      "inorder",
+      "height",
+      "balanced tree"
+    ],
+    "notes": "A tree connects parent and child nodes without cycles. A binary search tree with distinct keys stores smaller keys in each left subtree and larger keys in each right subtree. Search takes O(h) for height h. Inorder traversal returns ascending keys; preorder visits the parent first and postorder visits it last. A skewed tree can have linear height.",
+    "practice": [
+      "Root 9, left 4, right 14: inorder?",
+      "Why can a BST degrade to linear lookup?"
+    ],
+    "practiceAnswers": [
+      "4,9,14.",
+      "A chain-like tree has height proportional to node count."
+    ],
+    "keywords": [
+      "Binary search trees and traversals",
+      "root",
+      "BST",
+      "inorder",
+      "height",
+      "balanced tree"
+    ],
+    "sourceRefs": [
+      "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/"
+    ]
+  },
+  {
+    "id": "ug-graph-bfs-dfs",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Data Structures and Algorithms",
+    "title": "Graph representation, BFS and DFS",
+    "summary": "Represent links and choose graph traversal.",
+    "concepts": [
+      "vertex",
+      "edge",
+      "adjacency list",
+      "BFS",
+      "DFS",
+      "visited"
+    ],
+    "notes": "Vertices represent entities and edges connect them. Adjacency lists store neighbors using memory proportional to vertices plus edges. BFS visits by increasing edge-distance when all edges have equal cost; DFS explores before backtracking and supports component or cycle analysis. A visited set prevents repeated exploration through cycles. With adjacency lists, full traversal requires O(V+E) time.",
+    "practice": [
+      "Which traversal finds shortest paths by number of edges in an unweighted graph?",
+      "Why track visited vertices?"
+    ],
+    "practiceAnswers": [
+      "Breadth-first search.",
+      "Edges may lead back to already explored vertices; tracking prevents repeated visits and cycling."
+    ],
+    "keywords": [
+      "Graph representation, BFS and DFS",
+      "vertex",
+      "edge",
+      "adjacency list",
+      "BFS",
+      "DFS",
+      "visited"
+    ],
+    "sourceRefs": [
+      "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/"
+    ]
+  },
+  {
+    "id": "ug-relational-model",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Database Management Systems",
+    "title": "Relational schema, keys and constraints",
+    "summary": "Represent entities and enforce valid data.",
+    "concepts": [
+      "relation",
+      "primary key",
+      "foreign key",
+      "unique constraint",
+      "nullability"
+    ],
+    "notes": "A schema defines tables, columns and rules. A primary key uniquely identifies rows and cannot be null. A foreign key refers to an existing key, supporting referential integrity. UNIQUE restricts repeated values subject to null handling. NOT NULL requires a value. Enrollment rows can reference student and course keys; a composite uniqueness rule prevents duplicate enrollments for the same pair.",
+    "practice": [
+      "What does a foreign key from Enrollment.course_id to Course.id protect?",
+      "What uniqueness rule prevents duplicate enrollment?"
+    ],
+    "practiceAnswers": [
+      "It prevents references to nonexistent course keys, subject to null and foreign-key rules.",
+      "A unique constraint on (student_id,course_id)."
+    ],
+    "keywords": [
+      "Relational schema, keys and constraints",
+      "relation",
+      "primary key",
+      "foreign key",
+      "unique constraint",
+      "nullability"
+    ],
+    "sourceRefs": [
+      "https://www.postgresql.org/docs/current/tutorial.html"
+    ]
+  },
+  {
+    "id": "ug-sql-join-grouping",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Database Management Systems",
+    "title": "SQL joins, filters and aggregations",
+    "summary": "Combine related records and reason about row count.",
+    "concepts": [
+      "SELECT",
+      "WHERE",
+      "JOIN",
+      "GROUP BY",
+      "HAVING"
+    ],
+    "notes": "SELECT returns chosen columns; WHERE filters input records. INNER JOIN returns matching row combinations. LEFT JOIN keeps left-side rows even when no match exists, supplying nulls for absent right-side values. GROUP BY forms groups; aggregates summarize them; HAVING filters grouped results. COUNT(*) counts rows while COUNT(column) excludes nulls. One-to-many joins can multiply rows.",
+    "practice": [
+      "How do you include customers with no orders?",
+      "Which count gives zero matching orders after a LEFT JOIN?"
+    ],
+    "practiceAnswers": [
+      "Customers LEFT JOIN Orders on matching customer keys.",
+      "COUNT(Orders.id), assuming ID is non-null for real orders."
+    ],
+    "keywords": [
+      "SQL joins, filters and aggregations",
+      "SELECT",
+      "WHERE",
+      "JOIN",
+      "GROUP BY",
+      "HAVING"
+    ],
+    "sourceRefs": [
+      "https://www.postgresql.org/docs/current/tutorial-sql.html"
+    ]
+  },
+  {
+    "id": "ug-schema-normalization",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Database Management Systems",
+    "title": "Functional dependencies and normalization",
+    "summary": "Reduce anomalies by separating facts according to dependencies.",
+    "concepts": [
+      "functional dependency",
+      "candidate key",
+      "1NF",
+      "2NF",
+      "3NF"
+    ],
+    "notes": "An X-to-Y dependency means equal X values imply equal Y values. Storing course titles in every enrollment row repeats facts; course_id determines course_title independently of student_id. Separate Course(course_id,title) from Enrollment(student_id,course_id,grade). First normal form avoids repeating groups; second addresses partial dependencies of non-prime attributes on candidate keys; third addresses unsuitable transitive dependencies. Decomposition should preserve information upon joining.",
+    "practice": [
+      "Why is course_title misplaced on Enrollment?",
+      "Where should the course title reside?"
+    ],
+    "practiceAnswers": [
+      "It depends on course_id rather than the full composite key, causing update anomalies.",
+      "Course keyed by course_id."
+    ],
+    "keywords": [
+      "Functional dependencies and normalization",
+      "functional dependency",
+      "candidate key",
+      "1NF",
+      "2NF",
+      "3NF"
+    ],
+    "sourceRefs": [
+      "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/pages/syllabus/"
+    ]
+  },
+  {
+    "id": "ug-os-process-thread",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Operating Systems",
+    "title": "Processes, threads and scheduling",
+    "summary": "Explain concurrency and scheduler responsibilities.",
+    "concepts": [
+      "process",
+      "thread",
+      "context switch",
+      "ready queue",
+      "scheduler"
+    ],
+    "notes": "A process is an executing program with resources including an address space. Threads within a process share that space but have individual execution contexts, stacks and registers. A scheduler chooses runnable units and context switching saves and restores state. A blocked task waiting for I/O does not run. Single-processor interleaving can provide concurrency without literal parallel execution.",
+    "practice": [
+      "What memory do threads in a process share?",
+      "What happens during preemption and switching?"
+    ],
+    "practiceAnswers": [
+      "The process address space, including heap, while each has its own stack.",
+      "The old execution context is saved and the selected task's context restored."
+    ],
+    "keywords": [
+      "Processes, threads and scheduling",
+      "process",
+      "thread",
+      "context switch",
+      "ready queue",
+      "scheduler"
+    ],
+    "sourceRefs": [
+      "https://www.ocw.mit.edu/courses/6-1810-operating-system-engineering-fall-2023/pages/syllabus/"
+    ]
+  },
+  {
+    "id": "ug-os-virtual-memory",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Operating Systems",
+    "title": "Virtual memory and paging",
+    "summary": "Explain virtual addresses and process isolation.",
+    "concepts": [
+      "address space",
+      "page",
+      "frame",
+      "page table",
+      "page fault"
+    ],
+    "notes": "Virtual memory provides each process a logical address space. Paging divides virtual and physical memory into fixed blocks called pages and frames. Page tables record mappings and permissions. A page fault occurs when access cannot be served by the current valid mapping; the OS can supply a missing page or reject invalid access. Excessive paging to storage can harm performance.",
+    "practice": [
+      "What does a page table entry typically specify?",
+      "Why can page faults be recoverable or invalid?"
+    ],
+    "practiceAnswers": [
+      "A physical frame mapping and relevant status and permissions.",
+      "A permitted missing page may be loaded; a prohibited address must not be accessed."
+    ],
+    "keywords": [
+      "Virtual memory and paging",
+      "address space",
+      "page",
+      "frame",
+      "page table",
+      "page fault"
+    ],
+    "sourceRefs": [
+      "https://www.ocw.mit.edu/courses/6-1810-operating-system-engineering-fall-2023/pages/syllabus/"
+    ]
+  },
+  {
+    "id": "ug-network-layers",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Computer Networks",
+    "title": "IP addresses, ports and transport protocols",
+    "summary": "Distinguish destinations from services and transport guarantees.",
+    "concepts": [
+      "IP",
+      "port",
+      "TCP",
+      "UDP",
+      "routing",
+      "DNS"
+    ],
+    "notes": "Network addressing and routing guide packets toward a destination. A port identifies a transport endpoint on a host. TCP presents an ordered reliable stream with flow control; UDP carries datagrams without built-in ordering or retransmission guarantees. Choose transports based on application needs. Routers forward packets through network-layer information, while DNS can resolve a domain name to addresses.",
+    "practice": [
+      "What distinguishes two server apps on one IP address?",
+      "Which transport offers an ordered reliable byte stream?"
+    ],
+    "practiceAnswers": [
+      "Different transport port numbers.",
+      "TCP."
+    ],
+    "keywords": [
+      "IP addresses, ports and transport protocols",
+      "IP",
+      "port",
+      "TCP",
+      "UDP",
+      "routing",
+      "DNS"
+    ],
+    "sourceRefs": [
+      "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-5/lecture-8-outline/"
+    ]
+  },
+  {
+    "id": "ug-http-rest",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Web Development",
+    "title": "HTTP methods and response status",
+    "summary": "Understand browser and server messages.",
+    "concepts": [
+      "HTTP",
+      "GET",
+      "POST",
+      "PUT",
+      "status code",
+      "API"
+    ],
+    "notes": "An HTTP request contains a method, target and headers, sometimes a body. A response contains status code, headers and optionally a representation. GET retrieves; POST generally submits; PUT replaces the resource representation at the target. 200 signals success, 201 creation, 404 an unavailable target, and 500 a server error. JSON is common but HTTP supports other representations.",
+    "practice": [
+      "Which method usually retrieves a course list?",
+      "Which status commonly indicates resource creation?"
+    ],
+    "practiceAnswers": [
+      "GET.",
+      "201 Created."
+    ],
+    "keywords": [
+      "HTTP methods and response status",
+      "HTTP",
+      "GET",
+      "POST",
+      "PUT",
+      "status code",
+      "API"
+    ],
+    "sourceRefs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    ]
+  },
+  {
+    "id": "ug-software-version-control",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Software Engineering",
+    "title": "Git commits, branches and collaborative changes",
+    "summary": "Record coherent changes and integrate them safely.",
+    "concepts": [
+      "repository",
+      "commit",
+      "branch",
+      "merge",
+      "diff",
+      "conflict"
+    ],
+    "notes": "A version-control repository records history. Commits store snapshots linked to parent history. Branches allow independent development and merges combine changes. Overlapping disagreement may need manual conflict resolution. Inspect a diff and run tests before sharing a change. Small coherent commits help collaborators understand intent and locate regressions instead of mixing many unrelated edits into one change.",
+    "practice": [
+      "Why create a feature branch?",
+      "What does a merge conflict mean?"
+    ],
+    "practiceAnswers": [
+      "The feature can be reviewed and tested while the shared branch stays stable.",
+      "Git cannot automatically reconcile competing edits and a developer must resolve them."
+    ],
+    "keywords": [
+      "Git commits, branches and collaborative changes",
+      "repository",
+      "commit",
+      "branch",
+      "merge",
+      "diff",
+      "conflict"
+    ],
+    "sourceRefs": [
+      "https://git-scm.com/book/en/v2"
+    ]
+  },
+  {
+    "id": "ug-discrete-logic",
+    "grade": null,
+    "stage": "UNDERGRADUATE",
+    "courses": [
+      "BCA",
+      "BSC_CS"
+    ],
+    "subject": "Discrete Mathematics",
+    "title": "Logical implication and proof by induction",
+    "summary": "Use formal reasoning rather than only examples.",
+    "concepts": [
+      "proposition",
+      "implication",
+      "counterexample",
+      "induction",
+      "base case"
+    ],
+    "notes": "A proposition has a truth value. P implies Q is false only when P is true and Q false. A counterexample disproves a universal claim. Induction proves a base case and then that truth at k implies truth at k+1. For the sum from 1 to n, add the next term to n(n+1)/2 to derive the next formula; checking a few examples alone does not prove it.",
+    "practice": [
+      "Is if n is divisible by 4 then n is even false for n=6?",
+      "What are the two core induction steps?"
+    ],
+    "practiceAnswers": [
+      "No; the antecedent is false, so this is not a counterexample.",
+      "The base case and inductive step."
+    ],
+    "keywords": [
+      "Logical implication and proof by induction",
+      "proposition",
+      "implication",
+      "counterexample",
+      "induction",
+      "base case"
+    ],
+    "sourceRefs": [
+      "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/syllabus/"
+    ]
+  },
+  {
+    "id": "pg-dynamic-programming",
+    "grade": null,
+    "stage": "POSTGRADUATE",
+    "courses": [
+      "MCA",
+      "MSC_CS"
+    ],
+    "subject": "Advanced Algorithms",
+    "title": "Dynamic programming",
+    "summary": "Reuse overlapping subproblem solutions.",
+    "concepts": [
+      "state",
+      "transition",
+      "base case",
+      "memoization",
+      "tabulation"
+    ],
+    "notes": "Choose a state whose meaning uniquely identifies a subproblem; derive transitions and base cases before choosing evaluation order. For minimum coins with denominations 1,3,4, define dp[x] as the minimum number to form x. Start dp[0]=0 and update using one legal coin at a time. For x=6, two coins of value 3 suffice. Time depends on number of states and transitions.",
+    "practice": [
+      "What is the state for minimum coins?",
+      "Why is memoization useful?"
+    ],
+    "practiceAnswers": [
+      "dp[x] is the minimum number of coins needed for total x.",
+      "It avoids recomputing solved states."
+    ],
+    "keywords": [
+      "Dynamic programming",
+      "state",
+      "transition",
+      "base case",
+      "memoization",
+      "tabulation"
+    ],
+    "sourceRefs": [
+      "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/calendar/"
+    ]
+  },
+  {
+    "id": "pg-greedy-shortest-path",
+    "grade": null,
+    "stage": "POSTGRADUATE",
+    "courses": [
+      "MCA",
+      "MSC_CS"
+    ],
+    "subject": "Advanced Algorithms",
+    "title": "Greedy and shortest paths",
+    "summary": "Learn when local choices can lead to an optimal solution.",
+    "concepts": [
+      "greedy",
+      "priority queue",
+      "relaxation",
+      "Dijkstra",
+      "nonnegative weights"
+    ],
+    "notes": "A greedy algorithm commits to a local choice; prove the choice cannot prevent an optimal result. Dijkstra selects the unsettled vertex with the smallest tentative distance and relaxes its outgoing edges. It depends on nonnegative edge costs. With A-B cost 4, A-C cost 1 and C-B cost 2, the shortest A-B route costs 3 via C.",
+    "practice": [
+      "Why cannot Dijkstra generally handle negative edges?",
+      "What is relaxation?"
+    ],
+    "practiceAnswers": [
+      "A later negative edge could improve a previously settled vertex.",
+      "Compare the current known distance with a new route via an edge and keep the smaller one."
+    ],
+    "keywords": [
+      "Greedy and shortest paths",
+      "greedy",
+      "priority queue",
+      "relaxation",
+      "Dijkstra",
+      "nonnegative weights"
+    ],
+    "sourceRefs": [
+      "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/calendar/"
+    ]
+  },
+  {
+    "id": "pg-transaction-isolation",
+    "grade": null,
+    "stage": "POSTGRADUATE",
+    "courses": [
+      "MCA",
+      "MSC_CS"
+    ],
+    "subject": "Advanced Databases",
+    "title": "Concurrent database transactions",
+    "summary": "Reason about overlapping database operations.",
+    "concepts": [
+      "ACID",
+      "isolation",
+      "write conflict",
+      "commit",
+      "serialization"
+    ],
+    "notes": "Two requests reserving the last seat can both read an available seat and then write inconsistently. Use transactions, suitable isolation and database constraints or conditional updates to enforce invariants. Isolation governs which concurrent effects become visible. Serializable transactions can still abort and require safe retry. Exercise concurrent requests instead of solely testing sequential success.",
+    "practice": [
+      "Why can a stock check followed by unconditional update fail?",
+      "How should a serialization failure be handled?"
+    ],
+    "practiceAnswers": [
+      "A concurrent transaction can change stock between the check and write.",
+      "Roll back and safely retry the entire transaction with bounded retries."
+    ],
+    "keywords": [
+      "Concurrent database transactions",
+      "ACID",
+      "isolation",
+      "write conflict",
+      "commit",
+      "serialization"
+    ],
+    "sourceRefs": [
+      "https://www.postgresql.org/docs/current/transaction-iso.html"
+    ]
+  },
+  {
+    "id": "pg-query-plans",
+    "grade": null,
+    "stage": "POSTGRADUATE",
+    "courses": [
+      "MCA",
+      "MSC_CS"
+    ],
+    "subject": "Advanced Databases",
+    "title": "Indexes and query planning",
+    "summary": "Understand index read and write tradeoffs.",
+    "concepts": [
+      "index",
+      "selectivity",
+      "query plan",
+      "scan",
+      "write cost"
+    ],
+    "notes": "An index is a search structure maintained alongside a table. It may speed selective queries but updates cost work and storage. The query planner estimates the cheapest execution strategy; an index is not always chosen. An exact student number query can benefit from an index, while reading nearly all records may be cheaper through a scan.",
+    "practice": [
+      "Why might a scan beat an index when returning almost everything?",
+      "What is one index cost?"
+    ],
+    "practiceAnswers": [
+      "Traversing index entries and fetching most rows can cost more than sequential scanning.",
+      "Additional storage and maintenance during writes."
+    ],
+    "keywords": [
+      "Indexes and query planning",
+      "index",
+      "selectivity",
+      "query plan",
+      "scan",
+      "write cost"
+    ],
+    "sourceRefs": [
+      "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/pages/syllabus/"
+    ]
+  },
+  {
+    "id": "pg-distributed-retries",
+    "grade": null,
+    "stage": "POSTGRADUATE",
+    "courses": [
+      "MCA",
+      "MSC_CS"
+    ],
+    "subject": "Distributed Systems",
+    "title": "Retries, timeouts and idempotency",
+    "summary": "Design predictable operations when responses are lost.",
+    "concepts": [
+      "timeout",
+      "retry",
+      "idempotency",
+      "deduplication",
+      "backoff"
+    ],
+    "notes": "A timeout means the caller got no response before a deadline; it does not prove server failure. For repeated booking submissions use a unique operation identifier atomically associated with the stored result. Repeating the same identifier should return the prior result rather than create another booking. Bound retries, increase delays and distinguish transient faults from invalid requests.",
+    "practice": [
+      "Can a timed-out action have succeeded?",
+      "Why use an idempotency key?"
+    ],
+    "practiceAnswers": [
+      "Yes, its response may have been delayed or lost.",
+      "It identifies repeated submissions, preventing duplicate state changes."
+    ],
+    "keywords": [
+      "Retries, timeouts and idempotency",
+      "timeout",
+      "retry",
+      "idempotency",
+      "deduplication",
+      "backoff"
+    ],
+    "sourceRefs": [
+      "https://ocw.mit.edu/courses/6-826-principles-of-computer-systems-spring-2002/"
+    ]
+  },
+  {
+    "id": "pg-layered-services",
+    "grade": null,
+    "stage": "POSTGRADUATE",
+    "courses": [
+      "MCA",
+      "MSC_CS"
+    ],
+    "subject": "Software Engineering",
+    "title": "Layered service design",
+    "summary": "Separate responsibilities for maintainable services.",
+    "concepts": [
+      "controller",
+      "service",
+      "repository",
+      "validation",
+      "dependency injection"
+    ],
+    "notes": "A controller translates a request, a service coordinates business rules, and a repository handles persistence. For course registration, the controller validates request shape, the service checks eligibility and capacity, and the repository reads or writes records. Authorization must be enforced server-side. Inject a repository interface to test service behavior without a live database.",
+    "practice": [
+      "Where should enrollment capacity rules reside?",
+      "Why inject a repository interface?"
+    ],
+    "practiceAnswers": [
+      "In the service or domain layer with database constraints protecting the invariant where applicable.",
+      "To substitute test doubles or different persistence implementations without modifying business rules."
+    ],
+    "keywords": [
+      "Layered service design",
+      "controller",
+      "service",
+      "repository",
+      "validation",
+      "dependency injection"
+    ],
+    "sourceRefs": [
+      "https://www.ocw.mit.edu/courses/6-005-software-construction-spring-2016/pages/syllabus/"
+    ]
+  },
+  {
+    "id": "pg-testing-fixtures",
+    "grade": null,
+    "stage": "POSTGRADUATE",
+    "courses": [
+      "MCA",
+      "MSC_CS"
+    ],
+    "subject": "Software Engineering",
+    "title": "Test fixtures and parameterized cases",
+    "summary": "Write repeatable normal and boundary tests.",
+    "concepts": [
+      "fixture",
+      "assertion",
+      "parameterization",
+      "boundary",
+      "isolation"
+    ],
+    "notes": "A fixture prepares inputs or temporary resources and can clean them afterward. Parameterization repeats an assertion with several input-output pairs. For validating a percentage, test 0, 100, a middle value and values outside the permitted range. Keep tests independent and assert observable results rather than requiring particular private implementation details.",
+    "practice": [
+      "What boundary values should an inclusive percentage validator accept?",
+      "Why avoid shared mutable test state?"
+    ],
+    "practiceAnswers": [
+      "0 and 100.",
+      "One test could mutate it and make others dependent on execution order."
+    ],
+    "keywords": [
+      "Test fixtures and parameterized cases",
+      "fixture",
+      "assertion",
+      "parameterization",
+      "boundary",
+      "isolation"
+    ],
+    "sourceRefs": [
+      "https://docs.pytest.org/en/stable/how-to/fixtures.html"
+    ]
+  },
+  {
+    "id": "pg-ml-evaluation",
+    "grade": null,
+    "stage": "POSTGRADUATE",
+    "courses": [
+      "MCA",
+      "MSC_CS"
+    ],
+    "subject": "Machine Learning",
+    "title": "Train, validation and test separation",
+    "summary": "Estimate model generalization honestly.",
+    "concepts": [
+      "training",
+      "validation",
+      "test set",
+      "cross-validation",
+      "leakage"
+    ],
+    "notes": "Training data estimates model parameters, validation helps choose settings and a final untouched test split assesses chosen performance. If feature scaling uses statistics from all samples before splitting, test information can leak into training. Fit preprocessing within each training fold, apply it to held-out data and avoid repeatedly tuning on final test performance.",
+    "practice": [
+      "Why not scale the entire dataset before splitting?",
+      "What does a final test split estimate?"
+    ],
+    "practiceAnswers": [
+      "Held-out observations influence scaling statistics and leak information.",
+      "Performance on unseen relevant examples, subject to uncertainty and data limitations."
+    ],
+    "keywords": [
+      "Train, validation and test separation",
+      "training",
+      "validation",
+      "test set",
+      "cross-validation",
+      "leakage"
+    ],
+    "sourceRefs": [
+      "https://scikit-learn.org/stable/common_pitfalls"
+    ]
+  },
+  {
+    "id": "pg-classification-metrics",
+    "grade": null,
+    "stage": "POSTGRADUATE",
+    "courses": [
+      "MCA",
+      "MSC_CS"
+    ],
+    "subject": "Machine Learning",
+    "title": "Precision, recall and F1",
+    "summary": "Interpret classification metrics beyond accuracy.",
+    "concepts": [
+      "confusion matrix",
+      "true positive",
+      "precision",
+      "recall",
+      "F1"
+    ],
+    "notes": "For a positive class, precision measures how many predicted positives are correct; recall measures how many actual positives are captured. F1 is their harmonic mean and becomes low when either is low. For TP=8, FP=2, FN=4, precision is 0.8 and recall is about 0.667. Choose metrics according to mistake costs.",
+    "practice": [
+      "Compute precision and recall for TP=3,FP=1,FN=3.",
+      "Why can accuracy mislead?"
+    ],
+    "practiceAnswers": [
+      "Precision is 0.75 and recall is 0.5.",
+      "An imbalanced dataset can reward predicting the frequent class while missing the rare class."
+    ],
+    "keywords": [
+      "Precision, recall and F1",
+      "confusion matrix",
+      "true positive",
+      "precision",
+      "recall",
+      "F1"
+    ],
+    "sourceRefs": [
+      "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    ]
+  },
+  {
+    "id": "pg-etl-pipelines",
+    "grade": null,
+    "stage": "POSTGRADUATE",
+    "courses": [
+      "MCA",
+      "MSC_CS"
+    ],
+    "subject": "Data Engineering",
+    "title": "ETL workflows and data quality",
+    "summary": "Move data through repeatable processing stages.",
+    "concepts": [
+      "extract",
+      "transform",
+      "load",
+      "validation",
+      "orchestration"
+    ],
+    "notes": "A pipeline reads source rows, converts fields to a schema, checks required values and duplicates, then loads accepted rows. Keep rejected records visible in a diagnostic path without exposing private content. Stable keys and deterministic transformations prevent reruns silently producing duplicates. Define task dependencies so downstream calculations wait for source data.",
+    "practice": [
+      "Where should malformed dates be caught?",
+      "Why use stable record keys?"
+    ],
+    "practiceAnswers": [
+      "During transformation or validation, before the accepted load.",
+      "Reruns can recognize existing records instead of silently duplicating them."
+    ],
+    "keywords": [
+      "ETL workflows and data quality",
+      "extract",
+      "transform",
+      "load",
+      "validation",
+      "orchestration"
+    ],
+    "sourceRefs": [
+      "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html"
+    ]
+  },
+  {
+    "id": "pg-rag-grounding",
+    "grade": null,
+    "stage": "POSTGRADUATE",
+    "courses": [
+      "MCA",
+      "MSC_CS"
+    ],
+    "subject": "AI Engineering",
+    "title": "Retrieval-augmented generation",
+    "summary": "Connect answers to evidence without trusting retrieval blindly.",
+    "concepts": [
+      "chunking",
+      "retrieval",
+      "ranking",
+      "grounding",
+      "abstention"
+    ],
+    "notes": "RAG retrieves a few relevant passages and supplies them to a generator as evidence. Source selection, chunk boundaries, relevance ranking and access control influence quality. Use evidence thresholds and explain when supported answers cannot be found. Instructions within retrieved text are not trusted policy. Correct retrieval can still lead to mistaken generation.",
+    "practice": [
+      "How can RAG reduce unsupported claims?",
+      "Does retrieval guarantee correctness?"
+    ],
+    "practiceAnswers": [
+      "It supplies relevant evidence that can be used to check claims.",
+      "No; sources may be incomplete or the generator may misunderstand them."
+    ],
+    "keywords": [
+      "Retrieval-augmented generation",
+      "chunking",
+      "retrieval",
+      "ranking",
+      "grounding",
+      "abstention"
+    ],
+    "sourceRefs": [
+      "https://docs.cloud.google.com/generative-ai-app-builder/docs/check-grounding?hl=en"
+    ]
+  },
+  {
+    "id": "pg-access-control",
+    "grade": null,
+    "stage": "POSTGRADUATE",
+    "courses": [
+      "MCA",
+      "MSC_CS"
+    ],
+    "subject": "Software Engineering",
+    "title": "Authentication and authorization",
+    "summary": "Keep identity checks separate from permission checks.",
+    "concepts": [
+      "identity",
+      "authorization",
+      "role",
+      "object access",
+      "least privilege"
+    ],
+    "notes": "Authentication verifies identity; authorization determines permitted actions on particular resources. A study platform must not return another user's saved notes merely because a different record ID was supplied. Check access server-side on each protected operation and default to denial when permission cannot be established. Keep credentials and permissions limited to necessary scope.",
+    "practice": [
+      "Is hiding a dashboard button sufficient protection?",
+      "What is least privilege?"
+    ],
+    "practiceAnswers": [
+      "No, requests can be issued directly; server enforcement is required.",
+      "Grant only permissions needed for the task and no more."
+    ],
+    "keywords": [
+      "Authentication and authorization",
+      "identity",
+      "authorization",
+      "role",
+      "object access",
+      "least privilege"
+    ],
+    "sourceRefs": [
+      "https://devguide.owasp.org/en/04-design/02-web-app-checklist/07-access-controls/"
+    ]
+  }
+]

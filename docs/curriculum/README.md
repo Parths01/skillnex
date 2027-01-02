@@ -1,6 +1,6 @@
 # Unified curriculum study library
 
-The library is an adult-learning and revision resource spanning grades 1–12. A student’s saved education profile sets the default grade and explanation depth; advanced courses are personalized through safe academic context without claiming a university-level corpus. Study chapters use original explanations, examples and practice questions mapped to verified publicly available syllabus references. Board names are not part of the student-facing catalog or citations. Original sources are kept in `sourceRefs` and internal per-grade coverage documents for maintainers; do not serialize these fields to students.
+The library is an adult-learning and revision resource spanning grades 1–12 and a limited higher-education computer-science starter collection. A student’s saved education profile sets the default grade or stage, recognized course, and explanation depth. Advanced coverage is limited to the actual included starter chapters, not a complete university syllabus. Study chapters use original explanations, examples and practice questions mapped to verified publicly available syllabus references. Board names are not part of the student-facing catalog or citations. Original sources are kept in `sourceRefs` and internal per-grade coverage documents for maintainers; do not serialize these fields to students.
 
 ## Scope and coverage
 
@@ -38,3 +38,7 @@ Keep specific source provenance in the per-grade coverage files, not the student
 | 12 | 88 |
 
 Coverage audits: [grades 1–5](grades-01-05-coverage.md), [grades 6–8](grades-06-08-coverage.md), [grades 9–10](grades-09-10-coverage.md), [grades 11–12](grades-11-12-coverage.md). These are concept-level resources, not exhaustive textbook crosswalks; regional electives, prescribed literary texts and exact current board-specific mappings remain subject to additional verification.
+
+## Higher-education starter scope
+
+Separate curated records use null grade, explicit UNDERGRADUATE or POSTGRADUATE stage, stable ug-/pg- chapter IDs, and canonical supported course tags. The public API exposes learning material and explanations but not internal source references. Browse by stage and course; do not equate these original topics with an exhaustive institutional syllabus. See the [higher-education coverage notes](higher-education-coverage.md). Combined inventory: 644 chapters and 1,289 practice questions (611 foundational chapters plus 33 advanced starter chapters).

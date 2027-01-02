@@ -13,10 +13,11 @@ public class CurriculumController {
 
     @GetMapping
     public CurriculumService.CatalogPage list(
-            @RequestParam(required = false) Integer grade, @RequestParam(required = false) String subject,
+            @RequestParam(required = false) Integer grade, @RequestParam(required = false) String stage,
+            @RequestParam(required = false) String course, @RequestParam(required = false) String subject,
             @RequestParam(required = false, name = "q") String query,
             @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "48") int size) {
-        return curriculum.list(grade, subject, query, page, size);
+        return curriculum.list(grade, stage, course, subject, query, page, size);
     }
 
     @GetMapping("/filters")

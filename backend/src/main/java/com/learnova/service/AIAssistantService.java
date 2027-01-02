@@ -17,14 +17,16 @@ public class AIAssistantService {
     private final CurriculumService curriculum;
     private final EducationProfileService education;
     private final AcademicResponseCache cache;
+    private final AcademicAnswerFeedbackService feedback;
 
-    public AIAssistantService(GeminiService geminiService, SubjectRepository subjectRepository, TopicRepository topicRepository, CurriculumService curriculum, EducationProfileService education, AcademicResponseCache cache) {
+    public AIAssistantService(GeminiService geminiService, SubjectRepository subjectRepository, TopicRepository topicRepository, CurriculumService curriculum, EducationProfileService education, AcademicResponseCache cache, AcademicAnswerFeedbackService feedback) {
         this.geminiService = geminiService;
         this.subjectRepository = subjectRepository;
         this.topicRepository = topicRepository;
         this.curriculum = curriculum;
         this.education = education;
         this.cache = cache;
+        this.feedback = feedback;
     }
 
     public ChatResponse chat(ChatRequest request, String role) {
@@ -46,19 +48,30 @@ public class AIAssistantService {
         var profile = education.currentStudent().orElse(null);
         Integer effectiveGrade = EducationProfileService.retrievalGrade(request.getGrade(), request.getCurriculumId(), profile);
         boolean override = request.getGrade() != null || (request.getCurriculumId() != null && !request.getCurriculumId().isBlank());
-        List<CurriculumService.Chapter> matches = curriculum.retrieve(request.getMessage(), effectiveGrade,
-                request.getSubjectContext(), request.getCurriculumId());
+        String stage = EducationProfileService.retrievalStage(request.getGrade(), request.getCurriculumId(), profile);
+        String course = EducationProfileService.retrievalCourse(request.getGrade(), request.getCurriculumId(), profile);
+        List<CurriculumService.Chapter> matches = stage == null
+                ? curriculum.retrieve(request.getMessage(), effectiveGrade, request.getSubjectContext(), request.getCurriculumId())
+                : curriculum.retrieve(request.getMessage(), effectiveGrade, stage, course, request.getSubjectContext(), request.getCurriculumId());
         AcademicResponseCache.Key cacheKey = null;
         if ("student".equals(role)) {
             cacheKey = cache.prepare(request.getMessage(), effectiveGrade, request.getSubjectContext(), request.getCurriculumId(),
                     profile, !history.isEmpty(), request.getSubjectId() != null, override, matches).orElse(null);
         }
         if (cacheKey != null) {
-            Optional<String> cached = cache.lookup(cacheKey);
-            if (cached.isPresent()) {
-                ChatResponse response = new ChatResponse(cached.get(), true, null);
+            var cached = cache.lookupResult(cacheKey);
+            if (cached.heldForReview()) {
+                var direct = List.of(matches.getFirst());
+                ChatResponse response = new ChatResponse(AcademicResponseCache.REVIEW_NOTICE + curriculum.context(direct), true, null);
+                response.setSourceMode("curriculum excerpt");
+                response.setSources(direct.stream().map(CurriculumService.Chapter::citation).toList());
+                return response;
+            }
+            if (cached.answer() != null) {
+                ChatResponse response = new ChatResponse(cached.answer().text(), true, null);
                 response.setSourceMode("cached study answer");
                 response.setSources(matches.stream().map(CurriculumService.Chapter::citation).toList());
+                response.setFeedbackReceipt(feedback.receiptFor(cached.answer()));
                 return response;
             }
         }
@@ -76,8 +89,10 @@ public class AIAssistantService {
         ChatResponse response;
         try {
             String reply = geminiService.chatWithHistory(rolePrompt(role), List.of(Map.of("role", "user", "content", message.toString())), false);
-            if (cacheKey != null) cache.remember(cacheKey, reply);
+            String receipt = cacheKey == null ? null
+                    : cache.remember(cacheKey, reply).map(feedback::receiptFor).orElse(null);
             response = new ChatResponse(reply, true, null);
+            response.setFeedbackReceipt(receipt);
             response.setSourceMode(!matches.isEmpty() ? "curriculum context + study AI" : context.isBlank() ? "study AI" : "subject context + study AI");
             response.setSources(matches.stream().map(CurriculumService.Chapter::citation).toList());
         } catch (com.learnova.exception.AcademicAiUnavailableException unavailable) {

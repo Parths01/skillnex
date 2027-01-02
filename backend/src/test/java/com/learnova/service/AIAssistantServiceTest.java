@@ -26,6 +26,7 @@ class AIAssistantServiceTest {
     @Mock private CurriculumService curriculum;
     @Mock private EducationProfileService education;
     @Mock private AcademicResponseCache cache;
+    @Mock private AcademicAnswerFeedbackService feedback;
     @Mock private SubjectRepository subjectRepository;
     @Mock private TopicRepository topicRepository;
     @InjectMocks private AIAssistantService assistantService;
@@ -122,7 +123,7 @@ class AIAssistantServiceTest {
         when(education.currentStudent()).thenReturn(Optional.of(profile));
         when(geminiService.chatWithHistory(anyString(), anyList(), eq(false))).thenReturn("Study answer");
         assistantService.chat(new ChatRequest("Explain relational databases", null, null), "student");
-        verify(curriculum).retrieve("Explain relational databases", null, null, null);
+        verify(curriculum).retrieve("Explain relational databases", null, "POSTGRADUATE", null, null, null);
         verify(geminiService).chatWithHistory(anyString(), argThat(messages ->
                 messages.getFirst().get("content").contains("postgraduate — Computer Applications, year 2")
                 && messages.getFirst().get("content").contains("grades 1–12 only")), eq(false));
@@ -137,11 +138,14 @@ class AIAssistantServiceTest {
         when(curriculum.retrieve("Explain fractions", null, null, null)).thenReturn(chapters);
         when(cache.prepare("Explain fractions", null, null, null, null, false, false, false, chapters))
                 .thenReturn(Optional.of(key));
-        when(cache.lookup(key)).thenReturn(Optional.of("Fractions represent parts of a whole."));
+        var answer = new AcademicResponseCache.CachedAnswer(1L, "Fractions represent parts of a whole.");
+        when(cache.lookupResult(key)).thenReturn(new AcademicResponseCache.Lookup(answer, false));
+        when(feedback.receiptFor(answer)).thenReturn("signed-receipt");
         var response = assistantService.chat(new ChatRequest("Explain fractions", null, null), "student");
         assertEquals("cached study answer", response.getSourceMode());
         assertEquals(chapter.citation(), response.getSources().getFirst());
         assertEquals("Fractions represent parts of a whole.", response.getReply());
+        assertEquals("signed-receipt", response.getFeedbackReceipt());
         verifyNoInteractions(geminiService);
         verify(cache, never()).remember(any(), anyString());
     }
@@ -155,10 +159,50 @@ class AIAssistantServiceTest {
         when(curriculum.retrieve("Explain fractions", null, null, null)).thenReturn(chapters);
         when(curriculum.context(chapters)).thenReturn("Authentic curriculum text");
         when(cache.prepare("Explain fractions", null, null, null, null, false, false, false, chapters)).thenReturn(Optional.of(key));
-        when(cache.lookup(key)).thenReturn(Optional.empty());
+        when(cache.lookupResult(key)).thenReturn(AcademicResponseCache.Lookup.miss());
         when(geminiService.chatWithHistory(anyString(), anyList(), eq(false))).thenThrow(new AcademicAiPolicyException());
         assertThrows(AcademicAiPolicyException.class, () -> assistantService.chat(new ChatRequest("Explain fractions", null, null), "student"));
         verify(cache, never()).remember(any(), anyString());
+    }
+
+
+    @Test
+    void heldAnswerReturnsRealCuratedTextWithoutGenerationOrFeedback() {
+        CurriculumService.Chapter chapter = new CurriculumService.Chapter("g6-fractions", 6, "Mathematics", "Fractions",
+                "Fractions represent parts.", List.of("numerator"), "Use a numerator and denominator.", List.of(), List.of());
+        var chapters = List.of(chapter);
+        var key = new AcademicResponseCache.Key("scope", "exact", "semantic", true);
+        when(curriculum.retrieve("Explain fractions", null, null, null)).thenReturn(chapters);
+        when(cache.prepare("Explain fractions", null, null, null, null, false, false, false, chapters)).thenReturn(Optional.of(key));
+        when(cache.lookupResult(key)).thenReturn(AcademicResponseCache.Lookup.held());
+        when(curriculum.context(chapters)).thenReturn("Original fraction chapter excerpt.");
+        var response = assistantService.chat(new ChatRequest("Explain fractions", null, null), "student");
+        assertEquals("curriculum excerpt", response.getSourceMode());
+        assertTrue(response.getReply().contains("potentially unreliable"));
+        assertTrue(response.getReply().contains("Original fraction chapter excerpt."));
+        assertEquals(chapter.citation(), response.getSources().getFirst());
+        assertNull(response.getFeedbackReceipt());
+        verifyNoInteractions(geminiService, feedback);
+    }
+
+    @Test
+    void firstRealGroundedAnswerGetsFeedbackOnlyAfterSuccessfulSave() {
+        CurriculumService.Chapter chapter = new CurriculumService.Chapter("g6-fractions", 6, "Mathematics", "Fractions",
+                "Fractions represent parts.", List.of("numerator"), "Use a numerator and denominator.", List.of(), List.of());
+        var chapters = List.of(chapter);
+        var key = new AcademicResponseCache.Key("scope", "exact", "semantic", true);
+        var answer = new AcademicResponseCache.CachedAnswer(1L, "Fractions represent parts.");
+        when(curriculum.retrieve("Explain fractions", null, null, null)).thenReturn(chapters);
+        when(cache.prepare("Explain fractions", null, null, null, null, false, false, false, chapters)).thenReturn(Optional.of(key));
+        when(cache.lookupResult(key)).thenReturn(AcademicResponseCache.Lookup.miss());
+        when(curriculum.context(chapters)).thenReturn("Original fraction chapter excerpt.");
+        when(geminiService.chatWithHistory(anyString(), anyList(), eq(false))).thenReturn(answer.text());
+        when(cache.remember(key, answer.text())).thenReturn(Optional.of(answer)).thenReturn(Optional.empty());
+        when(feedback.receiptFor(answer)).thenReturn("signed-receipt");
+        var request = new ChatRequest("Explain fractions", null, null);
+        assertEquals("signed-receipt", assistantService.chat(request, "student").getFeedbackReceipt());
+        assertNull(assistantService.chat(request, "student").getFeedbackReceipt());
+        verify(feedback, times(1)).receiptFor(answer);
     }
 
     @Test

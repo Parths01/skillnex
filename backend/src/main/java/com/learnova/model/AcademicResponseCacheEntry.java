@@ -22,6 +22,9 @@ public class AcademicResponseCacheEntry {
     @Column(name = "expires_at", nullable = false)
     private LocalDateTime expiresAt;
 
+    @Column(name = "review_required_at")
+    private LocalDateTime reviewRequiredAt;
+
     protected AcademicResponseCacheEntry() {}
 
     public AcademicResponseCacheEntry(String scopeHash, String questionHash, String semanticHash,
@@ -40,4 +43,8 @@ public class AcademicResponseCacheEntry {
     public String getAnswerText() { return answerText; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getExpiresAt() { return expiresAt; }
+    public boolean requiresReview() { return reviewRequiredAt != null; }
+    public void markForReview(LocalDateTime now) {
+        if (reviewRequiredAt == null) reviewRequiredAt = now;
+    }
 }

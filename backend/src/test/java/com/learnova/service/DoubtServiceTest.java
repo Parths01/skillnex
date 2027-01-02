@@ -28,6 +28,7 @@ class DoubtServiceTest {
     @Mock private CurriculumService curriculum;
     @Mock private EducationProfileService education;
     @Mock private AcademicResponseCache cache;
+    @Mock private AcademicAnswerFeedbackService feedback;
     @InjectMocks
     private DoubtService doubtService;
 
@@ -67,11 +68,14 @@ class DoubtServiceTest {
         when(curriculum.retrieve("Explain fractions", null, "Mathematics", null)).thenReturn(chapters);
         when(cache.prepare("Explain fractions", null, "Mathematics", null, null, false, false, false, chapters))
                 .thenReturn(java.util.Optional.of(key));
-        when(cache.lookup(key)).thenReturn(java.util.Optional.of("Fractions represent parts of a whole."));
+        var answer = new AcademicResponseCache.CachedAnswer(1L, "Fractions represent parts of a whole.");
+        when(cache.lookupResult(key)).thenReturn(new AcademicResponseCache.Lookup(answer, false));
+        when(feedback.receiptFor(answer)).thenReturn("signed-receipt");
         when(curriculum.sourceLines(chapters)).thenReturn("\n\nStudy sources: Fractions [g6-fractions]");
         when(doubtRepository.save(any(Doubt.class))).thenAnswer(invocation -> invocation.getArgument(0));
-        Doubt response = doubtService.submitDoubt(new DoubtRequest(3L, 4L, "Explain fractions", null, "Mathematics"));
+        Doubt response = doubtService.submitDoubt(new DoubtRequest(3L, null, "Explain fractions", null, "Mathematics"));
         org.junit.jupiter.api.Assertions.assertTrue(response.getAiAnswer().startsWith("Cached study answer"));
+        assertEquals("signed-receipt", response.getFeedbackReceipt());
         org.junit.jupiter.api.Assertions.assertTrue(response.getAiAnswer().contains("Fractions [g6-fractions]"));
         org.mockito.Mockito.verifyNoInteractions(geminiService);
     }

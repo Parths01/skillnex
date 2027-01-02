@@ -67,6 +67,9 @@ class PostgresIntegrationTest {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Autowired
+    private com.learnova.service.CurriculumService curriculum;
+
     @Test
     void migratesEmptyPostgresValidatesSchemaAndCompletesExamFlow() {
         Integer appliedMigrations = jdbcTemplate.queryForObject(
@@ -75,7 +78,7 @@ class PostgresIntegrationTest {
                 "SELECT COUNT(*) FROM information_schema.tables "
                         + "WHERE table_schema = current_schema() AND table_name = 'users'",
                 Integer.class);
-        assertThat(appliedMigrations).isEqualTo(7);
+        assertThat(appliedMigrations).isEqualTo(9);
         assertThat(usersTableCount).isEqualTo(1);
 
         User teacher = userRepository.save(User.builder()
@@ -167,6 +170,26 @@ class PostgresIntegrationTest {
         assertThat(review).hasSize(1);
         assertThat(((Map<?, ?>) review.getFirst()).get("studentAnswer")).isEqualTo("A");
         assertThat(((Map<?, ?>) review.getFirst()).get("correctAnswer")).isEqualTo("A");
+
+        var chapter = curriculum.list(null, null, null, 0, 100).content().stream()
+                .map(item -> curriculum.get(item.id())).filter(item -> !item.practice().isEmpty()).findFirst().orElseThrow();
+        String progressPath = "/api/curriculum/progress/" + chapter.id();
+        ResponseEntity<Map> completion = restTemplate.exchange(progressPath, HttpMethod.PUT,
+                authorized(studentToken, Map.of("completed", true)), Map.class);
+        assertThat(completion.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(completion.getBody()).containsEntry("completed", true);
+        ResponseEntity<Map> practice = post(progressPath + "/practice", studentToken,
+                Map.of("correctAnswers", 1, "totalQuestions", chapter.practice().size()), Map.class);
+        assertThat(practice.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(practice.getBody()).containsEntry("attempts", 1).containsEntry("assessmentMode", "self_assessed");
+        ResponseEntity<java.util.List> persisted = restTemplate.exchange("/api/curriculum/progress", HttpMethod.GET,
+                authorized(studentToken), java.util.List.class);
+        assertThat(persisted.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(persisted.getBody()).hasSize(1);
+        Map<?, ?> savedProgress = (Map<?, ?>) persisted.getBody().getFirst();
+        assertThat(savedProgress.get("chapterId")).isEqualTo(chapter.id());
+        assertThat(savedProgress.get("completed")).isEqualTo(true);
+        assertThat(savedProgress.get("totalQuestions")).isEqualTo(chapter.practice().size());
     }
 
     private String login(String email, String password) {

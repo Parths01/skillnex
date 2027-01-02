@@ -4,6 +4,8 @@ import com.learnova.model.AcademicResponseCacheEntry;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Lock;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import java.time.LocalDateTime;
@@ -16,6 +18,9 @@ public interface AcademicResponseCacheRepository extends JpaRepository<AcademicR
     List<AcademicResponseCacheEntry> findByScopeHashAndSemanticHashAndExpiresAtAfterOrderByCreatedAtDesc(
             String scopeHash, String semanticHash, LocalDateTime now, Pageable page);
     List<AcademicResponseCacheEntry> findAllByOrderByCreatedAtAscIdAsc(Pageable page);
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT c FROM AcademicResponseCacheEntry c WHERE c.id = :id")
+    Optional<AcademicResponseCacheEntry> lockById(@Param("id") Long id);
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("DELETE FROM AcademicResponseCacheEntry c WHERE c.expiresAt <= :now")
     int deleteExpired(@Param("now") LocalDateTime now);

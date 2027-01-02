@@ -1,7 +1,8 @@
 import { createElement, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/auth-context'
-import { getProgressOverview, getExams, getNotifications, getMyDoubts, getSubjects } from '../../services/apiService'
+import CurriculumRecommendations from '../../components/ui/CurriculumRecommendations'
+import { getProgressOverview, getExams, getMyDoubts, getSubjects } from '../../services/apiService'
 import {
   Brain, BookOpen, ClipboardList, HelpCircle,
   Sparkles, ChevronRight, CheckCircle2, Clock, BarChart2, Target,
@@ -16,29 +17,36 @@ export default function SelfDashboard() {
   const [exams, setExams]         = useState([])
   const [doubts, setDoubts]       = useState([])
   const [subjects, setSubjects]   = useState([])
-  const [unread, setUnread]       = useState(0)
   const [loading, setLoading]     = useState(true)
-  const [loadError, setLoadError] = useState(false)
+  const [loadErrors, setLoadErrors] = useState({})
 
   useEffect(() => {
     if (!user?.id) return
-    Promise.all([
-      getProgressOverview(user.id),
-      getExams(),
-      getNotifications(user.id),
-      getMyDoubts(user.id),
-      getSubjects(),
-    ])
-      .then(([prog, exR, notR, dbtR, subR]) => {
-        setOverview(prog.data)
-        setExams(exR.data || [])
-        setUnread((notR.data || []).filter(n => !n.isRead).length)
-        setDoubts(dbtR.data || [])
-        setSubjects(subR.data || [])
+    let active = true
+    const resources = [
+      ['overview', getProgressOverview(user.id), setOverview, null],
+      ['exams', getExams(), setExams, []],
+      ['doubts', getMyDoubts(user.id), setDoubts, []],
+      ['subjects', getSubjects(), setSubjects, []],
+    ]
+    Promise.allSettled(resources.map(([, request]) => request))
+      .then(results => {
+        if (!active) return
+        const failures = {}
+        results.forEach((result, index) => {
+          const [key, , update, fallback] = resources[index]
+          if (result.status === 'fulfilled') {
+            update(result.value.data ?? fallback)
+          } else {
+            failures[key] = true
+            update(fallback)
+          }
+        })
+        setLoadErrors(failures)
+        setLoading(false)
       })
-      .catch(() => setLoadError(true))
-      .finally(() => setLoading(false))
-  }, [user])
+    return () => { active = false }
+  }, [user?.id])
 
   const first  = (userFullName || 'Learner').split(' ')[0]
   const pct    = Math.round(overview?.overallCompletionPercentage || overview?.overallProgress || 0)
@@ -51,28 +59,27 @@ export default function SelfDashboard() {
     <div className="page-container studio-dashboard">
       <div className="studio-welcome">
         <h1>Make today count, {first}.</h1>
-        <p>Here's what's next on your learning journey.</p>
+        <p>Choose a study chapter, revisit course materials or review your learning progress.</p>
       </div>
 
-      {loadError && <div className="studio-dashboard-alert" role="alert">Some learning information could not be loaded. Refresh the page to try again.</div>}
+      {Object.values(loadErrors).some(Boolean) && <div className="studio-dashboard-alert" role="alert">Some learning information could not be loaded. Refresh the page to try again.</div>}
 
       {/* ── Hero Banner ── */}
       <div className="role-hero hero-self">
         <div className="role-hero-content">
           <div className="role-hero-eyebrow">
-            <Sparkles size={14} /> Continue learning
+            <Sparkles size={14} /> Your study workspace
           </div>
-          <h1 className="role-hero-title">One topic at a time.</h1>
+          <h2 className="role-hero-title">Start with your Study Library.</h2>
           <p className="role-hero-sub">
-            {loading ? 'Loading your progress…'
-              : overview ? `You've completed ${pct}% of your recorded topics. Keep learning or practice an assessment.` : 'Explore your subjects and use AI tools to keep learning.'}
+            Browse unified chapter notes, core concepts and practice material. Revisit teacher-created courses separately when you need them.
           </p>
           <div className="role-hero-actions">
-            <Link to="/subjects" className="hero-btn-primary">
-              <Play size={15} /> Continue Learning
+            <Link to="/curriculum" className="hero-btn-primary">
+              <Play size={15} /> Open Study Library
             </Link>
             <Link to="/assistant" className="hero-btn-ghost">
-              <Brain size={15} /> Ask AI
+              <Brain size={15} /> AI Chat
             </Link>
           </div>
         </div>
@@ -92,21 +99,24 @@ export default function SelfDashboard() {
           </svg>
           <div className="ring-label">
             <div className="ring-value">{loading || !overview ? '—' : `${pct}%`}</div>
-            <div className="ring-sub">Complete</div>
+            <div className="ring-sub">Tracked progress</div>
           </div>
         </div>
+      </div>
+
+      <div className="dashboard-section" style={{ padding: 0, border: 0, background: 'transparent' }}>
+        <CurriculumRecommendations />
       </div>
 
       {/* ── Quick KPI Row ── */}
       <div className="stats-grid">
         {[
-          { label: 'Topics completed', value: loading ? '…' : topicsCompleted ?? '—', icon: BookOpen, color: '#164D43', sub: totalTopics == null ? 'Progress unavailable' : `${totalTopics} tracked topics` },
-          { label: 'Active Exams',    value: loading ? '…' : loadError ? '—' : activeExams,  icon: ClipboardList, color: '#4F46E5', sub: 'ready to take' },
-          { label: 'Open Doubts',     value: loading ? '…' : loadError ? '—' : openDoubts,   icon: HelpCircle,   color: '#0EA5E9', sub: 'awaiting answers' },
-          { label: 'Notifications',   value: loading ? '…' : loadError ? '—' : unread,       icon: Sparkles,     color: '#7C3AED', sub: 'unread' },
+          { label: 'Course topics completed', value: loading ? '…' : topicsCompleted ?? '—', icon: BookOpen, sub: totalTopics == null ? 'Progress unavailable' : `${totalTopics} tracked topics` },
+          { label: 'Active exams', value: loading ? '…' : loadErrors.exams ? '—' : activeExams, icon: ClipboardList, sub: loadErrors.exams ? 'Unavailable' : 'Ready to take' },
+          { label: 'Open doubts', value: loading ? '…' : loadErrors.doubts ? '—' : openDoubts, icon: HelpCircle, sub: loadErrors.doubts ? 'Unavailable' : 'Awaiting answers' },
         ].map(item => (
           <div key={item.label} className="stat-card">
-            <div className="stat-icon-wrap" style={{ backgroundColor: 'var(--bg-section)', color: item.color }}>{createElement(item.icon, { size: 22 })}</div>
+            <div className="stat-icon-wrap" style={{ backgroundColor: 'var(--primary-subtle)', color: 'var(--primary)' }}>{createElement(item.icon, { size: 22 })}</div>
             <div className="stat-body">
               <div className="stat-value">{item.value}</div>
               <div className="stat-label">{item.label}</div>
@@ -120,8 +130,8 @@ export default function SelfDashboard() {
       {(overview?.subjectProgress?.length > 0 || subjects.length > 0) && (
         <div className="dashboard-section">
           <div className="section-header">
-            <h2 className="section-heading"><BarChart2 size={18} /> Subject Progress</h2>
-            <Link to="/subjects" className="section-link">View all <ChevronRight size={14} /></Link>
+            <h2 className="section-heading"><BarChart2 size={18} /> Course progress</h2>
+            <Link to="/progress" className="section-link">View progress <ChevronRight size={14} /></Link>
           </div>
           <div className="progress-list">
             {(overview?.subjectProgress?.length > 0 ? overview.subjectProgress : subjects.slice(0, 4).map(s => ({
@@ -156,12 +166,12 @@ export default function SelfDashboard() {
         {/* Upcoming Exams */}
         <div className="dashboard-section" style={{ flex: 1 }}>
           <div className="section-header">
-            <h2 className="section-heading"><ClipboardList size={18} /> Upcoming Exams</h2>
+            <h2 className="section-heading"><ClipboardList size={18} /> Available exams</h2>
             <Link to="/exams" className="section-link">All exams <ChevronRight size={14} /></Link>
           </div>
           {loading ? (
             <div className="section-loading"><div className="spinner-sm" /></div>
-          ) : loadError ? (
+          ) : loadErrors.exams ? (
             <div className="section-empty"><p>Exam information is unavailable.</p></div>
           ) : exams.filter(e => e.status === 'active').length === 0 ? (
             <div className="section-empty"><Clock size={32} /><p>No active exams right now.</p></div>
@@ -186,16 +196,16 @@ export default function SelfDashboard() {
         {/* Recent Doubts */}
         <div className="dashboard-section" style={{ flex: 1 }}>
           <div className="section-header">
-            <h2 className="section-heading"><HelpCircle size={18} /> My Doubts</h2>
+            <h2 className="section-heading"><HelpCircle size={18} /> Doubts & teacher help</h2>
             <Link to="/doubts" className="section-link">View all <ChevronRight size={14} /></Link>
           </div>
           {loading ? (
             <div className="section-loading"><div className="spinner-sm" /></div>
-          ) : loadError ? (
+          ) : loadErrors.doubts ? (
             <div className="section-empty"><p>Doubt information is unavailable.</p></div>
           ) : doubts.length === 0 ? (
             <div className="section-empty"><HelpCircle size={32} /><p>No doubts yet. Ask an academic question!</p>
-              <Link to="/doubts" className="btn-primary-sm" style={{ marginTop: '10px' }}>Ask AI</Link>
+              <Link to="/doubts" className="btn-primary-sm" style={{ marginTop: '10px' }}>Ask a doubt</Link>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -215,16 +225,16 @@ export default function SelfDashboard() {
 
       {/* ── Quick Action Grid ── */}
       <div className="dashboard-section">
-        <h2 className="section-heading"><Target size={18} /> Quick Actions</h2>
+        <h2 className="section-heading"><Target size={18} /> Other study tools</h2>
         <div className="quick-actions-grid">
           {[
-            { to: '/subjects',    icon: BookOpen,      label: 'Browse Subjects',   color: '#4F46E5', desc: 'Explore AI notes & topics' },
-            { to: '/exams',       icon: ClipboardList, label: 'Take an Exam',      color: '#059669', desc: 'Timed assessments' },
-            { to: '/assistant',   icon: Brain,         label: 'AI Chat',           color: '#0EA5E9', desc: 'Chat with AI tutor' },
-            { to: '/doubts',      icon: HelpCircle,    label: 'Ask a Doubt',       color: '#7C3AED', desc: 'Get step-by-step answers' },
+            { to: '/my-learning', icon: BookOpen, label: 'Course Subjects', desc: 'Explore teacher-created courses and topics' },
+            { to: '/subjects', icon: Brain, label: 'Subject Notes', desc: 'Access course materials and AI notes' },
+            { to: '/exams', icon: ClipboardList, label: 'Exams', desc: 'Take timed assessments' },
+            { to: '/doubts', icon: HelpCircle, label: 'Doubts & Teacher Help', desc: 'Academic questions and teacher follow-up' },
           ].map(item => (
             <Link key={item.to} to={item.to} className="quick-action-card-rich">
-              <div className="qa-icon-rich" style={{ background: `${item.color}18`, color: item.color }}>{createElement(item.icon, { size: 22 })}</div>
+              <div className="qa-icon-rich" style={{ background: 'var(--primary-subtle)', color: 'var(--primary)' }}>{createElement(item.icon, { size: 22 })}</div>
               <div className="qa-body">
                 <div className="qa-label">{item.label}</div>
                 <div className="qa-desc">{item.desc}</div>

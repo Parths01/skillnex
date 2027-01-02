@@ -46,6 +46,16 @@ public class AcademicResponseCache {
     private final Object writeLock = new Object();
 
     public record Key(String scopeHash, String questionHash, String semanticHash, boolean nearEligible) {}
+    public record CachedAnswer(Long entryId, String text) {}
+    public record Lookup(CachedAnswer answer, boolean heldForReview) {
+        public static Lookup miss() { return new Lookup(null, false); }
+        public static Lookup held() { return new Lookup(null, true); }
+        public static Lookup hit(AcademicResponseCacheEntry entry) {
+            return new Lookup(new CachedAnswer(entry.getId(), entry.getAnswerText()), false);
+        }
+    }
+    public static final String REVIEW_NOTICE =
+            "Learner reports flagged a saved explanation as potentially unreliable. Here is matching curated study material instead (no new AI answer generated).\n\n";
 
     public AcademicResponseCache(AcademicResponseCacheRepository entries, GeminiApiConfig config,
                                  AcademicAiPolicy policy, PlatformTransactionManager transactions) {
@@ -94,54 +104,78 @@ public class AcademicResponseCache {
         component(scope, Boolean.toString(explicitRevision));
         for (CurriculumService.Chapter chapter : chapters) {
             component(scope, chapter.id());
+            // School stages already follow from the grade. Higher-ed course metadata is explicit.
+            if (chapter.grade() == null) {
+                component(scope, chapter.stage());
+                component(scope, String.join("|", chapter.courses()));
+            }
             // Content revision and order are included so changed public source material invalidates prior answers.
             component(scope, hash(chapter.grade() + "|" + chapter.subject() + "|" + chapter.title() + "|" + chapter.summary() + "|" + chapter.notes()));
         }
         return Optional.of(new Key(hash(scope.toString()), questionHash, semanticHash, nearEligible));
     }
 
+    /** Retained convenience method for callers interested only in answer text. */
     public Optional<String> lookup(Key key) {
+        return Optional.ofNullable(lookupResult(key).answer()).map(CachedAnswer::text);
+    }
+
+    public Lookup lookupResult(Key key) {
         // Do not permit an active assessment to retrieve previously generated answers.
         policy.assertAvailableForCurrentStudent();
-        if (key == null) return Optional.empty();
+        if (key == null) return Lookup.miss();
         LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
         try {
-            Optional<String> found = read.execute(status -> {
-                var exact = entries.findFirstByScopeHashAndQuestionHashAndExpiresAtAfter(key.scopeHash, key.questionHash, now)
-                        .map(AcademicResponseCacheEntry::getAnswerText).filter(this::cacheableOutput);
-                if (exact.isPresent() || !key.nearEligible) return exact;
-                return entries.findByScopeHashAndSemanticHashAndExpiresAtAfterOrderByCreatedAtDesc(
-                                key.scopeHash, key.semanticHash, now, PageRequest.of(0, 8)).stream()
-                        .map(AcademicResponseCacheEntry::getAnswerText).filter(this::cacheableOutput).findFirst();
+            Lookup found = read.execute(status -> {
+                var exact = entries.findFirstByScopeHashAndQuestionHashAndExpiresAtAfter(key.scopeHash, key.questionHash, now);
+                if (exact.isPresent()) {
+                    if (exact.get().requiresReview()) return Lookup.held();
+                    if (cacheableOutput(exact.get().getAnswerText())) return Lookup.hit(exact.get());
+                }
+                if (!key.nearEligible) return Lookup.miss();
+                var near = entries.findByScopeHashAndSemanticHashAndExpiresAtAfterOrderByCreatedAtDesc(
+                        key.scopeHash, key.semanticHash, now, PageRequest.of(0, 8));
+                // Treat equivalent prompts conservatively: do not circumvent a held explanation with near lookup.
+                if (near.stream().anyMatch(AcademicResponseCacheEntry::requiresReview)) return Lookup.held();
+                return near.stream().filter(entry -> cacheableOutput(entry.getAnswerText()))
+                        .findFirst().map(Lookup::hit).orElseGet(Lookup::miss);
             });
-            return found == null ? Optional.empty() : found;
+            return found == null ? Lookup.miss() : found;
         } catch (RuntimeException exception) {
             log.warn("Academic response cache read unavailable ({})", exception.getClass().getSimpleName());
-            return Optional.empty();
+            return Lookup.miss();
         }
     }
 
     /** Invoke only after a real provider success, before adding display labels or fallback text. */
-    public void remember(Key key, String answer) {
-        if (key == null || !cacheableOutput(answer)) return;
+    public Optional<CachedAnswer> remember(Key key, String answer) {
+        if (key == null || !cacheableOutput(answer)) return Optional.empty();
         policy.assertAvailableForCurrentStudent();
         synchronized (writeLock) {
             try {
-                write.executeWithoutResult(status -> {
+                Optional<CachedAnswer> saved = write.execute(status -> {
                     LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
                     entries.deleteExpired(now);
-                    if (entries.findFirstByScopeHashAndQuestionHashAndExpiresAtAfter(key.scopeHash, key.questionHash, now).isPresent()) return;
+                    var existing = entries.findFirstByScopeHashAndQuestionHashAndExpiresAtAfter(key.scopeHash, key.questionHash, now);
+                    if (existing.isPresent()) {
+                        // Issue feedback only for the exact content stored, not a different answer from a concurrent request.
+                        return existing.filter(entry -> !entry.requiresReview() && answer.strip().equals(entry.getAnswerText()))
+                                .map(entry -> new CachedAnswer(entry.getId(), entry.getAnswerText()));
+                    }
                     long count = entries.count();
                     if (count >= MAX_ENTRIES) {
                         int remove = (int) Math.min(Integer.MAX_VALUE, count - MAX_ENTRIES + 1);
                         entries.deleteAllInBatch(entries.findAllByOrderByCreatedAtAscIdAsc(PageRequest.of(0, remove)));
                     }
-                    entries.saveAndFlush(new AcademicResponseCacheEntry(key.scopeHash, key.questionHash,
+                    var entry = entries.saveAndFlush(new AcademicResponseCacheEntry(key.scopeHash, key.questionHash,
                             key.semanticHash, answer.strip(), now, now.plusDays(TTL_DAYS)));
+                    return entry == null ? Optional.empty() : Optional.of(new CachedAnswer(entry.getId(), entry.getAnswerText()));
                 });
+                return saved == null ? Optional.empty() : saved;
             } catch (RuntimeException exception) {
                 // Cache persistence is opportunistic; a DB cache failure must not replace a valid answer.
                 log.warn("Academic response cache write unavailable ({})", exception.getClass().getSimpleName());
+                return Optional.empty();
             }
         }
     }

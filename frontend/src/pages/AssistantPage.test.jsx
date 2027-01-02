@@ -6,13 +6,13 @@ import api, { sendChat } from '../services/apiService'
 import { MemoryRouter } from 'react-router-dom'
 import AssistantPage from './AssistantPage'
 
-vi.mock('../services/apiService', () => ({ default: { get: vi.fn() }, sendChat: vi.fn() }))
+vi.mock('../services/apiService', () => ({ default: { get: vi.fn(), post: vi.fn() }, sendChat: vi.fn() }))
 vi.mock('../context/auth-context', () => ({ useAuth: () => ({ userRole: 'student' }) }))
 vi.mock('react-hot-toast', () => ({ default: { error: vi.fn() } }))
 
 describe('Assistant message rendering', () => {
   afterEach(cleanup)
-  beforeEach(() => { api.get.mockReset(); api.get.mockResolvedValue({ data: { educationLevel: null, grade: null } }) })
+  beforeEach(() => { api.get.mockReset(); api.post.mockReset(); api.get.mockResolvedValue({ data: { educationLevel: null, grade: null } }) })
   it('renders untrusted user and AI HTML as inert text while preserving bold syntax', async () => {
     Element.prototype.scrollIntoView = vi.fn()
     const userMarkup = '<img src=x onerror="alert(1)">'
@@ -74,6 +74,41 @@ describe('Assistant message rendering', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
     expect(await screen.findByText('Saved study answer')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Recursion' })).toHaveAttribute('href', '/curriculum/recursion-intro')
+  })
+
+  it('shows feedback only on cache-backed receipt and submits one bounded boolean vote', async () => {
+    Element.prototype.scrollIntoView = vi.fn()
+    sendChat.mockResolvedValueOnce({ data: {
+      reply: 'Fractions represent parts of a whole.',
+      sourceMode: 'cached study answer',
+      feedbackReceipt: 'signed-receipt-only',
+    } })
+    api.post.mockResolvedValueOnce({ data: { helpful: false } })
+    render(<MemoryRouter><AssistantPage /></MemoryRouter>)
+    expect(screen.queryByRole('button', { name: 'Helpful', exact: true })).not.toBeInTheDocument()
+    fireEvent.change(screen.getByPlaceholderText('Ask an academic study question…'), { target: { value: 'Explain fractions' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Not helpful', exact: true }))
+    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/api/ai/feedback', { receipt: 'signed-receipt-only', helpful: false }))
+    expect(await screen.findByText(/Feedback saved/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Not helpful', exact: true })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Not helpful', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getByRole('button', { name: 'Helpful', exact: true }))
+    expect(api.post).toHaveBeenCalledTimes(1)
+  })
+
+  it('labels a held-answer fallback as curated material, not fresh AI or saved answer', async () => {
+    Element.prototype.scrollIntoView = vi.fn()
+    sendChat.mockResolvedValueOnce({ data: {
+      reply: 'Learner reports flagged a saved explanation as potentially unreliable. Here is matching curated study material instead.',
+      sourceMode: 'curriculum excerpt',
+    } })
+    render(<MemoryRouter><AssistantPage /></MemoryRouter>)
+    fireEvent.change(screen.getByPlaceholderText('Ask an academic study question…'), { target: { value: 'Explain fractions' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
+    expect(await screen.findByText('Curated study material')).toBeInTheDocument()
+    expect(screen.queryByText('Saved study answer')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Helpful', exact: true })).not.toBeInTheDocument()
   })
 
 })

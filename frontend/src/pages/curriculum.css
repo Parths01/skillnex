@@ -14,3 +14,30 @@
 @media(max-width:1024px){.curriculum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.curriculum-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.curriculum-search{grid-column:1/-1}}
 @media(max-width:640px){.curriculum-page{padding:18px 12px 30px;gap:16px}.curriculum-hero{padding:20px}.curriculum-grid,.curriculum-detail-grid{grid-template-columns:1fr}.curriculum-panel{padding:17px}.curriculum-controls{padding:12px;gap:10px}.curriculum-pagination{gap:8px}.curriculum-pagination button{padding:9px 12px}}
 .curriculum-hero-actions{display:flex;gap:10px;flex-wrap:wrap}.curriculum-hero-actions .btn-outline{color:var(--studio-hero-text);border-color:var(--studio-hero-text)}
+
+/* Personal learning milestones — use the Studio tokens in both themes. */
+.curriculum-status{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 8px;background:var(--bg-section);color:var(--text-muted);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;font-weight:700;line-height:1.45}
+.curriculum-status.is-complete{background:var(--success-bg);color:var(--success-text);border-color:var(--primary-border)}
+.curriculum-status.needs-review{background:var(--warning-bg);color:var(--warning-text)}
+.curriculum-completion{display:grid;gap:14px}
+.curriculum-completion h2{margin-bottom:5px}
+.curriculum-action-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.curriculum-assessment{display:grid;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.curriculum-assessment h3,.curriculum-recommendations h2{display:flex;align-items:center;gap:8px;font-size:18px}
+.curriculum-assessment-questions{display:grid;gap:13px}
+.curriculum-rating{min-width:0;border:1px solid var(--border);border-radius:var(--radius-md);padding:12px;display:flex;flex-wrap:wrap;gap:12px}
+.curriculum-rating legend{padding:0 5px;font-weight:600;font-size:14px;max-width:100%;overflow-wrap:anywhere}
+.curriculum-rating label,.curriculum-confirm{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.curriculum-rating input,.curriculum-confirm input{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:var(--primary)}
+.curriculum-assessment-history{display:grid;gap:4px;padding:12px;background:var(--primary-subtle);border:1px solid var(--primary-border);border-radius:var(--radius-md);font-size:13px}
+.curriculum-recommendations{display:grid;gap:12px}
+.curriculum-recommendations h2{margin:0}
+.curriculum-recommendation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.curriculum-recommendation-grid .curriculum-card{padding:14px}
+.curriculum-recommendation-grid .curriculum-card h3{font-size:16px}
+.curriculum-assessment button:disabled,.curriculum-completion button:disabled{opacity:.55;cursor:not-allowed}
+.curriculum-progress-list{display:grid;gap:8px;margin-top:12px}
+.curriculum-progress-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:var(--bg-section);border-radius:var(--radius-md);border:1px solid var(--border)}
+.curriculum-progress-entry>div{display:grid;gap:6px;min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){.curriculum-rating{flex-direction:column;align-items:flex-start}.curriculum-progress-entry{flex-direction:column;align-items:flex-start}}
+@media(min-width:1025px){.curriculum-controls.has-course{grid-template-columns:minmax(165px,2fr) minmax(120px,1fr) minmax(125px,1fr) minmax(125px,1fr) auto auto}}

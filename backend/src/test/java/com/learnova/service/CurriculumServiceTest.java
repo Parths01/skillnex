@@ -78,4 +78,39 @@ class CurriculumServiceTest {
         assertFalse(String.join(" ", item.concepts()).contains("ICSE"));
         assertEquals(1, service.list(9, "Chemistry", "atoms", 0, 48).totalElements());
     }
+    @Test
+    void higherEducationUsesStageAndCourseWithoutInventingGradeOrExposingSources() throws Exception {
+        var ug = new CurriculumService.InputChapter("ug-cs-database-indexes", null, "Databases", "Database indexing",
+                "Understand index lookups", List.of("index", "query plans"),
+                "An index helps a database find rows efficiently. An index can cost space and time on writes.",
+                List.of("What is the write cost of an index?"), List.of("indexes", "database"),
+                List.of("https://www.postgresql.org/docs/current/indexes.html"), "UNDERGRADUATE", List.of("BCA", "BSC_CS"),
+                List.of("Maintaining the index adds work when rows change."));
+        var pg = new CurriculumService.InputChapter("pg-cs-db-optimization", null, "Databases", "Database query optimization",
+                "Understand database query costs", List.of("query plan", "index"),
+                "An optimizer estimates plan cost and can use statistics to choose an index or sequential scan.",
+                List.of("Why compare estimated and actual rows?"), List.of("query", "optimizer"),
+                List.of("https://www.postgresql.org/docs/current/using-explain.html"), "POSTGRADUATE", List.of("MCA"), List.of("Estimate errors can lead to poor plan choices."));
+        var service = new CurriculumService(List.of(ug, pg, chapter("g6-fractions", 6, "Mathematics", "Fractions", "ratios", "Fractions describe parts of a whole.", "source")));
+        assertEquals(List.of(6), service.filters().grades());
+        assertEquals(1, service.list(null, "UNDERGRADUATE", "BCA", null, null, 0, 10).totalElements());
+        assertEquals("pg-cs-db-optimization", service.retrieve("Explain database query optimization", null, "POSTGRADUATE", "MCA", null, null).getFirst().id());
+        assertTrue(service.retrieve("Explain database query optimization", 6, null, null).isEmpty());
+        assertNull(service.get(ug.id()).grade());
+        assertEquals("UNDERGRADUATE", service.get(ug.id()).citation().stage());
+        assertEquals(1, service.get(ug.id()).practiceAnswers().size());
+        assertFalse(new ObjectMapper().writeValueAsString(service.get(ug.id())).contains("sourceRefs"));
+        assertFalse(service.sourceLines(List.of(service.get(pg.id()))).contains("Grade null"));
+        assertThrows(org.springframework.web.server.ResponseStatusException.class, () -> service.list(6, "POSTGRADUATE", "MCA", null, null, 0, 10));
+    }
+
+    @Test
+    void profileCourseRoutingUsesOnlyRecognizedAdvancedAcademicCourse() {
+        var profile = new com.learnova.dto.EducationProfileResponse(
+                com.learnova.model.LearnerEducationProfile.EducationLevel.POSTGRADUATE, null, "MCA", 1);
+        assertEquals("MCA", EducationProfileService.retrievalCourse(null, null, profile));
+        assertEquals("POSTGRADUATE", EducationProfileService.retrievalStage(null, null, profile));
+        assertNull(EducationProfileService.retrievalCourse(10, null, profile));
+        assertNull(EducationProfileService.retrievalStage(null, "g10-fractions", profile));
+    }
 }
