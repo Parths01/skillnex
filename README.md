@@ -50,6 +50,14 @@ Modern educational environments and online learning platforms face critical chal
 
 ---
 
+## Unified Study Library and RAG
+
+The authenticated Study Library (`/curriculum`) offers 611 original grade 1–12 study chapter records across 19 subjects, with notes, key concepts and practice questions. Browse by grade and subject or search by topic. Overlapping concepts are grouped into a neutral learning progression; students see chapter titles rather than board labels.
+
+The student Profile page saves School (grades 1–10), Junior College (grades 11–12), Undergraduate, Postgraduate or Other course plus the appropriate grade/course and optional study year. Study Library and AI default to the saved academic level; explicit chapter choices remain available for revision. Higher-education explanations are personalized, but the curated corpus itself is grades 1–12.
+
+The backend indexes curated curriculum records and uses bounded, lexical relevance retrieval to ground AI study explanations and doubt answers in real chapter material, with chapter citations. It does not require a vector database or paid embedding service. If Gemini is unavailable, a policy-approved relevant curated excerpt can be displayed as a clearly labeled local retrieval result. Study-only restrictions, adult access and active-exam safeguards still apply. See [corpus and coverage documentation](docs/curriculum/README.md) and [project policy](AGENTS.md).
+
 ## ✨ Key Features
 
 ### 1. 📚 Smart Learning & Curriculum Browser
@@ -319,6 +327,10 @@ OpenAPI JSON is available at `http://localhost:8080/v3/api-docs`. Swagger UI is 
 * `POST /api/auth/register` — Register a student account.
 * `POST /api/auth/login` — Authenticate and receive a signed JWT Bearer token.
 * `GET /api/auth/me` — Retrieve the currently authenticated user's profile.
+* `GET /api/auth/me/education` — Read the authenticated student's saved education profile.
+* `PUT /api/auth/me/education` — Validate and update the authenticated student's own education level.
+* `GET /api/curriculum` — List, search and filter study chapters by grade/subject.
+* `GET /api/curriculum/{id}` — Retrieve a chapter with notes, concepts and practice questions; board/source metadata is not returned.
 
 ### 2. Subjects & Curriculum
 * `GET /api/subjects` — List subjects.

@@ -29,11 +29,12 @@ class AINotesServiceTest {
     private AINoteRepository aiNoteRepository;
     private AINotesService aiNotesService;
     private ObjectMapper objectMapper;
+    @Mock private EducationProfileService education;
 
     @BeforeEach
     void setUp() {
         objectMapper = new ObjectMapper();
-        aiNotesService = new AINotesService(geminiService, aiNoteRepository, objectMapper);
+        aiNotesService = new AINotesService(geminiService, aiNoteRepository, objectMapper, education);
     }
 
     @Test
@@ -80,6 +81,24 @@ class AINotesServiceTest {
         assertEquals("summary", aiNotesService.summarize("Text").getNoteType());
         assertEquals(List.of(), aiNotesService.getNotesForTopic(12L));
         assertEquals(List.of(), aiNotesService.getStudentNotes(3L));
+    }
+
+    @Test
+    void notesUseSavedDepthOnlyWhenNoExplicitRevisionLevelIsProvided() {
+        when(education.currentStudent()).thenReturn(java.util.Optional.of(new com.learnova.dto.EducationProfileResponse(
+                com.learnova.model.LearnerEducationProfile.EducationLevel.SCHOOL, 8, null, null)));
+        when(geminiService.chat(any(String.class))).thenReturn("Notes");
+        aiNotesService.generateNotes(new AINotesRequest("Fractions", null, "explanation", null));
+        verify(geminiService).chat(contains("school Grade 8"));
+        aiNotesService.generateNotes(new AINotesRequest("Fractions", "Grade 6", "explanation", null));
+        verify(geminiService).chat(contains("Grade 6"));
+    }
+
+    @Test
+    void missingProfileUsesNeutralDepth() {
+        when(geminiService.chat(any(String.class))).thenReturn("Notes");
+        aiNotesService.generateNotes(new AINotesRequest("Fractions", "", "summary", null));
+        verify(geminiService).chat(contains("general study"));
     }
 
     @Test

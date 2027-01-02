@@ -15,6 +15,11 @@ public class DoubtRequest {
     private String imageUrl;
     @Size(max = 120)
     private String subjectName;
+    @jakarta.validation.constraints.Min(1)
+    @jakarta.validation.constraints.Max(12)
+    private Integer grade;
+    @Size(max = 180)
+    private String curriculumId;
 
     public DoubtRequest() {}
 
@@ -40,4 +45,8 @@ public class DoubtRequest {
 
     public String getSubjectName() { return subjectName; }
     public void setSubjectName(String subjectName) { this.subjectName = subjectName; }
+    public Integer getGrade() { return grade; }
+    public void setGrade(Integer grade) { this.grade = grade; }
+    public String getCurriculumId() { return curriculumId; }
+    public void setCurriculumId(String curriculumId) { this.curriculumId = curriculumId; }
 }

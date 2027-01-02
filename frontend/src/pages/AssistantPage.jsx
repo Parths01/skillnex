@@ -1,12 +1,26 @@
 import AiPrivacyNotice from '../components/ui/AiPrivacyNotice'
+import CurriculumSources from '../components/ui/CurriculumSources'
+import CurriculumContext from '../components/ui/CurriculumContext'
+import EducationContext from '../components/ui/EducationContext'
+import { useEducationProfile } from '../components/ui/useEducationProfile'
+import { useCurriculumContext } from '../components/ui/useCurriculumContext'
+import { useSearchParams } from 'react-router-dom'
 import { useState, useRef, useEffect } from 'react'
 import { sendChat } from '../services/apiService'
 import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
-import { Send, Bot, User, Loader, Globe2, Database } from 'lucide-react'
+import { Send, Bot, User, Loader, BookOpen } from 'lucide-react'
 
 export default function AssistantPage() {
+  const [params] = useSearchParams()
+  const curriculumId = params.get('curriculumId') || ''
+  return <AssistantWorkspace key={curriculumId} curriculumId={curriculumId} />
+}
+
+function AssistantWorkspace({ curriculumId }) {
   const { userRole } = useAuth()
+  const context = useCurriculumContext(curriculumId)
+  const education = useEducationProfile(userRole === 'student' && !curriculumId)
   const [messages, setMessages] = useState([
     { role: 'assistant', content: `Hi! I'm **Skillnex AI**, your ${userRole === 'teacher' ? 'teaching' : 'learning'} assistant. I can help with **academic explanations, notes and practice questions**. Ask a question about a subject or learning material. I cannot assist with unrelated requests or answers during active exams.` }
   ])
@@ -19,7 +33,7 @@ export default function AssistantPage() {
   }, [messages])
 
   const send = async () => {
-    if (!input.trim()) return
+    if (!input.trim() || loading || context.pending || context.error) return
     const userMsg = { role: 'user', content: input }
     setMessages(m => [...m, userMsg])
     setInput('')
@@ -33,12 +47,14 @@ export default function AssistantPage() {
       const { data } = await sendChat({
         message: input,
         history,
+        ...(context.chapter ? { curriculumId: context.chapter.id, grade: context.chapter.grade } : {}),
       })
 
       setMessages(m => [...m, {
         role: 'assistant',
         content: data.reply || data.message || 'I could not generate a response.',
         sourceMode: data.sourceMode,
+        sources: data.sources,
       }])
     } catch (error) {
       const policyRejected = [400, 403].includes(error.response?.status)
@@ -77,6 +93,8 @@ export default function AssistantPage() {
       </div>
 
       <AiPrivacyNotice />
+      <CurriculumContext curriculumId={curriculumId} {...context} clearPath="/assistant" />
+      {userRole === "student" && <EducationContext {...education} chapterSelected={Boolean(curriculumId)} />}
       <div className="chat-window">
         {messages.map((msg, i) => (
           <div key={i} className={`chat-message ${msg.role}`}>
@@ -86,11 +104,9 @@ export default function AssistantPage() {
               <div className="msg-content">
                 <div className="msg-bubble">{renderContent(msg.content)}</div>
                 {msg.role === 'assistant' && msg.sourceMode && (
-                  <div className="assistant-source-badge">
-                    {msg.sourceMode.includes('database') ? <Database size={11} /> : <Globe2 size={11} />}
-                    {msg.sourceMode === 'database + web' ? 'Skillnex data + web' : 'Web-assisted study answer'}
-                  </div>
+                  <div className="assistant-source-badge"><BookOpen size={11} />{msg.sourceMode.includes('curriculum') || msg.sourceMode.includes('context') ? 'Curriculum context + study AI' : 'Study AI'}</div>
                 )}
+                {msg.role === 'assistant' && <CurriculumSources sources={msg.sources} />}
               </div>
           </div>
         ))}
@@ -114,8 +130,9 @@ export default function AssistantPage() {
           onChange={e => setInput(e.target.value)}
           onKeyDown={handleKey}
           rows={1}
+          disabled={context.pending || context.error}
         />
-        <button className="send-btn" aria-label="Send message" onClick={send} disabled={loading || !input.trim()}>
+        <button className="send-btn" aria-label="Send message" onClick={send} disabled={loading || context.pending || context.error || !input.trim()}>
           <Send size={18} />
         </button>
       </div>

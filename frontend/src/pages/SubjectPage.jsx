@@ -36,7 +36,7 @@ export default function SubjectPage() {
   const [quizzes, setQuizzes] = useState([])
   const [practiceQuestions, setPracticeQuestions] = useState([])
   const [noteType, setNoteType] = useState('explanation')
-  const [gradeLevel, setGradeLevel] = useState('Class 10')
+  const [gradeLevel, setGradeLevel] = useState('')
   const [notes, setNotes] = useState('')
   const [loading, setLoading] = useState(false)
   const [notesLoading, setNotesLoading] = useState(false)
@@ -147,7 +147,7 @@ export default function SubjectPage() {
       const { data } = await generateNotes({
         topicId: selectedTopic.id,
         topicName: selectedTopic.title,
-        gradeLevel,
+        ...(gradeLevel.trim() ? { gradeLevel: gradeLevel.trim() } : {}),
         noteType,
       })
       setNotes(data.content || '')
@@ -165,7 +165,7 @@ export default function SubjectPage() {
       const fn = tool === 'simplify' ? simplifyNotes
                : tool === 'expand'   ? expandNotes
                : summarizeNotes
-      const { data } = await fn({ content: notes, gradeLevel })
+      const { data } = await fn({ content: notes, ...(gradeLevel.trim() ? { gradeLevel: gradeLevel.trim() } : {}) })
       setNotes(data.content || '')
       toast.success(`Notes ${tool}d!`)
     } catch {
@@ -332,7 +332,9 @@ export default function SubjectPage() {
                   type="text"
                   value={gradeLevel}
                   onChange={e => setGradeLevel(e.target.value)}
-                  placeholder="Grade level"
+                  aria-label="Optional study level override"
+                  placeholder={isStudent ? "Use my education profile" : "Optional study level"}
+                  maxLength={120}
                   className="grade-input"
                 />
                 <button className="btn-primary" onClick={handleGenerate} disabled={notesLoading}>

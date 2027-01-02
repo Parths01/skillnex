@@ -5,7 +5,7 @@ import { useTheme } from '../context/theme-context'
 import {
   LayoutDashboard, BookOpen, Brain, ClipboardList,
   HelpCircle, TrendingUp, Bell, ChevronRight, GraduationCap,
-  Sparkles, LogOut, Sun, Moon, Menu, X
+  Sparkles, LogOut, Sun, Moon, Menu, X, UserCircle
 } from 'lucide-react'
 
 const NAV_GROUPS = [
@@ -19,6 +19,7 @@ const NAV_GROUPS = [
     label: 'MY LEARNING',
     items: [
       { to: '/my-learning', label: 'Subjects & Topics', icon: BookOpen },
+      { to: '/curriculum', label: 'Study Library', icon: BookOpen },
       { to: '/progress',    label: 'My Progress',    icon: TrendingUp },
     ]
   },
@@ -39,6 +40,7 @@ const NAV_GROUPS = [
   {
     label: 'ACCOUNT',
     items: [
+      { to: '/profile', label: 'Profile', icon: UserCircle },
       { to: '/notifications', label: 'Notifications', icon: Bell },
     ]
   },
@@ -73,7 +75,7 @@ export default function SelfLearnerLayout({ children }) {
           <NavLink to="/notifications" aria-label="Notifications" className="role-icon-btn">
             <Bell size={18} />
           </NavLink>
-          <div className="role-avatar">{(userFullName || 'S')[0].toUpperCase()}</div>
+          <NavLink to="/profile" className="role-avatar" aria-label="My profile">{(userFullName || 'S')[0].toUpperCase()}</NavLink>
         </div>
       </header>
 
@@ -126,6 +128,7 @@ export default function SelfLearnerLayout({ children }) {
         {[
           { to: '/dashboard', label: 'Home', icon: LayoutDashboard },
           { to: '/my-learning', label: 'Subjects', icon: BookOpen },
+          { to: '/curriculum', label: 'Library', icon: BookOpen },
           { to: '/assistant', label: 'AI chat', icon: Sparkles },
           { to: '/exams', label: 'Exams', icon: ClipboardList },
         ].map(({ to, label, icon }) => (

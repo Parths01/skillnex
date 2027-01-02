@@ -23,6 +23,8 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class AIAssistantServiceTest {
     @Mock private GeminiService geminiService;
+    @Mock private CurriculumService curriculum;
+    @Mock private EducationProfileService education;
     @Mock private SubjectRepository subjectRepository;
     @Mock private TopicRepository topicRepository;
     @InjectMocks private AIAssistantService assistantService;
@@ -65,6 +67,64 @@ class AIAssistantServiceTest {
         assertFalse(message.contains("Uploaded study excerpt"));
         assertFalse(message.contains("gmail.com"));
         verify(subjectRepository, never()).findAll();
+    }
+
+    @Test
+    void providerUnavailableReturnsOnlyAuthenticRetrievedChapterWithCitation() {
+        CurriculumService.Chapter match = new CurriculumService.Chapter("g6-fractions", 6, "Mathematics", "Fractions",
+                "Fractions represent parts.", List.of("numerator"), "Use a numerator and denominator.", List.of(), List.of());
+        when(curriculum.retrieve("Explain fractions", 6, null, null)).thenReturn(List.of(match));
+        when(curriculum.context(List.of(match))).thenReturn("Authentic fraction material");
+        when(curriculum.offlineExcerpt(List.of(match))).thenReturn("AI unavailable. Fractions represent parts. [g6-fractions]");
+        when(geminiService.chatWithHistory(anyString(), anyList(), eq(false)))
+                .thenThrow(new com.learnova.exception.AcademicAiUnavailableException());
+        ChatRequest request = new ChatRequest("Explain fractions", null, null);
+        request.setGrade(6);
+        var response = assistantService.chat(request, "student");
+        assertEquals("curriculum excerpt", response.getSourceMode());
+        assertTrue(response.getReply().contains("Fractions represent parts"));
+        assertEquals(match.citation(), response.getSources().getFirst());
+    }
+
+    @Test
+    void policyRefusalNeverUsesCurriculumFallback() {
+        CurriculumService.Chapter match = new CurriculumService.Chapter("g6-fractions", 6, "Mathematics", "Fractions",
+                "Fractions represent parts.", List.of("numerator"), "Use a numerator and denominator.", List.of(), List.of());
+        when(curriculum.retrieve("Explain fractions", null, null, null)).thenReturn(List.of(match));
+        when(curriculum.context(List.of(match))).thenReturn("Authentic fraction material");
+        when(geminiService.chatWithHistory(anyString(), anyList(), eq(false)))
+                .thenThrow(new com.learnova.exception.AcademicAiPolicyException());
+        assertThrows(AcademicAiPolicyException.class, () -> assistantService.chat(new ChatRequest("Explain fractions", null, null), "student"));
+        verify(curriculum, never()).offlineExcerpt(anyList());
+    }
+
+    @Test
+    void usesSavedSchoolGradeButAllowsExplicitRevisionChapterToOverride() {
+        var profile = new com.learnova.dto.EducationProfileResponse(
+                com.learnova.model.LearnerEducationProfile.EducationLevel.SCHOOL, 7, null, null);
+        when(education.currentStudent()).thenReturn(Optional.of(profile));
+        when(geminiService.chatWithHistory(anyString(), anyList(), eq(false))).thenReturn("Study answer");
+        assistantService.chat(new ChatRequest("Explain fractions", null, null), "student");
+        verify(curriculum).retrieve("Explain fractions", 7, null, null);
+        verify(geminiService).chatWithHistory(anyString(), argThat(messages -> messages.getFirst().get("content").contains("school Grade 7")), eq(false));
+        ChatRequest explicit = new ChatRequest("Explain fractions", null, null);
+        explicit.setCurriculumId("g6-fractions");
+        assistantService.chat(explicit, "student");
+        verify(curriculum).retrieve("Explain fractions", null, null, "g6-fractions");
+        verify(geminiService).chatWithHistory(anyString(), argThat(messages -> messages.getFirst().get("content").contains("explicit selected chapter or grade overrides")), eq(false));
+    }
+
+    @Test
+    void higherEducationUsesDepthContextWithoutFabricatingCurriculumGrade() {
+        var profile = new com.learnova.dto.EducationProfileResponse(
+                com.learnova.model.LearnerEducationProfile.EducationLevel.POSTGRADUATE, null, "Computer Applications", 2);
+        when(education.currentStudent()).thenReturn(Optional.of(profile));
+        when(geminiService.chatWithHistory(anyString(), anyList(), eq(false))).thenReturn("Study answer");
+        assistantService.chat(new ChatRequest("Explain relational databases", null, null), "student");
+        verify(curriculum).retrieve("Explain relational databases", null, null, null);
+        verify(geminiService).chatWithHistory(anyString(), argThat(messages ->
+                messages.getFirst().get("content").contains("postgraduate — Computer Applications, year 2")
+                && messages.getFirst().get("content").contains("grades 1–12 only")), eq(false));
     }
 
     @Test

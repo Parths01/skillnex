@@ -25,6 +25,8 @@ class DoubtServiceTest {
     private DoubtRepository doubtRepository;
     @Mock
     private GeminiService geminiService;
+    @Mock private CurriculumService curriculum;
+    @Mock private EducationProfileService education;
     @InjectMocks
     private DoubtService doubtService;
 
@@ -42,6 +44,17 @@ class DoubtServiceTest {
         assertEquals("answered", answered.getStatus());
         assertEquals("open", open.getStatus());
         verify(doubtRepository, org.mockito.Mockito.times(2)).save(any(Doubt.class));
+    }
+
+    @Test
+    void doubtRetrievalDefaultsToSavedGradeAndUsesOnlyAcademicStageContext() {
+        when(education.currentStudent()).thenReturn(java.util.Optional.of(new com.learnova.dto.EducationProfileResponse(
+                com.learnova.model.LearnerEducationProfile.EducationLevel.JUNIOR_COLLEGE, 12, null, null)));
+        when(geminiService.chat(org.mockito.ArgumentMatchers.anyString())).thenReturn("Study answer");
+        when(doubtRepository.save(any(Doubt.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        doubtService.submitDoubt(new DoubtRequest(3L, 4L, "How do I factor?", null, "Mathematics"));
+        verify(curriculum).retrieve("How do I factor?", 12, "Mathematics", null);
+        verify(geminiService).chat(org.mockito.ArgumentMatchers.contains("junior college Grade 12"));
     }
 
     @Test

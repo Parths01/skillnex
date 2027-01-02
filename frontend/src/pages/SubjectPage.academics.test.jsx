@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import SubjectPage from './SubjectPage'
 import { useAuth } from '../context/auth-context'
-import api, { getSubject, getTopics, getSubjectMaterials, getPracticeQuestions, getQuizzes, getProgressOverview, markTopicComplete } from '../services/apiService'
+import api, { getSubject, getTopics, getSubjectMaterials, getPracticeQuestions, getQuizzes, getProgressOverview, markTopicComplete, generateNotes } from '../services/apiService'
 
 vi.mock('../context/auth-context', () => ({ useAuth: vi.fn() }))
 vi.mock('../services/apiService', () => ({
@@ -63,4 +63,17 @@ describe('Academic topic management', () => {
     expect(await screen.findByRole('button', { name: 'Create topic' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Upload PDF' })).not.toBeInTheDocument()
   })
+  it('uses the saved education profile by default and sends only explicit level overrides', async () => {
+    getTopics.mockResolvedValue({ data: [{ id: 5, title: 'Arrays' }] })
+    generateNotes.mockResolvedValue({ data: { content: 'Arrays hold multiple elements.' } })
+    renderSubject('student', 3)
+    const button = await screen.findByRole('button', { name: 'AI Notes' })
+    expect(screen.getByLabelText('Optional study level override')).toHaveValue('')
+    fireEvent.click(button)
+    await waitFor(() => expect(generateNotes).toHaveBeenCalledWith({ topicId: 5, topicName: 'Arrays', noteType: 'explanation' }))
+    fireEvent.change(screen.getByLabelText('Optional study level override'), { target: { value: 'Grade 8 revision' } })
+    fireEvent.click(screen.getByRole('button', { name: 'AI Notes' }))
+    await waitFor(() => expect(generateNotes).toHaveBeenCalledWith({ topicId: 5, topicName: 'Arrays', gradeLevel: 'Grade 8 revision', noteType: 'explanation' }))
+  })
+
 })

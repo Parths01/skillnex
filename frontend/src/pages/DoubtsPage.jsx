@@ -1,4 +1,10 @@
 import AiPrivacyNotice from '../components/ui/AiPrivacyNotice'
+import CurriculumSources from '../components/ui/CurriculumSources'
+import CurriculumContext from '../components/ui/CurriculumContext'
+import EducationContext from '../components/ui/EducationContext'
+import { useEducationProfile } from '../components/ui/useEducationProfile'
+import { useCurriculumContext } from '../components/ui/useCurriculumContext'
+import { useSearchParams } from 'react-router-dom'
 import { useCallback, useState, useEffect } from 'react'
 import { submitDoubt, getMyDoubts } from '../services/apiService'
 import { useAuth } from '../context/auth-context'
@@ -6,7 +12,15 @@ import toast from 'react-hot-toast'
 import { HelpCircle, Send, CheckCircle2, Clock, MessageSquareQuote, History } from 'lucide-react'
 
 export default function DoubtsPage() {
+  const [params] = useSearchParams()
+  const curriculumId = params.get('curriculumId') || ''
+  return <DoubtWorkspace key={curriculumId} curriculumId={curriculumId} />
+}
+
+function DoubtWorkspace({ curriculumId }) {
   const { user } = useAuth()
+  const context = useCurriculumContext(curriculumId)
+  const education = useEducationProfile(user?.role === 'student' && !curriculumId)
   const [question, setQuestion] = useState('')
   const [subjectName, setSubjectName] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -29,7 +43,7 @@ export default function DoubtsPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!question.trim()) return
+    if (!question.trim() || context.pending || context.error) return
     setSubmitting(true)
     try {
       const { data } = await submitDoubt({
@@ -38,6 +52,7 @@ export default function DoubtsPage() {
         subjectName: subjectName || 'General',
         subjectId: null,
         imageUrl: null,
+        ...(context.chapter ? { curriculumId: context.chapter.id, grade: context.chapter.grade } : {}),
       })
       setSubmitted(data)
       setPastDoubts(prev => [data, ...prev])
@@ -64,6 +79,8 @@ export default function DoubtsPage() {
 
       <div className="doubt-form-card">
         <AiPrivacyNotice />
+        <CurriculumContext curriculumId={curriculumId} {...context} clearPath="/doubts" />
+        {user?.role === "student" && <EducationContext {...education} chapterSelected={Boolean(curriculumId)} />}
         <form onSubmit={handleSubmit}>
           <div className="form-group" style={{ marginBottom: '1rem' }}>
             <label>Subject (optional)</label>
@@ -87,7 +104,7 @@ export default function DoubtsPage() {
               required
             />
           </div>
-          <button type="submit" className="btn-primary" disabled={submitting || !question.trim()}>
+          <button type="submit" className="btn-primary" disabled={submitting || context.pending || context.error || !question.trim()}>
             {submitting ? 'Getting AI Answer…' : <><Send size={16} /> Solve Doubt with AI</>}
           </button>
         </form>
@@ -112,6 +129,7 @@ export default function DoubtsPage() {
                 <span>AI Step-by-Step Answer</span>
               </div>
               <p style={{ color: 'var(--text-main)', whiteSpace: 'pre-line', lineHeight: 1.6, fontSize: '14px' }}>{submitted.aiAnswer}</p>
+              <CurriculumSources sources={submitted.sources} />
             </div>
           )}
         </div>
@@ -141,6 +159,7 @@ export default function DoubtsPage() {
                 {d.aiAnswer && (
                   <div className="doubt-answer-box">
                     <p style={{ color: 'var(--text-main)', fontSize: '13px', whiteSpace: 'pre-line', lineHeight: 1.5 }}>{d.aiAnswer}</p>
+                    <CurriculumSources sources={d.sources} />
                   </div>
                 )}
               </div>

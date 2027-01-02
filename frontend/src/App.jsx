@@ -19,6 +19,7 @@ const ExamResultPage = lazy(() => import('./pages/ExamResultPage'))
 const SelfDashboard = lazy(() => import('./pages/student-self/SelfDashboard'))
 const MyLearning = lazy(() => import('./pages/student-self/MyLearning'))
 const SelfProgress = lazy(() => import('./pages/student-self/SelfProgress'))
+const StudentProfile = lazy(() => import('./pages/student-self/StudentProfile'))
 const TeacherDashboard = lazy(() => import('./pages/teacher/TeacherDashboard'))
 const QuestionBank = lazy(() => import('./pages/teacher/QuestionBank'))
 const CreateExam = lazy(() => import('./pages/teacher/CreateExam'))
@@ -30,6 +31,7 @@ const AuditLogs = lazy(() => import('./pages/platform-admin/AuditLogs'))
 const AIUsage = lazy(() => import('./pages/platform-admin/AIUsage'))
 const SystemMonitor = lazy(() => import('./pages/platform-admin/SystemMonitor'))
 const SubjectsPage = lazy(() => import('./pages/SubjectsPage'))
+const CurriculumLibrary = lazy(() => import('./pages/CurriculumLibrary'))
 const SubjectPage = lazy(() => import('./pages/SubjectPage'))
 const ExamsPage = lazy(() => import('./pages/ExamsPage'))
 const DoubtsPage = lazy(() => import('./pages/DoubtsPage'))
@@ -128,6 +130,7 @@ export default function App() {
                 
                 {/* Self learner routes */}
                 <Route path="/my-learning"       element={restrictTo(STUDENT_ROLES, <MyLearning />)} />
+                <Route path="/profile" element={restrictTo(STUDENT_ROLES, <StudentProfile />)} />
                 <Route path="/progress"          element={restrictTo(STUDENT_ROLES, <SelfProgress />)} />
 
                 {/* Teacher routes */}
@@ -142,6 +145,8 @@ export default function App() {
                 <Route path="/platform-analytics" element={restrictTo(ADMIN_ROLES, <PlatformDashboard />)} />
 
                 {/* Shared routes */}
+                <Route path="/curriculum" element={restrictTo(ALL_ROLES, <CurriculumLibrary />)} />
+                <Route path="/curriculum/:chapterId" element={restrictTo(ALL_ROLES, <CurriculumLibrary />)} />
                 <Route path="/subjects"          element={restrictTo(ALL_ROLES, <SubjectsPage />)} />
                 <Route path="/subjects/:id"      element={restrictTo(ALL_ROLES, <SubjectPage />)} />
                 <Route path="/exams"             element={restrictTo([...STUDENT_ROLES, 'teacher'], <ExamsPage />)} />
