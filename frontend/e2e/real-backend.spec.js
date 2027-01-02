@@ -121,7 +121,7 @@ async function chooseOption(select, value) {
 async function browserSignIn(page, credentials) {
   await page.goto('/login')
   await page.getByLabel('Email').fill(credentials.email)
-  await page.getByLabel('Password').fill(credentials.password)
+  await page.getByLabel('Password', { exact: true }).fill(credentials.password)
   await page.getByRole('button', { name: 'Sign In' }).click()
   await expect(page).not.toHaveURL(/\/login(?:\?.*)?$/)
 }

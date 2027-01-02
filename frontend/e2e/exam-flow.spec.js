@@ -118,7 +118,15 @@ test('student signs in, takes an exam, and sees the result', async ({ page }) =>
 
   await page.goto('/login')
   await page.getByLabel('Email').fill('student@example.test')
-  await page.getByLabel('Password').fill('student-password')
+  const passwordField = page.getByLabel('Password', { exact: true })
+  await expect(passwordField).toHaveAttribute('type', 'password')
+  await passwordField.fill('student-password')
+  await page.getByRole('button', { name: 'Show password', exact: true }).click()
+  await expect(passwordField).toHaveAttribute('type', 'text')
+  await expect(passwordField).toHaveValue('student-password')
+  await page.getByRole('button', { name: 'Hide password', exact: true }).click()
+  await expect(passwordField).toHaveAttribute('type', 'password')
+  await expect(passwordField).toHaveValue('student-password')
   await page.getByRole('button', { name: 'Sign In' }).click()
 
   await page.getByRole('navigation').getByRole('link', { name: 'Exams', exact: true }).click()
