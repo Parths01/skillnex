@@ -5,6 +5,9 @@ import com.learnova.repository.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.beans.factory.annotation.Value;
+import java.security.SecureRandom;
+import java.util.Base64;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -32,6 +35,7 @@ public class DataInitializer implements CommandLineRunner {
     private final NotificationRepository notificationRepository;
     private final ProgressTrackingRepository progressRepository;
     private final PasswordEncoder passwordEncoder;
+    private final String configuredSeedPassword;
 
     public DataInitializer(UserRepository userRepository,
                            ClassRepository classRepository,
@@ -46,7 +50,8 @@ public class DataInitializer implements CommandLineRunner {
                            DoubtRepository doubtRepository,
                            NotificationRepository notificationRepository,
                            ProgressTrackingRepository progressRepository,
-                           PasswordEncoder passwordEncoder) {
+                           PasswordEncoder passwordEncoder,
+                           @Value("${SKILLNEX_DEV_SEED_PASSWORD:}") String configuredSeedPassword) {
         this.userRepository = userRepository;
         this.classRepository = classRepository;
         this.enrollmentRepository = enrollmentRepository;
@@ -61,6 +66,7 @@ public class DataInitializer implements CommandLineRunner {
         this.notificationRepository = notificationRepository;
         this.progressRepository = progressRepository;
         this.passwordEncoder = passwordEncoder;
+        this.configuredSeedPassword = configuredSeedPassword;
     }
 
     @Override
@@ -71,7 +77,13 @@ public class DataInitializer implements CommandLineRunner {
         }
 
         log.info("Seeding synthetic local development and test data for Skillnex...");
-        String encodedPass = passwordEncoder.encode("Parth123");
+        // This runner is excluded from production. Tests and local developers may
+        // inject a unique password; otherwise seed inaccessible fixture passwords.
+        byte[] random = new byte[24];
+        new SecureRandom().nextBytes(random);
+        String seedPassword = configuredSeedPassword.isBlank()
+                ? Base64.getUrlEncoder().withoutPadding().encodeToString(random) : configuredSeedPassword;
+        String encodedPass = passwordEncoder.encode(seedPassword);
 
         // 1. USERS
         userRepository.save(User.builder()

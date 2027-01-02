@@ -1,5 +1,9 @@
 import { randomBytes, randomUUID } from 'node:crypto'
 import { expect, test } from '@playwright/test'
+import process from 'node:process'
+
+const seedPassword = process.env.SKILLNEX_DEV_SEED_PASSWORD
+if (!seedPassword) throw new Error('Real backend test seed password must come from the Playwright configuration')
 
 test('student logs in, completes a seeded exam, and reloads the saved result', async ({ page, request }) => {
   const credentials = {
@@ -17,7 +21,7 @@ test('student logs in, completes a seeded exam, and reloads the saved result', a
 
   // The seeded exam belongs to a class. Provision actual enrollment as the dev-only fixture admin.
   const adminLogin = await request.post('http://127.0.0.1:8080/api/auth/login', {
-    data: { email: 'admin@skillnex.com', password: 'Parth123' },
+    data: { email: 'admin@skillnex.com', password: seedPassword },
   })
   expect(adminLogin.status()).toBe(200)
   const admin = await adminLogin.json()
@@ -64,7 +68,7 @@ test('student logs in, completes a seeded exam, and reloads the saved result', a
 
 
 test('teacher sees assigned classes and analytics and publishes a reviewed draft', async ({ page, request }) => {
-  const credentials = { email: 'amit.teacher@skillnex.com', password: 'Parth123' }
+  const credentials = { email: 'amit.teacher@skillnex.com', password: seedPassword }
   const login = await request.post('http://127.0.0.1:8080/api/auth/login', { data: credentials })
   expect(login.status()).toBe(200)
   const session = await login.json()

@@ -79,17 +79,21 @@ public class AuthControllerTest {
 
     @Test
     public void testLoginSuccess() throws Exception {
-        Map<String, String> loginBody = Map.of(
-                "email", "student@skillnex.com",
-                "password", "Parth123"
-        );
-
-        mockMvc.perform(post("/api/auth/login")
+        String email = "auth-fixture-" + java.util.UUID.randomUUID() + "@example.test";
+        String password = java.util.UUID.randomUUID().toString();
+        Map<String, Object> registration = Map.of("email", email, "password", password,
+                "fullName", "Login fixture", "role", "student", "ageConfirmed", true);
+        mockMvc.perform(post("/api/auth/register").with(IsolatedMockClient.address())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(loginBody)))
+                        .content(objectMapper.writeValueAsString(registration)))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(post("/api/auth/login").with(IsolatedMockClient.address())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("email", email, "password", password))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.token").exists())
-                .andExpect(jsonPath("$.email").value("student@skillnex.com"));
+                .andExpect(jsonPath("$.email").value(email));
     }
 
     @Test
