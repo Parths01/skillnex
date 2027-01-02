@@ -38,7 +38,7 @@ public class AuthController {
 
     /**
      * POST /api/auth/register
-     * Body: { email, password, fullName, role }
+     * Body: { email, password, fullName, role, ageConfirmed }
      */
     @PostMapping("/register")
     public ResponseEntity<?> register(@Valid @RequestBody AuthRegisterRequest request) {
@@ -46,6 +46,10 @@ public class AuthController {
 
         if (!"student".equals(role)) {
             throw new AccessDeniedException("Public registration is limited to student accounts");
+        }
+
+        if (request.password().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password must be at most 72 UTF-8 bytes");
         }
 
         if (userRepository.existsByEmail(request.email())) {

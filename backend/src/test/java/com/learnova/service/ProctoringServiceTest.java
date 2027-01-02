@@ -48,8 +48,8 @@ class ProctoringServiceTest {
     @Test
     void terminatesExistingAttemptButDoesNothingForUnknownAttempt() {
         ExamAttempt attempt = ExamAttempt.builder().id(12L).status("in_progress").build();
-        when(examAttemptRepository.findById(12L)).thenReturn(Optional.of(attempt));
-        when(examAttemptRepository.findById(99L)).thenReturn(Optional.empty());
+        when(examAttemptRepository.findByIdForUpdate(12L)).thenReturn(Optional.of(attempt));
+        when(examAttemptRepository.findByIdForUpdate(99L)).thenReturn(Optional.empty());
 
         proctoringService.terminateExam(12L, "Too many warnings");
         proctoringService.terminateExam(99L, "Missing");

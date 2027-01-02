@@ -5,6 +5,8 @@ public class ChatResponse {
     private boolean success;
     private String error;
     private String sourceMode;
+    private String feedbackReceipt;
+    private java.util.List<CurriculumCitation> sources = java.util.List.of();
 
     public ChatResponse() {}
 
@@ -24,6 +26,10 @@ public class ChatResponse {
     public String getError() { return error; }
     public void setError(String error) { this.error = error; }
 
+    public String getFeedbackReceipt() { return feedbackReceipt; }
+    public void setFeedbackReceipt(String feedbackReceipt) { this.feedbackReceipt = feedbackReceipt; }
     public String getSourceMode() { return sourceMode; }
     public void setSourceMode(String sourceMode) { this.sourceMode = sourceMode; }
+    public java.util.List<CurriculumCitation> getSources() { return sources; }
+    public void setSources(java.util.List<CurriculumCitation> sources) { this.sources = java.util.List.copyOf(sources); }
 }

@@ -1,165 +1,164 @@
 package com.learnova.service;
 
 import com.learnova.config.GeminiApiConfig;
+import com.learnova.exception.AcademicAiPolicyException;
+import com.learnova.exception.AcademicAiUnavailableException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClientResponseException;
+import org.springframework.web.client.ResourceAccessException;
+import java.net.SocketTimeoutException;
+import java.net.http.HttpTimeoutException;
 
 import java.util.*;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 
 @Service
 public class GeminiService {
-
     private static final Logger log = LoggerFactory.getLogger(GeminiService.class);
-
     private final GeminiApiConfig config;
     private final RestTemplate restTemplate;
+    private final AcademicAiPolicy policy;
+    // Shared per application instance, protecting the free single-project Helium allowance.
+    // The provider remains authoritative across restarts and replicas.
+    private final Deque<Instant> recentRequests = new ArrayDeque<>();
+    private LocalDate quotaDay;
+    private int requestsToday;
 
-    public GeminiService(GeminiApiConfig config, RestTemplate restTemplate) {
+    public GeminiService(GeminiApiConfig config, RestTemplate restTemplate, AcademicAiPolicy policy) {
         this.config = config;
         this.restTemplate = restTemplate;
+        this.policy = policy;
     }
 
-    /**
-     * Simple single-turn prompt → response.
-     */
     public String chat(String prompt) {
-        if (!hasValidApiKey()) {
-            return generateOfflineFallback(prompt);
-        }
-        Map<String, Object> part = Map.of("text", prompt);
-        Map<String, Object> content = Map.of("parts", List.of(part));
-        return callGemini(null, List.of(content), prompt);
+        policy.assertAvailableForCurrentStudent();
+        AcademicAiPolicy.requireText(prompt, AcademicAiPolicy.MAX_PROMPT_CHARS);
+        return callGemini("", List.of(Map.of("role", "user", "parts", List.of(Map.of("text", prompt)))));
     }
 
-    /**
-     * Multi-turn conversation with system instruction.
-     */
     public String chatWithHistory(String systemPrompt, List<Map<String, String>> history) {
         return chatWithHistory(systemPrompt, history, false);
     }
 
-    /**
-     * Multi-turn conversation with optional Google Search grounding.
-     */
+    /** Web search is intentionally disabled; only the study model and sanitized study context are used. */
     public String chatWithHistory(String systemPrompt, List<Map<String, String>> history, boolean useWebSearch) {
-        if (!hasValidApiKey()) {
-            String lastMessage = history.isEmpty() ? "Hello" : history.get(history.size() - 1).getOrDefault("content", "Hello");
-            return generateOfflineFallback(lastMessage);
-        }
+        policy.assertAvailableForCurrentStudent();
+        if (history == null || history.isEmpty() || history.size() > 12) throw new AcademicAiPolicyException();
         List<Map<String, Object>> contents = new ArrayList<>();
+        int total = 0;
         for (Map<String, String> msg : history) {
-            String role = "assistant".equals(msg.get("role")) ? "model" : "user";
-            contents.add(Map.of(
-                "role", role,
-                "parts", List.of(Map.of("text", msg.get("content")))
-            ));
+            if (msg == null) throw new AcademicAiPolicyException();
+            String text = msg.get("content");
+            AcademicAiPolicy.requireText(text, AcademicAiPolicy.MAX_PROMPT_CHARS);
+            total += text.length();
+            if (total > AcademicAiPolicy.MAX_PROMPT_CHARS) throw new AcademicAiPolicyException();
+            // Client-controlled history cannot supply a privileged system or model role.
+            String label = "assistant".equals(msg.get("role")) ? "Earlier assistant excerpt: " : "Learner input: ";
+            contents.add(Map.of("role", "user", "parts", List.of(Map.of("text", label + text))));
         }
-        String lastMsg = history.isEmpty() ? "" : history.get(history.size() - 1).getOrDefault("content", "");
-        return callGemini(systemPrompt, contents, lastMsg, useWebSearch);
+        return callGemini(systemPrompt, contents);
     }
 
-    private boolean hasValidApiKey() {
+    @SuppressWarnings("unchecked")
+    private String callGemini(String systemInstruction, List<Map<String, Object>> contents) {
         String key = config.getApiKey();
-        return key != null && !key.trim().isEmpty() && !key.equals("your-gemini-api-key");
-    }
-
-    @SuppressWarnings("unchecked")
-    private String callGemini(String systemInstruction, List<Map<String, Object>> contents, String fallbackPrompt) {
-        return callGemini(systemInstruction, contents, fallbackPrompt, false);
-    }
-
-    @SuppressWarnings("unchecked")
-    private String callGemini(String systemInstruction, List<Map<String, Object>> contents, String fallbackPrompt, boolean useWebSearch) {
+        if (key == null || key.isBlank() || key.equals("your-gemini-api-key")) {
+            throw new AcademicAiUnavailableException();
+        }
+        acquireFreeQuota();
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
-
+        headers.set("x-goog-api-key", key);
         Map<String, Object> body = new HashMap<>();
         body.put("contents", contents);
-
-        if (systemInstruction != null && !systemInstruction.isEmpty()) {
-            body.put("systemInstruction", Map.of(
-                "parts", List.of(Map.of("text", systemInstruction))
-            ));
-        }
-
-        if (useWebSearch) {
-            body.put("tools", List.of(Map.of("google_search", Map.of())));
-        }
-
+        body.put("systemInstruction", Map.of("parts", List.of(Map.of("text",
+                AcademicAiPolicy.SYSTEM_INSTRUCTION + "\n" + (systemInstruction == null ? "" : systemInstruction)))));
         body.put("safetySettings", List.of(
-            Map.of("category", "HARM_CATEGORY_HARASSMENT",        "threshold", "BLOCK_NONE"),
-            Map.of("category", "HARM_CATEGORY_HATE_SPEECH",       "threshold", "BLOCK_NONE"),
-            Map.of("category", "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold", "BLOCK_NONE"),
-            Map.of("category", "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold", "BLOCK_NONE")
+            Map.of("category", "HARM_CATEGORY_HARASSMENT", "threshold", "BLOCK_MEDIUM_AND_ABOVE"),
+            Map.of("category", "HARM_CATEGORY_HATE_SPEECH", "threshold", "BLOCK_MEDIUM_AND_ABOVE"),
+            Map.of("category", "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold", "BLOCK_MEDIUM_AND_ABOVE"),
+            Map.of("category", "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold", "BLOCK_MEDIUM_AND_ABOVE")
         ));
-
-        body.put("generationConfig", Map.of(
-            "maxOutputTokens", 2048,
-            "temperature", 0.7
-        ));
-
-        HttpEntity<Map<String, Object>> request = new HttpEntity<>(body, headers);
+        body.put("generationConfig", Map.of("maxOutputTokens", 4096, "temperature", 0.4));
         try {
-            ResponseEntity<Map> response = restTemplate.postForEntity(
-                config.getApiUrl(), request, Map.class
-            );
-            String text = extractText(response.getBody());
-            if (text != null && !text.isEmpty()) {
-                return text;
+            ResponseEntity<Map> response = restTemplate.postForEntity(config.getApiUrl(), new HttpEntity<>(body, headers), Map.class);
+            return AcademicAiPolicy.validateReply(extractText(response.getBody()));
+        } catch (AcademicAiPolicyException | AcademicAiUnavailableException exception) {
+            throw exception;
+        } catch (RestClientResponseException exception) {
+            // The provider's response body, URI, headers and exception message can contain secrets.
+            int status = exception.getStatusCode().value();
+            if (status == 429) {
+                log.warn("Gemini study request rejected by provider quota/rate limit (HTTP 429)");
+            } else {
+                log.warn("Gemini study request rejected by provider (HTTP {})", status);
             }
-        } catch (Exception e) {
-            log.warn("Gemini API call failed ({}). Using intelligent study fallback.", e.getMessage());
+            throw new AcademicAiUnavailableException();
+        } catch (ResourceAccessException exception) {
+            boolean timeout = false;
+            Throwable cause = exception;
+            for (int depth = 0; cause != null && depth < 12; depth++, cause = cause.getCause()) {
+                if (cause instanceof SocketTimeoutException || cause instanceof HttpTimeoutException) {
+                    timeout = true;
+                    break;
+                }
+            }
+            log.warn(timeout ? "Gemini study request timed out" : "Gemini study provider connection failed");
+            throw new AcademicAiUnavailableException();
+        } catch (Exception exception) {
+            // Avoid logging provider messages, generated content or prompts.
+            log.warn("Gemini study request failed ({})", exception.getClass().getSimpleName());
+            throw new AcademicAiUnavailableException();
         }
-        return generateOfflineFallback(fallbackPrompt);
     }
 
-    @SuppressWarnings("unchecked")
+    private synchronized void acquireFreeQuota() {
+        Instant now = Instant.now();
+        LocalDate day = now.atZone(ZoneId.of("America/Los_Angeles")).toLocalDate();
+        if (!day.equals(quotaDay)) {
+            quotaDay = day;
+            requestsToday = 0;
+        }
+        Instant minuteAgo = now.minusSeconds(60);
+        while (!recentRequests.isEmpty() && !recentRequests.peekFirst().isAfter(minuteAgo)) {
+            recentRequests.removeFirst();
+        }
+        if (recentRequests.size() >= 5 || requestsToday >= 20) {
+            log.warn("Gemini study request skipped by local free quota guard ({})",
+                    requestsToday >= 20 ? "daily limit" : "rolling minute limit");
+            throw new AcademicAiUnavailableException();
+        }
+        recentRequests.addLast(now);
+        requestsToday++;
+    }
+
     private String extractText(Map<?, ?> body) {
-        if (body == null) return null;
-        List<Map<String, Object>> candidates = (List<Map<String, Object>>) body.get("candidates");
-        if (candidates == null || candidates.isEmpty()) return null;
-        Map<String, Object> content = (Map<String, Object>) candidates.get(0).get("content");
-        if (content == null) return null;
-        List<Map<String, Object>> parts = (List<Map<String, Object>>) content.get("parts");
-        if (parts == null || parts.isEmpty()) return null;
-        return (String) parts.get(0).get("text");
-    }
-
-    private String generateOfflineFallback(String prompt) {
-        String lower = prompt != null ? prompt.toLowerCase() : "";
-        if (lower.contains("quadratic") || lower.contains("equation")) {
-            return "### 📚 Quadratic Equations Overview\n\n" +
-                   "A quadratic equation is a second-order polynomial equation in a single variable $x$:\n\n" +
-                   "$$ax^2 + bx + c = 0$$\n\n" +
-                   "**Key Concepts:**\n" +
-                   "- **Discriminant (D):** $D = b^2 - 4ac$\n" +
-                   "  - If $D > 0$: Two distinct real roots\n" +
-                   "  - If $D = 0$: Two equal real roots\n" +
-                   "  - If $D < 0$: Complex conjugate roots\n" +
-                   "- **Quadratic Formula:** $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$\n\n" +
-                   "*(💡 Set your GEMINI_API_KEY in environment variables for dynamic real-time AI generation.)*";
-        } else if (lower.contains("newton") || lower.contains("motion") || lower.contains("force")) {
-            return "### ⚡ Newton's Laws of Motion\n\n" +
-                   "1. **First Law (Inertia):** An object remains at rest or in uniform motion unless acted upon by a net external force.\n" +
-                   "2. **Second Law ($F = ma$):** Force equals mass multiplied by acceleration.\n" +
-                   "3. **Third Law:** For every action, there is an equal and opposite reaction.\n\n" +
-                   "*(💡 Set your GEMINI_API_KEY in environment variables for dynamic real-time AI generation.)*";
-        } else if (lower.contains("doubt") || lower.contains("solve") || lower.contains("help")) {
-            return "### 💡 Step-by-Step Solution\n\n" +
-                   "1. **Understand the Problem:** Identify the known variables and what you need to find.\n" +
-                   "2. **Apply the Core Formula/Rule:** Write down the relevant theorem or formula.\n" +
-                   "3. **Compute Step-by-Step:** Substitute values and simplify systematically.\n" +
-                   "4. **Verify:** Check units and consistency of the final answer.\n\n" +
-                   "*(💡 Set your GEMINI_API_KEY in environment variables for dynamic real-time AI generation.)*";
+        if (body == null) throw new AcademicAiUnavailableException();
+        if (body.get("promptFeedback") instanceof Map<?, ?> feedback && feedback.containsKey("blockReason")) {
+            throw new AcademicAiPolicyException();
         }
-        return "### 🎓 Skillnex AI Tutor\n\n" +
-               "Here is a structured explanation of the topic:\n\n" +
-               "- **Core Concept:** Breakdown of foundational definitions and key principles.\n" +
-               "- **Practical Application:** Real-world examples and step-by-step problem-solving.\n" +
-               "- **Key Takeaway:** Memorization tips and active recall points.\n\n" +
-               "*(💡 Live AI is ready! Set `GEMINI_API_KEY` in environment variables or `.env` to enable full Google Gemini 2.5 Flash generation.)*";
+        if (!(body.get("candidates") instanceof List<?> candidates) || candidates.isEmpty()
+                || !(candidates.get(0) instanceof Map<?, ?> candidate)) {
+            throw new AcademicAiUnavailableException();
+        }
+        String finish = Objects.toString(candidate.get("finishReason"), "STOP");
+        if (!"STOP".equals(finish)) {
+            if ("MAX_TOKENS".equals(finish)) throw new AcademicAiUnavailableException();
+            throw new AcademicAiPolicyException();
+        }
+        if (!(candidate.get("content") instanceof Map<?, ?> content)
+                || !(content.get("parts") instanceof List<?> parts)) throw new AcademicAiUnavailableException();
+        StringBuilder text = new StringBuilder();
+        for (Object item : parts) {
+            if (item instanceof Map<?, ?> part && !Boolean.TRUE.equals(part.get("thought"))
+                    && part.get("text") instanceof String value) text.append(value);
+        }
+        return text.toString();
     }
 }

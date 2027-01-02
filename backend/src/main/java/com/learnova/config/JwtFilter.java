@@ -37,14 +37,20 @@ public class JwtFilter extends OncePerRequestFilter {
         String authHeader = request.getHeader("Authorization");
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             String token = authHeader.substring(7);
-            if (jwtUtil.validateToken(token)) {
-                String email = jwtUtil.getEmailFromToken(token);
+            String email = null;
+            try {
+                email = jwtUtil.getEmailFromToken(token);
+            } catch (IllegalArgumentException invalidToken) {
+                // Leave the request unauthenticated; the security entry point returns 401.
+            }
+            if (email != null) {
+                final String authenticatedEmail = email;
                 Optional<User> user = userRepository.findByEmail(email)
                         .filter(candidate -> Boolean.TRUE.equals(candidate.getIsActive()));
                 user.ifPresent(activeUser -> {
                     String role = activeUser.getRole().toUpperCase(Locale.ROOT);
                     var auth = new UsernamePasswordAuthenticationToken(
-                            email, null,
+                            authenticatedEmail, null,
                             List.of(new SimpleGrantedAuthority("ROLE_" + role))
                     );
                     SecurityContextHolder.getContext().setAuthentication(auth);

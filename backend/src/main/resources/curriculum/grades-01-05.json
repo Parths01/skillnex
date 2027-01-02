@@ -1,0 +1,3956 @@
+[
+  {
+    "id": "g1-computer-science-parts",
+    "grade": 1,
+    "subject": "Computer Science",
+    "title": "Meet the computer",
+    "summary": "The screen shows information.",
+    "concepts": [
+      "screen",
+      "keyboard",
+      "mouse",
+      "system unit"
+    ],
+    "notes": "The screen shows information. A keyboard enters letters and numbers; a mouse can point and select. Devices vary in shape but have similar jobs.",
+    "practice": [
+      "Point to the keyboard",
+      "Which device shows a picture?"
+    ],
+    "keywords": [
+      "screen",
+      "keyboard",
+      "mouse",
+      "system unit",
+      "parts"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=20"
+    ]
+  },
+  {
+    "id": "g1-english-reading",
+    "grade": 1,
+    "subject": "English",
+    "title": "Reading simple sentences",
+    "summary": "Read from left to right.",
+    "concepts": [
+      "word spacing",
+      "picture clues",
+      "sentence meaning"
+    ],
+    "notes": "Read from left to right. A full stop marks the end of a statement. In “The kite is red,” the kite is the thing being described.",
+    "practice": [
+      "Read “A bird sits on a wall” and name the animal",
+      "Draw a picture of “Two cups are on a tray”."
+    ],
+    "keywords": [
+      "word spacing",
+      "picture clues",
+      "sentence meaning",
+      "reading"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g1-english-sounds",
+    "grade": 1,
+    "subject": "English",
+    "title": "Sounds and letters",
+    "summary": "Letters represent sounds.",
+    "concepts": [
+      "alphabet",
+      "phonics",
+      "initial sounds",
+      "rhyme"
+    ],
+    "notes": "Letters represent sounds. The word sun starts with /s/; map and tap rhyme because their endings sound alike. Say each sound in mat slowly, then blend them together to read the whole word. Listen carefully for the first sound in words you hear.",
+    "practice": [
+      "Name three words starting with m",
+      "Find a rhyme for cat."
+    ],
+    "keywords": [
+      "alphabet",
+      "phonics",
+      "initial sounds",
+      "rhyme",
+      "sounds"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g1-english-speaking",
+    "grade": 1,
+    "subject": "English",
+    "title": "Listening and sharing ideas",
+    "summary": "Listen while someone speaks, respond to their idea and wait for your turn.",
+    "concepts": [
+      "turn-taking",
+      "greetings",
+      "questions",
+      "oral narrative"
+    ],
+    "notes": "Listen while someone speaks, respond to their idea and wait for your turn. Use simple sentences: “My favourite game is hopping.”",
+    "practice": [
+      "Tell a partner about your favourite snack",
+      "Ask a polite question using what."
+    ],
+    "keywords": [
+      "turn-taking",
+      "greetings",
+      "questions",
+      "oral narrative",
+      "speaking"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g1-english-writing",
+    "grade": 1,
+    "subject": "English",
+    "title": "Words and first sentences",
+    "summary": "Begin a sentence with a capital letter and finish a statement with a full stop.",
+    "concepts": [
+      "capital letters",
+      "full stops",
+      "naming words",
+      "action words"
+    ],
+    "notes": "Begin a sentence with a capital letter and finish a statement with a full stop. A naming word names something; an action word says what happens.",
+    "practice": [
+      "Rewrite “the dog runs” correctly",
+      "Write one sentence about your school."
+    ],
+    "keywords": [
+      "capital letters",
+      "full stops",
+      "naming words",
+      "action words",
+      "writing"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g1-environmental-studies-body",
+    "grade": 1,
+    "subject": "Environmental Studies",
+    "title": "Our bodies and senses",
+    "summary": "Eyes help us see and ears hear.",
+    "concepts": [
+      "body parts",
+      "five senses",
+      "cleanliness"
+    ],
+    "notes": "Eyes help us see and ears hear. Skin detects touch. Wash hands with soap before eating and after using the toilet.",
+    "practice": [
+      "Name two body parts used while drawing",
+      "Which sense helps you recognise a bell?"
+    ],
+    "keywords": [
+      "body parts",
+      "five senses",
+      "cleanliness",
+      "body"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g1-environmental-studies-food-water",
+    "grade": 1,
+    "subject": "Environmental Studies",
+    "title": "Food, water and safety",
+    "summary": "Eat varied foods, drink safe water and wear clothing suited to weather.",
+    "concepts": [
+      "healthy meals",
+      "drinking water",
+      "road safety",
+      "clothing"
+    ],
+    "notes": "Eat varied foods, drink safe water and wear clothing suited to weather. Cross roads with a trusted adult at a safe crossing.",
+    "practice": [
+      "Name one food that grows on trees",
+      "Explain why we should not waste water."
+    ],
+    "keywords": [
+      "healthy meals",
+      "drinking water",
+      "road safety",
+      "clothing",
+      "food water"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g1-environmental-studies-home-school",
+    "grade": 1,
+    "subject": "Environmental Studies",
+    "title": "Home, school and helpers",
+    "summary": "Families may be different in size and members.",
+    "concepts": [
+      "family",
+      "school",
+      "community helpers",
+      "respect"
+    ],
+    "notes": "Families may be different in size and members. Helpers such as teachers, cleaners and health workers look after community needs.",
+    "practice": [
+      "Name two people who help in school",
+      "Describe one way to care for a shared place."
+    ],
+    "keywords": [
+      "family",
+      "school",
+      "community helpers",
+      "respect",
+      "home school"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g1-environmental-studies-living-things",
+    "grade": 1,
+    "subject": "Environmental Studies",
+    "title": "Plants and animals nearby",
+    "summary": "Living things grow and need resources.",
+    "concepts": [
+      "living things",
+      "plant parts",
+      "animal needs"
+    ],
+    "notes": "Living things grow and need resources. Roots anchor a plant; leaves help it make food. Animals need suitable food, water and shelter.",
+    "practice": [
+      "Draw a plant showing roots",
+      "Name one animal you see near home."
+    ],
+    "keywords": [
+      "living things",
+      "plant parts",
+      "animal needs"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g1-hindi-letters",
+    "grade": 1,
+    "subject": "Hindi",
+    "title": "स्वर और व्यंजन",
+    "summary": "अ, आ, इ और ई स्वर हैं। क और म व्यंजन हैं। अक्षर पहचानकर बोलना और लिखना सीखें।.",
+    "concepts": [
+      "स्वर",
+      "व्यंजन",
+      "अक्षर पहचान"
+    ],
+    "notes": "अ, आ, इ और ई स्वर हैं। क और म व्यंजन हैं। अक्षर पहचानकर बोलना और लिखना सीखें।",
+    "practice": [
+      "अ से शुरू होने वाले दो शब्द बोलो।",
+      "क और म लिखो।"
+    ],
+    "keywords": [
+      "स्वर",
+      "व्यंजन",
+      "अक्षर पहचान",
+      "letters"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g1-hindi-speaking",
+    "grade": 1,
+    "subject": "Hindi",
+    "title": "सुनना और बोलना",
+    "summary": "कहानी सुनकर पात्र और घटनाएँ बताओ। अपने बारे में छोटे स्पष्ट वाक्य बोलो।.",
+    "concepts": [
+      "सुनना",
+      "कहानी",
+      "सरल परिचय"
+    ],
+    "notes": "कहानी सुनकर पात्र और घटनाएँ बताओ। अपने बारे में छोटे स्पष्ट वाक्य बोलो।",
+    "practice": [
+      "अपना पसंदीदा खेल बताओ।",
+      "दो वाक्य में एक चित्र का वर्णन करो।"
+    ],
+    "keywords": [
+      "सुनना",
+      "कहानी",
+      "सरल परिचय",
+      "speaking"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g1-hindi-words",
+    "grade": 1,
+    "subject": "Hindi",
+    "title": "शब्द और मात्राएँ",
+    "summary": "स्वर की मात्रा व्यंजन के साथ लगती है। क में आ की मात्रा लगाकर का बनता है। म + ा = मा।.",
+    "concepts": [
+      "मात्रा",
+      "चित्र शब्द",
+      "सरल वाक्य"
+    ],
+    "notes": "स्वर की मात्रा व्यंजन के साथ लगती है। क में आ की मात्रा लगाकर का बनता है। म + ा = मा।",
+    "practice": [
+      "नल और नाम पढ़ो।",
+      "क में ई की मात्रा लगाओ।"
+    ],
+    "keywords": [
+      "मात्रा",
+      "चित्र शब्द",
+      "सरल वाक्य",
+      "words"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g1-marathi-letters",
+    "grade": 1,
+    "subject": "Marathi",
+    "title": "स्वर आणि व्यंजने",
+    "summary": "अ, आ, इ हे स्वर आहेत.",
+    "concepts": [
+      "स्वर",
+      "व्यंजन",
+      "अक्षर"
+    ],
+    "notes": "अ, आ, इ हे स्वर आहेत. क, ग, म ही व्यंजने आहेत. अक्षराचा आकार आणि आवाज ओळखा.",
+    "practice": [
+      "आ ने सुरू होणारा शब्द सांगा.",
+      "क आणि म लिहा."
+    ],
+    "keywords": [
+      "स्वर",
+      "व्यंजन",
+      "अक्षर",
+      "letters"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g1-marathi-speaking",
+    "grade": 1,
+    "subject": "Marathi",
+    "title": "ऐकणे आणि सांगणे",
+    "summary": "कोणी बोलत असताना लक्ष द्या.",
+    "concepts": [
+      "श्रवण",
+      "बोलणे",
+      "परिचय"
+    ],
+    "notes": "कोणी बोलत असताना लक्ष द्या. स्वतःची आवड एका सोप्या वाक्यात सांगा.",
+    "practice": [
+      "तुमचा आवडता खेळ कोणता?",
+      "एका चित्राचे दोन वाक्यांत वर्णन करा."
+    ],
+    "keywords": [
+      "श्रवण",
+      "बोलणे",
+      "परिचय",
+      "speaking"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g1-marathi-words",
+    "grade": 1,
+    "subject": "Marathi",
+    "title": "शब्द आणि मात्रा",
+    "summary": "क ला आ ची मात्रा लावली की का होते.",
+    "concepts": [
+      "मात्रा",
+      "शब्दवाचन",
+      "चित्र"
+    ],
+    "notes": "क ला आ ची मात्रा लावली की का होते. घर आणि फळ हे छोटे शब्द वाचा.",
+    "practice": [
+      "ग ला आ ची मात्रा लावा.",
+      "चित्रातील दोन वस्तूंची नावे लिहा."
+    ],
+    "keywords": [
+      "मात्रा",
+      "शब्दवाचन",
+      "चित्र",
+      "words"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g1-mathematics-add-subtract",
+    "grade": 1,
+    "subject": "Mathematics",
+    "title": "Joining and taking away",
+    "summary": "Addition joins groups.",
+    "concepts": [
+      "addition",
+      "subtraction",
+      "number line"
+    ],
+    "notes": "Addition joins groups. Subtraction removes or compares groups. For 8−3, start with eight counters and remove three; five remain.",
+    "practice": [
+      "Mira has 6 shells and finds 4 more. How many now?",
+      "Show 12−5 on a number line."
+    ],
+    "keywords": [
+      "addition",
+      "subtraction",
+      "number line",
+      "add subtract"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g1-mathematics-measuring",
+    "grade": 1,
+    "subject": "Mathematics",
+    "title": "Comparing length and weight",
+    "summary": "Place two pencils at the same starting point to compare length.",
+    "concepts": [
+      "longer",
+      "shorter",
+      "heavier",
+      "capacity"
+    ],
+    "notes": "Place two pencils at the same starting point to compare length. Compare containers by how many equal cups of water they hold.",
+    "practice": [
+      "Which holds more, a spoon or a jug?",
+      "Measure a table with hand spans."
+    ],
+    "keywords": [
+      "longer",
+      "shorter",
+      "heavier",
+      "capacity",
+      "measuring"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g1-mathematics-numbers",
+    "grade": 1,
+    "subject": "Mathematics",
+    "title": "Counting and place value",
+    "summary": "Count each object only once.",
+    "concepts": [
+      "counting",
+      "zero",
+      "tens and ones",
+      "ordering"
+    ],
+    "notes": "Count each object only once. Zero means none. Bundle ten sticks to make one ten; 24 means two tens and four ones.",
+    "practice": [
+      "Draw 17 dots in groups of ten",
+      "Which is greater, 38 or 83?"
+    ],
+    "keywords": [
+      "counting",
+      "zero",
+      "tens and ones",
+      "ordering",
+      "numbers"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g1-mathematics-patterns",
+    "grade": 1,
+    "subject": "Mathematics",
+    "title": "Patterns, days and money",
+    "summary": "A repeating pattern has a unit that repeats, such as red-blue-red-blue.",
+    "concepts": [
+      "repeating patterns",
+      "days of week",
+      "coins",
+      "simple data"
+    ],
+    "notes": "A repeating pattern has a unit that repeats, such as red-blue-red-blue. Days follow a cycle. Two ₹5 coins are worth ₹10.",
+    "practice": [
+      "Continue circle-square-circle-square",
+      "Draw a picture tally of three favourite fruits."
+    ],
+    "keywords": [
+      "repeating patterns",
+      "days of week",
+      "coins",
+      "simple data",
+      "patterns"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g1-mathematics-shapes",
+    "grade": 1,
+    "subject": "Mathematics",
+    "title": "Shapes and positions",
+    "summary": "A triangle has three straight sides.",
+    "concepts": [
+      "circle",
+      "square",
+      "rectangle",
+      "triangle",
+      "near and far"
+    ],
+    "notes": "A triangle has three straight sides. A square has four equal sides. A ball is round in three dimensions; its flat drawing may look like a circle.",
+    "practice": [
+      "Find two rectangular objects",
+      "Describe the position of a pencil beside a book."
+    ],
+    "keywords": [
+      "circle",
+      "square",
+      "rectangle",
+      "triangle",
+      "near and far",
+      "shapes"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g2-computer-science-draw",
+    "grade": 2,
+    "subject": "Computer Science",
+    "title": "Drawing and saving work",
+    "summary": "A drawing application provides tools such as brush and fill.",
+    "concepts": [
+      "paint tools",
+      "colour",
+      "undo",
+      "save"
+    ],
+    "notes": "A drawing application provides tools such as brush and fill. Undo reverses the last action. Save creates a file that can be opened later.",
+    "practice": [
+      "Draw a house with three shapes",
+      "Save and reopen a drawing with adult assistance."
+    ],
+    "keywords": [
+      "paint tools",
+      "colour",
+      "undo",
+      "save",
+      "draw"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=20"
+    ]
+  },
+  {
+    "id": "g2-computer-science-input",
+    "grade": 2,
+    "subject": "Computer Science",
+    "title": "Using keys and pointing devices",
+    "summary": "A single click usually selects an item.",
+    "concepts": [
+      "mouse",
+      "keyboard",
+      "click",
+      "spacebar"
+    ],
+    "notes": "A single click usually selects an item. The spacebar separates words, Enter begins a new line in a text editor and Backspace removes the previous character.",
+    "practice": [
+      "Type your first name and a space",
+      "Explain what Backspace does."
+    ],
+    "keywords": [
+      "mouse",
+      "keyboard",
+      "click",
+      "spacebar",
+      "input"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=20"
+    ]
+  },
+  {
+    "id": "g2-english-grammar",
+    "grade": 2,
+    "subject": "English",
+    "title": "Naming words, actions and simple pronouns",
+    "summary": "Nouns name things and verbs describe actions.",
+    "concepts": [
+      "nouns",
+      "verbs",
+      "pronouns",
+      "singular and plural"
+    ],
+    "notes": "Nouns name things and verbs describe actions. Pronouns replace a noun: “Ria reads. She enjoys books.” Add s to many nouns to form plurals.",
+    "practice": [
+      "Replace Ravi with a pronoun in “Ravi sings”",
+      "Find the verbs in “Birds fly and fish swim”."
+    ],
+    "keywords": [
+      "nouns",
+      "verbs",
+      "pronouns",
+      "singular and plural",
+      "grammar"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-english-reading",
+    "grade": 2,
+    "subject": "English",
+    "title": "Read and retell a short story",
+    "summary": "A story usually has events that happen in an order.",
+    "concepts": [
+      "sequence",
+      "characters",
+      "prediction",
+      "main idea"
+    ],
+    "notes": "A story usually has events that happen in an order. Retell the beginning, middle and ending in your own words. Predict what might happen using clues.",
+    "practice": [
+      "Write three events from a story you know",
+      "Name a character and describe what they did."
+    ],
+    "keywords": [
+      "sequence",
+      "characters",
+      "prediction",
+      "main idea",
+      "reading"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-english-vocabulary",
+    "grade": 2,
+    "subject": "English",
+    "title": "Words, questions and instructions",
+    "summary": "Use context to guess new words.",
+    "concepts": [
+      "word meanings",
+      "opposites",
+      "question marks",
+      "directions"
+    ],
+    "notes": "Use context to guess new words. A question mark ends a direct question. To give directions, say the steps in order.",
+    "practice": [
+      "Write an opposite for empty",
+      "Give three instructions for arranging books."
+    ],
+    "keywords": [
+      "word meanings",
+      "opposites",
+      "question marks",
+      "directions",
+      "vocabulary"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-english-writing",
+    "grade": 2,
+    "subject": "English",
+    "title": "Writing connected sentences",
+    "summary": "A paragraph groups sentences about one idea.",
+    "concepts": [
+      "punctuation",
+      "descriptive words",
+      "short paragraph"
+    ],
+    "notes": "A paragraph groups sentences about one idea. Use descriptive words to make a noun clearer, such as “a small green leaf”.",
+    "practice": [
+      "Write three sentences about rain",
+      "Add two describing words to “a bag”."
+    ],
+    "keywords": [
+      "punctuation",
+      "descriptive words",
+      "short paragraph",
+      "writing"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-environmental-studies-air-water",
+    "grade": 2,
+    "subject": "Environmental Studies",
+    "title": "Air, water and weather",
+    "summary": "Air fills an empty-looking bottle.",
+    "concepts": [
+      "air occupies space",
+      "water sources",
+      "seasons",
+      "pollution"
+    ],
+    "notes": "Air fills an empty-looking bottle. Wind is moving air. Rain can replenish rivers and wells; water must be safe before drinking.",
+    "practice": [
+      "What happens when a paper fan moves air?",
+      "Name two ways to keep water sources clean."
+    ],
+    "keywords": [
+      "air occupies space",
+      "water sources",
+      "seasons",
+      "pollution",
+      "air water"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-environmental-studies-animals",
+    "grade": 2,
+    "subject": "Environmental Studies",
+    "title": "Animals and where they live",
+    "summary": "Animals have features suited to their surroundings.",
+    "concepts": [
+      "habitats",
+      "food",
+      "movement",
+      "care"
+    ],
+    "notes": "Animals have features suited to their surroundings. Ducks have webbed feet useful for swimming. Treat animals gently and observe unfamiliar animals from a safe distance.",
+    "practice": [
+      "Compare a fish and a pigeon",
+      "Name two animals that live in trees."
+    ],
+    "keywords": [
+      "habitats",
+      "food",
+      "movement",
+      "care",
+      "animals"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-environmental-studies-community",
+    "grade": 2,
+    "subject": "Environmental Studies",
+    "title": "Neighbourhood, transport and health",
+    "summary": "Hospitals provide health care and fire services help during emergencies.",
+    "concepts": [
+      "public places",
+      "transport",
+      "communication",
+      "hygiene"
+    ],
+    "notes": "Hospitals provide health care and fire services help during emergencies. Roads, rail and public transport connect places. Separate food scraps from reusable dry materials.",
+    "practice": [
+      "Draw a route from home to school",
+      "Explain one way to keep a public park clean."
+    ],
+    "keywords": [
+      "public places",
+      "transport",
+      "communication",
+      "hygiene",
+      "community"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-environmental-studies-plants",
+    "grade": 2,
+    "subject": "Environmental Studies",
+    "title": "Plants, gardens and seeds",
+    "summary": "A stem supports leaves and transports water.",
+    "concepts": [
+      "roots",
+      "stem",
+      "leaf",
+      "seed",
+      "habitat"
+    ],
+    "notes": "A stem supports leaves and transports water. Seeds germinate when conditions such as moisture and warmth are suitable. Some plants grow in water.",
+    "practice": [
+      "Draw and label a bean plant",
+      "Observe two seeds and describe their differences."
+    ],
+    "keywords": [
+      "roots",
+      "stem",
+      "leaf",
+      "seed",
+      "habitat",
+      "plants"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-hindi-reading",
+    "grade": 2,
+    "subject": "Hindi",
+    "title": "मात्राओं के साथ वाचन",
+    "summary": "अलग मात्राओं से शब्द का उच्चारण बदलता है, जैसे दिन और दीन। वाक्य पढ़कर उसका अर्थ समझना जरूरी है।.",
+    "concepts": [
+      "मात्राएँ",
+      "संयुक्त ध्वनि",
+      "शब्दवाचन"
+    ],
+    "notes": "अलग मात्राओं से शब्द का उच्चारण बदलता है, जैसे दिन और दीन। वाक्य पढ़कर उसका अर्थ समझना जरूरी है।",
+    "practice": [
+      "दिन और दीन का उच्चारण करो।",
+      "पाँच मात्रा वाले शब्द लिखो।"
+    ],
+    "keywords": [
+      "मात्राएँ",
+      "संयुक्त ध्वनि",
+      "शब्दवाचन",
+      "reading"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-hindi-sentence",
+    "grade": 2,
+    "subject": "Hindi",
+    "title": "वाक्य और विराम चिह्न",
+    "summary": "शब्दों को उचित क्रम में रखने से अर्थपूर्ण वाक्य बनता है। प्रश्न के अंत में प्रश्नचिह्न लगाएँ।.",
+    "concepts": [
+      "वाक्य",
+      "पूर्णविराम",
+      "प्रश्न",
+      "नाम"
+    ],
+    "notes": "शब्दों को उचित क्रम में रखने से अर्थपूर्ण वाक्य बनता है। प्रश्न के अंत में प्रश्नचिह्न लगाएँ।",
+    "practice": [
+      "स्कूल पर दो वाक्य लिखो।",
+      "तुम कहाँ जाते हो के अंत में चिह्न लगाओ।"
+    ],
+    "keywords": [
+      "वाक्य",
+      "पूर्णविराम",
+      "प्रश्न",
+      "नाम",
+      "sentence"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-hindi-story",
+    "grade": 2,
+    "subject": "Hindi",
+    "title": "कहानी और बातचीत",
+    "summary": "कहानी में कौन, कहाँ और क्या हुआ पहचानो। अपनी भाषा में घटनाएँ क्रम से बताओ।.",
+    "concepts": [
+      "पात्र",
+      "घटनाक्रम",
+      "संवाद"
+    ],
+    "notes": "कहानी में कौन, कहाँ और क्या हुआ पहचानो। अपनी भाषा में घटनाएँ क्रम से बताओ।",
+    "practice": [
+      "किसी कहानी की शुरुआत और अंत बताओ।",
+      "दो मित्रों का छोटा संवाद लिखो।"
+    ],
+    "keywords": [
+      "पात्र",
+      "घटनाक्रम",
+      "संवाद",
+      "story"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-marathi-reading",
+    "grade": 2,
+    "subject": "Marathi",
+    "title": "मात्रांसह वाचन",
+    "summary": "मात्रा बदलली की शब्दाचा उच्चार बदलतो.",
+    "concepts": [
+      "मात्रा",
+      "शब्द",
+      "वाक्य"
+    ],
+    "notes": "मात्रा बदलली की शब्दाचा उच्चार बदलतो. शब्द वाचून त्याचा अर्थ चित्र किंवा वाक्यातून ओळखा.",
+    "practice": [
+      "तीन मात्रा असलेले शब्द लिहा.",
+      "आणि हे शब्द वाक्यात वापरा."
+    ],
+    "keywords": [
+      "मात्रा",
+      "शब्द",
+      "वाक्य",
+      "reading"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g2-marathi-sentence",
+    "grade": 2,
+    "subject": "Marathi",
+    "title": "सोपे वाक्य आणि प्रश्न",
+    "summary": "शब्द योग्य क्रमाने ठेवल्यास अर्थपूर्ण वाक्य तयार होते.",
+    "concepts": [
+      "वाक्यरचना",
+      "पूर्णविराम",
+      "प्रश्नचिन्ह"
+    ],
+    "notes": "शब्द योग्य क्रमाने ठेवल्यास अर्थपूर्ण वाक्य तयार होते. प्रश्नाच्या शेवटी प्रश्नचिन्ह वापरा.",
+    "practice": [
+      "पाऊस या विषयावर दोन वाक्ये लिहा.",
+      "तुझे नाव काय या वाक्याला योग्य चिन्ह लावा."
+    ],
+    "keywords": [
+      "वाक्यरचना",
+      "पूर्णविराम",
+      "प्रश्नचिन्ह",
+      "sentence"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g2-marathi-story",
+    "grade": 2,
+    "subject": "Marathi",
+    "title": "गोष्ट आणि संवाद",
+    "summary": "गोष्टीतील पात्रे व घडलेल्या घटना ओळखा.",
+    "concepts": [
+      "पात्र",
+      "घटनाक्रम",
+      "संवाद"
+    ],
+    "notes": "गोष्टीतील पात्रे व घडलेल्या घटना ओळखा. सुरुवात, मधला भाग आणि शेवट आपल्या शब्दांत सांगा.",
+    "practice": [
+      "एका गोष्टीचा शेवट सांगा.",
+      "मित्रांमधील छोटा संवाद लिहा."
+    ],
+    "keywords": [
+      "पात्र",
+      "घटनाक्रम",
+      "संवाद",
+      "story"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g2-mathematics-geometry-data",
+    "grade": 2,
+    "subject": "Mathematics",
+    "title": "Shapes, symmetry and picture graphs",
+    "summary": "A line of symmetry splits a shape into matching halves.",
+    "concepts": [
+      "2D shapes",
+      "3D shapes",
+      "symmetry",
+      "pictographs"
+    ],
+    "notes": "A line of symmetry splits a shape into matching halves. A rectangle has two such lines, while a circle has many. In a pictograph, read the key before counting symbols. If one star stands for two books, four stars represent eight books.",
+    "practice": [
+      "Draw a line of symmetry through a rectangle",
+      "Make a pictograph for 4 mangoes and 6 bananas."
+    ],
+    "keywords": [
+      "2D shapes",
+      "3D shapes",
+      "symmetry",
+      "pictographs",
+      "geometry data"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-mathematics-groups",
+    "grade": 2,
+    "subject": "Mathematics",
+    "title": "Equal groups and sharing",
+    "summary": "Four groups of three contain 3+3+3+3=12.",
+    "concepts": [
+      "repeated addition",
+      "multiplication",
+      "division"
+    ],
+    "notes": "Four groups of three contain 3+3+3+3=12. Sharing 12 objects equally among four people gives three each.",
+    "practice": [
+      "Draw 5 equal groups of 2",
+      "Share 15 counters among 3 friends."
+    ],
+    "keywords": [
+      "repeated addition",
+      "multiplication",
+      "division",
+      "groups"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-mathematics-measure",
+    "grade": 2,
+    "subject": "Mathematics",
+    "title": "Length, mass, time and money",
+    "summary": "Use a ruler for short lengths.",
+    "concepts": [
+      "centimetres",
+      "metres",
+      "kilograms",
+      "litres",
+      "clock"
+    ],
+    "notes": "Use a ruler for short lengths. A metre contains 100 centimetres. On an analogue clock the short hand tells the hour and long hand tells minutes.",
+    "practice": [
+      "What time is shown with short hand at 4 and long hand at 12?",
+      "₹50−₹18 equals how much?"
+    ],
+    "keywords": [
+      "centimetres",
+      "metres",
+      "kilograms",
+      "litres",
+      "clock",
+      "measure"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-mathematics-operations",
+    "grade": 2,
+    "subject": "Mathematics",
+    "title": "Addition and subtraction with regrouping",
+    "summary": "Ten ones can become one ten.",
+    "concepts": [
+      "carry",
+      "regrouping",
+      "word problems"
+    ],
+    "notes": "Ten ones can become one ten. In 48+27, 8+7=15, so write five ones and carry one ten; total 75.",
+    "practice": [
+      "Solve 64−28 using regrouping",
+      "A basket has 38 apples and 19 pears. Find the total."
+    ],
+    "keywords": [
+      "carry",
+      "regrouping",
+      "word problems",
+      "operations"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g2-mathematics-place-value",
+    "grade": 2,
+    "subject": "Mathematics",
+    "title": "Hundreds, tens and ones",
+    "summary": "A hundred is ten tens.",
+    "concepts": [
+      "place value",
+      "number comparison",
+      "expanded form"
+    ],
+    "notes": "A hundred is ten tens. 376 = 300 + 70 + 6. Compare hundreds first, then tens, then ones. For example, 408 is greater than 389 because four hundreds are greater than three, even though 389 has more tens and ones.",
+    "practice": [
+      "Write 408 in expanded form",
+      "Order 219, 192 and 291."
+    ],
+    "keywords": [
+      "place value",
+      "number comparison",
+      "expanded form"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g3-computer-science-hardware",
+    "grade": 3,
+    "subject": "Computer Science",
+    "title": "Computer hardware and software",
+    "summary": "Hardware is the physical equipment, while software is the set of instructions it follows.",
+    "concepts": [
+      "input",
+      "output",
+      "CPU",
+      "hardware",
+      "software"
+    ],
+    "notes": "Hardware is the physical equipment, while software is the set of instructions it follows. A keyboard gives input and a monitor provides output. The processor carries out instructions.",
+    "practice": [
+      "Classify mouse and drawing app",
+      "Name an input and an output device."
+    ],
+    "keywords": [
+      "input",
+      "output",
+      "CPU",
+      "hardware",
+      "software"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=20"
+    ]
+  },
+  {
+    "id": "g3-computer-science-word-processing",
+    "grade": 3,
+    "subject": "Computer Science",
+    "title": "Creating a simple document",
+    "summary": "A word processor helps write and edit documents.",
+    "concepts": [
+      "typing",
+      "editing",
+      "save",
+      "formatting"
+    ],
+    "notes": "A word processor helps write and edit documents. Select text before changing its size or style. Save files using a clear name and known folder.",
+    "practice": [
+      "Make a heading bold",
+      "Type and save a three-sentence document."
+    ],
+    "keywords": [
+      "typing",
+      "editing",
+      "save",
+      "formatting",
+      "word processing"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=20"
+    ]
+  },
+  {
+    "id": "g3-english-comprehension",
+    "grade": 3,
+    "subject": "English",
+    "title": "Understanding short passages",
+    "summary": "Read a passage twice, first for the overall meaning and again for details.",
+    "concepts": [
+      "main idea",
+      "detail",
+      "sequence",
+      "inference"
+    ],
+    "notes": "Read a passage twice, first for the overall meaning and again for details. An inference combines clues from the text with what you know.",
+    "practice": [
+      "Read “The ground is wet and the sky is cloudy” and infer what may have happened",
+      "Summarise a paragraph in one sentence."
+    ],
+    "keywords": [
+      "main idea",
+      "detail",
+      "sequence",
+      "inference",
+      "comprehension"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-english-grammar",
+    "grade": 3,
+    "subject": "English",
+    "title": "Sentence building and agreement",
+    "summary": "A subject names who or what a sentence concerns.",
+    "concepts": [
+      "noun",
+      "pronoun",
+      "verb",
+      "adjective",
+      "subject-verb agreement"
+    ],
+    "notes": "A subject names who or what a sentence concerns. A verb agrees with it: “The bird sings” but “The birds sing”. An adjective describes a noun.",
+    "practice": [
+      "Correct “The dogs runs”",
+      "Add an adjective to a sentence about a bicycle."
+    ],
+    "keywords": [
+      "noun",
+      "pronoun",
+      "verb",
+      "adjective",
+      "subject-verb agreement",
+      "grammar"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-english-speaking",
+    "grade": 3,
+    "subject": "English",
+    "title": "Listening, instructions and retelling",
+    "summary": "Good instructions say what to do and in what order.",
+    "concepts": [
+      "oral explanation",
+      "sequence",
+      "questions",
+      "vocabulary"
+    ],
+    "notes": "Good instructions say what to do and in what order. Ask a question when a step is unclear. Use connecting words first, next and finally.",
+    "practice": [
+      "Explain how to plant a seed in three steps",
+      "Ask a follow-up question about a story."
+    ],
+    "keywords": [
+      "oral explanation",
+      "sequence",
+      "questions",
+      "vocabulary",
+      "speaking"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-english-writing",
+    "grade": 3,
+    "subject": "English",
+    "title": "Paragraphs, letters and descriptions",
+    "summary": "Start a paragraph with its main idea and add relevant details.",
+    "concepts": [
+      "topic sentence",
+      "details",
+      "informal letter",
+      "punctuation"
+    ],
+    "notes": "Start a paragraph with its main idea and add relevant details. An informal letter includes a greeting, message and closing.",
+    "practice": [
+      "Write five sentences about a busy market",
+      "Write a short thank-you note."
+    ],
+    "keywords": [
+      "topic sentence",
+      "details",
+      "informal letter",
+      "punctuation",
+      "writing"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-environmental-studies-food-growing",
+    "grade": 3,
+    "subject": "Environmental Studies",
+    "title": "Food from farms and kitchens",
+    "summary": "Food travels from farms or other sources through shops and kitchens.",
+    "concepts": [
+      "crops",
+      "food groups",
+      "storage",
+      "food waste"
+    ],
+    "notes": "Food travels from farms or other sources through shops and kitchens. Grains provide energy, pulses supply protein and vegetables offer varied nutrients. Dry storage helps protect some foods.",
+    "practice": [
+      "Trace rice from field to plate",
+      "Suggest how to avoid wasting leftover food."
+    ],
+    "keywords": [
+      "crops",
+      "food groups",
+      "storage",
+      "food waste",
+      "food growing"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-environmental-studies-water",
+    "grade": 3,
+    "subject": "Environmental Studies",
+    "title": "Water in our surroundings",
+    "summary": "Rain, wells, lakes and rivers are water sources.",
+    "concepts": [
+      "water sources",
+      "conservation",
+      "storage",
+      "clean water"
+    ],
+    "notes": "Rain, wells, lakes and rivers are water sources. Communities store and distribute water. Use only known safe drinking water and avoid contaminating sources.",
+    "practice": [
+      "List three ways water is used at school",
+      "Create a plan for saving water while washing."
+    ],
+    "keywords": [
+      "water sources",
+      "conservation",
+      "storage",
+      "clean water",
+      "water"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-hindi-comprehension",
+    "grade": 3,
+    "subject": "Hindi",
+    "title": "अनुच्छेद और कहानी समझना",
+    "summary": "अनुच्छेद पढ़कर उसका मुख्य विषय खोजें। कहानी में पात्र क्या करते हैं और क्यों करते हैं, इस पर सोचें।.",
+    "concepts": [
+      "मुख्य विचार",
+      "पात्र",
+      "घटना",
+      "प्रश्न"
+    ],
+    "notes": "अनुच्छेद पढ़कर उसका मुख्य विषय खोजें। कहानी में पात्र क्या करते हैं और क्यों करते हैं, इस पर सोचें।",
+    "practice": [
+      "कहानी का सार तीन वाक्यों में लिखो।",
+      "किसी अनुच्छेद से दो प्रश्न बनाओ।"
+    ],
+    "keywords": [
+      "मुख्य विचार",
+      "पात्र",
+      "घटना",
+      "प्रश्न",
+      "comprehension"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-hindi-grammar",
+    "grade": 3,
+    "subject": "Hindi",
+    "title": "संज्ञा, सर्वनाम और क्रिया",
+    "summary": "संज्ञा नाम बताती है, सर्वनाम नाम की जगह आता है और क्रिया काम बताती है। रीमा खेलती है। वह खुश है। यहाँ वह सर्वनाम है।.",
+    "concepts": [
+      "संज्ञा",
+      "सर्वनाम",
+      "क्रिया",
+      "वचन"
+    ],
+    "notes": "संज्ञा नाम बताती है, सर्वनाम नाम की जगह आता है और क्रिया काम बताती है। रीमा खेलती है। वह खुश है। यहाँ वह सर्वनाम है।",
+    "practice": [
+      "बच्चे पढ़ते हैं में क्रिया बताओ।",
+      "दो संज्ञाओं के बहुवचन लिखो।"
+    ],
+    "keywords": [
+      "संज्ञा",
+      "सर्वनाम",
+      "क्रिया",
+      "वचन",
+      "grammar"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-hindi-writing",
+    "grade": 3,
+    "subject": "Hindi",
+    "title": "चित्र वर्णन और पत्र",
+    "summary": "चित्र में दिखाई देने वाली वस्तुओं और गतिविधियों का क्रमबद्ध वर्णन करें। पत्र में संबोधन, संदेश और समापन रखें।.",
+    "concepts": [
+      "चित्र वर्णन",
+      "अनुच्छेद",
+      "पत्र",
+      "विराम"
+    ],
+    "notes": "चित्र में दिखाई देने वाली वस्तुओं और गतिविधियों का क्रमबद्ध वर्णन करें। पत्र में संबोधन, संदेश और समापन रखें।",
+    "practice": [
+      "बगीचे का पाँच वाक्यों में वर्णन करो।",
+      "मित्र को धन्यवाद पत्र लिखो।"
+    ],
+    "keywords": [
+      "चित्र वर्णन",
+      "अनुच्छेद",
+      "पत्र",
+      "विराम",
+      "writing"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-marathi-comprehension",
+    "grade": 3,
+    "subject": "Marathi",
+    "title": "उतारा आणि गोष्ट समजून घेणे",
+    "summary": "उतारा वाचून मुख्य विषय शोधा.",
+    "concepts": [
+      "मुख्य विचार",
+      "पात्र",
+      "घटना",
+      "प्रश्न"
+    ],
+    "notes": "उतारा वाचून मुख्य विषय शोधा. गोष्टीतील घटना क्रमाने मांडा आणि पात्रांच्या कृतींचा विचार करा.",
+    "practice": [
+      "गोष्टीचा सारांश तीन वाक्यांत लिहा.",
+      "उताऱ्यावर दोन प्रश्न तयार करा."
+    ],
+    "keywords": [
+      "मुख्य विचार",
+      "पात्र",
+      "घटना",
+      "प्रश्न",
+      "comprehension"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g3-marathi-grammar",
+    "grade": 3,
+    "subject": "Marathi",
+    "title": "नाम, सर्वनाम आणि क्रियापद",
+    "summary": "नाम व्यक्ती, वस्तू किंवा ठिकाणाचे नाव सांगते.",
+    "concepts": [
+      "नाम",
+      "सर्वनाम",
+      "क्रियापद",
+      "वचन"
+    ],
+    "notes": "नाम व्यक्ती, वस्तू किंवा ठिकाणाचे नाव सांगते. सर्वनाम नामाऐवजी येते. क्रियापद कृती दाखवते. सीमा हसते, ती आनंदी आहे.",
+    "practice": [
+      "मुले धावतात यातील क्रियापद ओळखा.",
+      "दोन नामांचे अनेकवचन लिहा."
+    ],
+    "keywords": [
+      "नाम",
+      "सर्वनाम",
+      "क्रियापद",
+      "वचन",
+      "grammar"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g3-marathi-writing",
+    "grade": 3,
+    "subject": "Marathi",
+    "title": "चित्रवर्णन आणि पत्र",
+    "summary": "चित्रातील कृती आणि वस्तू नीट पाहून एका क्रमाने लिहा.",
+    "concepts": [
+      "चित्रवर्णन",
+      "परिच्छेद",
+      "पत्र"
+    ],
+    "notes": "चित्रातील कृती आणि वस्तू नीट पाहून एका क्रमाने लिहा. पत्रात मायना, मुख्य मजकूर व शेवट असतो.",
+    "practice": [
+      "शाळेचे वर्णन पाच वाक्यांत करा.",
+      "मित्राला छोटं पत्र लिहा."
+    ],
+    "keywords": [
+      "चित्रवर्णन",
+      "परिच्छेद",
+      "पत्र",
+      "writing"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g3-mathematics-fractions",
+    "grade": 3,
+    "subject": "Mathematics",
+    "title": "Parts of a whole and groups",
+    "summary": "Fractions describe equal parts.",
+    "concepts": [
+      "halves",
+      "thirds",
+      "quarters",
+      "equal parts"
+    ],
+    "notes": "Fractions describe equal parts. If a sandwich is cut into four equal pieces, three pieces are 3/4 of it. A quarter of 20 counters is five.",
+    "practice": [
+      "Shade two of four equal squares",
+      "Find half of 18."
+    ],
+    "keywords": [
+      "halves",
+      "thirds",
+      "quarters",
+      "equal parts",
+      "fractions"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-mathematics-geometry-data",
+    "grade": 3,
+    "subject": "Mathematics",
+    "title": "Geometry, patterns and data",
+    "summary": "A cube has six square faces, twelve edges and eight vertices.",
+    "concepts": [
+      "edges",
+      "faces",
+      "vertices",
+      "patterns",
+      "bar charts"
+    ],
+    "notes": "A cube has six square faces, twelve edges and eight vertices. A bar chart represents quantities using bars measured against a scale.",
+    "practice": [
+      "Draw a repeating pattern with three colours",
+      "Make a bar chart of 2, 5 and 4 books."
+    ],
+    "keywords": [
+      "edges",
+      "faces",
+      "vertices",
+      "patterns",
+      "bar charts",
+      "geometry data"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-mathematics-measurement",
+    "grade": 3,
+    "subject": "Mathematics",
+    "title": "Measuring and converting simple units",
+    "summary": "100 cm=1 m and 1000 g=1 kg.",
+    "concepts": [
+      "centimetre",
+      "metre",
+      "gram",
+      "kilogram",
+      "litre",
+      "time"
+    ],
+    "notes": "100 cm=1 m and 1000 g=1 kg. When adding lengths, use the same unit. For example, 1 m 20 cm plus 30 cm is 150 cm.",
+    "practice": [
+      "Convert 3 m into cm",
+      "Find the time 45 minutes after 2:00."
+    ],
+    "keywords": [
+      "centimetre",
+      "metre",
+      "gram",
+      "kilogram",
+      "litre",
+      "time",
+      "measurement"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-mathematics-multiply-divide",
+    "grade": 3,
+    "subject": "Mathematics",
+    "title": "Multiplication and division strategies",
+    "summary": "An array of six rows with four dots each contains 24 dots.",
+    "concepts": [
+      "times tables",
+      "arrays",
+      "division",
+      "remainder"
+    ],
+    "notes": "An array of six rows with four dots each contains 24 dots. For 25÷4, each of four groups can have six, with one left over.",
+    "practice": [
+      "Find 7×8 using an array",
+      "Share 29 biscuits among 5 plates."
+    ],
+    "keywords": [
+      "times tables",
+      "arrays",
+      "division",
+      "remainder",
+      "multiply divide"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-mathematics-numbers",
+    "grade": 3,
+    "subject": "Mathematics",
+    "title": "Four-digit numbers and operations",
+    "summary": "4,306 = 4,000+300+6.",
+    "concepts": [
+      "thousands",
+      "regrouping",
+      "estimation",
+      "addition",
+      "subtraction"
+    ],
+    "notes": "4,306 = 4,000+300+6. Estimate an answer before calculating: 389+202 is close to 400+200=600, so 591 is reasonable.",
+    "practice": [
+      "Order 3051, 3150 and 3015",
+      "Calculate 827−468."
+    ],
+    "keywords": [
+      "thousands",
+      "regrouping",
+      "estimation",
+      "addition",
+      "subtraction",
+      "numbers"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-science-air-light",
+    "grade": 3,
+    "subject": "Science",
+    "title": "Air, sunlight and shadows",
+    "summary": "Air occupies space even when we cannot see it.",
+    "concepts": [
+      "air",
+      "light sources",
+      "opaque",
+      "transparent",
+      "shadow"
+    ],
+    "notes": "Air occupies space even when we cannot see it. An opaque object blocks light and forms a shadow. The Sun supplies natural light and warmth.",
+    "practice": [
+      "Test whether paper and clear glass pass light",
+      "Explain how the shadow of a tree changes during a day."
+    ],
+    "keywords": [
+      "air",
+      "light sources",
+      "opaque",
+      "transparent",
+      "shadow",
+      "air light"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-science-birds-insects",
+    "grade": 3,
+    "subject": "Science",
+    "title": "Birds, insects and their features",
+    "summary": "Birds have feathers and beaks suited to different foods.",
+    "concepts": [
+      "feathers",
+      "beak",
+      "wings",
+      "insect body",
+      "habitat"
+    ],
+    "notes": "Birds have feathers and beaks suited to different foods. Insects have three main body sections and six legs. Observe their movement and behaviour without disturbing nests.",
+    "practice": [
+      "Compare a duck's and sparrow's feet",
+      "Draw a butterfly and count its legs."
+    ],
+    "keywords": [
+      "feathers",
+      "beak",
+      "wings",
+      "insect body",
+      "habitat",
+      "birds insects"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-science-human-body",
+    "grade": 3,
+    "subject": "Science",
+    "title": "Our bodies and healthy habits",
+    "summary": "Teeth cut and crush food.",
+    "concepts": [
+      "teeth",
+      "digestion",
+      "senses",
+      "exercise"
+    ],
+    "notes": "Teeth cut and crush food. The digestive system breaks food down so the body can use nutrients. Regular movement, rest and hygiene support well-being.",
+    "practice": [
+      "Name two sets of teeth and their jobs",
+      "Explain why washing hands before eating matters."
+    ],
+    "keywords": [
+      "teeth",
+      "digestion",
+      "senses",
+      "exercise",
+      "human body"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-science-matter",
+    "grade": 3,
+    "subject": "Science",
+    "title": "Materials and their properties",
+    "summary": "Solids hold their shape, liquids flow to fit containers and gases spread to fill available space.",
+    "concepts": [
+      "solid",
+      "liquid",
+      "gas",
+      "roughness",
+      "solubility"
+    ],
+    "notes": "Solids hold their shape, liquids flow to fit containers and gases spread to fill available space. Different materials are useful because of their properties.",
+    "practice": [
+      "Compare a wooden spoon and rubber band",
+      "Observe whether sugar dissolves in water."
+    ],
+    "keywords": [
+      "solid",
+      "liquid",
+      "gas",
+      "roughness",
+      "solubility",
+      "matter"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-science-plants-animals",
+    "grade": 3,
+    "subject": "Science",
+    "title": "Plant and animal life",
+    "summary": "Plants use sunlight and other resources to make food.",
+    "concepts": [
+      "germination",
+      "plant parts",
+      "animal classification",
+      "feeding"
+    ],
+    "notes": "Plants use sunlight and other resources to make food. Animals obtain energy by eating plants, other animals or both. Classify organisms by observed features, not guesses.",
+    "practice": [
+      "Draw a seedling with labels",
+      "Compare the feeding habits of a cow and a cat."
+    ],
+    "keywords": [
+      "germination",
+      "plant parts",
+      "animal classification",
+      "feeding",
+      "plants animals"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-social-studies-community",
+    "grade": 3,
+    "subject": "Social Studies",
+    "title": "Families, neighbourhood and occupations",
+    "summary": "A community is made up of people who share places or needs.",
+    "concepts": [
+      "community",
+      "occupations",
+      "transport",
+      "public services"
+    ],
+    "notes": "A community is made up of people who share places or needs. People do different jobs and depend on each other's work. Transport and messages connect distant places.",
+    "practice": [
+      "Compare work done by a farmer and a bus driver",
+      "Explain why public spaces need shared rules."
+    ],
+    "keywords": [
+      "community",
+      "occupations",
+      "transport",
+      "public services"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-social-studies-maps",
+    "grade": 3,
+    "subject": "Social Studies",
+    "title": "Maps and directions",
+    "summary": "A map is a drawing of an area from above.",
+    "concepts": [
+      "landmarks",
+      "symbols",
+      "cardinal directions",
+      "routes"
+    ],
+    "notes": "A map is a drawing of an area from above. Symbols stand for features, and a key explains them. North, east, south and west describe direction.",
+    "practice": [
+      "Draw a classroom map with a key",
+      "Describe a route using two directions."
+    ],
+    "keywords": [
+      "landmarks",
+      "symbols",
+      "cardinal directions",
+      "routes",
+      "maps"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g3-social-studies-past-present",
+    "grade": 3,
+    "subject": "Social Studies",
+    "title": "Time, celebrations and change",
+    "summary": "A timeline places events in order.",
+    "concepts": [
+      "timeline",
+      "past",
+      "present",
+      "customs",
+      "diversity"
+    ],
+    "notes": "A timeline places events in order. Older objects and accounts can show how daily life changed. People may celebrate different festivals and share common values of respect.",
+    "practice": [
+      "Create a timeline of three fictional school events",
+      "Compare an old communication method with a modern one."
+    ],
+    "keywords": [
+      "timeline",
+      "past",
+      "present",
+      "customs",
+      "diversity",
+      "past present"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g4-computer-science-documents",
+    "grade": 4,
+    "subject": "Computer Science",
+    "title": "Formatting documents and presentations",
+    "summary": "Headings make documents easy to scan.",
+    "concepts": [
+      "headings",
+      "alignment",
+      "lists",
+      "slides",
+      "images"
+    ],
+    "notes": "Headings make documents easy to scan. Use lists for related points and keep slide text short. Choose readable text and images you have permission to use.",
+    "practice": [
+      "Create a slide outline for a plant project",
+      "Explain the difference between a heading and body text."
+    ],
+    "keywords": [
+      "headings",
+      "alignment",
+      "lists",
+      "slides",
+      "images",
+      "documents"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=20"
+    ]
+  },
+  {
+    "id": "g4-computer-science-files",
+    "grade": 4,
+    "subject": "Computer Science",
+    "title": "Files, folders and digital responsibility",
+    "summary": "Folders organise related files.",
+    "concepts": [
+      "file",
+      "folder",
+      "filename",
+      "privacy",
+      "backup"
+    ],
+    "notes": "Folders organise related files. Give each a meaningful name. Do not share private information or open unexpected attachments without a trusted adult's guidance.",
+    "practice": [
+      "Plan folders for school subjects",
+      "Explain why you should not share a password."
+    ],
+    "keywords": [
+      "file",
+      "folder",
+      "filename",
+      "privacy",
+      "backup",
+      "files"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=20"
+    ]
+  },
+  {
+    "id": "g4-english-grammar",
+    "grade": 4,
+    "subject": "English",
+    "title": "Tenses, conjunctions and agreement",
+    "summary": "Tenses locate actions in time: walk, walked, will walk.",
+    "concepts": [
+      "past",
+      "present",
+      "future",
+      "conjunction",
+      "subject-verb agreement"
+    ],
+    "notes": "Tenses locate actions in time: walk, walked, will walk. Conjunctions connect ideas: “I carried an umbrella because it was raining.”",
+    "practice": [
+      "Change “He writes neatly” to past tense",
+      "Join “I was tired” and “I finished the work” using but."
+    ],
+    "keywords": [
+      "past",
+      "present",
+      "future",
+      "conjunction",
+      "subject-verb agreement",
+      "grammar"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g4-english-oral-language",
+    "grade": 4,
+    "subject": "English",
+    "title": "Discuss, explain and present",
+    "summary": "Give a reason for your opinion and listen to another view.",
+    "concepts": [
+      "discussion",
+      "opinions",
+      "reasons",
+      "audience"
+    ],
+    "notes": "Give a reason for your opinion and listen to another view. When explaining a process, place steps in order and use examples appropriate for the listener.",
+    "practice": [
+      "Explain how to save electricity",
+      "Give one reason for and one against a longer lunch break."
+    ],
+    "keywords": [
+      "discussion",
+      "opinions",
+      "reasons",
+      "audience",
+      "oral language"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g4-english-reading",
+    "grade": 4,
+    "subject": "English",
+    "title": "Find evidence and summarise",
+    "summary": "Select the most important ideas and leave out repeated details when summarising.",
+    "concepts": [
+      "main idea",
+      "supporting evidence",
+      "inference",
+      "summarising"
+    ],
+    "notes": "Select the most important ideas and leave out repeated details when summarising. Support an inference by pointing to words or actions in the text.",
+    "practice": [
+      "Summarise a short news paragraph in two sentences",
+      "Explain what clue suggests a character is excited."
+    ],
+    "keywords": [
+      "main idea",
+      "supporting evidence",
+      "inference",
+      "summarising",
+      "reading"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g4-english-writing",
+    "grade": 4,
+    "subject": "English",
+    "title": "Structured paragraphs and letters",
+    "summary": "A clear paragraph begins with a main idea, adds details in a useful order and ends naturally.",
+    "concepts": [
+      "topic sentence",
+      "description",
+      "formal request",
+      "revision"
+    ],
+    "notes": "A clear paragraph begins with a main idea, adds details in a useful order and ends naturally. Revise unclear words and check punctuation. A request letter should be polite and specific.",
+    "practice": [
+      "Write a paragraph describing a library",
+      "Draft a letter requesting permission for a class activity."
+    ],
+    "keywords": [
+      "topic sentence",
+      "description",
+      "formal request",
+      "revision",
+      "writing"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g4-environmental-studies-shelter-materials",
+    "grade": 4,
+    "subject": "Environmental Studies",
+    "title": "Homes, settlements and resources",
+    "summary": "Buildings differ with climate, available materials and household needs.",
+    "concepts": [
+      "shelter",
+      "local materials",
+      "weather",
+      "water use"
+    ],
+    "notes": "Buildings differ with climate, available materials and household needs. Sloping roofs help rain run off; shaded spaces can reduce heat. Communities manage common water and sanitation needs.",
+    "practice": [
+      "Compare two types of houses",
+      "Explain how a community could reduce water waste."
+    ],
+    "keywords": [
+      "shelter",
+      "local materials",
+      "weather",
+      "water use",
+      "shelter materials"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g4-environmental-studies-travel",
+    "grade": 4,
+    "subject": "Environmental Studies",
+    "title": "Travel, work and changing communities",
+    "summary": "People sometimes move for work, education or safety.",
+    "concepts": [
+      "migration",
+      "transport",
+      "livelihoods",
+      "shared resources"
+    ],
+    "notes": "People sometimes move for work, education or safety. Transport carries people and goods, affecting time and the environment. Listen respectfully to experiences that differ from yours.",
+    "practice": [
+      "Compare travel by bicycle and bus",
+      "Draw a supply journey from farm to market."
+    ],
+    "keywords": [
+      "migration",
+      "transport",
+      "livelihoods",
+      "shared resources",
+      "travel"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g4-hindi-comprehension",
+    "grade": 4,
+    "subject": "Hindi",
+    "title": "गद्य और कविता का अर्थ",
+    "summary": "गद्य के विचार और कविता की भावना अपने शब्दों में समझाएँ। अनजान शब्द का अर्थ आसपास के वाक्यों से अनुमान लगाएँ।.",
+    "concepts": [
+      "मुख्य भाव",
+      "संदर्भ",
+      "भावना",
+      "सारांश"
+    ],
+    "notes": "गद्य के विचार और कविता की भावना अपने शब्दों में समझाएँ। अनजान शब्द का अर्थ आसपास के वाक्यों से अनुमान लगाएँ।",
+    "practice": [
+      "किसी छोटी कविता का भाव लिखो।",
+      "गद्यांश से मुख्य विचार और दो विवरण खोजो।"
+    ],
+    "keywords": [
+      "मुख्य भाव",
+      "संदर्भ",
+      "भावना",
+      "सारांश",
+      "comprehension"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g4-hindi-grammar",
+    "grade": 4,
+    "subject": "Hindi",
+    "title": "काल, विशेषण और वाक्य",
+    "summary": "विशेषण संज्ञा की विशेषता बताता है। काल से काम का समय पता चलता है: वह जाता है, गया था, जाएगा।.",
+    "concepts": [
+      "काल",
+      "विशेषण",
+      "लिंग",
+      "वचन",
+      "संयोजक"
+    ],
+    "notes": "विशेषण संज्ञा की विशेषता बताता है। काल से काम का समय पता चलता है: वह जाता है, गया था, जाएगा।",
+    "practice": [
+      "लाल फूल में विशेषण बताओ।",
+      "वह पढ़ता है को भूतकाल में बदलो।"
+    ],
+    "keywords": [
+      "काल",
+      "विशेषण",
+      "लिंग",
+      "वचन",
+      "संयोजक",
+      "grammar"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g4-hindi-writing",
+    "grade": 4,
+    "subject": "Hindi",
+    "title": "अनुच्छेद, पत्र और अनुभव",
+    "summary": "पहले मुख्य विचार लिखें और उसके बाद संबंधित विवरण जोड़ें। लिखे हुए वाक्य दोबारा पढ़कर वर्तनी व विराम सुधारें।.",
+    "concepts": [
+      "अनुच्छेद",
+      "पत्र",
+      "वर्णन",
+      "संपादन"
+    ],
+    "notes": "पहले मुख्य विचार लिखें और उसके बाद संबंधित विवरण जोड़ें। लिखे हुए वाक्य दोबारा पढ़कर वर्तनी व विराम सुधारें।",
+    "practice": [
+      "पुस्तकालय पर छह वाक्य लिखो।",
+      "शिक्षक को एक विनम्र अनुरोध पत्र लिखो।"
+    ],
+    "keywords": [
+      "अनुच्छेद",
+      "पत्र",
+      "वर्णन",
+      "संपादन",
+      "writing"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g4-marathi-comprehension",
+    "grade": 4,
+    "subject": "Marathi",
+    "title": "गद्य आणि कवितेचा आशय",
+    "summary": "उताऱ्यातील प्रमुख विचार आणि कवितेतील भावना आपल्या शब्दांत सांगा.",
+    "concepts": [
+      "मुख्य आशय",
+      "भाव",
+      "संदर्भ",
+      "सारांश"
+    ],
+    "notes": "उताऱ्यातील प्रमुख विचार आणि कवितेतील भावना आपल्या शब्दांत सांगा. नवीन शब्दाचा अर्थ आजूबाजूच्या वाक्यांवरून ओळखा.",
+    "practice": [
+      "छोट्या कवितेचा आशय लिहा.",
+      "उताऱ्यातील दोन महत्त्वाचे मुद्दे लिहा."
+    ],
+    "keywords": [
+      "मुख्य आशय",
+      "भाव",
+      "संदर्भ",
+      "सारांश",
+      "comprehension"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g4-marathi-grammar",
+    "grade": 4,
+    "subject": "Marathi",
+    "title": "विशेषण, काळ आणि वाक्य",
+    "summary": "विशेषण नामाचा गुण सांगते.",
+    "concepts": [
+      "विशेषण",
+      "काळ",
+      "लिंग",
+      "वचन"
+    ],
+    "notes": "विशेषण नामाचा गुण सांगते. क्रियापदाचा काळ कृती कधी घडते हे दाखवतो: मी खेळतो, खेळलो, खेळेन.",
+    "practice": [
+      "निळे आकाश यातील विशेषण ओळखा.",
+      "ती वाचते हे भूतकाळात लिहा."
+    ],
+    "keywords": [
+      "विशेषण",
+      "काळ",
+      "लिंग",
+      "वचन",
+      "grammar"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g4-marathi-writing",
+    "grade": 4,
+    "subject": "Marathi",
+    "title": "अनुभवलेखन आणि पत्र",
+    "summary": "विषयाशी संबंधित विचार क्रमाने लिहा.",
+    "concepts": [
+      "परिच्छेद",
+      "अनुभव",
+      "पत्र",
+      "दुरुस्ती"
+    ],
+    "notes": "विषयाशी संबंधित विचार क्रमाने लिहा. लिहिलेला मजकूर पुन्हा वाचून शब्दलेखन व विरामचिन्हे तपासा.",
+    "practice": [
+      "पावसाळ्यातील अनुभव सहा वाक्यांत लिहा.",
+      "शिक्षकांना नम्र विनंतीपत्र लिहा."
+    ],
+    "keywords": [
+      "परिच्छेद",
+      "अनुभव",
+      "पत्र",
+      "दुरुस्ती",
+      "writing"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g4-mathematics-fractions",
+    "grade": 4,
+    "subject": "Mathematics",
+    "title": "Equivalent fractions and decimals",
+    "summary": "Equivalent fractions represent equal amounts: 1/2=2/4.",
+    "concepts": [
+      "numerator",
+      "denominator",
+      "equivalence",
+      "tenths",
+      "hundredths"
+    ],
+    "notes": "Equivalent fractions represent equal amounts: 1/2=2/4. A tenth is 0.1, so 7/10=0.7. To compare equal denominators, compare numerators.",
+    "practice": [
+      "Find two fractions equal to 3/4",
+      "Write 0.35 as hundredths."
+    ],
+    "keywords": [
+      "numerator",
+      "denominator",
+      "equivalence",
+      "tenths",
+      "hundredths",
+      "fractions"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g4-mathematics-geometry-data",
+    "grade": 4,
+    "subject": "Mathematics",
+    "title": "Angles, symmetry and graphs",
+    "summary": "A right angle is a square corner.",
+    "concepts": [
+      "right angle",
+      "acute angle",
+      "obtuse angle",
+      "scale",
+      "bar graph"
+    ],
+    "notes": "A right angle is a square corner. An acute angle is smaller and an obtuse angle larger than a right angle but smaller than a straight angle. Graph scales can count in twos or fives.",
+    "practice": [
+      "Identify two right angles around the room",
+      "Read a graph with 5 units per marked interval."
+    ],
+    "keywords": [
+      "right angle",
+      "acute angle",
+      "obtuse angle",
+      "scale",
+      "bar graph",
+      "geometry data"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g4-mathematics-large-numbers",
+    "grade": 4,
+    "subject": "Mathematics",
+    "title": "Large numbers and estimation",
+    "summary": "In 36,482, the 6 represents six thousand.",
+    "concepts": [
+      "place value",
+      "rounding",
+      "operations",
+      "word problems"
+    ],
+    "notes": "In 36,482, the 6 represents six thousand. To round 36,482 to the nearest thousand, inspect the hundreds digit; 482 is below half a thousand, so the result is 36,000.",
+    "practice": [
+      "Write 72,519 in expanded form",
+      "Estimate and calculate 3,475+2,826."
+    ],
+    "keywords": [
+      "place value",
+      "rounding",
+      "operations",
+      "word problems",
+      "large numbers"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g4-mathematics-measurement",
+    "grade": 4,
+    "subject": "Mathematics",
+    "title": "Perimeter, area and measurement",
+    "summary": "Perimeter is the distance around a figure; area measures the space inside.",
+    "concepts": [
+      "perimeter",
+      "area",
+      "square units",
+      "mass",
+      "capacity",
+      "elapsed time"
+    ],
+    "notes": "Perimeter is the distance around a figure; area measures the space inside. A rectangle 6 cm by 4 cm has perimeter 20 cm and area 24 cm².",
+    "practice": [
+      "Find both measures for an 8 cm by 3 cm rectangle",
+      "Convert 2 L 250 mL into millilitres."
+    ],
+    "keywords": [
+      "perimeter",
+      "area",
+      "square units",
+      "mass",
+      "capacity",
+      "elapsed time",
+      "measurement"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g4-mathematics-multiplication-division",
+    "grade": 4,
+    "subject": "Mathematics",
+    "title": "Multi-digit multiplication and division",
+    "summary": "23×14 can be split into 23×10+23×4=230+92=322.",
+    "concepts": [
+      "partial products",
+      "long division",
+      "remainders",
+      "checking"
+    ],
+    "notes": "23×14 can be split into 23×10+23×4=230+92=322. Check division by multiplying divisor and quotient and adding the remainder.",
+    "practice": [
+      "Calculate 36×24",
+      "Divide 467 by 5 and check."
+    ],
+    "keywords": [
+      "partial products",
+      "long division",
+      "remainders",
+      "checking",
+      "multiplication division"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes"
+    ]
+  },
+  {
+    "id": "g4-science-body",
+    "grade": 4,
+    "subject": "Science",
+    "title": "Body systems and nutrition",
+    "summary": "The lungs exchange gases while the heart pumps blood around the body.",
+    "concepts": [
+      "digestion",
+      "breathing",
+      "circulation",
+      "nutrition"
+    ],
+    "notes": "The lungs exchange gases while the heart pumps blood around the body. Digestion breaks food into smaller substances that can be absorbed. A varied diet provides different nutrients.",
+    "practice": [
+      "Name two organs involved in digestion",
+      "Explain how physical activity changes breathing."
+    ],
+    "keywords": [
+      "digestion",
+      "breathing",
+      "circulation",
+      "nutrition",
+      "body"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g4-science-force-light",
+    "grade": 4,
+    "subject": "Science",
+    "title": "Forces, light and sound",
+    "summary": "A push or pull can change motion.",
+    "concepts": [
+      "push",
+      "pull",
+      "friction",
+      "shadow",
+      "vibration"
+    ],
+    "notes": "A push or pull can change motion. Friction resists sliding. Shadows appear when an opaque object blocks light; sound is produced by vibrations.",
+    "practice": [
+      "Explain why a ball slows on grass",
+      "Compare the shadow of clear plastic and card."
+    ],
+    "keywords": [
+      "push",
+      "pull",
+      "friction",
+      "shadow",
+      "vibration",
+      "force light"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g4-science-matter-water",
+    "grade": 4,
+    "subject": "Science",
+    "title": "States of matter and water cycle",
+    "summary": "Heating ice can turn it into liquid water; further heating can lead to evaporation.",
+    "concepts": [
+      "evaporation",
+      "condensation",
+      "melting",
+      "freezing"
+    ],
+    "notes": "Heating ice can turn it into liquid water; further heating can lead to evaporation. Water vapour cools into droplets during condensation. These changes help explain clouds and rainfall.",
+    "practice": [
+      "Explain droplets on a cold glass",
+      "Draw a simple water cycle."
+    ],
+    "keywords": [
+      "evaporation",
+      "condensation",
+      "melting",
+      "freezing",
+      "matter water"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g4-science-movement",
+    "grade": 4,
+    "subject": "Science",
+    "title": "The skeleton, muscles and movement",
+    "summary": "The skeleton supports the body and protects organs.",
+    "concepts": [
+      "bones",
+      "joints",
+      "muscles",
+      "protection"
+    ],
+    "notes": "The skeleton supports the body and protects organs. Joints allow movement. Muscles pull on bones to make movement possible, often working in opposing pairs.",
+    "practice": [
+      "Name a joint you use when bending an arm",
+      "Explain why the skull is important."
+    ],
+    "keywords": [
+      "bones",
+      "joints",
+      "muscles",
+      "protection",
+      "movement"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g4-science-plant-reproduction",
+    "grade": 4,
+    "subject": "Science",
+    "title": "How flowering plants reproduce",
+    "summary": "Pollen moves to the receptive part of a flower during pollination.",
+    "concepts": [
+      "flower",
+      "pollen",
+      "pollination",
+      "seed",
+      "dispersal"
+    ],
+    "notes": "Pollen moves to the receptive part of a flower during pollination. Some plants rely on insects or wind. Seeds develop after fertilisation and can spread by wind, water or animals.",
+    "practice": [
+      "Draw a flower and label pollen-bearing parts",
+      "Explain one way seeds travel."
+    ],
+    "keywords": [
+      "flower",
+      "pollen",
+      "pollination",
+      "seed",
+      "dispersal",
+      "plant reproduction"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g4-science-plants-ecosystems",
+    "grade": 4,
+    "subject": "Science",
+    "title": "Plants, habitats and food relationships",
+    "summary": "Leaves use light, water and carbon dioxide to make sugars and release oxygen.",
+    "concepts": [
+      "photosynthesis",
+      "adaptation",
+      "food chain",
+      "decomposers"
+    ],
+    "notes": "Leaves use light, water and carbon dioxide to make sugars and release oxygen. Food chains show energy passing through organisms, for example grass → rabbit → fox. Decomposers recycle materials.",
+    "practice": [
+      "Draw a three-link food chain",
+      "Explain why plants need suitable light."
+    ],
+    "keywords": [
+      "photosynthesis",
+      "adaptation",
+      "food chain",
+      "decomposers",
+      "plants ecosystems"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g4-science-water-air",
+    "grade": 4,
+    "subject": "Science",
+    "title": "Water and air as resources",
+    "summary": "Air and water support organisms.",
+    "concepts": [
+      "water quality",
+      "air quality",
+      "resource protection",
+      "measurement"
+    ],
+    "notes": "Air and water support organisms. Smoke and waste can damage air and water quality. Measure water use with marked containers to compare before and after conservation.",
+    "practice": [
+      "Record how much water one tap uses in a fixed time with adult help",
+      "Suggest two ways to reduce smoke."
+    ],
+    "keywords": [
+      "water quality",
+      "air quality",
+      "resource protection",
+      "measurement",
+      "water air"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g4-social-studies-government",
+    "grade": 4,
+    "subject": "Social Studies",
+    "title": "Local government and civic roles",
+    "summary": "Local bodies manage many shared services, such as local roads, sanitation, drainage and public facilities.",
+    "concepts": [
+      "panchayat",
+      "municipality",
+      "public services",
+      "responsibility"
+    ],
+    "notes": "Local bodies manage many shared services, such as local roads, sanitation, drainage and public facilities. Citizens can participate through lawful community discussion and care for public property.",
+    "practice": [
+      "Identify two services a local body provides",
+      "Write one suggestion for a cleaner neighbourhood."
+    ],
+    "keywords": [
+      "panchayat",
+      "municipality",
+      "public services",
+      "responsibility",
+      "government"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g4-social-studies-history",
+    "grade": 4,
+    "subject": "Social Studies",
+    "title": "Sources of local history",
+    "summary": "Historians compare sources such as old tools, buildings, inscriptions and spoken accounts.",
+    "concepts": [
+      "artefacts",
+      "oral history",
+      "chronology",
+      "heritage"
+    ],
+    "notes": "Historians compare sources such as old tools, buildings, inscriptions and spoken accounts. One source may be incomplete. Preserve historic places and record observations respectfully.",
+    "practice": [
+      "Explain what an old coin might reveal",
+      "Put three fictional historical events in order."
+    ],
+    "keywords": [
+      "artefacts",
+      "oral history",
+      "chronology",
+      "heritage",
+      "history"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g4-social-studies-india",
+    "grade": 4,
+    "subject": "Social Studies",
+    "title": "India's geography and diversity",
+    "summary": "India has varied landscapes, including mountains, coastal plains and plateaus.",
+    "concepts": [
+      "map",
+      "states",
+      "physical features",
+      "climate",
+      "culture"
+    ],
+    "notes": "India has varied landscapes, including mountains, coastal plains and plateaus. Weather, resources and history influence local occupations and traditions, but people within a region also differ.",
+    "practice": [
+      "Locate Maharashtra and two neighbouring states on a map",
+      "Compare two landforms and their features."
+    ],
+    "keywords": [
+      "map",
+      "states",
+      "physical features",
+      "climate",
+      "culture",
+      "india"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-computer-science-algorithms",
+    "grade": 5,
+    "subject": "Computer Science",
+    "title": "Algorithms and safe internet use",
+    "summary": "An algorithm gives ordered instructions to solve a problem.",
+    "concepts": [
+      "step-by-step instructions",
+      "sequence",
+      "loops",
+      "search",
+      "privacy"
+    ],
+    "notes": "An algorithm gives ordered instructions to solve a problem. A repeated step can be written as a loop. Check information with trusted sources and keep personal details private.",
+    "practice": [
+      "Write a sequence for arranging books",
+      "Describe an example of a repeated instruction."
+    ],
+    "keywords": [
+      "step-by-step instructions",
+      "sequence",
+      "loops",
+      "search",
+      "privacy",
+      "algorithms"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=20"
+    ]
+  },
+  {
+    "id": "g5-computer-science-spreadsheets",
+    "grade": 5,
+    "subject": "Computer Science",
+    "title": "Tables, spreadsheets and digital organisation",
+    "summary": "A spreadsheet arranges data in rows and columns.",
+    "concepts": [
+      "cell",
+      "row",
+      "column",
+      "formula",
+      "chart"
+    ],
+    "notes": "A spreadsheet arranges data in rows and columns. Cells have addresses such as B3; a simple formula =SUM(B2:B5) totals values. Label data clearly and check results.",
+    "practice": [
+      "Create a table of weekly reading minutes",
+      "Write a formula to add three values in A1 to A3."
+    ],
+    "keywords": [
+      "cell",
+      "row",
+      "column",
+      "formula",
+      "chart",
+      "spreadsheets"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=20"
+    ]
+  },
+  {
+    "id": "g5-english-grammar",
+    "grade": 5,
+    "subject": "English",
+    "title": "Clauses, tenses and sentence variety",
+    "summary": "A clause contains a subject and verb.",
+    "concepts": [
+      "simple sentence",
+      "compound sentence",
+      "tense",
+      "direct speech",
+      "punctuation"
+    ],
+    "notes": "A clause contains a subject and verb. Join related complete clauses using conjunctions: “I finished the puzzle, and Tara checked it.” Quotation marks indicate a speaker's exact words.",
+    "practice": [
+      "Combine two short sentences using although",
+      "Punctuate a sentence reporting a speaker's words."
+    ],
+    "keywords": [
+      "simple sentence",
+      "compound sentence",
+      "tense",
+      "direct speech",
+      "punctuation",
+      "grammar"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-english-reading",
+    "grade": 5,
+    "subject": "English",
+    "title": "Analyse fiction and informational texts",
+    "summary": "A theme is a broad idea a story explores.",
+    "concepts": [
+      "theme",
+      "fact",
+      "opinion",
+      "inference",
+      "summary"
+    ],
+    "notes": "A theme is a broad idea a story explores. Distinguish checkable facts from opinions and support interpretations with details. Summarise the message rather than copying whole sentences.",
+    "practice": [
+      "Identify a fact and an opinion in a short article",
+      "Explain a character's decision with evidence."
+    ],
+    "keywords": [
+      "theme",
+      "fact",
+      "opinion",
+      "inference",
+      "summary",
+      "reading"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-english-speaking",
+    "grade": 5,
+    "subject": "English",
+    "title": "Presenting and responding thoughtfully",
+    "summary": "Introduce a topic, state two or three main points and finish with a useful conclusion.",
+    "concepts": [
+      "public speaking",
+      "evidence",
+      "discussion",
+      "active listening"
+    ],
+    "notes": "Introduce a topic, state two or three main points and finish with a useful conclusion. Answer questions honestly and distinguish what you know from guesses.",
+    "practice": [
+      "Give a one-minute presentation on recycling",
+      "Ask two thoughtful questions about a classmate's presentation."
+    ],
+    "keywords": [
+      "public speaking",
+      "evidence",
+      "discussion",
+      "active listening",
+      "speaking"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-english-writing",
+    "grade": 5,
+    "subject": "English",
+    "title": "Reports, stories and formal communication",
+    "summary": "Organise a report around the purpose, facts or observations and conclusion.",
+    "concepts": [
+      "planning",
+      "paragraphing",
+      "report",
+      "formal letter",
+      "editing"
+    ],
+    "notes": "Organise a report around the purpose, facts or observations and conclusion. A story can use a setting, problem and resolution. Edit for clarity, relevant details and consistent tense.",
+    "practice": [
+      "Write a brief report on a clean-up activity",
+      "Plan a story with a surprising but believable ending."
+    ],
+    "keywords": [
+      "planning",
+      "paragraphing",
+      "report",
+      "formal letter",
+      "editing",
+      "writing"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-environmental-studies-observation",
+    "grade": 5,
+    "subject": "Environmental Studies",
+    "title": "Investigating everyday environmental questions",
+    "summary": "Start with a question, observe carefully, record results and explain the evidence.",
+    "concepts": [
+      "observation",
+      "classification",
+      "measurement",
+      "fair comparison"
+    ],
+    "notes": "Start with a question, observe carefully, record results and explain the evidence. Change one condition at a time during a fair comparison. Measure drying time for two identical wet cloths placed in different conditions.",
+    "practice": [
+      "Design a fair comparison of seed growth",
+      "Record three environmental observations in a table."
+    ],
+    "keywords": [
+      "observation",
+      "classification",
+      "measurement",
+      "fair comparison"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php",
+      "https://www.ncert.nic.in/pdf/Bridge_Programme/Grade5/Bridge_Programme-TWAU_Grade5.pdf"
+    ]
+  },
+  {
+    "id": "g5-environmental-studies-resources",
+    "grade": 5,
+    "subject": "Environmental Studies",
+    "title": "Natural resources and sustainable living",
+    "summary": "Soil, water, air and living organisms support communities.",
+    "concepts": [
+      "water conservation",
+      "soil",
+      "waste",
+      "energy",
+      "responsibility"
+    ],
+    "notes": "Soil, water, air and living organisms support communities. Reducing waste and repairing usable objects conserve resources. Compare solutions by benefits, costs and who can access them.",
+    "practice": [
+      "Design a school plan to reduce disposable waste",
+      "Explain how tree cover helps soil."
+    ],
+    "keywords": [
+      "water conservation",
+      "soil",
+      "waste",
+      "energy",
+      "responsibility",
+      "resources"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php",
+      "https://www.ncert.nic.in/pdf/Bridge_Programme/Grade5/Bridge_Programme-TWAU_Grade5.pdf"
+    ]
+  },
+  {
+    "id": "g5-hindi-grammar",
+    "grade": 5,
+    "subject": "Hindi",
+    "title": "वाक्य रचना और भाषा प्रयोग",
+    "summary": "दो विचार जोड़ने के लिए और, लेकिन, क्योंकि जैसे संयोजक उपयोगी हैं। वाक्य में काल और वचन का मेल रखें।.",
+    "concepts": [
+      "काल",
+      "विशेषण",
+      "सर्वनाम",
+      "संयोजक",
+      "विराम"
+    ],
+    "notes": "दो विचार जोड़ने के लिए और, लेकिन, क्योंकि जैसे संयोजक उपयोगी हैं। वाक्य में काल और वचन का मेल रखें।",
+    "practice": [
+      "दो वाक्य क्योंकि से जोड़ो।",
+      "वह कल आएँगे में मेल ठीक करो।"
+    ],
+    "keywords": [
+      "काल",
+      "विशेषण",
+      "सर्वनाम",
+      "संयोजक",
+      "विराम",
+      "grammar"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-hindi-reading",
+    "grade": 5,
+    "subject": "Hindi",
+    "title": "गद्य, पद्य और विचार",
+    "summary": "लेख में तथ्य और राय अलग करें। कहानी या कविता के विचार को अपने शब्दों में लिखें और पाठ से उदाहरण लेकर कारण समझाएँ।.",
+    "concepts": [
+      "सार",
+      "मुख्य भाव",
+      "तथ्य",
+      "राय",
+      "संदर्भ"
+    ],
+    "notes": "लेख में तथ्य और राय अलग करें। कहानी या कविता के विचार को अपने शब्दों में लिखें और पाठ से उदाहरण लेकर कारण समझाएँ।",
+    "practice": [
+      "एक गद्यांश का सार लिखो।",
+      "किसी पात्र के निर्णय का कारण बताओ।"
+    ],
+    "keywords": [
+      "सार",
+      "मुख्य भाव",
+      "तथ्य",
+      "राय",
+      "संदर्भ",
+      "reading"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-hindi-writing",
+    "grade": 5,
+    "subject": "Hindi",
+    "title": "रिपोर्ट, कहानी और औपचारिक पत्र",
+    "summary": "रिपोर्ट में घटना, समय और मुख्य जानकारी स्पष्ट लिखें। कहानी में परिस्थिति, समस्या और समाधान का क्रम रखें।.",
+    "concepts": [
+      "रिपोर्ट",
+      "कहानी",
+      "औपचारिक पत्र",
+      "संपादन"
+    ],
+    "notes": "रिपोर्ट में घटना, समय और मुख्य जानकारी स्पष्ट लिखें। कहानी में परिस्थिति, समस्या और समाधान का क्रम रखें।",
+    "practice": [
+      "विद्यालय की गतिविधि की छोटी रिपोर्ट लिखो।",
+      "प्रधानाचार्य को विनम्र आवेदन लिखो।"
+    ],
+    "keywords": [
+      "रिपोर्ट",
+      "कहानी",
+      "औपचारिक पत्र",
+      "संपादन",
+      "writing"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-marathi-grammar",
+    "grade": 5,
+    "subject": "Marathi",
+    "title": "वाक्यरचना आणि भाषेचा वापर",
+    "summary": "आणि, पण, कारण यांसारख्या शब्दांनी विचार जोडता येतात.",
+    "concepts": [
+      "काळ",
+      "सर्वनाम",
+      "विशेषण",
+      "उभयान्वयी अव्यय",
+      "विराम"
+    ],
+    "notes": "आणि, पण, कारण यांसारख्या शब्दांनी विचार जोडता येतात. वाक्यात नाम व क्रियापद यांचा योग्य मेळ ठेवा.",
+    "practice": [
+      "दोन वाक्ये कारण वापरून जोडा.",
+      "ती उद्या आली हे योग्य काळात लिहा."
+    ],
+    "keywords": [
+      "काळ",
+      "सर्वनाम",
+      "विशेषण",
+      "उभयान्वयी अव्यय",
+      "विराम",
+      "grammar"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g5-marathi-reading",
+    "grade": 5,
+    "subject": "Marathi",
+    "title": "गद्य, पद्य आणि विचार समजून घेणे",
+    "summary": "उताऱ्यातील तथ्य आणि मत यात फरक ओळखा.",
+    "concepts": [
+      "सारांश",
+      "मुख्य भाव",
+      "तथ्य",
+      "मत",
+      "संदर्भ"
+    ],
+    "notes": "उताऱ्यातील तथ्य आणि मत यात फरक ओळखा. मजकुरातील मुद्द्यांच्या आधारे पात्रांच्या कृतींचा अर्थ समजून सांगा.",
+    "practice": [
+      "उताऱ्याचा सारांश लिहा.",
+      "एका पात्राच्या निर्णयाचे कारण सांगा."
+    ],
+    "keywords": [
+      "सारांश",
+      "मुख्य भाव",
+      "तथ्य",
+      "मत",
+      "संदर्भ",
+      "reading"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g5-marathi-writing",
+    "grade": 5,
+    "subject": "Marathi",
+    "title": "अहवाल, गोष्ट आणि औपचारिक पत्र",
+    "summary": "अहवालात घटना, वेळ आणि निरीक्षण स्पष्ट मांडा.",
+    "concepts": [
+      "अहवाल",
+      "कथा",
+      "औपचारिक पत्र",
+      "संपादन"
+    ],
+    "notes": "अहवालात घटना, वेळ आणि निरीक्षण स्पष्ट मांडा. गोष्टीत पार्श्वभूमी, समस्या आणि शेवट असावा. लेखन पुन्हा वाचून सुधारणा करा.",
+    "practice": [
+      "शाळेच्या कार्यक्रमाचा छोटा अहवाल लिहा.",
+      "मुख्याध्यापकांना विनंतीपत्र लिहा."
+    ],
+    "keywords": [
+      "अहवाल",
+      "कथा",
+      "औपचारिक पत्र",
+      "संपादन",
+      "writing"
+    ],
+    "sourceRefs": [
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ebooks.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf#page=21"
+    ]
+  },
+  {
+    "id": "g5-mathematics-factors",
+    "grade": 5,
+    "subject": "Mathematics",
+    "title": "Factors, multiples and divisibility",
+    "summary": "A factor divides a number exactly.",
+    "concepts": [
+      "factor",
+      "multiple",
+      "prime",
+      "composite",
+      "common factor"
+    ],
+    "notes": "A factor divides a number exactly. 12 has factors 1,2,3,4,6,12. A prime has exactly two positive factors. The smallest common multiple of 3 and 4 is 12.",
+    "practice": [
+      "List factors of 18",
+      "Find the first common positive multiple of 6 and 8."
+    ],
+    "keywords": [
+      "factor",
+      "multiple",
+      "prime",
+      "composite",
+      "common factor",
+      "factors"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-mathematics-fractions-decimals",
+    "grade": 5,
+    "subject": "Mathematics",
+    "title": "Fractions and decimal operations",
+    "summary": "To add unlike fractions, convert to equal denominators: 1/2+1/4=2/4+1/4=3/4.",
+    "concepts": [
+      "equivalent fractions",
+      "mixed numbers",
+      "decimal place value",
+      "addition",
+      "comparison"
+    ],
+    "notes": "To add unlike fractions, convert to equal denominators: 1/2+1/4=2/4+1/4=3/4. Align decimal place values: 3.45+0.8=4.25.",
+    "practice": [
+      "Add 2/3+1/6",
+      "Calculate 8.07−2.8."
+    ],
+    "keywords": [
+      "equivalent fractions",
+      "mixed numbers",
+      "decimal place value",
+      "addition",
+      "comparison",
+      "fractions decimals"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-mathematics-geometry-data",
+    "grade": 5,
+    "subject": "Mathematics",
+    "title": "Angles, nets and data interpretation",
+    "summary": "Angles measure turns in degrees.",
+    "concepts": [
+      "angle measurement",
+      "symmetry",
+      "nets",
+      "bar graph",
+      "table"
+    ],
+    "notes": "Angles measure turns in degrees. A cube net contains six squares arranged to fold without overlap. Tables and graphs present quantities so patterns can be compared.",
+    "practice": [
+      "Draw a possible cube net",
+      "Explain how a bar graph can compare rainfall across four months."
+    ],
+    "keywords": [
+      "angle measurement",
+      "symmetry",
+      "nets",
+      "bar graph",
+      "table",
+      "geometry data"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-mathematics-mensuration",
+    "grade": 5,
+    "subject": "Mathematics",
+    "title": "Area, perimeter and volume",
+    "summary": "Area counts square units and volume counts cubic units.",
+    "concepts": [
+      "square units",
+      "cubic units",
+      "rectangle",
+      "cube",
+      "unit conversion"
+    ],
+    "notes": "Area counts square units and volume counts cubic units. A rectangular floor 5 m by 4 m covers 20 m². A 3 by 2 by 2 unit block holds 12 unit cubes.",
+    "practice": [
+      "Find the area and perimeter of a 7 m by 5 m field",
+      "How many unit cubes fill a 4×3×2 block?"
+    ],
+    "keywords": [
+      "square units",
+      "cubic units",
+      "rectangle",
+      "cube",
+      "unit conversion",
+      "mensuration"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-mathematics-negative-roman",
+    "grade": 5,
+    "subject": "Mathematics",
+    "title": "Negative numbers and Roman numerals",
+    "summary": "Negative numbers lie below zero on a number line.",
+    "concepts": [
+      "number line",
+      "temperature",
+      "Roman symbols"
+    ],
+    "notes": "Negative numbers lie below zero on a number line. −3°C is colder than 2°C. Roman numerals combine symbols using addition and sometimes subtraction: IV=4 and XII=12.",
+    "practice": [
+      "Which is larger, −5 or −2?",
+      "Write 19 in Roman numerals."
+    ],
+    "keywords": [
+      "number line",
+      "temperature",
+      "Roman symbols",
+      "negative roman"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-mathematics-time-money",
+    "grade": 5,
+    "subject": "Mathematics",
+    "title": "Time, money and practical measurement",
+    "summary": "Compare quantities in matching units.",
+    "concepts": [
+      "elapsed time",
+      "currency",
+      "metric conversion",
+      "estimation"
+    ],
+    "notes": "Compare quantities in matching units. From 9:35 to 11:05 is 1 hour 30 minutes. With ₹250, buying three ₹48 items leaves ₹106.",
+    "practice": [
+      "Find elapsed time from 2:40 to 4:15",
+      "Add 2.4 kg and 750 g in grams."
+    ],
+    "keywords": [
+      "elapsed time",
+      "currency",
+      "metric conversion",
+      "estimation",
+      "time money"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-mathematics-whole-numbers",
+    "grade": 5,
+    "subject": "Mathematics",
+    "title": "Large numbers and calculation strategies",
+    "summary": "In the Indian system 7,54,320 means seven lakh fifty-four thousand three hundred twenty.",
+    "concepts": [
+      "Indian place value",
+      "international place value",
+      "rounding",
+      "multi-step problems"
+    ],
+    "notes": "In the Indian system 7,54,320 means seven lakh fifty-four thousand three hundred twenty. In multi-step problems, decide which operation matches each part and check the result with an estimate.",
+    "practice": [
+      "Write 1,25,480 in words",
+      "A shop sold 36 boxes of 24 notebooks and 17 returned. How many remained sold?"
+    ],
+    "keywords": [
+      "Indian place value",
+      "international place value",
+      "rounding",
+      "multi-step problems",
+      "whole numbers"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php"
+    ]
+  },
+  {
+    "id": "g5-science-body-systems",
+    "grade": 5,
+    "subject": "Science",
+    "title": "Human systems and health decisions",
+    "summary": "The brain and nerves coordinate responses; lungs exchange oxygen and carbon dioxide; blood circulates substances.",
+    "concepts": [
+      "circulation",
+      "respiration",
+      "nervous system",
+      "digestion",
+      "hygiene"
+    ],
+    "notes": "The brain and nerves coordinate responses; lungs exchange oxygen and carbon dioxide; blood circulates substances. Healthy routines include sleep, movement, cleanliness and balanced food.",
+    "practice": [
+      "Explain why lungs and heart work together",
+      "Describe one healthy routine and its benefit."
+    ],
+    "keywords": [
+      "circulation",
+      "respiration",
+      "nervous system",
+      "digestion",
+      "hygiene",
+      "body systems"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php",
+      "https://www.ncert.nic.in/pdf/Bridge_Programme/Grade5/Bridge_Programme-TWAU_Grade5.pdf"
+    ]
+  },
+  {
+    "id": "g5-science-earth-space",
+    "grade": 5,
+    "subject": "Science",
+    "title": "Earth, Sun and Moon",
+    "summary": "Earth's rotation causes the daily cycle of light and darkness.",
+    "concepts": [
+      "rotation",
+      "revolution",
+      "day and night",
+      "moon phases",
+      "solar system"
+    ],
+    "notes": "Earth's rotation causes the daily cycle of light and darkness. Earth revolves around the Sun. The Moon appears to change shape because we see different portions of its sunlit side.",
+    "practice": [
+      "Draw Earth showing daylight and night",
+      "Explain how moonlight differs from sunlight."
+    ],
+    "keywords": [
+      "rotation",
+      "revolution",
+      "day and night",
+      "moon phases",
+      "solar system",
+      "earth space"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php",
+      "https://www.ncert.nic.in/pdf/Bridge_Programme/Grade5/Bridge_Programme-TWAU_Grade5.pdf"
+    ]
+  },
+  {
+    "id": "g5-science-ecosystems",
+    "grade": 5,
+    "subject": "Science",
+    "title": "Ecosystems and interdependence",
+    "summary": "An ecosystem includes living organisms and nonliving surroundings.",
+    "concepts": [
+      "producers",
+      "consumers",
+      "decomposers",
+      "adaptations",
+      "biodiversity"
+    ],
+    "notes": "An ecosystem includes living organisms and nonliving surroundings. Plants capture energy from sunlight; consumers feed on organisms and decomposers recycle matter. Changing one part can affect others.",
+    "practice": [
+      "Draw a simple food web",
+      "Explain two ways habitat loss may affect organisms."
+    ],
+    "keywords": [
+      "producers",
+      "consumers",
+      "decomposers",
+      "adaptations",
+      "biodiversity",
+      "ecosystems"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php",
+      "https://www.ncert.nic.in/pdf/Bridge_Programme/Grade5/Bridge_Programme-TWAU_Grade5.pdf"
+    ]
+  },
+  {
+    "id": "g5-science-energy-machines",
+    "grade": 5,
+    "subject": "Science",
+    "title": "Forces, energy and simple machines",
+    "summary": "Machines may change the direction or size of a force, often trading force for distance.",
+    "concepts": [
+      "lever",
+      "pulley",
+      "inclined plane",
+      "friction",
+      "energy"
+    ],
+    "notes": "Machines may change the direction or size of a force, often trading force for distance. A ramp can make raising an object easier by spreading the rise over a longer path. Energy changes form during work.",
+    "practice": [
+      "Compare a ramp with lifting vertically",
+      "Find a household lever and name its pivot."
+    ],
+    "keywords": [
+      "lever",
+      "pulley",
+      "inclined plane",
+      "friction",
+      "energy",
+      "energy machines"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php",
+      "https://www.ncert.nic.in/pdf/Bridge_Programme/Grade5/Bridge_Programme-TWAU_Grade5.pdf"
+    ]
+  },
+  {
+    "id": "g5-science-excretion",
+    "grade": 5,
+    "subject": "Science",
+    "title": "How the body removes wastes",
+    "summary": "The kidneys filter blood and help regulate water and waste levels, producing urine.",
+    "concepts": [
+      "kidneys",
+      "urine",
+      "excretion",
+      "lungs",
+      "skin"
+    ],
+    "notes": "The kidneys filter blood and help regulate water and waste levels, producing urine. Lungs remove carbon dioxide. The body uses several systems to maintain internal balance.",
+    "practice": [
+      "Name an organ that helps remove waste",
+      "Explain why drinking safe water matters."
+    ],
+    "keywords": [
+      "kidneys",
+      "urine",
+      "excretion",
+      "lungs",
+      "skin"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php",
+      "https://www.ncert.nic.in/pdf/Bridge_Programme/Grade5/Bridge_Programme-TWAU_Grade5.pdf"
+    ]
+  },
+  {
+    "id": "g5-science-materials",
+    "grade": 5,
+    "subject": "Science",
+    "title": "Mixtures, changes and separation",
+    "summary": "A mixture contains substances combined physically.",
+    "concepts": [
+      "mixtures",
+      "filtration",
+      "evaporation",
+      "reversible change",
+      "irreversible change"
+    ],
+    "notes": "A mixture contains substances combined physically. Filtration can separate insoluble particles from a liquid; evaporation can recover dissolved salt. Melting ice is reversible, but burning paper is not easily reversed.",
+    "practice": [
+      "Explain how to separate sand from water",
+      "Classify freezing and cooked rice as different types of change."
+    ],
+    "keywords": [
+      "mixtures",
+      "filtration",
+      "evaporation",
+      "reversible change",
+      "irreversible change",
+      "materials"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php",
+      "https://www.ncert.nic.in/pdf/Bridge_Programme/Grade5/Bridge_Programme-TWAU_Grade5.pdf"
+    ]
+  },
+  {
+    "id": "g5-science-reproduction-adaptation",
+    "grade": 5,
+    "subject": "Science",
+    "title": "Plant reproduction and adaptations",
+    "summary": "Plant features help survival in particular conditions.",
+    "concepts": [
+      "pollination",
+      "seed dispersal",
+      "adaptation",
+      "habitat"
+    ],
+    "notes": "Plant features help survival in particular conditions. A cactus has thick water-storing tissues; some seeds have hooks for transport by animals. Flowering plants can produce seeds following pollination and fertilisation.",
+    "practice": [
+      "Compare cactus and water lily features",
+      "Describe how wind carries some seeds."
+    ],
+    "keywords": [
+      "pollination",
+      "seed dispersal",
+      "adaptation",
+      "habitat",
+      "reproduction adaptation"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php",
+      "https://www.ncert.nic.in/pdf/Bridge_Programme/Grade5/Bridge_Programme-TWAU_Grade5.pdf"
+    ]
+  },
+  {
+    "id": "g5-social-studies-civics",
+    "grade": 5,
+    "subject": "Social Studies",
+    "title": "Democracy and citizenship",
+    "summary": "In a democracy adults elect representatives through a legal process.",
+    "concepts": [
+      "government",
+      "rights",
+      "responsibilities",
+      "representation",
+      "public property"
+    ],
+    "notes": "In a democracy adults elect representatives through a legal process. Government institutions make and carry out rules and provide services. Citizens should respect others, use lawful processes and care for shared resources.",
+    "practice": [
+      "Explain why voting and fair rules matter",
+      "List two ways students can care for public property."
+    ],
+    "keywords": [
+      "government",
+      "rights",
+      "responsibilities",
+      "representation",
+      "public property",
+      "civics"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php",
+      "https://www.ncert.nic.in/pdf/Bridge_Programme/Grade5/Bridge_Programme-TWAU_Grade5.pdf"
+    ]
+  },
+  {
+    "id": "g5-social-studies-history",
+    "grade": 5,
+    "subject": "Social Studies",
+    "title": "Historical evidence and cultural change",
+    "summary": "A historical source may be an object, document, structure or account.",
+    "concepts": [
+      "chronology",
+      "primary sources",
+      "secondary sources",
+      "heritage",
+      "continuity"
+    ],
+    "notes": "A historical source may be an object, document, structure or account. Compare sources, consider the time and context, and distinguish evidence from speculation. Traditions may change while retaining some features.",
+    "practice": [
+      "Compare a diary with a later history article",
+      "Plan a timeline using four dated events."
+    ],
+    "keywords": [
+      "chronology",
+      "primary sources",
+      "secondary sources",
+      "heritage",
+      "continuity",
+      "history"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php",
+      "https://www.ncert.nic.in/pdf/Bridge_Programme/Grade5/Bridge_Programme-TWAU_Grade5.pdf"
+    ]
+  },
+  {
+    "id": "g5-social-studies-physical-geography",
+    "grade": 5,
+    "subject": "Social Studies",
+    "title": "Landforms, climate and maps",
+    "summary": "Weather is the condition of the atmosphere at a particular time; climate describes longer-term patterns.",
+    "concepts": [
+      "latitude",
+      "longitude",
+      "scale",
+      "physical features",
+      "weather",
+      "climate"
+    ],
+    "notes": "Weather is the condition of the atmosphere at a particular time; climate describes longer-term patterns. Latitude and longitude help locate places, and scale relates map distance to real distance.",
+    "practice": [
+      "Compare weather and climate using examples",
+      "Use a map key to identify mountains and rivers."
+    ],
+    "keywords": [
+      "latitude",
+      "longitude",
+      "scale",
+      "physical features",
+      "weather",
+      "climate",
+      "physical geography"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2022/10/PrimaryCurriculum.pdf",
+      "https://www.ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://maa.ac.in/english/index.php?tcf=learningoutcomes",
+      "https://ncert.nic.in/bridge_programme.php",
+      "https://www.ncert.nic.in/pdf/Bridge_Programme/Grade5/Bridge_Programme-TWAU_Grade5.pdf"
+    ]
+  }
+]

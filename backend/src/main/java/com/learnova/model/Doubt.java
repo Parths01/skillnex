@@ -32,6 +32,9 @@ public class Doubt {
     private String teacherAnswer;
 
     private String status = "open"; // open, answered
+    // Return one receipt with a just-submitted eligible doubt. Never persist it in private doubt history.
+    @Transient
+    private String feedbackReceipt;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
@@ -107,6 +110,8 @@ public class Doubt {
     public String getTeacherAnswer() { return teacherAnswer; }
     public void setTeacherAnswer(String teacherAnswer) { this.teacherAnswer = teacherAnswer; }
 
+    public String getFeedbackReceipt() { return feedbackReceipt; }
+    public void setFeedbackReceipt(String receipt) { this.feedbackReceipt = receipt; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
 

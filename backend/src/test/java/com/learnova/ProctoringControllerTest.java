@@ -7,10 +7,13 @@ import com.learnova.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import org.springframework.security.test.context.support.WithMockUser;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -47,7 +50,7 @@ class ProctoringControllerTest {
     @Test
     @WithMockUser(username = "student@skillnex.com", roles = "STUDENT")
     void logsViolationWithAuthenticatedAttemptOwnerAndReturnsCreated() throws Exception {
-        mockMvc.perform(post("/api/proctor/log")
+        perform(post("/api/proctor/log")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"examAttemptId":%d,"studentId":999999,"violationType":"tab_switch"}
@@ -61,7 +64,7 @@ class ProctoringControllerTest {
     @Test
     @WithMockUser(username = "student@skillnex.com", roles = "STUDENT")
     void rejectsInvalidViolationPayload() throws Exception {
-        mockMvc.perform(post("/api/proctor/log")
+        perform(post("/api/proctor/log")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"violationType\":\" \"}"))
                 .andExpect(status().isBadRequest())
@@ -70,7 +73,7 @@ class ProctoringControllerTest {
 
     @Test
     void requiresAuthenticationToLogViolation() throws Exception {
-        mockMvc.perform(post("/api/proctor/log")
+        perform(post("/api/proctor/log")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"examAttemptId\":1,\"violationType\":\"tab_switch\"}"))
                 .andExpect(status().isUnauthorized())
@@ -80,7 +83,7 @@ class ProctoringControllerTest {
     @Test
     @WithMockUser(username = "student@skillnex.com", roles = "STUDENT")
     void forbidsLoggingForAnotherStudentsAttempt() throws Exception {
-        mockMvc.perform(post("/api/proctor/log")
+        perform(post("/api/proctor/log")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"examAttemptId":%d,"violationType":"tab_switch"}
@@ -88,4 +91,11 @@ class ProctoringControllerTest {
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.status").value(403));
     }
+
+    private final RequestPostProcessor clientAddress = IsolatedMockClient.address();
+
+    private ResultActions perform(MockHttpServletRequestBuilder request) throws Exception {
+        return mockMvc.perform(request.with(clientAddress));
+    }
+
 }

@@ -5,6 +5,9 @@ import com.learnova.repository.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.beans.factory.annotation.Value;
+import java.security.SecureRandom;
+import java.util.Base64;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -20,6 +23,7 @@ public class DataInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;
     private final ClassRepository classRepository;
+    private final EnrollmentRepository enrollmentRepository;
     private final SubjectRepository subjectRepository;
     private final TopicRepository topicRepository;
     private final QuizRepository quizRepository;
@@ -31,9 +35,11 @@ public class DataInitializer implements CommandLineRunner {
     private final NotificationRepository notificationRepository;
     private final ProgressTrackingRepository progressRepository;
     private final PasswordEncoder passwordEncoder;
+    private final String configuredSeedPassword;
 
     public DataInitializer(UserRepository userRepository,
                            ClassRepository classRepository,
+                           EnrollmentRepository enrollmentRepository,
                            SubjectRepository subjectRepository,
                            TopicRepository topicRepository,
                            QuizRepository quizRepository,
@@ -44,9 +50,11 @@ public class DataInitializer implements CommandLineRunner {
                            DoubtRepository doubtRepository,
                            NotificationRepository notificationRepository,
                            ProgressTrackingRepository progressRepository,
-                           PasswordEncoder passwordEncoder) {
+                           PasswordEncoder passwordEncoder,
+                           @Value("${SKILLNEX_DEV_SEED_PASSWORD:}") String configuredSeedPassword) {
         this.userRepository = userRepository;
         this.classRepository = classRepository;
+        this.enrollmentRepository = enrollmentRepository;
         this.subjectRepository = subjectRepository;
         this.topicRepository = topicRepository;
         this.quizRepository = quizRepository;
@@ -58,6 +66,7 @@ public class DataInitializer implements CommandLineRunner {
         this.notificationRepository = notificationRepository;
         this.progressRepository = progressRepository;
         this.passwordEncoder = passwordEncoder;
+        this.configuredSeedPassword = configuredSeedPassword;
     }
 
     @Override
@@ -67,8 +76,14 @@ public class DataInitializer implements CommandLineRunner {
             return;
         }
 
-        log.info("Seeding comprehensive production-grade data for Skillnex platform...");
-        String encodedPass = passwordEncoder.encode("Parth123");
+        log.info("Seeding synthetic local development and test data for Skillnex...");
+        // This runner is excluded from production. Tests and local developers may
+        // inject a unique password; otherwise seed inaccessible fixture passwords.
+        byte[] random = new byte[24];
+        new SecureRandom().nextBytes(random);
+        String seedPassword = configuredSeedPassword.isBlank()
+                ? Base64.getUrlEncoder().withoutPadding().encodeToString(random) : configuredSeedPassword;
+        String encodedPass = passwordEncoder.encode(seedPassword);
 
         // 1. USERS
         userRepository.save(User.builder()
@@ -154,6 +169,14 @@ public class DataInitializer implements CommandLineRunner {
 
         ClassEntity class9A = classRepository.save(ClassEntity.builder()
                 .name("Class 9 - A").gradeLevel("9").academicYear("2026-27").build());
+
+        // 3. SYNTHETIC ENROLLMENTS (non-production only)
+        for (User learner : List.of(student1, student2, student3, student4, studentDemo)) {
+            enrollmentRepository.save(Enrollment.builder().studentId(learner.getId()).classId(class10A.getId()).build());
+        }
+        for (User learner : List.of(student5, student6, student7, student8)) {
+            enrollmentRepository.save(Enrollment.builder().studentId(learner.getId()).classId(class10B.getId()).build());
+        }
 
         // 4. SUBJECTS
         Subject math = subjectRepository.save(Subject.builder()
@@ -335,7 +358,7 @@ public class DataInitializer implements CommandLineRunner {
                 .description("Mid-term examination covering major mathematics topics: Real Numbers, Polynomials, and Quadratic Equations.")
                 .durationMinutes(60)
                 .totalMarks(50)
-                .scheduledAt(LocalDateTime.now().plusHours(1))
+                .scheduledAt(null)
                 .isProctored(true)
                 .createdBy(teacherAmit.getId())
                 .status("active")

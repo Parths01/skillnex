@@ -2,46 +2,44 @@ import { createElement, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
 import { useTheme } from '../context/theme-context'
-import Navbar from '../components/layout/Navbar'
 import {
-  LayoutDashboard, BookOpen, Brain, Dumbbell, ClipboardList,
-  HelpCircle, TrendingUp, Bell, User, ChevronRight, GraduationCap,
-  Sparkles, MessageSquare, LogOut, Sun, Moon, Menu, X
+  LayoutDashboard, BookOpen, Brain, ClipboardList,
+  HelpCircle, TrendingUp, Bell, ChevronRight, GraduationCap,
+  Sparkles, LogOut, Sun, Moon, Menu, X, UserCircle, Files, Megaphone
 } from 'lucide-react'
 
 const NAV_GROUPS = [
   {
-    label: 'OVERVIEW',
+    label: 'Study',
     items: [
-      { to: '/dashboard',   label: 'Dashboard',     icon: LayoutDashboard },
-    ]
+      { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+      { to: '/curriculum', label: 'Study Library', icon: BookOpen },
+      { to: '/assistant', label: 'AI Chat', icon: Sparkles },
+    ],
   },
   {
-    label: 'MY LEARNING',
+    label: 'Course resources',
     items: [
-      { to: '/my-learning', label: 'Subjects & Topics', icon: BookOpen },
-      { to: '/progress',    label: 'My Progress',    icon: TrendingUp },
-    ]
+      { to: '/my-learning', label: 'Course Subjects', icon: BookOpen },
+      { to: '/subjects', label: 'Subject Notes', icon: Brain },
+      { to: '/student/materials', label: 'Shared Materials', icon: Files },
+      { to: '/announcements', label: 'Announcements & Deadlines', icon: Megaphone },
+    ],
   },
   {
-    label: 'AI TOOLS',
+    label: 'Practice & progress',
     items: [
-      { to: '/subjects',    label: 'AI Notes',       icon: Brain },
-      { to: '/assistant',   label: 'AI Chat',        icon: Sparkles },
-    ]
+      { to: '/assignments', label: 'Assignments', icon: ClipboardList },
+      { to: '/doubts', label: 'Doubts & Teacher Help', icon: HelpCircle },
+      { to: '/exams', label: 'Exams', icon: ClipboardList },
+      { to: '/progress', label: 'My Progress', icon: TrendingUp },
+    ],
   },
   {
-    label: 'PRACTICE & ASSESS',
+    label: 'Account',
     items: [
-      { to: '/exams',       label: 'Exams',          icon: ClipboardList },
-      { to: '/doubts',      label: 'Doubt Solver',   icon: HelpCircle },
-    ]
-  },
-  {
-    label: 'ACCOUNT',
-    items: [
-      { to: '/notifications', label: 'Notifications', icon: Bell },
-    ]
+      { to: '/profile', label: 'Profile', icon: UserCircle },
+    ],
   },
 ]
 
@@ -58,7 +56,7 @@ export default function SelfLearnerLayout({ children }) {
       {/* ── Top Navbar ── */}
       <header className="role-navbar">
         <div className="role-navbar-left">
-          <button className="role-menu-btn" onClick={() => setSidebarOpen(o => !o)}>
+          <button className="role-menu-btn" aria-label={sidebarOpen ? "Close navigation" : "Open navigation"} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(o => !o)}>
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
           <div className="role-brand">
@@ -68,13 +66,13 @@ export default function SelfLearnerLayout({ children }) {
           </div>
         </div>
         <div className="role-navbar-right">
-          <button className="role-icon-btn" onClick={toggleTheme} title="Toggle theme">
+          <button className="role-icon-btn" onClick={toggleTheme} aria-label="Toggle theme" title="Toggle theme">
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <NavLink to="/notifications" className="role-icon-btn">
+          <NavLink to="/notifications" aria-label="Notifications" className="role-icon-btn">
             <Bell size={18} />
           </NavLink>
-          <div className="role-avatar">{(userFullName || 'S')[0].toUpperCase()}</div>
+          <NavLink to="/profile" className="role-avatar" aria-label="My profile">{(userFullName || 'S')[0].toUpperCase()}</NavLink>
         </div>
       </header>
 
@@ -89,7 +87,7 @@ export default function SelfLearnerLayout({ children }) {
             </div>
           </div>
 
-          <nav className="role-nav">
+          <nav className="role-nav" aria-label="Student navigation">
             {NAV_GROUPS.map(group => (
               <div key={group.label} className="nav-group">
                 <div className="nav-group-label">{group.label}</div>
@@ -123,6 +121,20 @@ export default function SelfLearnerLayout({ children }) {
           {children || <Outlet />}
         </main>
       </div>
+      <nav className="studio-mobile-nav" aria-label="Quick navigation">
+        {[
+          { to: '/dashboard', label: 'Home', icon: LayoutDashboard },
+          { to: '/curriculum', label: 'Library', icon: BookOpen },
+          { to: '/assistant', label: 'AI chat', icon: Sparkles },
+          { to: '/exams', label: 'Exams', icon: ClipboardList },
+          { to: '/progress', label: 'Progress', icon: TrendingUp },
+        ].map(({ to, label, icon }) => (
+          <NavLink key={to} to={to} end={to === '/dashboard'} onClick={() => setSidebarOpen(false)}>
+            {createElement(icon, { size: 20 })}
+            <span>{label}</span>
+          </NavLink>
+        ))}
+      </nav>
     </div>
   )
 }

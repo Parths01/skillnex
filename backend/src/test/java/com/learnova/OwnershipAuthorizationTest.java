@@ -11,11 +11,14 @@ import com.learnova.repository.ProctoringLogRepository;
 import com.learnova.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 import java.util.Map;
 
@@ -37,6 +40,8 @@ class OwnershipAuthorizationTest {
     private UserRepository userRepository;
     @Autowired
     private ExamAttemptRepository attemptRepository;
+    @Autowired private com.learnova.repository.ExamRepository exams;
+    @Autowired private com.learnova.repository.QuestionRepository questions;
     @Autowired
     private DoubtRepository doubtRepository;
     @Autowired
@@ -48,7 +53,10 @@ class OwnershipAuthorizationTest {
         User caller = user("student1@gmail.com");
         User other = user("student2@gmail.com");
 
-        mockMvc.perform(post("/api/exams/1/start")
+        var exam = exams.save(com.learnova.model.Exam.builder().title("Ownership standalone fixture").durationMinutes(30).status("active").build());
+        questions.save(com.learnova.model.Question.builder().examId(exam.getId()).questionText("Ownership question")
+                .optionA("One").optionB("Two").correctOption("A").marks(1).build());
+        perform(post("/api/exams/{id}/start", exam.getId())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of("studentId", other.getId()))))
                 .andExpect(status().isCreated())
@@ -61,7 +69,7 @@ class OwnershipAuthorizationTest {
         User caller = user("student1@gmail.com");
         User other = user("student2@gmail.com");
 
-        mockMvc.perform(post("/api/doubts")
+        perform(post("/api/doubts")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of(
                                 "studentId", other.getId(),
@@ -76,12 +84,12 @@ class OwnershipAuthorizationTest {
     void studentCannotSubmitOrReadAnotherStudentsAttempt() throws Exception {
         ExamAttempt attempt = createAttempt(user("student2@gmail.com"));
 
-        mockMvc.perform(post("/api/exams/attempts/{attemptId}/submit", attempt.getId())
+        perform(post("/api/exams/attempts/{attemptId}/submit", attempt.getId())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of("1", "A"))))
                 .andExpect(status().isForbidden());
 
-        mockMvc.perform(get("/api/exams/attempts/{attemptId}/result", attempt.getId()))
+        perform(get("/api/exams/attempts/{attemptId}/result", attempt.getId()))
                 .andExpect(status().isForbidden());
     }
 
@@ -95,13 +103,13 @@ class OwnershipAuthorizationTest {
                 .status("open")
                 .build());
 
-        mockMvc.perform(get("/api/doubts/{id}", doubt.getId()))
+        perform(get("/api/doubts/{id}", doubt.getId()))
                 .andExpect(status().isForbidden());
 
-        mockMvc.perform(get("/api/doubts/student/{studentId}", other.getId()))
+        perform(get("/api/doubts/student/{studentId}", other.getId()))
                 .andExpect(status().isForbidden());
 
-        mockMvc.perform(get("/api/progress/student/{studentId}", other.getId()))
+        perform(get("/api/progress/student/{studentId}", other.getId()))
                 .andExpect(status().isForbidden());
     }
 
@@ -110,7 +118,7 @@ class OwnershipAuthorizationTest {
     void studentCannotLogViolationsAgainstOrTerminateAnotherStudentsAttempt() throws Exception {
         ExamAttempt attempt = createAttempt(user("student2@gmail.com"));
 
-        mockMvc.perform(post("/api/proctor/log")
+        perform(post("/api/proctor/log")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of(
                                 "examAttemptId", attempt.getId(),
@@ -119,7 +127,7 @@ class OwnershipAuthorizationTest {
                         ))))
                 .andExpect(status().isForbidden());
 
-        mockMvc.perform(post("/api/proctor/terminate")
+        perform(post("/api/proctor/terminate")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of(
                                 "attemptId", attempt.getId(),
@@ -142,5 +150,11 @@ class OwnershipAuthorizationTest {
                 .score(0)
                 .status("in_progress")
                 .build());
+    }
+
+    private final RequestPostProcessor clientAddress = IsolatedMockClient.address();
+
+    private ResultActions perform(MockHttpServletRequestBuilder request) throws Exception {
+        return mockMvc.perform(request.with(clientAddress));
     }
 }

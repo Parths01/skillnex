@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/auth-context'
 import { getQuizQuestions, submitQuiz } from '../services/apiService'
 import {
   Clock, ChevronLeft, ChevronRight, CheckCircle2,
@@ -10,7 +9,6 @@ import toast from 'react-hot-toast'
 
 export default function QuizTakePage() {
   const { quizId } = useParams()
-  const { user } = useAuth()
   const navigate = useNavigate()
 
   const [questions, setQuestions] = useState([])
@@ -30,7 +28,7 @@ export default function QuizTakePage() {
   const handleSubmit = async () => {
     setSubmitting(true)
     try {
-      const payload = { studentId: user?.id, answers }
+      const payload = { answers }
       const res = await submitQuiz(quizId, payload)
       setResult(res.data)
       toast.success('Quiz submitted!')
@@ -62,6 +60,7 @@ export default function QuizTakePage() {
             {pct.toFixed(1)}%
           </div>
         </div>
+        <p className="form-hint">Practice result only; not a formal exam grade.</p>
         <div className="result-actions">
           <button className="btn-secondary-lg" onClick={() => navigate(-1)}>
             <ChevronLeft size={16} /> Back
@@ -84,7 +83,7 @@ export default function QuizTakePage() {
         <div>
           <h1 className="page-title" style={{ fontSize: '1.4rem', marginBottom: '0' }}>
             <BookOpen size={22} style={{ color: '#6366f1' }} />
-            Quiz
+            Practice quiz
           </h1>
           <p style={{ color: '#94a3b8', fontSize: '13px' }}>
             Question {current + 1} of {questions.length} · {answeredCount} answered

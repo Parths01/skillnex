@@ -1,0 +1,13 @@
+/* Scoped additions for teacher workspace CRUD; use Studio theme tokens. */
+.teacher-subject-page .teacher-panel form { align-items: end; }
+.teacher-subject-page .teacher-panel textarea { min-width: 0; width: 100%; resize: vertical; }
+.teacher-subject-page .teacher-material-row { flex-wrap: wrap; }
+.teacher-subject-page .teacher-material-row > div { flex: 1 1 150px; }
+.teacher-subject-page .teacher-material-row .btn-outline { font-size: 12px; padding: 7px 10px; }
+.teacher-subject-page .subject-preview-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.teacher-subject-page .teacher-knowledge-card .teacher-knowledge-form { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.teacher-subject-page .teacher-panel .teacher-knowledge-form { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+@media (max-width: 640px) {
+  .teacher-subject-page .teacher-material-row > div { flex: 1 1 75%; }
+  .teacher-subject-page .teacher-material-row > button { min-height: 40px; }
+}

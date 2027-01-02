@@ -74,26 +74,10 @@ public class NotificationService {
     }
 
     public List<Notification> getNotifications(Long userId) {
-        List<Notification> list = notificationRepository.findByUserIdOrderByCreatedAtDesc(userId);
-        if (list.isEmpty()) {
-            Notification welcome = Notification.builder()
-                    .userId(userId)
-                    .title("Welcome to Skillnex! 🎓")
-                    .message("Start exploring your subjects, practicing quizzes, and taking AI-proctored exams.")
-                    .type("system")
-                    .isRead(false)
-                    .createdAt(LocalDateTime.now())
-                    .build();
-            notificationRepository.save(welcome);
-            list.add(welcome);
-        }
-        return list;
+        return notificationRepository.findByUserIdOrderByCreatedAtDesc(userId);
     }
 
     public Page<Notification> getNotifications(Long userId, Pageable pageable) {
-        if (notificationRepository.countByUserId(userId) == 0) {
-            getNotifications(userId);
-        }
         return notificationRepository.findByUserIdOrderByCreatedAtDesc(userId, pageable);
     }
 

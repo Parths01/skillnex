@@ -7,7 +7,8 @@ import com.learnova.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.boot.resttestclient.TestRestTemplate;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -19,7 +20,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
@@ -29,12 +30,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Testcontainers(disabledWithoutDocker = true)
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureTestRestTemplate
 @ActiveProfiles("test")
 class PostgresIntegrationTest {
 
     @Container
-    private static final PostgreSQLContainer<?> POSTGRES =
-            new PostgreSQLContainer<>("postgres:16-alpine")
+    private static final PostgreSQLContainer POSTGRES =
+            new PostgreSQLContainer("postgres:16-alpine")
                     .withDatabaseName("skillnex")
                     .withUsername("skillnex")
                     .withPassword("integration-test-password");
@@ -65,6 +67,9 @@ class PostgresIntegrationTest {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Autowired
+    private com.learnova.service.CurriculumService curriculum;
+
     @Test
     void migratesEmptyPostgresValidatesSchemaAndCompletesExamFlow() {
         Integer appliedMigrations = jdbcTemplate.queryForObject(
@@ -73,7 +78,7 @@ class PostgresIntegrationTest {
                 "SELECT COUNT(*) FROM information_schema.tables "
                         + "WHERE table_schema = current_schema() AND table_name = 'users'",
                 Integer.class);
-        assertThat(appliedMigrations).isEqualTo(1);
+        assertThat(appliedMigrations).isEqualTo(13);
         assertThat(usersTableCount).isEqualTo(1);
 
         User teacher = userRepository.save(User.builder()
@@ -94,7 +99,7 @@ class PostgresIntegrationTest {
                         "fullName", "Integration Student",
                         "email", "student-integration@example.test",
                         "password", "student-password-123",
-                        "role", "student"),
+                        "role", "student", "ageConfirmed", true),
                 Map.class);
         assertThat(signup.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         String studentToken = login("student-integration@example.test", "student-password-123");
@@ -112,6 +117,7 @@ class PostgresIntegrationTest {
                 Map.class);
         assertThat(examResponse.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         Long examId = number(examResponse.getBody(), "id");
+        assertThat(examResponse.getBody()).containsEntry("status", "draft");
 
         ResponseEntity<Map> questionResponse = post(
                 "/api/questions",
@@ -127,11 +133,25 @@ class PostgresIntegrationTest {
                 Map.class);
         assertThat(questionResponse.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         Long questionId = number(questionResponse.getBody(), "id");
+        assertThat(post("/api/exams/" + examId + "/start", studentToken, Map.of(), Map.class).getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
+        var published = post("/api/exams/" + examId + "/publish", teacherToken, Map.of(), Map.class);
+        assertThat(published.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(published.getBody()).containsEntry("status", "active").containsEntry("totalMarks", 2);
 
         ResponseEntity<Map> attemptResponse = post(
                 "/api/exams/" + examId + "/start", studentToken, Map.of(), Map.class);
         assertThat(attemptResponse.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         Long attemptId = number(attemptResponse.getBody(), "id");
+        assertThat(attemptResponse.getBody()).containsEntry("status", "in_progress");
+        assertThat(attemptResponse.getBody().get("deadlineAt")).isNotNull();
+        ResponseEntity<Map> resumed = post(
+                "/api/exams/" + examId + "/start", studentToken, Map.of(), Map.class);
+        assertThat(resumed.getStatusCode()).isEqualTo(HttpStatus.CREATED);
+        assertThat(number(resumed.getBody(), "id")).isEqualTo(attemptId);
+        var firstDeadline = java.time.LocalDateTime.parse((String) attemptResponse.getBody().get("deadlineAt"));
+        var resumedDeadline = java.time.LocalDateTime.parse((String) resumed.getBody().get("deadlineAt"));
+        // PostgreSQL rounds timestamps to microsecond precision.
+        assertThat(java.time.Duration.between(firstDeadline, resumedDeadline).abs().toMillis()).isLessThan(1);
 
         ResponseEntity<Map> submitResponse = post(
                 "/api/exams/attempts/" + attemptId + "/submit",
@@ -151,6 +171,30 @@ class PostgresIntegrationTest {
         assertThat(resultResponse.getBody()).containsEntry("score", 2);
         assertThat(resultResponse.getBody()).containsEntry("totalMarks", 2);
         assertThat(resultResponse.getBody()).containsEntry("status", "completed");
+        var review = (java.util.List<?>) resultResponse.getBody().get("reviewItems");
+        assertThat(review).hasSize(1);
+        assertThat(((Map<?, ?>) review.getFirst()).get("studentAnswer")).isEqualTo("A");
+        assertThat(((Map<?, ?>) review.getFirst()).get("correctAnswer")).isEqualTo("A");
+
+        var chapter = curriculum.list(null, null, null, 0, 100).content().stream()
+                .map(item -> curriculum.get(item.id())).filter(item -> !item.practice().isEmpty()).findFirst().orElseThrow();
+        String progressPath = "/api/curriculum/progress/" + chapter.id();
+        ResponseEntity<Map> completion = restTemplate.exchange(progressPath, HttpMethod.PUT,
+                authorized(studentToken, Map.of("completed", true)), Map.class);
+        assertThat(completion.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(completion.getBody()).containsEntry("completed", true);
+        ResponseEntity<Map> practice = post(progressPath + "/practice", studentToken,
+                Map.of("correctAnswers", 1, "totalQuestions", chapter.practice().size()), Map.class);
+        assertThat(practice.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(practice.getBody()).containsEntry("attempts", 1).containsEntry("assessmentMode", "self_assessed");
+        ResponseEntity<java.util.List> persisted = restTemplate.exchange("/api/curriculum/progress", HttpMethod.GET,
+                authorized(studentToken), java.util.List.class);
+        assertThat(persisted.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(persisted.getBody()).hasSize(1);
+        Map<?, ?> savedProgress = (Map<?, ?>) persisted.getBody().getFirst();
+        assertThat(savedProgress.get("chapterId")).isEqualTo(chapter.id());
+        assertThat(savedProgress.get("completed")).isEqualTo(true);
+        assertThat(savedProgress.get("totalQuestions")).isEqualTo(chapter.practice().size());
     }
 
     private String login(String email, String password) {

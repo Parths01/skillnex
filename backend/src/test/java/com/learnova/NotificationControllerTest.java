@@ -6,11 +6,14 @@ import com.learnova.repository.NotificationRepository;
 import com.learnova.model.Notification;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 import java.util.Map;
 import java.util.List;
@@ -38,7 +41,7 @@ class NotificationControllerTest {
     @Test
     @WithMockUser(roles = "ADMIN")
     void adminsCanListSafeNotificationRecipients() throws Exception {
-        mockMvc.perform(get("/api/notifications/recipients"))
+        perform(get("/api/notifications/recipients"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").exists())
                 .andExpect(jsonPath("$[0].email").exists())
@@ -48,10 +51,10 @@ class NotificationControllerTest {
     @Test
     @WithMockUser(roles = "STUDENT_SELF")
     void studentsCannotListRecipientsOrSendNotifications() throws Exception {
-        mockMvc.perform(get("/api/notifications/recipients"))
+        perform(get("/api/notifications/recipients"))
                 .andExpect(status().isForbidden());
 
-        mockMvc.perform(post("/api/notifications")
+        perform(post("/api/notifications")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of(
                                 "userIds", List.of(1),
@@ -68,7 +71,7 @@ class NotificationControllerTest {
                 .orElseThrow()
                 .getId();
 
-        mockMvc.perform(post("/api/notifications")
+        perform(post("/api/notifications")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of(
                                 "userIds", List.of(recipientId),
@@ -93,17 +96,24 @@ class NotificationControllerTest {
                 .isRead(false)
                 .build());
 
-        mockMvc.perform(get("/api/notifications/{userId}", otherUserId))
+        perform(get("/api/notifications/{userId}", otherUserId))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.message").value("Access denied"));
-        mockMvc.perform(get("/api/notifications/{userId}/unread-count", otherUserId))
+        perform(get("/api/notifications/{userId}/unread-count", otherUserId))
                 .andExpect(status().isForbidden());
-        mockMvc.perform(put("/api/notifications/{id}/read", notification.getId()))
+        perform(put("/api/notifications/{id}/read", notification.getId()))
                 .andExpect(status().isForbidden());
-        mockMvc.perform(put("/api/notifications/user/{userId}/read-all", otherUserId))
+        perform(put("/api/notifications/user/{userId}/read-all", otherUserId))
                 .andExpect(status().isForbidden());
 
         org.junit.jupiter.api.Assertions.assertFalse(
                 notificationRepository.findById(notification.getId()).orElseThrow().getIsRead());
     }
+
+    private final RequestPostProcessor clientAddress = IsolatedMockClient.address();
+
+    private ResultActions perform(MockHttpServletRequestBuilder request) throws Exception {
+        return mockMvc.perform(request.with(clientAddress));
+    }
+
 }

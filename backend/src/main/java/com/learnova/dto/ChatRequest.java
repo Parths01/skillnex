@@ -8,6 +8,8 @@ public class ChatRequest {
     private List<Map<String, String>> history;
     private String subjectContext;
     private Long subjectId;
+    private Integer grade;
+    private String curriculumId;
 
     public ChatRequest() {}
 
@@ -28,4 +30,8 @@ public class ChatRequest {
 
     public Long getSubjectId() { return subjectId; }
     public void setSubjectId(Long subjectId) { this.subjectId = subjectId; }
+    public Integer getGrade() { return grade; }
+    public void setGrade(Integer grade) { this.grade = grade; }
+    public String getCurriculumId() { return curriculumId; }
+    public void setCurriculumId(String curriculumId) { this.curriculumId = curriculumId; }
 }

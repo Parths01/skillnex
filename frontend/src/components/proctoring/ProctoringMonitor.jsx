@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Camera, CameraOff, AlertTriangle, Eye } from 'lucide-react'
+import { AlertTriangle, Eye } from 'lucide-react'
 
 const WARNING_LIMIT = 3
 
 export default function ProctoringMonitor({ onViolation }) {
-  const videoRef = useRef(null)
-  const [cameraActive, setCameraActive] = useState(false)
   const [warnings, setWarnings] = useState(0)
   const [violations, setViolations] = useState([])
-  const streamRef = useRef(null)
   const warningCountRef = useRef(0)
+  const lastWarningRef = useRef(0)
 
   const addViolation = useCallback(message => {
+    const now = Date.now()
+    if (now - lastWarningRef.current < 1000) return
+    lastWarningRef.current = now
     const entry = { time: new Date().toLocaleTimeString(), message }
     setViolations(previous => [...previous, entry])
     const next = warningCountRef.current + 1
@@ -19,34 +20,6 @@ export default function ProctoringMonitor({ onViolation }) {
     setWarnings(next)
     onViolation?.(entry, next)
   }, [onViolation])
-
-  // Start webcam
-  useEffect(() => {
-    let mounted = true
-    const cameraRequest = navigator.mediaDevices?.getUserMedia({ video: true, audio: false })
-    if (!cameraRequest) return undefined
-
-    cameraRequest
-      .then(stream => {
-        if (!mounted) {
-          stream.getTracks().forEach(track => track.stop())
-          return
-        }
-        streamRef.current = stream
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream
-          setCameraActive(true)
-        }
-      })
-      .catch(() => {
-        if (mounted) setCameraActive(false)
-      })
-
-    return () => {
-      mounted = false
-      streamRef.current?.getTracks().forEach(t => t.stop())
-    }
-  }, [])
 
   // Tab-switch / window blur detection
   useEffect(() => {
@@ -89,35 +62,13 @@ export default function ProctoringMonitor({ onViolation }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
         <Eye size={14} color={alertColor} />
         <span style={{ color: alertColor, fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-          AI Proctoring
+          Browser monitoring
         </span>
       </div>
 
-      {/* Webcam feed */}
-      <div style={{ borderRadius: '8px', overflow: 'hidden', marginBottom: '8px', background: '#0f0a28', aspectRatio: '4/3' }}>
-        {cameraActive ? (
-          <video
-            ref={videoRef}
-            autoPlay
-            muted
-            playsInline
-            style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scaleX(-1)' }}
-          />
-        ) : (
-          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
-            <CameraOff size={24} color="#6b7280" />
-            <span style={{ color: '#6b7280', fontSize: '10px' }}>Camera off</span>
-          </div>
-        )}
-      </div>
-
-      {/* Status */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
-        {cameraActive ? <Camera size={13} color="#22c55e" /> : <CameraOff size={13} color="#6b7280" />}
-        <span style={{ color: cameraActive ? '#22c55e' : '#6b7280', fontSize: '11px' }}>
-          {cameraActive ? 'Camera Active' : 'No Camera'}
-        </span>
-      </div>
+      <p style={{ color: '#cbd5e1', fontSize: '11px', marginBottom: '8px' }}>
+        Detects browser focus changes only. No camera, microphone or AI surveillance.
+      </p>
 
       {/* Warning counter */}
       {warnings > 0 && (

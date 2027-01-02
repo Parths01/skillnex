@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import {
+import api, {
   getExamQuestions, startExamAttempt, submitExamAttempt
 } from '../services/apiService'
 import ProctoringMonitor from '../components/proctoring/ProctoringMonitor'
@@ -16,6 +16,7 @@ export default function ExamTakePage() {
 
   const [questions, setQuestions] = useState([])
   const [attemptId, setAttemptId] = useState(null)
+  const [proctored, setProctored] = useState(false)
   const [answers, setAnswers] = useState({})
   const [current, setCurrent] = useState(0)
   const [timeLeft, setTimeLeft] = useState(null)
@@ -23,6 +24,7 @@ export default function ExamTakePage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const timerRef = useRef(null)
+  const deadlineRef = useRef(null)
   const submitRef = useRef(null)
   const submissionStartedRef = useRef(false)
 
@@ -33,7 +35,8 @@ export default function ExamTakePage() {
     try {
       const res = await submitExamAttempt(attemptId, answers)
       setSubmitted(true)
-      toast.success('Exam submitted!')
+      if (['expired', 'terminated'].includes(res.data.status)) toast.error('Attempt closed without grading.')
+      else toast.success('Exam submitted!')
       navigate(`/exams/result/${attemptId}`, { state: { result: res.data } })
     } catch {
       submissionStartedRef.current = false
@@ -42,26 +45,54 @@ export default function ExamTakePage() {
     }
   }, [answers, attemptId, navigate, submitted])
 
-  const handleViolation = useCallback((entry, count) => {
-    if (count >= 3) {
-      toast.error('Too many violations! Exam will be auto-submitted.')
-      setTimeout(() => submitRef.current?.(), 2000)
-    } else {
-      toast.error(`⚠ Warning ${count}/3: ${entry.message}`)
+  const handleViolation = useCallback(async (entry, count) => {
+    if (!attemptId || submitted || submissionStartedRef.current) return
+    try {
+      await api.post('/api/proctor/log', { examAttemptId: attemptId, violationType: 'browser_event', violationMessage: entry.message, warningCount: count })
+      if (count >= 3 && !submissionStartedRef.current) {
+        submissionStartedRef.current = true
+        setSubmitting(true)
+        try {
+          await api.post('/api/proctor/terminate', { attemptId, reason: 'Three browser-focus warnings' })
+          setSubmitted(true)
+          toast.error('Exam terminated after repeated browser warnings.')
+          navigate(`/exams/result/${attemptId}`)
+        } catch {
+          submissionStartedRef.current = false
+          setSubmitting(false)
+          toast.error('Could not record termination. Contact your instructor.')
+        }
+      } else {
+        toast.error(`Warning ${count}/3: ${entry.message}`)
+      }
+    } catch {
+      toast.error('Could not record browser warning.')
     }
-  }, [])
+  }, [attemptId, submitted, navigate])
 
   useEffect(() => {
     const init = async () => {
       try {
-        const questionsRes = await getExamQuestions(examId)
-        setQuestions(questionsRes.data || [])
-
         const startRes = await startExamAttempt(examId)
-        setAttemptId(startRes.data.id)
-        setTimeLeft((startRes.data.durationMinutes || 30) * 60)
-      } catch {
-        toast.error('Failed to start exam')
+        const attempt = startRes.data
+        if (['completed', 'terminated', 'expired'].includes(attempt.status)) {
+          navigate(`/exams/result/${attempt.id}`, { replace: true })
+          return
+        }
+        const seconds = attempt.remainingSeconds ?? (attempt.durationMinutes || 30) * 60
+        deadlineRef.current = performance.now() + seconds * 1000
+        const questionsRes = await getExamQuestions(examId, { size: 100, page: 0, sort: 'id,asc' })
+        const allQuestions = [...(questionsRes.data || [])]
+        for (let page = 1; page < (questionsRes.page?.totalPages || 1); page++) {
+          const next = await getExamQuestions(examId, { size: 100, page, sort: 'id,asc' })
+          allQuestions.push(...(next.data || []))
+        }
+        setQuestions(allQuestions)
+        setProctored(attempt.proctored === true)
+        setAttemptId(attempt.id)
+        setTimeLeft(Math.max(0, Math.floor((deadlineRef.current - performance.now()) / 1000)))
+      } catch (error) {
+        toast.error(error.response?.status === 409 ? 'This exam is not open yet or is closed.' : 'Failed to start exam')
         navigate('/exams')
       } finally {
         setLoading(false)
@@ -81,7 +112,7 @@ export default function ExamTakePage() {
       submitRef.current?.()
       return
     }
-    timerRef.current = setTimeout(() => setTimeLeft(t => t - 1), 1000)
+    timerRef.current = setTimeout(() => setTimeLeft(Math.max(0, Math.floor((deadlineRef.current - performance.now()) / 1000))), 1000)
     return () => clearTimeout(timerRef.current)
   }, [timeLeft, submitted])
 
@@ -102,13 +133,13 @@ export default function ExamTakePage() {
 
   return (
     <div className="exam-take-container">
-      <ProctoringMonitor onViolation={handleViolation} />
+      {proctored && <ProctoringMonitor onViolation={handleViolation} />}
 
       {/* Top bar */}
       <div className="exam-take-topbar">
         <div className="exam-topbar-title">
           <Shield size={18} color="#6366f1" />
-          <span>AI-Proctored Exam</span>
+          <span>{proctored ? 'Browser-monitored exam' : 'Timed exam'}</span>
         </div>
         <div className="exam-progress-wrap">
           <span style={{ fontSize: '13px', color: '#94a3b8' }}>

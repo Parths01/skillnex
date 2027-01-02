@@ -79,6 +79,18 @@ public class GlobalExceptionHandler {
         return response(HttpStatus.CONFLICT, "The request conflicts with existing data", Map.of(), request);
     }
 
+    @ExceptionHandler(AcademicAiPolicyException.class)
+    public org.springframework.http.ResponseEntity<ApiErrorResponse> handleAcademicAiPolicy(
+            AcademicAiPolicyException exception, HttpServletRequest request) {
+        return response(HttpStatus.FORBIDDEN, exception.getMessage(), Map.of(), request);
+    }
+
+    @ExceptionHandler(AcademicAiUnavailableException.class)
+    public org.springframework.http.ResponseEntity<ApiErrorResponse> handleAcademicAiUnavailable(
+            AcademicAiUnavailableException exception, HttpServletRequest request) {
+        return response(HttpStatus.SERVICE_UNAVAILABLE, exception.getMessage(), Map.of(), request);
+    }
+
     @ExceptionHandler(ResponseStatusException.class)
     public org.springframework.http.ResponseEntity<ApiErrorResponse> handleStatus(
             ResponseStatusException exception, HttpServletRequest request) {

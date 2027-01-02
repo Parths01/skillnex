@@ -8,7 +8,8 @@ import java.util.List;
 
 public class NotificationBroadcastRequest {
     @NotEmpty
-    private List<Long> userIds;
+    @Size(max = 500)
+    private List<@jakarta.validation.constraints.NotNull @jakarta.validation.constraints.Positive Long> userIds;
 
     @NotBlank
     @Size(max = 255)

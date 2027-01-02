@@ -31,7 +31,6 @@ class JwtFilterTest {
 
     @Test
     void derivesAuthorityFromCurrentActiveUserInsteadOfTokenRole() throws Exception {
-        when(jwtUtil.validateToken("token")).thenReturn(true);
         when(jwtUtil.getEmailFromToken("token")).thenReturn("teacher@example.test");
         when(userRepository.findByEmail("teacher@example.test")).thenReturn(Optional.of(
                 User.builder()
@@ -49,7 +48,6 @@ class JwtFilterTest {
 
     @Test
     void doesNotAuthenticateInactiveUsers() throws Exception {
-        when(jwtUtil.validateToken("token")).thenReturn(true);
         when(jwtUtil.getEmailFromToken("token")).thenReturn("inactive@example.test");
         when(userRepository.findByEmail("inactive@example.test")).thenReturn(Optional.of(
                 User.builder()

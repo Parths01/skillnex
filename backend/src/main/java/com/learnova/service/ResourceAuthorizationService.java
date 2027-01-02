@@ -10,6 +10,7 @@ import com.learnova.model.Question;
 import com.learnova.model.Quiz;
 import com.learnova.model.Topic;
 import com.learnova.repository.DoubtRepository;
+import com.learnova.repository.EnrollmentRepository;
 import com.learnova.repository.ExamAttemptRepository;
 import com.learnova.repository.ExamRepository;
 import com.learnova.repository.SubjectRepository;
@@ -37,6 +38,7 @@ public class ResourceAuthorizationService {
     private final QuestionRepository questionRepository;
     private final QuizRepository quizRepository;
     private final TopicRepository topicRepository;
+    private final EnrollmentRepository enrollmentRepository;
 
     public ResourceAuthorizationService(
             UserRepository userRepository,
@@ -47,7 +49,8 @@ public class ResourceAuthorizationService {
             NotificationRepository notificationRepository,
             QuestionRepository questionRepository,
             QuizRepository quizRepository,
-            TopicRepository topicRepository) {
+            TopicRepository topicRepository,
+            EnrollmentRepository enrollmentRepository) {
         this.userRepository = userRepository;
         this.examAttemptRepository = examAttemptRepository;
         this.examRepository = examRepository;
@@ -57,6 +60,7 @@ public class ResourceAuthorizationService {
         this.questionRepository = questionRepository;
         this.quizRepository = quizRepository;
         this.topicRepository = topicRepository;
+        this.enrollmentRepository = enrollmentRepository;
     }
 
     public User currentUser(Authentication authentication) {
@@ -106,7 +110,7 @@ public class ResourceAuthorizationService {
         }
         User user = currentUser(authentication);
         if (!Objects.equals(user.getId(), attempt.getStudentId())
-                && !(isTeacher(authentication) && canManageExam(user, attempt.getExamId()))) {
+                && !(isTeacher(authentication) && canManageExamAttempt(user, attempt))) {
             throw new AccessDeniedException("Access denied");
         }
         return attempt;
@@ -141,6 +145,23 @@ public class ResourceAuthorizationService {
         }
     }
 
+    /** Class-associated learning material is not a public directory; standalone subjects remain shared. */
+    public Subject requireSubjectReader(Authentication authentication, Long subjectId) {
+        User user = currentUser(authentication);
+        Subject subject = subjectRepository.findById(subjectId).orElseThrow(ResourceNotFoundException::new);
+        if (subject.getClassId() == null || isAdmin(authentication)) return subject;
+        if (isTeacher(authentication) && Objects.equals(user.getId(), subject.getTeacherId())) return subject;
+        if (hasRole(authentication, "ROLE_STUDENT")
+                && enrollmentRepository.existsByStudentIdAndClassId(user.getId(), subject.getClassId())) return subject;
+        throw new AccessDeniedException("Access denied");
+    }
+
+    public Topic requireTopicReader(Authentication authentication, Long topicId) {
+        Topic topic = topicRepository.findById(topicId).orElseThrow(ResourceNotFoundException::new);
+        requireSubjectReader(authentication, topic.getSubjectId());
+        return topic;
+    }
+
     public void requireClassStaff(Authentication authentication, Long classId) {
         if (isAdmin(authentication)) {
             return;
@@ -173,7 +194,7 @@ public class ResourceAuthorizationService {
                         .filter(teacherId -> Objects.equals(user.getId(), teacherId))
                         .isPresent())
                 .orElse(false);
-        if (!isTeacher(authentication) || (!ownsQuiz && !ownsTopic)) {
+        if (!isTeacher(authentication) || (quiz.getTopicId() == null ? !ownsQuiz : !ownsTopic)) {
             throw new AccessDeniedException("Access denied");
         }
     }
@@ -182,10 +203,10 @@ public class ResourceAuthorizationService {
         Question question = questionRepository.findById(questionId).orElseThrow(ResourceNotFoundException::new);
         if (question.getExamId() != null) {
             requireExamStaff(authentication, question.getExamId());
-        } else if (question.getSubjectId() != null) {
-            requireSubjectStaff(authentication, question.getSubjectId());
         } else if (question.getQuizId() != null) {
             requireQuizStaff(authentication, question.getQuizId());
+        } else if (question.getSubjectId() != null) {
+            requireSubjectStaff(authentication, question.getSubjectId());
         } else if (!isAdmin(authentication)) {
             throw new AccessDeniedException("Access denied");
         }
@@ -227,14 +248,20 @@ public class ResourceAuthorizationService {
     }
 
     private boolean canManageExam(User user, Exam exam) {
-        if (Objects.equals(user.getId(), exam.getCreatedBy())) {
-            return true;
-        }
-        return exam.getSubjectId() != null
-                && subjectRepository.findById(exam.getSubjectId())
+        if (exam.getSubjectId() == null) return Objects.equals(user.getId(), exam.getCreatedBy());
+        return subjectRepository.findById(exam.getSubjectId())
                 .map(Subject::getTeacherId)
                 .filter(teacherId -> Objects.equals(user.getId(), teacherId))
                 .isPresent();
+    }
+
+    private boolean canManageExamAttempt(User teacher, ExamAttempt attempt) {
+        return examRepository.findById(attempt.getExamId()).filter(exam -> canManageExam(teacher, exam))
+                .map(exam -> exam.getSubjectId() == null || subjectRepository.findById(exam.getSubjectId())
+                        .map(subject -> subject.getClassId() == null || enrollmentRepository
+                                .existsByStudentIdAndClassId(attempt.getStudentId(), subject.getClassId()))
+                        .orElse(false))
+                .orElse(false);
     }
 
     private boolean canManageDoubt(User user, Doubt doubt) {
@@ -242,8 +269,9 @@ public class ResourceAuthorizationService {
             return false;
         }
         return subjectRepository.findById(doubt.getSubjectId())
-                .map(Subject::getTeacherId)
-                .filter(teacherId -> Objects.equals(user.getId(), teacherId))
+                .filter(subject -> Objects.equals(user.getId(), subject.getTeacherId())
+                        && subject.getClassId() != null && enrollmentRepository
+                        .existsByStudentIdAndClassId(doubt.getStudentId(), subject.getClassId()))
                 .isPresent();
     }
 

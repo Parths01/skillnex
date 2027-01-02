@@ -11,6 +11,7 @@ import com.learnova.model.Subject;
 import com.learnova.model.Topic;
 import com.learnova.model.User;
 import com.learnova.repository.DoubtRepository;
+import com.learnova.repository.EnrollmentRepository;
 import com.learnova.repository.ExamAttemptRepository;
 import com.learnova.repository.ExamRepository;
 import com.learnova.repository.NotificationRepository;
@@ -58,6 +59,8 @@ class ResourceAuthorizationServiceTest {
     private QuizRepository quizRepository;
     @Mock
     private TopicRepository topicRepository;
+    @Mock
+    private EnrollmentRepository enrollmentRepository;
     @InjectMocks
     private ResourceAuthorizationService authorizationService;
 
@@ -161,7 +164,9 @@ class ResourceAuthorizationServiceTest {
                 Notification.builder().id(30L).userId(1L).build()));
         when(userRepository.findByEmail("student@example.test")).thenReturn(Optional.of(student));
         when(userRepository.findByEmail("teacher@example.test")).thenReturn(Optional.of(teacher));
-        when(subjectRepository.findById(10L)).thenReturn(Optional.of(Subject.builder().id(10L).teacherId(5L).build()));
+        when(subjectRepository.findById(10L)).thenReturn(Optional.of(Subject.builder().id(10L).classId(2L).teacherId(5L).build()));
+
+        when(enrollmentRepository.existsByStudentIdAndClassId(1L, 2L)).thenReturn(true);
 
         assertEquals(doubt, authorizationService.requireDoubtOwnerOrStaff(
                 auth("student@example.test", "ROLE_STUDENT"), 20L));

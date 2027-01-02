@@ -16,6 +16,7 @@ public class Topic {
     @Column(nullable = false)
     private String title;
 
+    @Column(length = 4000)
     private String description;
 
     @Column(name = "order_index")

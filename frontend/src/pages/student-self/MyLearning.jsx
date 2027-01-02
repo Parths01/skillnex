@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getSubjects, getTopics, getProgressOverview } from '../../services/apiService'
 import { useAuth } from '../../context/auth-context'
-import { BookOpen, ChevronRight, CheckCircle2, Lock, Brain, Play, BarChart2 } from 'lucide-react'
+import { BookOpen, CheckCircle2, Circle, Brain } from 'lucide-react'
 import EmptyState from '../../components/ui/EmptyState'
 
 const SUBJECT_COLORS = ['#4F46E5', '#7C3AED', '#0EA5E9', '#059669']
@@ -101,21 +101,19 @@ export default function MyLearning() {
 
                 {/* Topic list */}
                 <div className="topic-grid">
-                  {(topics[selectedSub.id] || []).map((t, i) => {
-                    const completed = (overview?.subjectProgress?.find(p => p.subjectId === selectedSub.id)?.topicsCompleted || 0) > i
+                  {(topics[selectedSub.id] || []).map(t => {
+                    const completed = (overview?.completedTopicIds || []).includes(t.id)
                     return (
-                      <Link key={t.id} to={`/subjects/${selectedSub.id}`} className="topic-card">
+                      <Link key={t.id} to={`/subjects/${selectedSub.id}?topic=${t.id}`} className="topic-card">
                         <div className="topic-card-icon" style={{ color: completed ? 'var(--success)' : 'var(--text-muted)' }}>
-                          {completed ? <CheckCircle2 size={20} /> : <Lock size={20} />}
+                          {completed ? <CheckCircle2 size={20} /> : <Circle size={20} />}
                         </div>
                         <div className="topic-card-body">
                           <div className="topic-card-title">{t.title}</div>
                           <div className="topic-card-desc">{t.description?.substring(0, 70)}</div>
                         </div>
                         <div className="topic-card-actions">
-                          <Link to={`/subjects/${selectedSub.id}`} className="btn-primary-sm">
-                            <Brain size={12} /> Study
-                          </Link>
+                          <span className="btn-primary-sm"><Brain size={12} /> Study</span>
                         </div>
                       </Link>
                     )

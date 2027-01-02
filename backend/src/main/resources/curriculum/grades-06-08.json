@@ -1,0 +1,4533 @@
+[
+  {
+    "id": "g6-computer-science-algorithms",
+    "grade": 6,
+    "subject": "Computer Science",
+    "title": "Algorithms and computational thinking",
+    "summary": "An algorithm is a clear finite set of steps to complete a task.",
+    "concepts": [
+      "decomposition",
+      "sequence",
+      "pattern recognition",
+      "abstraction"
+    ],
+    "notes": "An algorithm is a clear finite set of steps to complete a task. Break a problem into manageable pieces, notice repeating features, and retain only relevant details. A classroom seating procedure could sort names alphabetically, then assign a numbered seat. Test the plan with a new student and improve it if it fails.",
+    "practice": [
+      "Write an algorithm for borrowing a library book.",
+      "Break preparing a school event into four smaller tasks."
+    ],
+    "keywords": [
+      "decomposition",
+      "sequence",
+      "pattern recognition",
+      "abstraction"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g6-computer-science-block-coding",
+    "grade": 6,
+    "subject": "Computer Science",
+    "title": "Block coding and decision-making",
+    "summary": "A block program can respond to an event and follow a sequence of instructions.",
+    "concepts": [
+      "sequence",
+      "events",
+      "loops",
+      "conditions",
+      "debugging"
+    ],
+    "notes": "A block program can respond to an event and follow a sequence of instructions. Repetition uses a loop to avoid duplicates, and a condition chooses an action. To draw a square, repeat moving 60 steps and turning 90 degrees four times. Debug by running small pieces and comparing actual outcomes with expectations.",
+    "practice": [
+      "Write block-style steps to draw a rectangle.",
+      "Describe a condition that changes a game's score."
+    ],
+    "keywords": [
+      "sequence",
+      "events",
+      "loops",
+      "conditions",
+      "debugging"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g6-computer-science-digital-safety",
+    "grade": 6,
+    "subject": "Computer Science",
+    "title": "Digital safety and information search",
+    "summary": "Use strong unique passwords and protect personal information.",
+    "concepts": [
+      "passwords",
+      "privacy",
+      "reliable sources",
+      "online conduct"
+    ],
+    "notes": "Use strong unique passwords and protect personal information. A message asking for a secret or urgent money may be deceptive; ask a trusted adult before responding. Search with precise keywords and compare sources for publisher, date and supporting evidence. Respect other people's work and ask permission before sharing their photographs or information.",
+    "practice": [
+      "Identify two warning signs in an unexpected prize message.",
+      "Explain why a search result is not automatically a reliable fact."
+    ],
+    "keywords": [
+      "passwords",
+      "privacy",
+      "reliable sources",
+      "online conduct"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g6-computer-science-hardware",
+    "grade": 6,
+    "subject": "Computer Science",
+    "title": "Computer components and files",
+    "summary": "Input devices supply information, a processor follows instructions, memory holds working information and storage keeps saved files.",
+    "concepts": [
+      "input",
+      "output",
+      "processor",
+      "memory",
+      "storage",
+      "files"
+    ],
+    "notes": "Input devices supply information, a processor follows instructions, memory holds working information and storage keeps saved files. A keyboard is input and a screen is output. Files use meaningful names and folders organize related work. Saving a document to storage keeps it after closing the program, unlike changes left only in working memory.",
+    "practice": [
+      "Classify keyboard, microphone, screen and printer as input or output.",
+      "Design a folder structure for three school subjects."
+    ],
+    "keywords": [
+      "input",
+      "output",
+      "processor",
+      "memory",
+      "storage",
+      "files"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g6-english-grammar",
+    "grade": 6,
+    "subject": "English",
+    "title": "Parts of speech and sentence building",
+    "summary": "Nouns name entities; pronouns can replace them; verbs express actions or states.",
+    "concepts": [
+      "nouns",
+      "pronouns",
+      "verbs",
+      "adjectives",
+      "adverbs"
+    ],
+    "notes": "Nouns name entities; pronouns can replace them; verbs express actions or states. Adjectives modify nouns and adverbs often modify actions or qualities. In 'The small bird sang softly,' bird is a noun, small an adjective, sang a verb and softly an adverb. A complete simple sentence normally contains a subject and a verb that communicate a whole thought.",
+    "practice": [
+      "Label the parts of speech in 'They quietly opened the wooden gate.'",
+      "Write two sentences using an adjective and an adverb."
+    ],
+    "keywords": [
+      "nouns",
+      "pronouns",
+      "verbs",
+      "adjectives",
+      "adverbs"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-english-poetry",
+    "grade": 6,
+    "subject": "English",
+    "title": "Poetry and expressive reading",
+    "summary": "Poems use sound, rhythm and vivid words to communicate feeling or an image.",
+    "concepts": [
+      "rhyme",
+      "rhythm",
+      "imagery",
+      "simile"
+    ],
+    "notes": "Poems use sound, rhythm and vivid words to communicate feeling or an image. A simile compares using 'like' or 'as': 'The pond shone like a copper coin.' Not every poem rhymes, and meaning matters more than finding a pattern. Read aloud and notice where pauses or repeated sounds alter the effect.",
+    "practice": [
+      "Write four original lines about a windy day.",
+      "Identify the image created by 'The street glowed like a lantern.'"
+    ],
+    "keywords": [
+      "rhyme",
+      "rhythm",
+      "imagery",
+      "simile"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-english-reading",
+    "grade": 6,
+    "subject": "English",
+    "title": "Reading and interpreting short texts",
+    "summary": "Start with the title and read for the central idea.",
+    "concepts": [
+      "main idea",
+      "detail",
+      "inference",
+      "context clues"
+    ],
+    "notes": "Start with the title and read for the central idea. Support an inference with evidence from the text. In the original sentence, 'Mira folded her umbrella as sunlight reached the platform,' the reader can infer the rain has ended, although this is not directly stated. A context clue helps infer unfamiliar vocabulary before checking a dictionary.",
+    "practice": [
+      "Infer why a child may wear muddy shoes in a story and identify evidence.",
+      "Write a two-sentence summary of an article you read."
+    ],
+    "keywords": [
+      "main idea",
+      "detail",
+      "inference",
+      "context clues"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-english-tense",
+    "grade": 6,
+    "subject": "English",
+    "title": "Verb tenses and agreement",
+    "summary": "Verb forms indicate time and relationship with the subject.",
+    "concepts": [
+      "simple present",
+      "past",
+      "future",
+      "subject-verb agreement"
+    ],
+    "notes": "Verb forms indicate time and relationship with the subject. 'She walks daily' describes a habit, 'She walked yesterday' describes a completed action, and 'She will walk tomorrow' indicates a future action. A plural subject generally uses 'walk' in simple present. The context determines tense, and consistent timing makes a narrative clear.",
+    "practice": [
+      "Correct 'The boys walks to school every day.'",
+      "Describe the same activity in past, present and future."
+    ],
+    "keywords": [
+      "simple present",
+      "past",
+      "future",
+      "subject-verb agreement"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-english-writing",
+    "grade": 6,
+    "subject": "English",
+    "title": "Paragraphs, messages and letters",
+    "summary": "A paragraph develops one main idea through connected sentences.",
+    "concepts": [
+      "topic sentence",
+      "supporting details",
+      "sequence",
+      "informal letter"
+    ],
+    "notes": "A paragraph develops one main idea through connected sentences. Begin with a topic sentence, explain it with examples and end with a meaningful closing. A friendly letter includes a greeting, clear purpose, personal details and a sign-off; a message is shorter and includes essential information. Revise punctuation and check whether a reader can follow the sequence.",
+    "practice": [
+      "Write a paragraph about keeping your classroom clean.",
+      "Draft a short message to a friend about a changed meeting time."
+    ],
+    "keywords": [
+      "topic sentence",
+      "supporting details",
+      "sequence",
+      "informal letter"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-hindi-kriya-kaal",
+    "grade": 6,
+    "subject": "Hindi",
+    "title": "क्रिया और काल",
+    "summary": "क्रिया किसी कार्य या स्थिति को दिखाती है।",
+    "concepts": [
+      "क्रिया",
+      "वर्तमान",
+      "भूत",
+      "भविष्य"
+    ],
+    "notes": "क्रिया किसी कार्य या स्थिति को दिखाती है। मैं पढ़ता हूँ वर्तमान काल है, मैंने पढ़ा भूत काल है और मैं पढ़ूँगा भविष्य काल है। क्रिया का रूप कर्ता के लिंग, वचन और समय के साथ बदल सकता है। कहानी में समय स्पष्ट रखने के लिए काल का उचित प्रयोग करें।",
+    "practice": [
+      "एक ही घटना तीनों कालों में लिखिए।",
+      "वाक्य 'वे बाजार जाता है' सुधारिए।"
+    ],
+    "keywords": [
+      "क्रिया",
+      "वर्तमान",
+      "भूत",
+      "भविष्य"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf"
+    ]
+  },
+  {
+    "id": "g6-hindi-lekhan",
+    "grade": 6,
+    "subject": "Hindi",
+    "title": "अनुच्छेद और व्यक्तिगत पत्र",
+    "summary": "अनुच्छेद में एक विषय होता है।",
+    "concepts": [
+      "अनुच्छेद",
+      "क्रम",
+      "पत्र",
+      "विरामचिह्न"
+    ],
+    "notes": "अनुच्छेद में एक विषय होता है। आरंभ में मुख्य बात, बीच में उदाहरण और अंत में निष्कर्ष दें। व्यक्तिगत पत्र में अभिवादन, लिखने का कारण और अंत में शुभकामनाएँ लिखें। प्रश्नवाचक चिह्न, अल्पविराम और पूर्णविराम सोच-समझकर लगाएँ।",
+    "practice": [
+      "अपनी पसंदीदा पुस्तक पर आठ वाक्य लिखिए।",
+      "मित्र को जन्मदिन पर शुभकामना पत्र लिखिए।"
+    ],
+    "keywords": [
+      "अनुच्छेद",
+      "क्रम",
+      "पत्र",
+      "विरामचिह्न"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf"
+    ]
+  },
+  {
+    "id": "g6-hindi-pathan",
+    "grade": 6,
+    "subject": "Hindi",
+    "title": "पठन, शब्दार्थ और सार",
+    "summary": "गद्यांश पढ़ते समय विषय और मुख्य विचार पहचानें।",
+    "concepts": [
+      "मुख्य विचार",
+      "संदर्भ",
+      "पर्यायवाची",
+      "सारांश"
+    ],
+    "notes": "गद्यांश पढ़ते समय विषय और मुख्य विचार पहचानें। अपरिचित शब्द का अर्थ पास वाले शब्दों से अनुमानित करें, फिर शब्दकोश में जाँचें। सारांश में आवश्यक बातें अपने शब्दों में लिखें। उदाहरण: वर्षा के बाद बच्चों ने पौधे लगाए; इसका मुख्य विचार केवल बारिश नहीं, पौधारोपण का कार्य है।",
+    "practice": [
+      "किसी छोटी कहानी का तीन वाक्यों में सार लिखिए।",
+      "'जल' और 'प्रसन्न' के एक-एक पर्यायवाची लिखिए।"
+    ],
+    "keywords": [
+      "मुख्य विचार",
+      "संदर्भ",
+      "पर्यायवाची",
+      "सारांश"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf"
+    ]
+  },
+  {
+    "id": "g6-hindi-vachan-vyakaran",
+    "grade": 6,
+    "subject": "Hindi",
+    "title": "संज्ञा, सर्वनाम और विशेषण",
+    "summary": "संज्ञा किसी व्यक्ति, वस्तु, स्थान या भाव का नाम बताती है।",
+    "concepts": [
+      "संज्ञा",
+      "सर्वनाम",
+      "विशेषण",
+      "वचन"
+    ],
+    "notes": "संज्ञा किसी व्यक्ति, वस्तु, स्थान या भाव का नाम बताती है। सर्वनाम संज्ञा के स्थान पर आता है और विशेषण उसकी विशेषता बताता है। उदाहरण: छोटी चिड़िया उड़ गई। वह फिर लौट आई। यहाँ चिड़िया संज्ञा, छोटी विशेषण और वह सर्वनाम है। एकवचन से बहुवचन करते समय वाक्य का मेल भी बदलें।",
+    "practice": [
+      "तीन संज्ञाएँ और उनके लिए सर्वनाम लिखिए।",
+      "वाक्य 'लड़की खेलती है' को बहुवचन में बदलिए।"
+    ],
+    "keywords": [
+      "संज्ञा",
+      "सर्वनाम",
+      "विशेषण",
+      "वचन"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf"
+    ]
+  },
+  {
+    "id": "g6-marathi-kaal",
+    "grade": 6,
+    "subject": "Marathi",
+    "title": "क्रियापद आणि काळ",
+    "summary": "क्रियापद कृती किंवा स्थिती व्यक्त करते.",
+    "concepts": [
+      "क्रियापद",
+      "वर्तमानकाळ",
+      "भूतकाळ",
+      "भविष्यकाळ"
+    ],
+    "notes": "क्रियापद कृती किंवा स्थिती व्यक्त करते. 'मी वाचतो' वर्तमानकाळ, 'मी वाचले' भूतकाळ आणि 'मी वाचेन' भविष्यकाळ आहे. घटना कोणत्या वेळी घडली हे स्पष्ट करण्यासाठी काळ निवडा. कर्ता आणि क्रियापदाचा मेळ तपासा.",
+    "practice": [
+      "एका कृतीची तीन काळांतील वाक्ये तयार करा.",
+      "'मुले खेळतो' हे वाक्य दुरुस्त करा."
+    ],
+    "keywords": [
+      "क्रियापद",
+      "वर्तमानकाळ",
+      "भूतकाळ",
+      "भविष्यकाळ"
+    ],
+    "sourceRefs": [
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g6-marathi-shabdajati",
+    "grade": 6,
+    "subject": "Marathi",
+    "title": "शब्दांच्या जाती आणि वचन",
+    "summary": "नाम व्यक्ती, वस्तू किंवा ठिकाणाचे नाव सांगते.",
+    "concepts": [
+      "नाम",
+      "सर्वनाम",
+      "विशेषण",
+      "एकवचन",
+      "अनेकवचन"
+    ],
+    "notes": "नाम व्यक्ती, वस्तू किंवा ठिकाणाचे नाव सांगते. सर्वनाम हे नामाऐवजी येते; विशेषण नामाचा गुण दाखवते. 'लहान मुलगा मैदानात खेळतो. तो आनंदी आहे.' येथे मुलगा नाम, लहान विशेषण आणि तो सर्वनाम आहे. अनेकवचन करताना क्रियापदातही बदल होऊ शकतो.",
+    "practice": [
+      "तीन नामे आणि प्रत्येकी एक विशेषण लिहा.",
+      "'मुलगी गाणे गाते' हे वाक्य अनेकवचनी करा."
+    ],
+    "keywords": [
+      "नाम",
+      "सर्वनाम",
+      "विशेषण",
+      "एकवचन",
+      "अनेकवचन"
+    ],
+    "sourceRefs": [
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g6-marathi-vachanlekhan",
+    "grade": 6,
+    "subject": "Marathi",
+    "title": "आकलन, शब्दसंपत्ती आणि लेखन",
+    "summary": "मजकूर वाचून कोण, काय, कधी आणि का हे प्रश्न विचारा.",
+    "concepts": [
+      "मुख्य आशय",
+      "संदर्भ",
+      "समानार्थी शब्द",
+      "परिच्छेद"
+    ],
+    "notes": "मजकूर वाचून कोण, काय, कधी आणि का हे प्रश्न विचारा. नवीन शब्दाचा अर्थ आसपासच्या वाक्यांतून समजून घ्या. परिच्छेदात एक मुख्य विचार स्पष्ट करा आणि उदाहरणे द्या. मित्राला पत्र लिहिताना अभिवादन, उद्देश आणि शेवटची सदिच्छा लिहा.",
+    "practice": [
+      "आपल्या परिसरातील झाडांविषयी सहा वाक्ये लिहा.",
+      "वाचलेल्या गोष्टीचा आशय स्वतःच्या शब्दांत सांगा."
+    ],
+    "keywords": [
+      "मुख्य आशय",
+      "संदर्भ",
+      "समानार्थी शब्द",
+      "परिच्छेद"
+    ],
+    "sourceRefs": [
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g6-mathematics-algebra",
+    "grade": 6,
+    "subject": "Mathematics",
+    "title": "Variables and simple equations",
+    "summary": "A variable represents a quantity that can change or be unknown.",
+    "concepts": [
+      "variable",
+      "expression",
+      "equation",
+      "inverse operations"
+    ],
+    "notes": "A variable represents a quantity that can change or be unknown. The expression 3n + 2 gives 17 when n = 5. An equation states that two expressions have equal value; maintain balance by doing the same operation to each side. If x + 8 = 15, subtract 8 from both sides to get x = 7. Substitute to verify.",
+    "practice": [
+      "Write an expression for four pens costing p rupees each plus ₹6.",
+      "Solve 3x = 24 and verify it."
+    ],
+    "keywords": [
+      "variable",
+      "expression",
+      "equation",
+      "inverse operations"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://books.ebalbharati.in/pdfs/603060004.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-mathematics-data",
+    "grade": 6,
+    "subject": "Mathematics",
+    "title": "Tables, pictographs and bar graphs",
+    "summary": "A frequency table counts how often values occur.",
+    "concepts": [
+      "frequency",
+      "tally marks",
+      "scale",
+      "bar charts"
+    ],
+    "notes": "A frequency table counts how often values occur. Suppose a reading club records books read as 2, 4, 2, 1, 2; the value 2 has frequency 3. A bar chart uses equal-width bars and a consistent numerical scale. In a pictograph, one symbol may stand for several observations, so read the key before interpreting totals.",
+    "practice": [
+      "Make a frequency table for 1, 3, 1, 2, 3, 3, 4.",
+      "Draw a bar chart for four days of rainfall: 2, 0, 5 and 3 mm."
+    ],
+    "keywords": [
+      "frequency",
+      "tally marks",
+      "scale",
+      "bar charts"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://books.ebalbharati.in/pdfs/603060004.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-mathematics-decimals",
+    "grade": 6,
+    "subject": "Mathematics",
+    "title": "Decimal numbers and money",
+    "summary": "Digits after a decimal point represent tenths, hundredths and smaller units.",
+    "concepts": [
+      "tenths",
+      "hundredths",
+      "decimal comparison",
+      "measurement"
+    ],
+    "notes": "Digits after a decimal point represent tenths, hundredths and smaller units. Align decimal points to add quantities: ₹12.75 + ₹8.40 = ₹21.15. Since 0.7 equals 0.70, it is greater than 0.65. Multiplication by 10 shifts every digit to a place worth ten times as much, rather than changing digits themselves.",
+    "practice": [
+      "Express 7/20 as a decimal.",
+      "Subtract 5.86 from 9.4 and explain how you aligned the places."
+    ],
+    "keywords": [
+      "tenths",
+      "hundredths",
+      "decimal comparison",
+      "measurement"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://books.ebalbharati.in/pdfs/603060004.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-mathematics-fractions",
+    "grade": 6,
+    "subject": "Mathematics",
+    "title": "Fractions and mixed numbers",
+    "summary": "A fraction expresses a part of a whole divided into equal pieces.",
+    "concepts": [
+      "numerator",
+      "denominator",
+      "equivalent fractions",
+      "common denominator"
+    ],
+    "notes": "A fraction expresses a part of a whole divided into equal pieces. Multiplying both numerator and denominator by the same nonzero number keeps its value. To add 2/3 and 1/4, rename them as 8/12 and 3/12, giving 11/12. A mixed number 2 1/5 equals 11/5. Fractions compare correctly only when the referenced whole is the same size.",
+    "practice": [
+      "Arrange 3/8, 1/2 and 5/6 in order.",
+      "A recipe needs 3/4 cup and another needs 2/3 cup; find the total."
+    ],
+    "keywords": [
+      "numerator",
+      "denominator",
+      "equivalent fractions",
+      "common denominator"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://books.ebalbharati.in/pdfs/603060004.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-mathematics-geometry",
+    "grade": 6,
+    "subject": "Mathematics",
+    "title": "Lines, angles and basic shapes",
+    "summary": "A segment has two endpoints; a ray has one and continues in one direction.",
+    "concepts": [
+      "points",
+      "line segments",
+      "rays",
+      "parallel lines",
+      "angles",
+      "polygons"
+    ],
+    "notes": "A segment has two endpoints; a ray has one and continues in one direction. Parallel lines remain the same distance apart. An angle measures rotation, with 90° marking a quarter turn. Triangles have three sides and quadrilaterals have four. Measure carefully by aligning a protractor baseline and reading the correct scale rather than guessing from appearance.",
+    "practice": [
+      "Draw and label a ray, line segment, acute and obtuse angle.",
+      "Classify a triangle with sides 6 cm, 6 cm and 4 cm."
+    ],
+    "keywords": [
+      "points",
+      "line segments",
+      "rays",
+      "parallel lines",
+      "angles",
+      "polygons"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://books.ebalbharati.in/pdfs/603060004.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-mathematics-integers",
+    "grade": 6,
+    "subject": "Mathematics",
+    "title": "Integers and directed numbers",
+    "summary": "Integers describe changes in two directions.",
+    "concepts": [
+      "positive numbers",
+      "negative numbers",
+      "zero",
+      "addition",
+      "subtraction"
+    ],
+    "notes": "Integers describe changes in two directions. A temperature of −3°C is three degrees below zero. Moving 5 units right from −3 gives 2. Subtracting a negative is equivalent to adding its opposite: 4 − (−2) = 6. Distance from zero is never negative. Explain the sign by drawing the movement before calculating.",
+    "practice": [
+      "Calculate −7 + 12 and 5 − (−4).",
+      "A diver descends 9 m and rises 4 m; show the change on a number line."
+    ],
+    "keywords": [
+      "positive numbers",
+      "negative numbers",
+      "zero",
+      "addition",
+      "subtraction"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://books.ebalbharati.in/pdfs/603060004.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-mathematics-mensuration",
+    "grade": 6,
+    "subject": "Mathematics",
+    "title": "Perimeter and area",
+    "summary": "Perimeter is the distance around a flat shape; area is the space it covers.",
+    "concepts": [
+      "perimeter",
+      "area",
+      "rectangles",
+      "square units"
+    ],
+    "notes": "Perimeter is the distance around a flat shape; area is the space it covers. A 9 m by 4 m garden needs 26 m of fencing and covers 36 m². For composite figures, split the area into rectangles with nonoverlapping interiors. Length uses ordinary units and area uses squared units, so never interchange them.",
+    "practice": [
+      "Find fencing and area for a 12 m by 7 m garden.",
+      "Draw two rectangles with equal perimeter but unequal area."
+    ],
+    "keywords": [
+      "perimeter",
+      "area",
+      "rectangles",
+      "square units"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://books.ebalbharati.in/pdfs/603060004.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-mathematics-number-patterns",
+    "grade": 6,
+    "subject": "Mathematics",
+    "title": "Patterns and factors",
+    "summary": "A sequence follows a discoverable rule, such as 3, 6, 12, 24, doubling each term.",
+    "concepts": [
+      "sequences",
+      "divisibility",
+      "prime numbers",
+      "HCF",
+      "LCM"
+    ],
+    "notes": "A sequence follows a discoverable rule, such as 3, 6, 12, 24, doubling each term. Factors divide exactly; multiples are products. Prime numbers have exactly two positive factors. Write 36 = 2² × 3² and 48 = 2⁴ × 3; their highest common factor is 12 and least common multiple is 144. Use HCF for largest equal groups and LCM for repeating schedules.",
+    "practice": [
+      "Find the next three terms in 4, 9, 14, 19.",
+      "Find the HCF and LCM of 18 and 30."
+    ],
+    "keywords": [
+      "sequences",
+      "divisibility",
+      "prime numbers",
+      "hcf",
+      "lcm"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://books.ebalbharati.in/pdfs/603060004.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-mathematics-ratios",
+    "grade": 6,
+    "subject": "Mathematics",
+    "title": "Ratios and unit rates",
+    "summary": "A ratio compares quantities in the same units.",
+    "concepts": [
+      "ratio",
+      "unit rate",
+      "proportion",
+      "scaling"
+    ],
+    "notes": "A ratio compares quantities in the same units. Mixing 3 cups of water with 2 cups of juice gives a water-to-juice ratio of 3:2. Doubling both quantities preserves taste. For 5 notebooks at ₹75, one costs ₹15, so 8 cost ₹120 at the same rate. Check whether a question compares part to part or part to whole.",
+    "practice": [
+      "Simplify 45 minutes:1 hour.",
+      "Scale a 2:5 paint mixture to use 14 cups in total."
+    ],
+    "keywords": [
+      "ratio",
+      "unit rate",
+      "proportion",
+      "scaling"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://books.ebalbharati.in/pdfs/603060004.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-mathematics-symmetry",
+    "grade": 6,
+    "subject": "Mathematics",
+    "title": "Symmetry and geometric constructions",
+    "summary": "A figure has reflection symmetry when folding on a line makes its halves coincide.",
+    "concepts": [
+      "reflection",
+      "line of symmetry",
+      "rotation",
+      "compass"
+    ],
+    "notes": "A figure has reflection symmetry when folding on a line makes its halves coincide. A rectangle has two such lines, while a square has four. Rotation is turning around a fixed point; a square matches after each 90° turn. A compass draws points at a fixed radius and helps construct equal lengths without estimating.",
+    "practice": [
+      "Draw a shape with exactly one symmetry line.",
+      "Use a compass to construct two equal circles with different centres."
+    ],
+    "keywords": [
+      "reflection",
+      "line of symmetry",
+      "rotation",
+      "compass"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://books.ebalbharati.in/pdfs/603060004.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-mathematics-whole-numbers",
+    "grade": 6,
+    "subject": "Mathematics",
+    "title": "Whole numbers and place value",
+    "summary": "A whole number has no fractional part and includes zero.",
+    "concepts": [
+      "place value",
+      "number line",
+      "estimation",
+      "operations"
+    ],
+    "notes": "A whole number has no fractional part and includes zero. In 406,218 the digit 6 represents 6,000; a zero preserves an empty place. On a number line, numbers grow to the right. Round each addend to estimate before calculating: 398 + 602 is about 400 + 600 = 1,000. Check subtraction with addition and division with multiplication.",
+    "practice": [
+      "Write 807,045 in expanded form.",
+      "Estimate and then calculate 8,967 + 2,118."
+    ],
+    "keywords": [
+      "place value",
+      "number line",
+      "estimation",
+      "operations"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://books.ebalbharati.in/pdfs/603060004.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-science-earth-space",
+    "grade": 6,
+    "subject": "Science",
+    "title": "Earth and the solar system",
+    "summary": "Earth rotates about its axis, making locations face toward and away from the Sun during a day.",
+    "concepts": [
+      "rotation",
+      "revolution",
+      "planet",
+      "satellite",
+      "day and night"
+    ],
+    "notes": "Earth rotates about its axis, making locations face toward and away from the Sun during a day. It also travels around the Sun over about a year. A natural satellite orbits a planet; the Moon is Earth's satellite. Planets do not produce sunlight but reflect it. Relative positions and motions help explain visible patterns in the sky.",
+    "practice": [
+      "Use a globe and lamp to explain day and night.",
+      "Distinguish a star, planet and natural satellite."
+    ],
+    "keywords": [
+      "rotation",
+      "revolution",
+      "planet",
+      "satellite",
+      "day and night"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-science-electricity",
+    "grade": 6,
+    "subject": "Science",
+    "title": "Simple electric circuits",
+    "summary": "Current can flow around a complete conducting loop connected to a source.",
+    "concepts": [
+      "cell",
+      "wire",
+      "switch",
+      "bulb",
+      "conductors",
+      "insulators"
+    ],
+    "notes": "Current can flow around a complete conducting loop connected to a source. An open switch interrupts the loop. Metals such as copper conduct well, while plastic insulation reduces contact with current. Build demonstrations only with low-voltage classroom cells and suitable components, never with household mains. A bulb may remain off because of a loose contact, discharged cell or incomplete circuit.",
+    "practice": [
+      "Sketch a closed circuit with a cell, switch and lamp.",
+      "List two safe ways to troubleshoot a bulb that does not light."
+    ],
+    "keywords": [
+      "cell",
+      "wire",
+      "switch",
+      "bulb",
+      "conductors",
+      "insulators"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-science-food",
+    "grade": 6,
+    "subject": "Science",
+    "title": "Nutrition and balanced meals",
+    "summary": "Food supplies energy and materials for growth.",
+    "concepts": [
+      "nutrients",
+      "carbohydrates",
+      "proteins",
+      "vitamins",
+      "water"
+    ],
+    "notes": "Food supplies energy and materials for growth. Carbohydrate-rich foods provide energy, proteins help build and repair tissues, and fats store energy. Minerals and vitamins support normal body processes; fibre and water also matter. A meal of dal, rice, vegetables and fruit combines several food groups. Variety is more useful than judging food by a single nutrient.",
+    "practice": [
+      "Classify rice, dal, spinach and oil by major nutritional contribution.",
+      "Plan a balanced meal using locally available foods."
+    ],
+    "keywords": [
+      "nutrients",
+      "carbohydrates",
+      "proteins",
+      "vitamins",
+      "water"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-science-forces-magnets",
+    "grade": 6,
+    "subject": "Science",
+    "title": "Magnetic forces and magnets",
+    "summary": "A magnet attracts certain materials, especially iron-containing materials such as steel, but not every metal.",
+    "concepts": [
+      "magnetic poles",
+      "attraction",
+      "repulsion",
+      "compass"
+    ],
+    "notes": "A magnet attracts certain materials, especially iron-containing materials such as steel, but not every metal. A magnet has north-seeking and south-seeking poles; like poles repel and unlike poles attract. An unforced compass needle aligns approximately with Earth's magnetic field. Magnetic force can act through small gaps and some nonmagnetic materials.",
+    "practice": [
+      "Predict what happens when two north poles approach.",
+      "Design a safe test to identify magnetic objects from a set."
+    ],
+    "keywords": [
+      "magnetic poles",
+      "attraction",
+      "repulsion",
+      "compass"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-science-inquiry",
+    "grade": 6,
+    "subject": "Science",
+    "title": "Scientific observation and measurement",
+    "summary": "Science begins with a question about an observable pattern.",
+    "concepts": [
+      "observation",
+      "question",
+      "fair test",
+      "units"
+    ],
+    "notes": "Science begins with a question about an observable pattern. A fair test changes one factor and holds other relevant factors constant; record measurements with units. To compare paper towels, use identical sheet sizes, equal water amounts and the same measuring container. Repeat each trial before drawing a conclusion. An explanation is stronger when it fits all observations.",
+    "practice": [
+      "Plan a fair test of which towel absorbs more water.",
+      "Distinguish an observation from an explanation in a melting-ice experiment."
+    ],
+    "keywords": [
+      "observation",
+      "question",
+      "fair test",
+      "units"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-science-light",
+    "grade": 6,
+    "subject": "Science",
+    "title": "Light, shadows and reflection",
+    "summary": "Light travels approximately in straight lines through a uniform medium.",
+    "concepts": [
+      "light source",
+      "opaque",
+      "translucent",
+      "transparent",
+      "reflection"
+    ],
+    "notes": "Light travels approximately in straight lines through a uniform medium. An opaque object blocks light and can produce a shadow; shadow size depends on positions of source, object and screen. A mirror reflects light, while frosted glass scatters transmitted light. Compare shadows with a lamp rather than looking into intense light sources.",
+    "practice": [
+      "How can you enlarge the shadow of a small object on a fixed screen?",
+      "Explain why clear glass and cardboard form different shadows."
+    ],
+    "keywords": [
+      "light source",
+      "opaque",
+      "translucent",
+      "transparent",
+      "reflection"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-science-living-things",
+    "grade": 6,
+    "subject": "Science",
+    "title": "Living organisms and habitats",
+    "summary": "Living organisms carry out processes such as obtaining energy, growth and responding to their surroundings.",
+    "concepts": [
+      "characteristics of life",
+      "habitat",
+      "adaptation",
+      "classification"
+    ],
+    "notes": "Living organisms carry out processes such as obtaining energy, growth and responding to their surroundings. A habitat supplies conditions and resources an organism needs. A cactus limits water loss with features such as a thick stem and small leaves or spines. Fish bodies and gills suit life in water. Classifying organisms by observable features helps us compare diversity.",
+    "practice": [
+      "Compare features of a cactus and a water lily.",
+      "Explain why a fish cannot ordinarily live on dry land."
+    ],
+    "keywords": [
+      "characteristics of life",
+      "habitat",
+      "adaptation",
+      "classification"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-science-materials",
+    "grade": 6,
+    "subject": "Science",
+    "title": "Properties of materials and mixtures",
+    "summary": "Materials differ by properties that determine their uses.",
+    "concepts": [
+      "solubility",
+      "transparency",
+      "hardness",
+      "conductivity",
+      "mixtures"
+    ],
+    "notes": "Materials differ by properties that determine their uses. Glass is transparent but can break; steel is strong and conducts heat; cloth is flexible. Salt dissolves in water but sand does not. A mixture contains substances not chemically combined in fixed proportions. Observe properties under ordinary safe conditions rather than relying on appearance alone.",
+    "practice": [
+      "Explain why a saucepan handle is often made of a poor heat conductor.",
+      "Suggest two tests to distinguish salt from sand."
+    ],
+    "keywords": [
+      "solubility",
+      "transparency",
+      "hardness",
+      "conductivity",
+      "mixtures"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-science-motion",
+    "grade": 6,
+    "subject": "Science",
+    "title": "Motion and length measurement",
+    "summary": "Motion is a change in position relative to a reference point.",
+    "concepts": [
+      "reference point",
+      "distance",
+      "straight motion",
+      "periodic motion",
+      "measurement"
+    ],
+    "notes": "Motion is a change in position relative to a reference point. A bus moves relative to the road but a seated passenger may be at rest relative to the bus. Straight, circular and repeating motions have different patterns. Measure lengths using a suitable standard unit; a string can follow a curved line before being straightened against a ruler.",
+    "practice": [
+      "Identify two examples of periodic motion.",
+      "Describe how to measure the curved edge of a leaf accurately."
+    ],
+    "keywords": [
+      "reference point",
+      "distance",
+      "straight motion",
+      "periodic motion",
+      "measurement"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-science-plants-body",
+    "grade": 6,
+    "subject": "Science",
+    "title": "Plant and human structures",
+    "summary": "Roots obtain water and anchor plants, stems support tissues and transport materials, and leaves capture light for food-making.",
+    "concepts": [
+      "root",
+      "stem",
+      "leaf",
+      "skeleton",
+      "joints",
+      "muscles"
+    ],
+    "notes": "Roots obtain water and anchor plants, stems support tissues and transport materials, and leaves capture light for food-making. In humans, bones form a supportive framework; joints allow movement and muscles pull bones when contracting. Compare a hinge joint at the elbow with the greater range of motion of a shoulder joint. Structures suit their functions.",
+    "practice": [
+      "Explain how roots and leaves support a plant.",
+      "Compare the movements of an elbow and shoulder."
+    ],
+    "keywords": [
+      "root",
+      "stem",
+      "leaf",
+      "skeleton",
+      "joints",
+      "muscles"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-science-separation",
+    "grade": 6,
+    "subject": "Science",
+    "title": "Separating mixtures",
+    "summary": "Choose a separation process using a difference in physical properties.",
+    "concepts": [
+      "filtration",
+      "sedimentation",
+      "decantation",
+      "evaporation",
+      "sieving"
+    ],
+    "notes": "Choose a separation process using a difference in physical properties. Sieve separates coarse and fine solids; settling allows dense particles to fall; filtration traps insoluble particles. Evaporation can recover dissolved salt, although the evaporated water is not collected. For sand and salt, dissolve the salt, filter the sand, then evaporate the filtered liquid.",
+    "practice": [
+      "Design a sequence for separating gravel, sand and salt.",
+      "Explain why filtering alone cannot remove dissolved sugar."
+    ],
+    "keywords": [
+      "filtration",
+      "sedimentation",
+      "decantation",
+      "evaporation",
+      "sieving"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-science-water-air",
+    "grade": 6,
+    "subject": "Science",
+    "title": "Water, air and the water cycle",
+    "summary": "Water circulates as evaporation, condensation, precipitation and runoff or infiltration.",
+    "concepts": [
+      "evaporation",
+      "condensation",
+      "precipitation",
+      "air",
+      "conservation"
+    ],
+    "notes": "Water circulates as evaporation, condensation, precipitation and runoff or infiltration. Cooling water vapour can form droplets on a cold surface. Air is a mixture, mostly nitrogen and oxygen, and moving air is wind. Air occupies space even when invisible. Saving water and reducing pollution protect the systems on which living organisms depend.",
+    "practice": [
+      "Explain drops on the outside of a cold glass.",
+      "Draw and label the route of rainwater from cloud to river and back."
+    ],
+    "keywords": [
+      "evaporation",
+      "condensation",
+      "precipitation",
+      "air",
+      "conservation"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-social-studies-ancient-culture",
+    "grade": 6,
+    "subject": "Social Studies",
+    "title": "Ancient knowledge, trade and cultural development",
+    "summary": "Ancient South Asian communities produced work in literature, mathematics, astronomy and art across varied regions and centuries.",
+    "concepts": [
+      "Gupta period",
+      "literature",
+      "mathematics",
+      "trade networks"
+    ],
+    "notes": "Ancient South Asian communities produced work in literature, mathematics, astronomy and art across varied regions and centuries. The Gupta period is often associated with notable cultural developments, but achievements were not limited to that dynasty or enjoyed equally by all groups. Trade routes and institutions supported exchange of ideas. Study specific evidence before attributing an achievement to an era or ruler.",
+    "practice": [
+      "Explain how trade can help ideas travel between distant regions.",
+      "Why should a historian examine more than the achievements of a royal court?"
+    ],
+    "keywords": [
+      "gupta period",
+      "literature",
+      "mathematics",
+      "trade networks"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf"
+    ]
+  },
+  {
+    "id": "g6-social-studies-ancient-thought",
+    "grade": 6,
+    "subject": "Social Studies",
+    "title": "Ancient philosophical and religious traditions",
+    "summary": "Buddhism and Jainism developed in ancient India amid debates over religious and ethical life.",
+    "concepts": [
+      "Buddhism",
+      "Jainism",
+      "ethical teachings",
+      "monastic communities"
+    ],
+    "notes": "Buddhism and Jainism developed in ancient India amid debates over religious and ethical life. Both traditions contain teachings about disciplined conduct, although their doctrines and practices differ. Communities of monks, nuns and lay followers developed institutions for teaching and practice. Material evidence, inscriptions and later texts offer different kinds of information about these traditions.",
+    "practice": [
+      "Compare two broad themes shared by ancient religious traditions without treating them as identical.",
+      "Identify two types of evidence historians may use to study an ancient philosophical tradition."
+    ],
+    "keywords": [
+      "buddhism",
+      "jainism",
+      "ethical teachings",
+      "monastic communities"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf"
+    ]
+  },
+  {
+    "id": "g6-social-studies-culture-diversity",
+    "grade": 6,
+    "subject": "Social Studies",
+    "title": "Culture, diversity and shared heritage",
+    "summary": "Culture includes artistic traditions, food, languages, celebrations and shared practices.",
+    "concepts": [
+      "language",
+      "customs",
+      "religions",
+      "heritage",
+      "respect"
+    ],
+    "notes": "Culture includes artistic traditions, food, languages, celebrations and shared practices. India contains many communities whose traditions interact and change over time. Heritage may be material, such as a monument, or intangible, such as a craft skill. Respect does not require everyone to adopt the same practices. Diversity is best studied through multiple perspectives.",
+    "practice": [
+      "Describe one material and one intangible heritage example.",
+      "Explain how exchanging ideas can influence a community's traditions."
+    ],
+    "keywords": [
+      "language",
+      "customs",
+      "religions",
+      "heritage",
+      "respect"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-social-studies-early-civilizations",
+    "grade": 6,
+    "subject": "Social Studies",
+    "title": "Early agriculture and settlements",
+    "summary": "As some communities developed farming and animal keeping, dependable food could support longer-term settlements.",
+    "concepts": [
+      "hunter-gatherers",
+      "farming",
+      "settlements",
+      "crafts",
+      "urban planning"
+    ],
+    "notes": "As some communities developed farming and animal keeping, dependable food could support longer-term settlements. Surplus food made specialized work possible, including pottery and trade. Archaeological evidence from early South Asian cities shows planned streets, drainage and skilled crafts. Changes occurred differently across regions and took long periods of time.",
+    "practice": [
+      "Explain how food surplus can support a craft specialist.",
+      "Compare mobile and settled ways of obtaining food."
+    ],
+    "keywords": [
+      "hunter-gatherers",
+      "farming",
+      "settlements",
+      "crafts",
+      "urban planning"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-social-studies-early-states",
+    "grade": 6,
+    "subject": "Social Studies",
+    "title": "Early states and empires",
+    "summary": "Early South Asian political communities included monarchies and assemblies with varied institutions.",
+    "concepts": [
+      "kingdoms",
+      "republics",
+      "administration",
+      "trade",
+      "inscriptions"
+    ],
+    "notes": "Early South Asian political communities included monarchies and assemblies with varied institutions. Larger empires needed communication, revenue and officials; trade networks linked inland and coastal settlements. Inscriptions can reveal public messages and priorities of rulers. Compare both the institutions and the daily lives of ordinary people rather than studying rulers alone.",
+    "practice": [
+      "Why might a ruler communicate through inscriptions?",
+      "Compare governance by a king with decision-making by an assembly."
+    ],
+    "keywords": [
+      "kingdoms",
+      "republics",
+      "administration",
+      "trade",
+      "inscriptions"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-social-studies-earth-landforms",
+    "grade": 6,
+    "subject": "Social Studies",
+    "title": "Landforms and Earth systems",
+    "summary": "Landforms vary in height, slope, origin and uses.",
+    "concepts": [
+      "mountains",
+      "plains",
+      "plateaus",
+      "oceans",
+      "habitats"
+    ],
+    "notes": "Landforms vary in height, slope, origin and uses. Plains often support farming and transport; mountains influence rainfall and create challenges for building routes; plateaus may have mineral deposits. Oceans store heat and provide routes and habitats. Communities adapt to their environments, but geography alone does not determine people's occupations or lives.",
+    "practice": [
+      "Compare advantages and challenges of living on a plain and a mountain.",
+      "Explain two reasons oceans matter to inland communities."
+    ],
+    "keywords": [
+      "mountains",
+      "plains",
+      "plateaus",
+      "oceans",
+      "habitats"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-social-studies-government",
+    "grade": 6,
+    "subject": "Social Studies",
+    "title": "Local government and citizenship",
+    "summary": "Governments organize shared services such as water supply, roads and waste collection.",
+    "concepts": [
+      "panchayat",
+      "municipality",
+      "public services",
+      "participation"
+    ],
+    "notes": "Governments organize shared services such as water supply, roads and waste collection. Rural local bodies and urban municipal institutions represent people at local levels, though their structures differ. Citizens can attend public meetings, ask questions and raise concerns through established channels. Participation involves both rights and responsibility for shared resources.",
+    "practice": [
+      "Which local body would you approach about a broken streetlight?",
+      "Propose a classroom plan for addressing a common public problem."
+    ],
+    "keywords": [
+      "panchayat",
+      "municipality",
+      "public services",
+      "participation"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-social-studies-history-sources",
+    "grade": 6,
+    "subject": "Social Studies",
+    "title": "Understanding the past",
+    "summary": "Historians compare evidence including buildings, coins, tools, inscriptions and oral traditions.",
+    "concepts": [
+      "timeline",
+      "archaeology",
+      "inscriptions",
+      "oral history",
+      "evidence"
+    ],
+    "notes": "Historians compare evidence including buildings, coins, tools, inscriptions and oral traditions. A timeline arranges events in sequence. A claim about the past is stronger when independent evidence supports it. A coin may indicate a ruler or trading network but rarely describes an entire society. Avoid presenting uncertain interpretations as proven facts.",
+    "practice": [
+      "List clues an old pottery fragment may provide.",
+      "Create a timeline for five important events in your community's history."
+    ],
+    "keywords": [
+      "timeline",
+      "archaeology",
+      "inscriptions",
+      "oral history",
+      "evidence"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-social-studies-livelihoods",
+    "grade": 6,
+    "subject": "Social Studies",
+    "title": "Work, resources and exchange",
+    "summary": "People earn livelihoods by producing goods, offering services and trading.",
+    "concepts": [
+      "livelihoods",
+      "goods",
+      "services",
+      "markets",
+      "interdependence"
+    ],
+    "notes": "People earn livelihoods by producing goods, offering services and trading. A farmer, transporter, shopkeeper and customer illustrate how different activities depend on one another. Paid and unpaid work both contribute to society. A market links buyers and sellers, and income may vary with seasons, demand and access to resources.",
+    "practice": [
+      "Trace the journey of a vegetable from field to kitchen.",
+      "Give examples of a good, a service and unpaid work."
+    ],
+    "keywords": [
+      "livelihoods",
+      "goods",
+      "services",
+      "markets",
+      "interdependence"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g6-social-studies-maps",
+    "grade": 6,
+    "subject": "Social Studies",
+    "title": "Maps, globes and directions",
+    "summary": "A globe represents Earth's curved surface; a map projects a region onto a flat surface.",
+    "concepts": [
+      "globe",
+      "map scale",
+      "direction",
+      "symbols",
+      "coordinates"
+    ],
+    "notes": "A globe represents Earth's curved surface; a map projects a region onto a flat surface. A map scale links drawing distance to real distance. At 1 cm = 2 km, 3.5 cm represents 7 km. A legend explains symbols and north arrows show orientation. Latitude locates north or south of the equator and longitude locates east or west of the prime meridian.",
+    "practice": [
+      "Find real distance when a map shows 6 cm at 1 cm = 500 m.",
+      "Sketch a map of your route to school with a legend."
+    ],
+    "keywords": [
+      "globe",
+      "map scale",
+      "direction",
+      "symbols",
+      "coordinates"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-computer-science-ai-domains",
+    "grade": 7,
+    "subject": "Computer Science",
+    "title": "AI applications and limitations",
+    "summary": "Some AI systems find patterns in data, interpret images or work with human language.",
+    "concepts": [
+      "data science",
+      "computer vision",
+      "language processing",
+      "bias"
+    ],
+    "notes": "Some AI systems find patterns in data, interpret images or work with human language. A classifier trained with examples may recognize similar patterns but misclassify unfamiliar ones. Output quality depends on evidence and data quality; an AI response is not automatically true. Verify important outputs with trusted sources and protect private information.",
+    "practice": [
+      "Give a useful application of computer vision and one limitation.",
+      "Explain why an AI trained only on one kind of object may perform poorly on another."
+    ],
+    "keywords": [
+      "data science",
+      "computer vision",
+      "language processing",
+      "bias"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g7-computer-science-programming",
+    "grade": 7,
+    "subject": "Computer Science",
+    "title": "Variables, loops and conditions",
+    "summary": "A variable stores a value used by a program.",
+    "concepts": [
+      "variables",
+      "condition",
+      "iteration",
+      "input",
+      "output",
+      "debugging"
+    ],
+    "notes": "A variable stores a value used by a program. An if condition selects an action; a loop repeats it. For example, set total to zero, then add each of five test scores to total and divide by five. Trace variable values after each iteration. A test with an empty list reveals why programs must handle unusual inputs.",
+    "practice": [
+      "Write pseudocode to count even numbers in a list.",
+      "Trace a loop that adds numbers 1 through 4."
+    ],
+    "keywords": [
+      "variables",
+      "condition",
+      "iteration",
+      "input",
+      "output",
+      "debugging"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g7-computer-science-spreadsheets",
+    "grade": 7,
+    "subject": "Computer Science",
+    "title": "Spreadsheets and structured data",
+    "summary": "A spreadsheet stores values in rows and columns.",
+    "concepts": [
+      "rows",
+      "columns",
+      "cells",
+      "formulas",
+      "charts"
+    ],
+    "notes": "A spreadsheet stores values in rows and columns. A cell reference such as B4 locates a value; a formula begins with an equals sign in many applications. If B2:B5 contains four costs, SUM(B2:B5) adds them. Charts help compare values, but labels and scales must accurately represent their meaning. Keep headings consistent and review outliers.",
+    "practice": [
+      "Create a table of five imaginary book prices and write a sum formula.",
+      "Choose a chart to compare monthly rainfall and explain why."
+    ],
+    "keywords": [
+      "rows",
+      "columns",
+      "cells",
+      "formulas",
+      "charts"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g7-computer-science-web-communication",
+    "grade": 7,
+    "subject": "Computer Science",
+    "title": "Networks, websites and responsible use",
+    "summary": "A network connects devices so they can exchange information.",
+    "concepts": [
+      "network",
+      "browser",
+      "web address",
+      "email",
+      "digital citizenship"
+    ],
+    "notes": "A network connects devices so they can exchange information. A browser retrieves web resources addressed by URLs, while email sends messages between accounts. Website appearance does not prove trustworthiness; check the publisher and the actual address before entering information. Limit private data, respect others, and use clear subject lines when communicating.",
+    "practice": [
+      "Explain the difference between a browser and a website.",
+      "Draft an appropriate email subject and first sentence for a homework question."
+    ],
+    "keywords": [
+      "network",
+      "browser",
+      "web address",
+      "email",
+      "digital citizenship"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g7-english-grammar-clauses",
+    "grade": 7,
+    "subject": "English",
+    "title": "Clauses, conjunctions and sentence variety",
+    "summary": "A main clause can stand alone, while a subordinate clause depends on another clause.",
+    "concepts": [
+      "main clause",
+      "subordinate clause",
+      "conjunction",
+      "complex sentence"
+    ],
+    "notes": "A main clause can stand alone, while a subordinate clause depends on another clause. 'Although the road was wet, the team continued' includes a dependent clause introduced by although. Coordinating conjunctions join equal grammatical units; subordinating conjunctions show relationships such as time or cause. Vary sentence length for clarity.",
+    "practice": [
+      "Join two sentences with because and although.",
+      "Identify the main and subordinate clauses in 'When the bell rang, we entered.'"
+    ],
+    "keywords": [
+      "main clause",
+      "subordinate clause",
+      "conjunction",
+      "complex sentence"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-english-literary-devices",
+    "grade": 7,
+    "subject": "English",
+    "title": "Literary imagery and interpretation",
+    "summary": "A metaphor describes a thing in terms of another, as in 'The library was a harbour of ideas.' Personification attributes human actions to nonhuman things; alliteration repeats initial sounds.",
+    "concepts": [
+      "metaphor",
+      "personification",
+      "alliteration",
+      "tone"
+    ],
+    "notes": "A metaphor describes a thing in terms of another, as in 'The library was a harbour of ideas.' Personification attributes human actions to nonhuman things; alliteration repeats initial sounds. Tone is the attitude created by choices of language. Explain how a device affects meaning instead of only naming it.",
+    "practice": [
+      "Write an original metaphor and personification.",
+      "Identify the tone of 'At last, the quiet garden welcomed us.'"
+    ],
+    "keywords": [
+      "metaphor",
+      "personification",
+      "alliteration",
+      "tone"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-english-reading-analysis",
+    "grade": 7,
+    "subject": "English",
+    "title": "Reading with evidence",
+    "summary": "A reader can distinguish explicit statements from reasonable inferences.",
+    "concepts": [
+      "inference",
+      "theme",
+      "author purpose",
+      "summary"
+    ],
+    "notes": "A reader can distinguish explicit statements from reasonable inferences. A theme is a broader idea developed through the text, such as cooperation or courage. When describing an author's purpose, explain how choices of detail, tone and organization support it. A balanced summary includes the central message and relevant supporting information without introducing unrelated opinions.",
+    "practice": [
+      "Write an inference using a quotation from a passage you have permission to use.",
+      "Summarize an article in 70 words and identify its purpose."
+    ],
+    "keywords": [
+      "inference",
+      "theme",
+      "author purpose",
+      "summary"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-english-verbs",
+    "grade": 7,
+    "subject": "English",
+    "title": "Tense consistency, voice and modals",
+    "summary": "Continuous forms show action in progress, while perfect forms relate an earlier action to a reference time.",
+    "concepts": [
+      "continuous forms",
+      "perfect forms",
+      "active voice",
+      "passive voice",
+      "modal verbs"
+    ],
+    "notes": "Continuous forms show action in progress, while perfect forms relate an earlier action to a reference time. 'She has finished' links completion to the present. Active voice foregrounds the doer; passive voice foregrounds the receiver: 'The team repaired the bridge' becomes 'The bridge was repaired by the team.' Modals express possibility, ability or obligation.",
+    "practice": [
+      "Change 'The students completed the model' into passive voice.",
+      "Use may, must and could in meaningful sentences."
+    ],
+    "keywords": [
+      "continuous forms",
+      "perfect forms",
+      "active voice",
+      "passive voice",
+      "modal verbs"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-english-writing",
+    "grade": 7,
+    "subject": "English",
+    "title": "Formal letters, reports and stories",
+    "summary": "A formal letter states the purpose early and uses respectful, direct language.",
+    "concepts": [
+      "formal tone",
+      "report structure",
+      "sequence",
+      "editing"
+    ],
+    "notes": "A formal letter states the purpose early and uses respectful, direct language. A short report includes who, what, when, where and relevant observations. Fiction needs a setting, characters, problem and resolution, while a report prioritizes evidence. Edit for unnecessary repetition, clear transitions and accurate punctuation.",
+    "practice": [
+      "Write a formal request for a school library event.",
+      "Create a brief report of a fictional science exhibition."
+    ],
+    "keywords": [
+      "formal tone",
+      "report structure",
+      "sequence",
+      "editing"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-hindi-anaupcharik-aupcharik",
+    "grade": 7,
+    "subject": "Hindi",
+    "title": "औपचारिक पत्र और संवाद",
+    "summary": "औपचारिक पत्र में संबोधन, विषय, स्पष्ट निवेदन और विनम्र समाप्ति होती है।",
+    "concepts": [
+      "औपचारिक पत्र",
+      "संवाद",
+      "सूचना",
+      "संपादन"
+    ],
+    "notes": "औपचारिक पत्र में संबोधन, विषय, स्पष्ट निवेदन और विनम्र समाप्ति होती है। संवाद में पात्रों की बात उनके उद्देश्य के अनुसार आगे बढ़ती है। सूचना में समय, स्थान और आवश्यक कार्रवाई संक्षेप में लिखें। लिखने के बाद अनावश्यक शब्द और वर्तनी की त्रुटियाँ हटाएँ।",
+    "practice": [
+      "प्रधानाचार्य को पुस्तकालय समय बढ़ाने का पत्र लिखिए।",
+      "दो मित्रों के बीच परीक्षा योजना का संवाद लिखिए।"
+    ],
+    "keywords": [
+      "औपचारिक पत्र",
+      "संवाद",
+      "सूचना",
+      "संपादन"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf"
+    ]
+  },
+  {
+    "id": "g7-hindi-gadyakavya",
+    "grade": 7,
+    "subject": "Hindi",
+    "title": "गद्य और कविता का अर्थ-बोध",
+    "summary": "कविता में शब्दों की ध्वनि, चित्रात्मकता और भाव पर ध्यान दें।",
+    "concepts": [
+      "भाव",
+      "प्रतीक",
+      "तुक",
+      "संदर्भ",
+      "तर्क"
+    ],
+    "notes": "कविता में शब्दों की ध्वनि, चित्रात्मकता और भाव पर ध्यान दें। गद्य पढ़ते समय लेखक का उद्देश्य, महत्वपूर्ण उदाहरण और निष्कर्ष पहचानें। अपनी प्रतिक्रिया के लिए पाठ से कोई संकेत दें। अलग-अलग पाठकों की व्याख्या अलग हो सकती है, पर उसका आधार स्पष्ट होना चाहिए।",
+    "practice": [
+      "प्रकृति पर चार मौलिक पंक्तियाँ लिखिए।",
+      "किसी गद्यांश का उद्देश्य और मुख्य भाव बताइए।"
+    ],
+    "keywords": [
+      "भाव",
+      "प्रतीक",
+      "तुक",
+      "संदर्भ",
+      "तर्क"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf"
+    ]
+  },
+  {
+    "id": "g7-hindi-shabd",
+    "grade": 7,
+    "subject": "Hindi",
+    "title": "शब्द निर्माण और मुहावरे",
+    "summary": "उपसर्ग मूल शब्द के पहले और प्रत्यय पीछे जुड़कर अर्थ या रूप बदल सकते हैं।",
+    "concepts": [
+      "उपसर्ग",
+      "प्रत्यय",
+      "विलोम",
+      "मुहावरा"
+    ],
+    "notes": "उपसर्ग मूल शब्द के पहले और प्रत्यय पीछे जुड़कर अर्थ या रूप बदल सकते हैं। 'असफल' में अ- और 'मिठास' में -आस का प्रयोग दिखता है। मुहावरे का अर्थ हमेशा उसके अलग-अलग शब्दों के सीधे अर्थ से नहीं निकलता। 'हाथ बँटाना' का अर्थ सहायता करना है।",
+    "practice": [
+      "दो उपसर्ग और दो प्रत्यययुक्त शब्द लिखिए।",
+      "'हाथ बँटाना' का प्रयोग एक वाक्य में कीजिए।"
+    ],
+    "keywords": [
+      "उपसर्ग",
+      "प्रत्यय",
+      "विलोम",
+      "मुहावरा"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf"
+    ]
+  },
+  {
+    "id": "g7-hindi-vakya",
+    "grade": 7,
+    "subject": "Hindi",
+    "title": "वाक्य रचना और संबंधबोधक शब्द",
+    "summary": "सरल वाक्य में एक मुख्य विचार होता है।",
+    "concepts": [
+      "सरल वाक्य",
+      "संयुक्त वाक्य",
+      "समुच्चयबोधक",
+      "विरामचिह्न"
+    ],
+    "notes": "सरल वाक्य में एक मुख्य विचार होता है। दो स्वतंत्र विचारों को 'और', 'लेकिन' जैसे शब्द जोड़ सकते हैं। कारण और परिणाम दिखाने के लिए 'क्योंकि' या 'इसलिए' का उचित उपयोग करें। उदाहरण: बारिश हुई, इसलिए मैच रुक गया। भाषा स्पष्ट रखने के लिए अनावश्यक लंबे वाक्यों से बचें।",
+    "practice": [
+      "दो सरल वाक्यों को 'लेकिन' से जोड़िए।",
+      "कारण और परिणाम दिखाने वाला वाक्य लिखिए।"
+    ],
+    "keywords": [
+      "सरल वाक्य",
+      "संयुक्त वाक्य",
+      "समुच्चयबोधक",
+      "विरामचिह्न"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf"
+    ]
+  },
+  {
+    "id": "g7-marathi-mhani",
+    "grade": 7,
+    "subject": "Marathi",
+    "title": "म्हणी, वाक्प्रचार आणि शब्दसंपत्ती",
+    "summary": "म्हण सामान्य अनुभवातून एखादा बोध देते, तर वाक्प्रचाराचा अर्थ अनेकदा शब्दशः अर्थापेक्षा वेगळा असतो.",
+    "concepts": [
+      "म्हणी",
+      "वाक्प्रचार",
+      "विरुद्धार्थी शब्द",
+      "संदर्भ"
+    ],
+    "notes": "म्हण सामान्य अनुभवातून एखादा बोध देते, तर वाक्प्रचाराचा अर्थ अनेकदा शब्दशः अर्थापेक्षा वेगळा असतो. 'हातभार लावणे' म्हणजे मदत करणे. अर्थ स्पष्ट करण्यासाठी वाक्यात वापर करावा. समान आणि विरुद्ध अर्थाचे शब्द ओळखल्याने लेखन अधिक नेमके होते.",
+    "practice": [
+      "'हातभार लावणे' वापरून वाक्य लिहा.",
+      "दोन म्हणींचा अर्थ आपल्या शब्दांत लिहा."
+    ],
+    "keywords": [
+      "म्हणी",
+      "वाक्प्रचार",
+      "विरुद्धार्थी शब्द",
+      "संदर्भ"
+    ],
+    "sourceRefs": [
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g7-marathi-patralekhan",
+    "grade": 7,
+    "subject": "Marathi",
+    "title": "औपचारिक पत्र आणि अहवाल",
+    "summary": "औपचारिक पत्रात विषय, विनंती आणि नम्र शेवट असावा.",
+    "concepts": [
+      "अहवाल",
+      "औपचारिक पत्र",
+      "संवाद",
+      "संपादन"
+    ],
+    "notes": "औपचारिक पत्रात विषय, विनंती आणि नम्र शेवट असावा. अहवाल लिहिताना कोठे, कधी, कोण आणि काय घडले हे वस्तुनिष्ठपणे मांडावे. संवाद लिहिताना प्रत्येक पात्राचा उद्देश लक्षात घ्यावा. शेवटी वाक्यरचना आणि शुद्धलेखन तपासावे.",
+    "practice": [
+      "शालेय क्रीडास्पर्धेचा संक्षिप्त अहवाल लिहा.",
+      "ग्रंथालयासाठी नवीन पुस्तके मागणारे पत्र लिहा."
+    ],
+    "keywords": [
+      "अहवाल",
+      "औपचारिक पत्र",
+      "संवाद",
+      "संपादन"
+    ],
+    "sourceRefs": [
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g7-marathi-sahitya",
+    "grade": 7,
+    "subject": "Marathi",
+    "title": "साहित्याचा आशय आणि प्रतिक्रिया",
+    "summary": "कथेतील पात्रांचे निर्णय, संघर्ष आणि बदल समजून घ्या.",
+    "concepts": [
+      "कथा",
+      "कविता",
+      "आशय",
+      "प्रतिमा",
+      "मत"
+    ],
+    "notes": "कथेतील पात्रांचे निर्णय, संघर्ष आणि बदल समजून घ्या. कवितेतील प्रतिमा आणि ध्वनी भाव व्यक्त करू शकतात. आपले मत मांडताना मजकुरातील घटना किंवा उदाहरणाचा आधार घ्या. लोककथा आणि लोकगीतांचा अभ्यास करताना त्यातील स्थानिक परंपरा आणि विविध आवृत्त्यांचा आदर करा.",
+    "practice": [
+      "एखाद्या कथेतील पात्राच्या निर्णयावर मत लिहा.",
+      "पावसावर चार मौलिक ओळी लिहा."
+    ],
+    "keywords": [
+      "कथा",
+      "कविता",
+      "आशय",
+      "प्रतिमा",
+      "मत"
+    ],
+    "sourceRefs": [
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g7-marathi-vakya-rup",
+    "grade": 7,
+    "subject": "Marathi",
+    "title": "वाक्यरचना आणि शब्दयोग",
+    "summary": "वाक्यातील विचारांचा संबंध जोडण्यासाठी 'आणि', 'पण', 'म्हणून' यांसारखे शब्द उपयोगी पडतात.",
+    "concepts": [
+      "वाक्य",
+      "उभयान्वयी अव्यय",
+      "शब्दयोगी अव्यय",
+      "विरामचिन्हे"
+    ],
+    "notes": "वाक्यातील विचारांचा संबंध जोडण्यासाठी 'आणि', 'पण', 'म्हणून' यांसारखे शब्द उपयोगी पडतात. 'पाऊस पडला, म्हणून सामना थांबला.' येथे कारण आणि परिणाम स्पष्ट दिसतो. शब्दयोगी अव्यय नामाशी संबंध दाखवते; 'घरासमोर' मध्ये स्थान व्यक्त होते. विरामचिन्हे योग्य ठिकाणी वापरा.",
+    "practice": [
+      "'पण' वापरून दोन विचार जोडणारे वाक्य तयार करा.",
+      "कारण-परिणाम दाखवणारे एक वाक्य लिहा."
+    ],
+    "keywords": [
+      "वाक्य",
+      "उभयान्वयी अव्यय",
+      "शब्दयोगी अव्यय",
+      "विरामचिन्हे"
+    ],
+    "sourceRefs": [
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g7-mathematics-angles",
+    "grade": 7,
+    "subject": "Mathematics",
+    "title": "Lines, angles and triangles",
+    "summary": "Angles totaling 90° are complementary and those totaling 180° are supplementary.",
+    "concepts": [
+      "complementary angles",
+      "supplementary angles",
+      "transversal",
+      "triangle angle sum"
+    ],
+    "notes": "Angles totaling 90° are complementary and those totaling 180° are supplementary. Vertically opposite angles are equal. For parallel lines crossed by a transversal, corresponding angles match. Triangle interior angles sum to 180°, so angles of 45° and 65° leave 70°. Use these relationships to justify an unknown angle rather than relying on a sketch.",
+    "practice": [
+      "Find an angle supplementary to 118°.",
+      "A triangle has angles 52° and 79°; find its third angle."
+    ],
+    "keywords": [
+      "complementary angles",
+      "supplementary angles",
+      "transversal",
+      "triangle angle sum"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-mathematics-data",
+    "grade": 7,
+    "subject": "Mathematics",
+    "title": "Averages, graphs and probability",
+    "summary": "Mean is the sum divided by count; median is the middle of ordered values and mode is the most frequent.",
+    "concepts": [
+      "mean",
+      "median",
+      "mode",
+      "range",
+      "equally likely outcomes"
+    ],
+    "notes": "Mean is the sum divided by count; median is the middle of ordered values and mode is the most frequent. For 2, 4, 4, 7, 8 the mean is 5, median and mode are 4, and range is 6. When six die faces are equally likely, the probability of an even result is 3/6 = 1/2.",
+    "practice": [
+      "Find all four measures for 3, 3, 6, 8, 10.",
+      "Find the probability of rolling a number greater than 4 on a fair die."
+    ],
+    "keywords": [
+      "mean",
+      "median",
+      "mode",
+      "range",
+      "equally likely outcomes"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-mathematics-equations",
+    "grade": 7,
+    "subject": "Mathematics",
+    "title": "Linear expressions and equations",
+    "summary": "Like terms have the same variable raised to the same power.",
+    "concepts": [
+      "like terms",
+      "distributive property",
+      "linear equation",
+      "solution"
+    ],
+    "notes": "Like terms have the same variable raised to the same power. Simplify 4x + 3 − x to 3x + 3. The distributive property gives 2(x + 5) = 2x + 10. To solve 2x + 3 = 17, subtract 3 then divide by 2: x = 7. Check by replacing x in the original equation.",
+    "practice": [
+      "Simplify 3(2a − 1) + 4a.",
+      "Solve 5x − 4 = 31."
+    ],
+    "keywords": [
+      "like terms",
+      "distributive property",
+      "linear equation",
+      "solution"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-mathematics-geometry-drawing",
+    "grade": 7,
+    "subject": "Mathematics",
+    "title": "Geometric constructions and transformations",
+    "summary": "Constructing shapes requires exact relationships and suitable tools.",
+    "concepts": [
+      "scale drawing",
+      "parallel lines",
+      "reflection",
+      "rotation",
+      "bisector"
+    ],
+    "notes": "Constructing shapes requires exact relationships and suitable tools. A perpendicular bisector crosses a segment at its midpoint at 90°. A reflection reverses orientation across a line, and a rotation turns about a fixed point. A scale of 1:100 reduces an actual 4 m wall to 4 cm in a plan. Verify constructions with measurements.",
+    "practice": [
+      "Construct a perpendicular bisector of an 8 cm segment.",
+      "Draw a reflected triangle across a vertical axis."
+    ],
+    "keywords": [
+      "scale drawing",
+      "parallel lines",
+      "reflection",
+      "rotation",
+      "bisector"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-mathematics-mensuration",
+    "grade": 7,
+    "subject": "Mathematics",
+    "title": "Area and circumference",
+    "summary": "Area of a parallelogram is base times perpendicular height and a triangle with the same base and height covers half.",
+    "concepts": [
+      "parallelogram",
+      "triangle",
+      "circle",
+      "circumference"
+    ],
+    "notes": "Area of a parallelogram is base times perpendicular height and a triangle with the same base and height covers half. For a circle, circumference is 2πr and area is πr². With radius 7 cm and π approximately 22/7, circumference is 44 cm and area about 154 cm². Slanted side length cannot replace perpendicular height.",
+    "practice": [
+      "Find the area of a triangle with base 14 cm and height 9 cm.",
+      "Find circumference of a 10 cm radius circle using π = 3.14."
+    ],
+    "keywords": [
+      "parallelogram",
+      "triangle",
+      "circle",
+      "circumference"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-mathematics-percentage",
+    "grade": 7,
+    "subject": "Mathematics",
+    "title": "Percentages, profit and discount",
+    "summary": "Percent means per hundred.",
+    "concepts": [
+      "percentage",
+      "profit",
+      "loss",
+      "discount",
+      "simple interest"
+    ],
+    "notes": "Percent means per hundred. If 18 out of 60 pupils cycle, 18/60 × 100 = 30%. A ₹900 bag reduced by 20% costs ₹720. Profit is selling price minus cost price; compare it with cost price for profit percentage. Simple interest is principal × annual rate × years / 100 for a fixed rate and period.",
+    "practice": [
+      "Find the selling price of ₹1,250 shoes after a 12% discount.",
+      "Find simple interest on ₹8,000 for 2 years at 6% per year."
+    ],
+    "keywords": [
+      "percentage",
+      "profit",
+      "loss",
+      "discount",
+      "simple interest"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-mathematics-powers",
+    "grade": 7,
+    "subject": "Mathematics",
+    "title": "Exponents and powers",
+    "summary": "An exponent counts identical factors: 3⁴ = 3 × 3 × 3 × 3 = 81.",
+    "concepts": [
+      "base",
+      "exponent",
+      "product law",
+      "standard form"
+    ],
+    "notes": "An exponent counts identical factors: 3⁴ = 3 × 3 × 3 × 3 = 81. For the same base, multiply powers by adding exponents: 2³ × 2⁴ = 2⁷. Division subtracts exponents when valid. A large quantity such as 4,600,000 can be written as 4.6 × 10⁶. Distinguish 2³ from 3².",
+    "practice": [
+      "Simplify 5² × 5³.",
+      "Write 72,000,000 in standard form."
+    ],
+    "keywords": [
+      "base",
+      "exponent",
+      "product law",
+      "standard form"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-mathematics-proportion",
+    "grade": 7,
+    "subject": "Mathematics",
+    "title": "Direct and inverse variation",
+    "summary": "In direct proportion, doubling one quantity doubles the other when the rate stays fixed.",
+    "concepts": [
+      "direct proportion",
+      "inverse proportion",
+      "unitary method"
+    ],
+    "notes": "In direct proportion, doubling one quantity doubles the other when the rate stays fixed. At ₹36 for 3 oranges, 8 cost ₹96. In inverse proportion, increasing one quantity decreases the other so their product stays fixed: four equally productive workers take 6 hours, eight take 3 hours for the same task. State assumptions before applying the model.",
+    "practice": [
+      "A car travels 180 km in 3 hours at constant speed. Find distance in 5 hours.",
+      "Six identical taps fill a tank in 10 minutes; estimate time for three taps."
+    ],
+    "keywords": [
+      "direct proportion",
+      "inverse proportion",
+      "unitary method"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-mathematics-rational",
+    "grade": 7,
+    "subject": "Mathematics",
+    "title": "Integers and rational numbers",
+    "summary": "A rational number is expressible as p/q where integers p and q have q nonzero.",
+    "concepts": [
+      "signed operations",
+      "rational numbers",
+      "number line",
+      "reciprocal"
+    ],
+    "notes": "A rational number is expressible as p/q where integers p and q have q nonzero. Numbers such as −3/5 and 0 belong to this set. Add using common denominators: −2/3 + 1/6 = −4/6 + 1/6 = −1/2. Divide by a nonzero fraction by multiplying by its reciprocal. The product of two negative numbers is positive.",
+    "practice": [
+      "Compute −3/4 + 5/8.",
+      "Evaluate −2/5 ÷ 3/10."
+    ],
+    "keywords": [
+      "signed operations",
+      "rational numbers",
+      "number line",
+      "reciprocal"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-mathematics-triangle-congruence",
+    "grade": 7,
+    "subject": "Mathematics",
+    "title": "Triangle properties and congruence",
+    "summary": "A triangle is possible only when every side is shorter than the sum of the other two.",
+    "concepts": [
+      "triangle inequality",
+      "congruence",
+      "SSS",
+      "SAS",
+      "ASA"
+    ],
+    "notes": "A triangle is possible only when every side is shorter than the sum of the other two. Congruent triangles match in both size and shape. SSS, SAS and ASA are valid criteria when corresponding measurements match; three equal angles alone establish shape, not necessarily size. Mark equal sides and angles before using a criterion.",
+    "practice": [
+      "Can lengths 4, 5 and 10 form a triangle? Explain.",
+      "Explain why triangles with sides 5, 6 and 7 cm are congruent."
+    ],
+    "keywords": [
+      "triangle inequality",
+      "congruence",
+      "sss",
+      "sas",
+      "asa"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-science-acids-bases",
+    "grade": 7,
+    "subject": "Science",
+    "title": "Acids, bases and indicators",
+    "summary": "Acidic and basic substances can be distinguished using suitable indicators rather than tasting them.",
+    "concepts": [
+      "acid",
+      "base",
+      "indicator",
+      "neutralization",
+      "salts"
+    ],
+    "notes": "Acidic and basic substances can be distinguished using suitable indicators rather than tasting them. Litmus commonly turns red in acid and blue in base. A reaction between an acid and a base can form salt and water. The amount needed to neutralize depends on concentrations and reactant quantities. Only use dilute, teacher-approved solutions for experiments.",
+    "practice": [
+      "Predict litmus changes with vinegar and mild baking soda solution.",
+      "Explain why indicators are safer than tasting unknown substances."
+    ],
+    "keywords": [
+      "acid",
+      "base",
+      "indicator",
+      "neutralization",
+      "salts"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-science-animal-digestion",
+    "grade": 7,
+    "subject": "Science",
+    "title": "Digestion and respiration",
+    "summary": "Digestion breaks large food molecules into smaller substances that can be absorbed.",
+    "concepts": [
+      "digestive organs",
+      "enzymes",
+      "absorption",
+      "breathing",
+      "respiration"
+    ],
+    "notes": "Digestion breaks large food molecules into smaller substances that can be absorbed. The mouth begins mechanical breakdown, the stomach mixes food and the small intestine absorbs many nutrients. Breathing exchanges gases with the surroundings. Cells release energy from food through respiration; aerobic respiration uses oxygen. These related processes are not identical.",
+    "practice": [
+      "Explain the role of the small intestine.",
+      "Compare breathing and cellular respiration."
+    ],
+    "keywords": [
+      "digestive organs",
+      "enzymes",
+      "absorption",
+      "breathing",
+      "respiration"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-science-changes",
+    "grade": 7,
+    "subject": "Science",
+    "title": "Physical and chemical changes",
+    "summary": "A physical change alters form or state without creating a new chemical substance.",
+    "concepts": [
+      "physical change",
+      "chemical reaction",
+      "rusting",
+      "reversibility",
+      "crystallization"
+    ],
+    "notes": "A physical change alters form or state without creating a new chemical substance. A chemical reaction creates different substances. Ice melting remains water, while rusting iron forms iron compounds. Some physical changes are hard to reverse and some chemical reactions can be reversed, so reversibility alone is not decisive. Crystallizing a dissolved salt is a physical separation process.",
+    "practice": [
+      "Classify melting wax, rusting iron and breaking glass.",
+      "Design a comparison of rusting under dry and damp conditions."
+    ],
+    "keywords": [
+      "physical change",
+      "chemical reaction",
+      "rusting",
+      "reversibility",
+      "crystallization"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-science-circuits",
+    "grade": 7,
+    "subject": "Science",
+    "title": "Electric current and practical effects",
+    "summary": "Current in a conducting circuit can heat components and create a surrounding magnetic field.",
+    "concepts": [
+      "circuit",
+      "heating effect",
+      "magnetic effect",
+      "electromagnet",
+      "fuse"
+    ],
+    "notes": "Current in a conducting circuit can heat components and create a surrounding magnetic field. A coil wound around an iron core can act as an electromagnet when current flows. Electrical protection devices interrupt unsafe currents. Demonstrations should use low-voltage batteries, not mains, and avoid sustained short circuits that overheat cells.",
+    "practice": [
+      "Explain why switching off a coil weakens its electromagnet.",
+      "Sketch a simple battery, switch and coil circuit."
+    ],
+    "keywords": [
+      "circuit",
+      "heating effect",
+      "magnetic effect",
+      "electromagnet",
+      "fuse"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-science-environment",
+    "grade": 7,
+    "subject": "Science",
+    "title": "Forests, soil and water resources",
+    "summary": "Soil forms through weathering of rock and biological processes over long periods.",
+    "concepts": [
+      "soil layers",
+      "erosion",
+      "forest ecosystem",
+      "water management"
+    ],
+    "notes": "Soil forms through weathering of rock and biological processes over long periods. Vegetation reduces erosion by intercepting rain and holding soil with roots. Forests support diverse organisms, influence water movement and store carbon. Clean water management includes preventing contamination and conserving supply. Compare infiltration in vegetated and bare ground using a safe model.",
+    "practice": [
+      "Explain how tree removal can increase soil erosion.",
+      "Propose two ways your school can protect water resources."
+    ],
+    "keywords": [
+      "soil layers",
+      "erosion",
+      "forest ecosystem",
+      "water management"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-science-heat",
+    "grade": 7,
+    "subject": "Science",
+    "title": "Heat and temperature",
+    "summary": "Temperature measures how hot or cold something is; heat is energy transferred because of a temperature difference.",
+    "concepts": [
+      "temperature",
+      "conduction",
+      "convection",
+      "radiation",
+      "thermometer"
+    ],
+    "notes": "Temperature measures how hot or cold something is; heat is energy transferred because of a temperature difference. Conduction transfers energy through contact, convection through movement of fluids, and radiation through electromagnetic waves. A metal spoon warms in soup by conduction; warm air rises through convection. Use thermometers safely with appropriate ranges.",
+    "practice": [
+      "Explain why metal and wooden spoon handles warm differently.",
+      "Give a daily example of each heat-transfer process."
+    ],
+    "keywords": [
+      "temperature",
+      "conduction",
+      "convection",
+      "radiation",
+      "thermometer"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-science-light",
+    "grade": 7,
+    "subject": "Science",
+    "title": "Reflection and lenses",
+    "summary": "A plane mirror produces an upright virtual image with the same size as the object.",
+    "concepts": [
+      "plane mirror",
+      "angle of incidence",
+      "angle of reflection",
+      "convex lens"
+    ],
+    "notes": "A plane mirror produces an upright virtual image with the same size as the object. The angle between an incoming ray and the normal equals that between the reflected ray and the normal. Convex lenses can converge parallel rays; concave lenses diverge them. Lens images depend on object position. Never focus sunlight toward eyes or flammable materials.",
+    "practice": [
+      "Find reflection angle for incidence of 35°.",
+      "Describe how a convex lens can focus rays from a distant object."
+    ],
+    "keywords": [
+      "plane mirror",
+      "angle of incidence",
+      "angle of reflection",
+      "convex lens"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-science-motion-time",
+    "grade": 7,
+    "subject": "Science",
+    "title": "Speed, motion and time graphs",
+    "summary": "Average speed equals distance divided by elapsed time.",
+    "concepts": [
+      "distance",
+      "time",
+      "speed",
+      "uniform motion",
+      "distance-time graph"
+    ],
+    "notes": "Average speed equals distance divided by elapsed time. A cyclist covering 600 m in 120 s averages 5 m/s. A straight distance-time graph with constant positive gradient represents steady speed; a horizontal segment shows no distance change. Convert time and distance units consistently before comparing speed.",
+    "practice": [
+      "Find average speed for 2.4 km covered in 12 minutes.",
+      "Explain what a horizontal distance-time graph shows."
+    ],
+    "keywords": [
+      "distance",
+      "time",
+      "speed",
+      "uniform motion",
+      "distance-time graph"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-science-plant-nutrition",
+    "grade": 7,
+    "subject": "Science",
+    "title": "Nutrition in plants and ecosystems",
+    "summary": "Most green plants make sugars from carbon dioxide and water using energy from sunlight, and release oxygen.",
+    "concepts": [
+      "photosynthesis",
+      "chlorophyll",
+      "producers",
+      "decomposers",
+      "food chains"
+    ],
+    "notes": "Most green plants make sugars from carbon dioxide and water using energy from sunlight, and release oxygen. Chlorophyll helps absorb light. Some organisms obtain nutrients from hosts or dead matter instead. A food chain tracks energy transfers, while decomposers recycle nutrients. A plant kept in darkness for long cannot sustain normal photosynthesis.",
+    "practice": [
+      "Explain why leaves are commonly green.",
+      "Draw a food chain beginning with grass and ending at a predator."
+    ],
+    "keywords": [
+      "photosynthesis",
+      "chlorophyll",
+      "producers",
+      "decomposers",
+      "food chains"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-science-reproduction",
+    "grade": 7,
+    "subject": "Science",
+    "title": "Reproduction and plant development",
+    "summary": "Pollination transfers pollen to a receptive part of a flower; fertilization is fusion of reproductive cells.",
+    "concepts": [
+      "pollination",
+      "fertilization",
+      "seeds",
+      "vegetative reproduction"
+    ],
+    "notes": "Pollination transfers pollen to a receptive part of a flower; fertilization is fusion of reproductive cells. A seed develops from a fertilized ovule and may disperse by wind, animals or water. Some plants reproduce without seeds through structures such as stem cuttings or tubers. Germination needs suitable conditions, including water and oxygen.",
+    "practice": [
+      "Compare pollination and fertilization.",
+      "Explain how a potato tuber can produce another plant."
+    ],
+    "keywords": [
+      "pollination",
+      "fertilization",
+      "seeds",
+      "vegetative reproduction"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-science-transport",
+    "grade": 7,
+    "subject": "Science",
+    "title": "Transport in living organisms",
+    "summary": "Animals need to transport oxygen, nutrients and waste materials.",
+    "concepts": [
+      "blood",
+      "heart",
+      "blood vessels",
+      "xylem",
+      "phloem"
+    ],
+    "notes": "Animals need to transport oxygen, nutrients and waste materials. The heart pumps blood through vessels; capillaries allow exchange with tissues. In plants, xylem carries water and minerals predominantly upward, while phloem distributes sugars from sources to sinks. Water evaporation from leaves contributes to movement through xylem. Compare functions of transport systems without assuming their structures are identical.",
+    "practice": [
+      "Trace oxygen from lungs to body tissues.",
+      "Compare xylem and phloem in a table."
+    ],
+    "keywords": [
+      "blood",
+      "heart",
+      "blood vessels",
+      "xylem",
+      "phloem"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-science-weather-climate",
+    "grade": 7,
+    "subject": "Science",
+    "title": "Weather, winds and climate",
+    "summary": "Weather describes short-term atmospheric conditions, while climate concerns long-term patterns.",
+    "concepts": [
+      "weather",
+      "climate",
+      "air pressure",
+      "humidity",
+      "storms"
+    ],
+    "notes": "Weather describes short-term atmospheric conditions, while climate concerns long-term patterns. Unequal heating can produce pressure differences and winds. Humidity describes water vapour in air. Thunderstorms and cyclones require appropriate safety responses, such as official alerts and shelter. Compare weather observations over several days without treating a short spell as a climate trend.",
+    "practice": [
+      "Record three days of weather variables.",
+      "Explain why weather forecasts and climate statistics are different."
+    ],
+    "keywords": [
+      "weather",
+      "climate",
+      "air pressure",
+      "humidity",
+      "storms"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-social-studies-atmosphere-water",
+    "grade": 7,
+    "subject": "Social Studies",
+    "title": "Atmosphere, water and natural regions",
+    "summary": "The atmosphere regulates incoming energy and enables weather.",
+    "concepts": [
+      "atmosphere",
+      "pressure",
+      "rainfall",
+      "river basin",
+      "climate zones"
+    ],
+    "notes": "The atmosphere regulates incoming energy and enables weather. Air pressure and temperature vary, producing circulation and rainfall patterns. A river basin is the area draining to a common river system. Natural regions differ in rainfall, temperature, vegetation and suitable activities, although human choices and technology also influence land use.",
+    "practice": [
+      "Explain the meaning of a river basin.",
+      "Compare likely vegetation in hot wet and hot dry climates."
+    ],
+    "keywords": [
+      "atmosphere",
+      "pressure",
+      "rainfall",
+      "river basin",
+      "climate zones"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-social-studies-continents",
+    "grade": 7,
+    "subject": "Social Studies",
+    "title": "Regional geography and continental comparison",
+    "summary": "Continents differ in climate, natural features and patterns of settlement.",
+    "concepts": [
+      "North America",
+      "South America",
+      "Africa",
+      "Europe",
+      "Australia",
+      "Antarctica"
+    ],
+    "notes": "Continents differ in climate, natural features and patterns of settlement. North and South America contain extensive mountain ranges, river systems and diverse climates. Africa spans equatorial and dry regions, Europe contains varied coastlines and settled landscapes, Australia includes extensive dry interiors, and Antarctica is largely ice-covered. Regional geography compares places using reliable maps and data without reducing diverse societies to stereotypes.",
+    "practice": [
+      "Compare the climate of an equatorial region and Antarctica.",
+      "Use an atlas to identify a mountain range and river system in two different continents."
+    ],
+    "keywords": [
+      "north america",
+      "south america",
+      "africa",
+      "europe",
+      "australia",
+      "antarctica"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf"
+    ]
+  },
+  {
+    "id": "g7-social-studies-culture-medieval",
+    "grade": 7,
+    "subject": "Social Studies",
+    "title": "Religious and cultural exchange",
+    "summary": "Medieval cultural life involved multiple languages, devotional traditions, artistic styles and institutions.",
+    "concepts": [
+      "devotional traditions",
+      "Sufi traditions",
+      "regional languages",
+      "art",
+      "architecture"
+    ],
+    "notes": "Medieval cultural life involved multiple languages, devotional traditions, artistic styles and institutions. Bhakti and Sufi traditions included diverse teachings, practices and communities. Ideas moved through travel, oral performance and exchange. Study original historical context and avoid assuming every participant shared identical beliefs.",
+    "practice": [
+      "Explain how oral traditions can spread ideas.",
+      "Describe one way architecture can show cultural exchange."
+    ],
+    "keywords": [
+      "devotional traditions",
+      "sufi traditions",
+      "regional languages",
+      "art",
+      "architecture"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-social-studies-earth-structure",
+    "grade": 7,
+    "subject": "Social Studies",
+    "title": "Earth's interior and landforms",
+    "summary": "Earth has compositional layers: crust, mantle and core.",
+    "concepts": [
+      "crust",
+      "mantle",
+      "core",
+      "rock cycle",
+      "weathering",
+      "erosion"
+    ],
+    "notes": "Earth has compositional layers: crust, mantle and core. Rocks can form from cooled molten material, accumulated sediments or transformation under heat and pressure. Weathering breaks material down in place; erosion moves it. Rivers, wind, ice and waves shape landscapes over time. Internal and surface processes interact rather than acting independently.",
+    "practice": [
+      "Distinguish weathering from erosion.",
+      "Explain two possible paths in the rock cycle."
+    ],
+    "keywords": [
+      "crust",
+      "mantle",
+      "core",
+      "rock cycle",
+      "weathering",
+      "erosion"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-social-studies-equality-government",
+    "grade": 7,
+    "subject": "Social Studies",
+    "title": "Equality, government and public services",
+    "summary": "Democratic government relies on representation and equal civic standing.",
+    "concepts": [
+      "equality",
+      "state government",
+      "representatives",
+      "public health",
+      "accountability"
+    ],
+    "notes": "Democratic government relies on representation and equal civic standing. State-level elected representatives participate in making decisions on public matters. Access to facilities such as health care and clean water affects people's opportunities. Laws and public institutions can address discrimination, while citizens can use peaceful processes to demand accountability.",
+    "practice": [
+      "Why is equal access to public services important?",
+      "Identify a concern suitable for raising with a state representative."
+    ],
+    "keywords": [
+      "equality",
+      "state government",
+      "representatives",
+      "public health",
+      "accountability"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-social-studies-maratha-history",
+    "grade": 7,
+    "subject": "Social Studies",
+    "title": "Maratha polity and regional administration",
+    "summary": "The rise of Maratha power involved regional political organization, military strategy, forts and revenue administration.",
+    "concepts": [
+      "forts",
+      "Swarajya",
+      "administration",
+      "trade",
+      "historical sources"
+    ],
+    "notes": "The rise of Maratha power involved regional political organization, military strategy, forts and revenue administration. Chhatrapati Shivaji Maharaj established a state during a period of competing powers. Coastal and inland routes mattered to governance. Study institutions and community experiences using inscriptions, letters, accounts and material traces rather than treating any single source as complete.",
+    "practice": [
+      "Explain why forts mattered for regional governance.",
+      "Identify two historical sources for studying a regional state."
+    ],
+    "keywords": [
+      "forts",
+      "swarajya",
+      "administration",
+      "trade",
+      "historical sources"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-social-studies-media-markets",
+    "grade": 7,
+    "subject": "Social Studies",
+    "title": "Media, markets and livelihoods",
+    "summary": "Media communicate information, but reports and advertising may have different aims.",
+    "concepts": [
+      "advertising",
+      "information",
+      "market chain",
+      "producer",
+      "consumer"
+    ],
+    "notes": "Media communicate information, but reports and advertising may have different aims. Check who funds a message, what evidence it supplies and whether independent sources agree. Market chains connect production, transport, retail and consumption. Prices reflect many costs and conditions; the final price is not all profit for the producer.",
+    "practice": [
+      "Compare a news report with an advertisement on the same topic.",
+      "Trace the market chain for a handwritten notebook."
+    ],
+    "keywords": [
+      "advertising",
+      "information",
+      "market chain",
+      "producer",
+      "consumer"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-social-studies-medieval-societies",
+    "grade": 7,
+    "subject": "Social Studies",
+    "title": "Medieval societies and historical evidence",
+    "summary": "Evidence about medieval societies includes architecture, administrative documents, objects and accounts written from particular viewpoints.",
+    "concepts": [
+      "kingdoms",
+      "chronicles",
+      "inscriptions",
+      "trade",
+      "changing societies"
+    ],
+    "notes": "Evidence about medieval societies includes architecture, administrative documents, objects and accounts written from particular viewpoints. Regional kingdoms developed distinct institutions and forms of patronage. Trade and migration linked cities, workshops and villages. Ask who produced an account and whose experience it omits before treating it as representative.",
+    "practice": [
+      "Compare a court chronicle with a traveller's observations.",
+      "Explain why historical period boundaries may differ across regions."
+    ],
+    "keywords": [
+      "kingdoms",
+      "chronicles",
+      "inscriptions",
+      "trade",
+      "changing societies"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-social-studies-sultanates-empires",
+    "grade": 7,
+    "subject": "Social Studies",
+    "title": "Medieval states and imperial administration",
+    "summary": "Medieval states in South Asia expanded and contracted through alliances, conflicts and taxation.",
+    "concepts": [
+      "sultanates",
+      "empires",
+      "revenue",
+      "military administration",
+      "regional powers"
+    ],
+    "notes": "Medieval states in South Asia expanded and contracted through alliances, conflicts and taxation. Rulers appointed officials and relied on systems for collecting revenue and maintaining control. Regional powers continued to shape politics even within large empires. Administrative arrangements changed with local circumstances; compare evidence across regions rather than assuming a single pattern.",
+    "practice": [
+      "Describe two administrative challenges faced by large empires.",
+      "Explain how regional rulers could affect a central state's authority."
+    ],
+    "keywords": [
+      "sultanates",
+      "empires",
+      "revenue",
+      "military administration",
+      "regional powers"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g7-social-studies-world-cultures",
+    "grade": 7,
+    "subject": "Social Studies",
+    "title": "Medieval global cultural connections",
+    "summary": "Christianity and Islam spread across varied societies through migration, teaching, trade, institutions and political changes over long periods.",
+    "concepts": [
+      "Christianity",
+      "Islam",
+      "trade routes",
+      "regional societies"
+    ],
+    "notes": "Christianity and Islam spread across varied societies through migration, teaching, trade, institutions and political changes over long periods. Their communities developed diverse traditions rather than a single uniform culture. Maritime and overland routes connected parts of Europe, Africa and Asia, exchanging technologies, goods and ideas. Study places and time periods carefully and distinguish historical developments from individual religious beliefs.",
+    "practice": [
+      "Describe one way trade routes could connect religious and cultural communities.",
+      "Explain why religious communities may develop distinct regional practices."
+    ],
+    "keywords": [
+      "christianity",
+      "islam",
+      "trade routes",
+      "regional societies"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf"
+    ]
+  },
+  {
+    "id": "g8-computer-science-ai-ethics",
+    "grade": 8,
+    "subject": "Computer Science",
+    "title": "AI models, evaluation and responsibility",
+    "summary": "AI models may learn statistical patterns from examples, then produce predictions or generated content.",
+    "concepts": [
+      "training data",
+      "testing",
+      "accuracy",
+      "bias",
+      "privacy",
+      "verification"
+    ],
+    "notes": "AI models may learn statistical patterns from examples, then produce predictions or generated content. Keep evaluation examples separate from training to estimate how well a model handles new cases. Accuracy is the proportion of correct predictions, but group performance and mistakes may matter more than one aggregate number. Protect private data, check sources and acknowledge uncertainty.",
+    "practice": [
+      "A classifier makes 18 correct predictions out of 20; calculate accuracy.",
+      "Describe why testing only with its training examples can mislead."
+    ],
+    "keywords": [
+      "training data",
+      "testing",
+      "accuracy",
+      "bias",
+      "privacy",
+      "verification"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g8-computer-science-computational-thinking",
+    "grade": 8,
+    "subject": "Computer Science",
+    "title": "Efficient algorithms and logical reasoning",
+    "summary": "Different algorithms can solve the same problem using different numbers of operations.",
+    "concepts": [
+      "search",
+      "sorting",
+      "flowchart",
+      "conditions",
+      "efficiency"
+    ],
+    "notes": "Different algorithms can solve the same problem using different numbers of operations. Searching an unordered list may require checking each item; an ordered list permits halving the remaining search region through binary search. A flowchart represents steps and decisions with arrows. Build simple test cases and explain why an algorithm eventually stops.",
+    "practice": [
+      "Trace a search for 17 in the sorted list 2, 5, 8, 17, 22, 30.",
+      "Create a flowchart for choosing the maximum from three numbers."
+    ],
+    "keywords": [
+      "search",
+      "sorting",
+      "flowchart",
+      "conditions",
+      "efficiency"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g8-computer-science-data-representation",
+    "grade": 8,
+    "subject": "Computer Science",
+    "title": "Data representation and analysis",
+    "summary": "Computers represent information with bits, whose two possible states can encode numbers and other data.",
+    "concepts": [
+      "binary",
+      "data types",
+      "tables",
+      "sorting",
+      "filtering"
+    ],
+    "notes": "Computers represent information with bits, whose two possible states can encode numbers and other data. In binary, 1010 represents 8 + 2 = 10. Tables use consistent types for each field; sorting orders records and filtering selects a subset. Inspect missing or inconsistent values before interpreting a chart. Data analysis supports conclusions but does not alone prove cause.",
+    "practice": [
+      "Convert decimal 13 to binary.",
+      "Create a small marks table and filter records meeting an explicit condition."
+    ],
+    "keywords": [
+      "binary",
+      "data types",
+      "tables",
+      "sorting",
+      "filtering"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g8-computer-science-programming-functions",
+    "grade": 8,
+    "subject": "Computer Science",
+    "title": "Programming, functions and testing",
+    "summary": "A function groups reusable instructions under a name and may accept inputs called parameters.",
+    "concepts": [
+      "functions",
+      "parameters",
+      "lists",
+      "loops",
+      "edge cases"
+    ],
+    "notes": "A function groups reusable instructions under a name and may accept inputs called parameters. A list stores an ordered collection of values. For example, a function computing an average can sum a list and divide by its length, but an empty list requires special handling. Test normal, boundary and unusual cases; debugging is systematic comparison of expected and actual behavior.",
+    "practice": [
+      "Write pseudocode for a function that finds the largest of three numbers.",
+      "Design three tests for an average-calculating function."
+    ],
+    "keywords": [
+      "functions",
+      "parameters",
+      "lists",
+      "loops",
+      "edge cases"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g8-computer-science-web-basics",
+    "grade": 8,
+    "subject": "Computer Science",
+    "title": "Web publishing and networks",
+    "summary": "HTML describes the structure of a web page, such as headings and paragraphs, while CSS controls presentation.",
+    "concepts": [
+      "HTML",
+      "tags",
+      "links",
+      "CSS",
+      "client",
+      "server"
+    ],
+    "notes": "HTML describes the structure of a web page, such as headings and paragraphs, while CSS controls presentation. A hyperlink identifies another resource. A browser acts as a client requesting information from a server. A simple school webpage should have meaningful heading order, readable colors and descriptive link text. Never publish personal details without permission.",
+    "practice": [
+      "Draft HTML structure for a class notice with a heading and paragraph.",
+      "Explain what the browser and server each do when opening a webpage."
+    ],
+    "keywords": [
+      "html",
+      "tags",
+      "links",
+      "css",
+      "client",
+      "server"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+    ]
+  },
+  {
+    "id": "g8-english-communication",
+    "grade": 8,
+    "subject": "English",
+    "title": "Discussion, listening and presentation",
+    "summary": "Effective oral communication adapts language to purpose and audience, organizes ideas and responds to questions.",
+    "concepts": [
+      "active listening",
+      "structured argument",
+      "presentation",
+      "audience",
+      "feedback"
+    ],
+    "notes": "Effective oral communication adapts language to purpose and audience, organizes ideas and responds to questions. Active listeners distinguish the speaker's message from their own reaction and ask clarifying questions. A strong presentation introduces its purpose, develops two or three main points and ends with a clear takeaway. Feedback should be specific and respectful.",
+    "practice": [
+      "Plan a two-minute speech on reducing classroom waste.",
+      "Write two respectful questions for a class discussion."
+    ],
+    "keywords": [
+      "active listening",
+      "structured argument",
+      "presentation",
+      "audience",
+      "feedback"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-english-critical-reading",
+    "grade": 8,
+    "subject": "English",
+    "title": "Critical reading and comparing sources",
+    "summary": "A claim states a position; evidence supplies reasons or observations supporting it.",
+    "concepts": [
+      "claim",
+      "evidence",
+      "opinion",
+      "bias",
+      "inference"
+    ],
+    "notes": "A claim states a position; evidence supplies reasons or observations supporting it. An opinion may be thoughtful but should be distinguished from a verifiable factual assertion. Compare the author, intended audience, language and evidence of two sources. A summary should represent the author's meaning fairly even if the reader disagrees. Check conclusions against more than one reliable source.",
+    "practice": [
+      "Compare two fictional reports about the same school event and identify possible bias.",
+      "Write a supported response to an editorial topic."
+    ],
+    "keywords": [
+      "claim",
+      "evidence",
+      "opinion",
+      "bias",
+      "inference"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-english-grammar",
+    "grade": 8,
+    "subject": "English",
+    "title": "Complex sentences and reported speech",
+    "summary": "Reported speech communicates a statement without repeating its exact wording.",
+    "concepts": [
+      "direct speech",
+      "reported speech",
+      "relative clause",
+      "conditional sentence"
+    ],
+    "notes": "Reported speech communicates a statement without repeating its exact wording. 'I am ready,' said Ravi may become 'Ravi said that he was ready,' depending on context. Relative clauses add information about nouns; conditional clauses express consequences or possibilities. Choose punctuation appropriately when a clause is essential or additional.",
+    "practice": [
+      "Convert 'I will come tomorrow,' Asha said, into reported speech.",
+      "Write a sentence with a relative clause and one with a conditional clause."
+    ],
+    "keywords": [
+      "direct speech",
+      "reported speech",
+      "relative clause",
+      "conditional sentence"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-english-literary-analysis",
+    "grade": 8,
+    "subject": "English",
+    "title": "Narrative and poetry interpretation",
+    "summary": "Narrator perspective affects which information a reader receives.",
+    "concepts": [
+      "plot",
+      "conflict",
+      "point of view",
+      "symbolism",
+      "imagery"
+    ],
+    "notes": "Narrator perspective affects which information a reader receives. A first-person narrator describes their experience but may not know others' thoughts. Conflict drives events and often reveals character development. A symbol may acquire wider meaning through repetition or context. Support an interpretation with details rather than assuming symbols have universally fixed meanings.",
+    "practice": [
+      "Rewrite a short fictional event from another character's perspective.",
+      "Describe a recurring symbol you might use in an original story and justify its effect."
+    ],
+    "keywords": [
+      "plot",
+      "conflict",
+      "point of view",
+      "symbolism",
+      "imagery"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-english-writing",
+    "grade": 8,
+    "subject": "English",
+    "title": "Essays, reports and persuasive writing",
+    "summary": "A persuasive essay establishes a position, supports it with relevant reasons, considers reasonable counterarguments and concludes with a justified recommendation.",
+    "concepts": [
+      "thesis",
+      "paragraph structure",
+      "counterargument",
+      "formal register",
+      "revision"
+    ],
+    "notes": "A persuasive essay establishes a position, supports it with relevant reasons, considers reasonable counterarguments and concludes with a justified recommendation. Reports instead organize findings around evidence and scope. Avoid exaggeration, confusing pronouns and unsupported generalizations. Revise the structure first and then check spelling, grammar and punctuation.",
+    "practice": [
+      "Write a balanced argument about school uniform rules.",
+      "Draft a report explaining results from a fictional recycling survey."
+    ],
+    "keywords": [
+      "thesis",
+      "paragraph structure",
+      "counterargument",
+      "formal register",
+      "revision"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-hindi-alochnatmak-pathan",
+    "grade": 8,
+    "subject": "Hindi",
+    "title": "आलोचनात्मक पठन और भावार्थ",
+    "summary": "पाठ पढ़कर लेखक का दावा, उसके समर्थन में दिए उदाहरण और निष्कर्ष अलग करें।",
+    "concepts": [
+      "तथ्य",
+      "मत",
+      "तर्क",
+      "भावार्थ",
+      "मुख्य विचार"
+    ],
+    "notes": "पाठ पढ़कर लेखक का दावा, उसके समर्थन में दिए उदाहरण और निष्कर्ष अलग करें। तथ्य जाँचा जा सकता है, जबकि मत दृष्टिकोण व्यक्त करता है। कविता का भावार्थ अपने शब्दों में लिखें; केवल कठिन शब्दों के अर्थ बताना पर्याप्त नहीं है। अलग व्याख्या के लिए भी पाठ से उचित आधार देना चाहिए।",
+    "practice": [
+      "किसी समाचार में दो तथ्य और एक मत पहचानिए।",
+      "एक छोटी मौलिक कविता का भावार्थ लिखिए।"
+    ],
+    "keywords": [
+      "तथ्य",
+      "मत",
+      "तर्क",
+      "भावार्थ",
+      "मुख्य विचार"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf"
+    ]
+  },
+  {
+    "id": "g8-hindi-nibandh",
+    "grade": 8,
+    "subject": "Hindi",
+    "title": "निबंध, रिपोर्ट और आवेदन",
+    "summary": "निबंध में स्पष्ट भूमिका, क्रमबद्ध तर्क तथा निष्कर्ष लिखें।",
+    "concepts": [
+      "भूमिका",
+      "विषय-विस्तार",
+      "निष्कर्ष",
+      "आवेदन",
+      "रिपोर्ट"
+    ],
+    "notes": "निबंध में स्पष्ट भूमिका, क्रमबद्ध तर्क तथा निष्कर्ष लिखें। रिपोर्ट में घटना, समय, स्थान और देखी गई जानकारी को प्राथमिकता दें। आवेदन में विनम्रता के साथ कारण और अपेक्षित कार्रवाई बताएँ। मसौदे की पुनः जाँच करें ताकि भाषा अनावश्यक रूप से लंबी या अस्पष्ट न हो।",
+    "practice": [
+      "जल संरक्षण पर तीन अनुच्छेदों का निबंध लिखिए।",
+      "विद्यालय की विज्ञान प्रदर्शनी की रिपोर्ट बनाइए।"
+    ],
+    "keywords": [
+      "भूमिका",
+      "विषय-विस्तार",
+      "निष्कर्ष",
+      "आवेदन",
+      "रिपोर्ट"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf"
+    ]
+  },
+  {
+    "id": "g8-hindi-sahitya",
+    "grade": 8,
+    "subject": "Hindi",
+    "title": "अलंकार और साहित्यिक अभिव्यक्ति",
+    "summary": "उपमा में समानता को 'जैसे' या 'सा' द्वारा व्यक्त किया जाता है।",
+    "concepts": [
+      "उपमा",
+      "रूपक",
+      "मानवीकरण",
+      "संवाद",
+      "कथानक"
+    ],
+    "notes": "उपमा में समानता को 'जैसे' या 'सा' द्वारा व्यक्त किया जाता है। रूपक सीधे तुलना करता है। मानवीकरण निर्जीव वस्तु या प्रकृति को मानव गुण देता है; जैसे 'हवा ने दरवाजा खटखटाया।' कथानक घटनाओं को अर्थपूर्ण क्रम में जोड़ता है। साहित्यिक साधनों के प्रभाव को समझना केवल उनका नाम याद करने से अधिक उपयोगी है।",
+    "practice": [
+      "एक मौलिक उपमा और एक रूपक लिखिए।",
+      "दो पात्रों के संवाद से छोटी कहानी आगे बढ़ाइए।"
+    ],
+    "keywords": [
+      "उपमा",
+      "रूपक",
+      "मानवीकरण",
+      "संवाद",
+      "कथानक"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf"
+    ]
+  },
+  {
+    "id": "g8-hindi-vakya-vachya",
+    "grade": 8,
+    "subject": "Hindi",
+    "title": "वाक्य, वाच्य और शुद्ध भाषा",
+    "summary": "कर्तृवाच्य में कार्य करने वाला प्रमुख होता है, जैसे 'रीना ने चित्र बनाया।' कर्मवाच्य में कार्य या कर्म प्रमुख हो सकता है, जैसे 'चित्र रीना द्वारा बनाया गया।' संधि में ध्वनि-परिवर्तन और समास में शब्दों का संक्षिप्त मेल होता है।",
+    "concepts": [
+      "कर्तृवाच्य",
+      "कर्मवाच्य",
+      "वाक्य-रचना",
+      "संधि",
+      "समास"
+    ],
+    "notes": "कर्तृवाच्य में कार्य करने वाला प्रमुख होता है, जैसे 'रीना ने चित्र बनाया।' कर्मवाच्य में कार्य या कर्म प्रमुख हो सकता है, जैसे 'चित्र रीना द्वारा बनाया गया।' संधि में ध्वनि-परिवर्तन और समास में शब्दों का संक्षिप्त मेल होता है। भाषा को संदर्भ और आशय के अनुसार सरल तथा शुद्ध रखें।",
+    "practice": [
+      "दो कर्तृवाच्य वाक्यों को कर्मवाच्य में बदलिए।",
+      "'विद्यालय' जैसे संयुक्त शब्द का अर्थ समझाइए।"
+    ],
+    "keywords": [
+      "कर्तृवाच्य",
+      "कर्मवाच्य",
+      "वाक्य-रचना",
+      "संधि",
+      "समास"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf"
+    ]
+  },
+  {
+    "id": "g8-marathi-aashay-vishleshan",
+    "grade": 8,
+    "subject": "Marathi",
+    "title": "आशयाचे विश्लेषण आणि मतप्रदर्शन",
+    "summary": "लेख किंवा बातमी वाचताना पडताळता येणारी तथ्ये आणि लेखकाचे मत वेगळे ओळखा.",
+    "concepts": [
+      "तथ्य",
+      "मत",
+      "मुख्य मुद्दे",
+      "अनुमान",
+      "भावार्थ"
+    ],
+    "notes": "लेख किंवा बातमी वाचताना पडताळता येणारी तथ्ये आणि लेखकाचे मत वेगळे ओळखा. मुख्य मुद्दे निवडून सारांश स्वतःच्या शब्दांत लिहा. कवितेतील प्रतिमा आणि भाव यांचा संबंध स्पष्ट करा. मत व्यक्त करताना मजकुरातील पुरावा किंवा स्वतःचा संबंधित अनुभव सांगा.",
+    "practice": [
+      "एखाद्या बातमीतील दोन तथ्ये आणि एक मत लिहा.",
+      "कवितेचा भावार्थ तीन वाक्यांत लिहा."
+    ],
+    "keywords": [
+      "तथ्य",
+      "मत",
+      "मुख्य मुद्दे",
+      "अनुमान",
+      "भावार्थ"
+    ],
+    "sourceRefs": [
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g8-marathi-sahityashaili",
+    "grade": 8,
+    "subject": "Marathi",
+    "title": "साहित्यिक शैली आणि अलंकार",
+    "summary": "उपमेत 'सारखा' यांसारख्या शब्दांनी तुलना केली जाते, तर रूपक अधिक थेट तुलना घडवते.",
+    "concepts": [
+      "उपमा",
+      "रूपक",
+      "मानवीकरण",
+      "लय",
+      "कथन"
+    ],
+    "notes": "उपमेत 'सारखा' यांसारख्या शब्दांनी तुलना केली जाते, तर रूपक अधिक थेट तुलना घडवते. 'वाऱ्याने झाडांशी गप्पा मारल्या' हे मानवीकरणाचे उदाहरण आहे. कथनाचा दृष्टिकोन ठरवतो की वाचकाला पात्रांबद्दल काय माहिती मिळेल. अलंकारामुळे तयार होणारा भाव किंवा प्रतिमा स्पष्ट करा.",
+    "practice": [
+      "एक उपमा आणि एक मानवीकरण तयार करा.",
+      "एकच प्रसंग दोन पात्रांच्या दृष्टिकोनातून लिहा."
+    ],
+    "keywords": [
+      "उपमा",
+      "रूपक",
+      "मानवीकरण",
+      "लय",
+      "कथन"
+    ],
+    "sourceRefs": [
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g8-marathi-srujanlekhan",
+    "grade": 8,
+    "subject": "Marathi",
+    "title": "निबंध, वृत्तांत आणि सृजनशील लेखन",
+    "summary": "निबंधात विचार क्रमाने मांडावेत आणि निष्कर्ष विषयाशी सुसंगत असावा.",
+    "concepts": [
+      "प्रस्तावना",
+      "वृत्तांत",
+      "युक्तिवाद",
+      "निष्कर्ष",
+      "संपादन"
+    ],
+    "notes": "निबंधात विचार क्रमाने मांडावेत आणि निष्कर्ष विषयाशी सुसंगत असावा. वृत्तांतात घटना, वेळ, स्थान आणि संबंधित माहिती नेमकी लिहावी. कथेत पात्र, संघर्ष आणि परिणाम विकसित करा. पहिला मसुदा पूर्ण झाल्यावर पुनरुक्ती कमी करून शब्दांची निवड आणि वाक्यरचना सुधारा.",
+    "practice": [
+      "परिसर स्वच्छतेवर तीन परिच्छेदांचा निबंध लिहा.",
+      "काल्पनिक शालेय कार्यक्रमाचा वृत्तांत तयार करा."
+    ],
+    "keywords": [
+      "प्रस्तावना",
+      "वृत्तांत",
+      "युक्तिवाद",
+      "निष्कर्ष",
+      "संपादन"
+    ],
+    "sourceRefs": [
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g8-marathi-vyakaran",
+    "grade": 8,
+    "subject": "Marathi",
+    "title": "वाक्यप्रकार आणि भाषिक शुद्धता",
+    "summary": "वाक्य विधान, प्रश्न, आज्ञा किंवा उद्गार व्यक्त करू शकते.",
+    "concepts": [
+      "वाक्यप्रकार",
+      "समास",
+      "संधी",
+      "कर्तरी प्रयोग",
+      "कर्मणी प्रयोग"
+    ],
+    "notes": "वाक्य विधान, प्रश्न, आज्ञा किंवा उद्गार व्यक्त करू शकते. 'सीमाने चित्र रंगवले' यात कर्त्याला महत्त्व आहे; 'चित्र सीमाकडून रंगवले गेले' यात कर्माला महत्त्व येते. समासात शब्दांची संक्षिप्त रचना तयार होते. संदर्भानुसार योग्य रचना निवडून विरामचिन्हे आणि शुद्धलेखन तपासा.",
+    "practice": [
+      "एक विधानवाक्य प्रश्नार्थक वाक्यात बदला.",
+      "कर्तरी आणि कर्मणी प्रयोगाची प्रत्येकी एक उदाहरणे लिहा."
+    ],
+    "keywords": [
+      "वाक्यप्रकार",
+      "समास",
+      "संधी",
+      "कर्तरी प्रयोग",
+      "कर्मणी प्रयोग"
+    ],
+    "sourceRefs": [
+      "https://www.maa.ac.in/documents/learningoutcomes/learning_outcome_booklet.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g8-mathematics-algebra-identities",
+    "grade": 8,
+    "subject": "Mathematics",
+    "title": "Algebraic expressions and factorization",
+    "summary": "An identity holds for every permitted variable value.",
+    "concepts": [
+      "monomial",
+      "polynomial",
+      "identity",
+      "common factor",
+      "difference of squares"
+    ],
+    "notes": "An identity holds for every permitted variable value. Expanding (a + b)² gives a² + 2ab + b², not simply a² + b². Factorization reverses expansion: 6x² + 9x = 3x(2x + 3). The difference of squares x² − 25 factors as (x − 5)(x + 5). Verify factors by multiplying them back.",
+    "practice": [
+      "Expand (2x + 3)².",
+      "Factor 12a² − 18a and verify."
+    ],
+    "keywords": [
+      "monomial",
+      "polynomial",
+      "identity",
+      "common factor",
+      "difference of squares"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-mathematics-comparing-quantities",
+    "grade": 8,
+    "subject": "Mathematics",
+    "title": "Comparing quantities and compound interest",
+    "summary": "A percentage change is measured against the original quantity.",
+    "concepts": [
+      "percentage change",
+      "tax",
+      "discount",
+      "compound interest"
+    ],
+    "notes": "A percentage change is measured against the original quantity. A product priced ₹500 after a 10% rise costs ₹550. If it then falls 10%, it costs ₹495 because the second percentage uses a different base. Compound interest reinvests interest: ₹1,000 at 10% annually for two years becomes ₹1,210, unlike simple interest of ₹200.",
+    "practice": [
+      "Calculate final price for ₹2,400 with 15% discount and then 5% tax.",
+      "Find compound interest on ₹5,000 at 8% annually for two years."
+    ],
+    "keywords": [
+      "percentage change",
+      "tax",
+      "discount",
+      "compound interest"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-mathematics-data-graphs",
+    "grade": 8,
+    "subject": "Mathematics",
+    "title": "Data, probability and graphs",
+    "summary": "A pie chart allocates 360° according to category fractions: 12 out of 40 observations correspond to 108°.",
+    "concepts": [
+      "frequency distribution",
+      "pie chart",
+      "coordinates",
+      "probability",
+      "linear graph"
+    ],
+    "notes": "A pie chart allocates 360° according to category fractions: 12 out of 40 observations correspond to 108°. Ordered pairs identify positions on coordinate axes. A straight graph of cost against quantity can show a constant unit rate. Probability ranges from zero to one; use counts of favorable outcomes only when outcomes are equally likely.",
+    "practice": [
+      "Find pie-chart angle for 15 of 60 votes.",
+      "Plot (0,0), (1,3), (2,6) and explain the relationship."
+    ],
+    "keywords": [
+      "frequency distribution",
+      "pie chart",
+      "coordinates",
+      "probability",
+      "linear graph"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-mathematics-exponents",
+    "grade": 8,
+    "subject": "Mathematics",
+    "title": "Powers and scientific notation",
+    "summary": "For a nonzero base a, a⁰ = 1 and a⁻ⁿ = 1/aⁿ.",
+    "concepts": [
+      "integer exponents",
+      "negative exponent",
+      "scientific notation",
+      "order of magnitude"
+    ],
+    "notes": "For a nonzero base a, a⁰ = 1 and a⁻ⁿ = 1/aⁿ. When multiplying powers with identical bases, add exponents. Scientific notation places one nonzero digit before the decimal point: 0.000072 = 7.2 × 10⁻⁵. Multiplying 3 × 10⁴ by 2 × 10³ gives 6 × 10⁷. Check units when comparing very small or large measurements.",
+    "practice": [
+      "Write 0.0000098 in scientific notation.",
+      "Simplify 2⁵ ÷ 2⁸."
+    ],
+    "keywords": [
+      "integer exponents",
+      "negative exponent",
+      "scientific notation",
+      "order of magnitude"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-mathematics-linear-equations",
+    "grade": 8,
+    "subject": "Mathematics",
+    "title": "Linear equations in one variable",
+    "summary": "An equation remains true if the same legitimate operation is applied to both sides.",
+    "concepts": [
+      "transposition",
+      "balance",
+      "fractions",
+      "word problems"
+    ],
+    "notes": "An equation remains true if the same legitimate operation is applied to both sides. To solve 3(x − 2) = x + 10, expand to 3x − 6 = x + 10, subtract x and add 6, obtaining 2x = 16 and x = 8. Translate a word problem into an equation and verify the answer against its practical constraints.",
+    "practice": [
+      "Solve (x + 3)/4 = 5.",
+      "Two consecutive integers total 51; write and solve an equation."
+    ],
+    "keywords": [
+      "transposition",
+      "balance",
+      "fractions",
+      "word problems"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-mathematics-mensuration",
+    "grade": 8,
+    "subject": "Mathematics",
+    "title": "Surface area and volume",
+    "summary": "A trapezium's area is half the sum of parallel sides times perpendicular height.",
+    "concepts": [
+      "trapezium",
+      "prism",
+      "cuboid",
+      "cylinder",
+      "volume",
+      "surface area"
+    ],
+    "notes": "A trapezium's area is half the sum of parallel sides times perpendicular height. A cuboid has volume length × width × height and surface area 2(lw + wh + hl). For a cylinder, volume is πr²h; its curved surface area is 2πrh. A 10 cm by 5 cm by 4 cm box holds 200 cm³. Distinguish wrapping surface from capacity.",
+    "practice": [
+      "Find area of a trapezium with parallel sides 13 and 9 cm, height 6 cm.",
+      "Find a cylinder's volume for radius 3 cm and height 10 cm."
+    ],
+    "keywords": [
+      "trapezium",
+      "prism",
+      "cuboid",
+      "cylinder",
+      "volume",
+      "surface area"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-mathematics-proportion",
+    "grade": 8,
+    "subject": "Mathematics",
+    "title": "Direct and inverse proportions",
+    "summary": "Direct proportion means y/x is constant, whereas inverse proportion means x times y is constant for positive nonzero quantities.",
+    "concepts": [
+      "constant ratio",
+      "constant product",
+      "scale",
+      "unit rate"
+    ],
+    "notes": "Direct proportion means y/x is constant, whereas inverse proportion means x times y is constant for positive nonzero quantities. If 4 kg costs ₹320, 7 kg costs ₹560 at a fixed rate. If three identical machines finish a job in 8 hours, six finish in 4 hours, provided their work rates add without interference. Identify whether a relationship truly satisfies these conditions.",
+    "practice": [
+      "Find the cost of 7.5 kg at ₹48/kg.",
+      "Ten workers take twelve days; estimate days for fifteen equal-rate workers."
+    ],
+    "keywords": [
+      "constant ratio",
+      "constant product",
+      "scale",
+      "unit rate"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-mathematics-quadrilaterals",
+    "grade": 8,
+    "subject": "Mathematics",
+    "title": "Polygons and quadrilaterals",
+    "summary": "A polygon with n sides has interior angle sum (n − 2) × 180° for a simple polygon.",
+    "concepts": [
+      "interior angles",
+      "parallelogram",
+      "rectangle",
+      "rhombus",
+      "trapezium"
+    ],
+    "notes": "A polygon with n sides has interior angle sum (n − 2) × 180° for a simple polygon. In a parallelogram opposite sides are parallel and equal, opposite angles match and adjacent angles are supplementary. A rhombus has equal sides, while a rectangle has four right angles; a square has both properties.",
+    "practice": [
+      "Find angle sum of a heptagon.",
+      "A parallelogram has one angle of 68°; find all other angles."
+    ],
+    "keywords": [
+      "interior angles",
+      "parallelogram",
+      "rectangle",
+      "rhombus",
+      "trapezium"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-mathematics-rational",
+    "grade": 8,
+    "subject": "Mathematics",
+    "title": "Rational numbers and properties",
+    "summary": "Rational numbers are closed under addition, subtraction and multiplication, and division by a nonzero rational.",
+    "concepts": [
+      "closure",
+      "commutative law",
+      "associative law",
+      "distributive law",
+      "identity"
+    ],
+    "notes": "Rational numbers are closed under addition, subtraction and multiplication, and division by a nonzero rational. Addition and multiplication are commutative and associative, but subtraction is generally neither. Distribution connects operations: 3(7 + 2) = 21 + 6. Zero is the additive identity and one the multiplicative identity. A nonzero rational has a reciprocal.",
+    "practice": [
+      "Show using fractions why subtraction is not commutative.",
+      "Find the multiplicative inverse of −7/9."
+    ],
+    "keywords": [
+      "closure",
+      "commutative law",
+      "associative law",
+      "distributive law",
+      "identity"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-mathematics-square-cube",
+    "grade": 8,
+    "subject": "Mathematics",
+    "title": "Squares, cubes and roots",
+    "summary": "Squaring multiplies a number by itself; cubing multiplies three identical factors.",
+    "concepts": [
+      "perfect square",
+      "perfect cube",
+      "prime factorization",
+      "square root",
+      "cube root"
+    ],
+    "notes": "Squaring multiplies a number by itself; cubing multiplies three identical factors. Since 144 = 2⁴ × 3², its positive square root is 2² × 3 = 12. A perfect cube's prime exponents occur in multiples of three, so cube root of 216 is 6. Nonperfect roots can be estimated between consecutive whole-number powers.",
+    "practice": [
+      "Find square root of 324 by factorization.",
+      "Estimate square root of 200 between two integers."
+    ],
+    "keywords": [
+      "perfect square",
+      "perfect cube",
+      "prime factorization",
+      "square root",
+      "cube root"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-agriculture",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Agriculture and crop management",
+    "summary": "Crop management includes selecting seeds, preparing soil, sowing at suitable spacing, supplying water and nutrients, controlling weeds and harvesting.",
+    "concepts": [
+      "soil preparation",
+      "sowing",
+      "irrigation",
+      "weed control",
+      "harvesting",
+      "storage"
+    ],
+    "notes": "Crop management includes selecting seeds, preparing soil, sowing at suitable spacing, supplying water and nutrients, controlling weeds and harvesting. Compost adds organic matter; excessive fertilizer can harm soil or water. Crop rotation may reduce some pest pressures and help manage nutrients. Dry and safe storage reduces spoilage and losses.",
+    "practice": [
+      "Arrange crop operations in a sensible sequence.",
+      "Explain two benefits of crop rotation or composting."
+    ],
+    "keywords": [
+      "soil preparation",
+      "sowing",
+      "irrigation",
+      "weed control",
+      "harvesting",
+      "storage"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-biodiversity",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Biodiversity and conservation",
+    "summary": "Biodiversity describes variety among genes, species and ecosystems.",
+    "concepts": [
+      "biodiversity",
+      "habitat loss",
+      "protected areas",
+      "food web",
+      "ecosystem services"
+    ],
+    "notes": "Biodiversity describes variety among genes, species and ecosystems. Habitat fragmentation, pollution and invasive species can threaten populations. Protected areas can conserve habitats while suitable local participation supports long-term protection. Food webs reveal dependencies between organisms, so loss of one species can affect others. Conservation combines ecological evidence with responsible human practices.",
+    "practice": [
+      "Explain how habitat fragmentation can affect an animal population.",
+      "Suggest two actions a school can take to improve biodiversity."
+    ],
+    "keywords": [
+      "biodiversity",
+      "habitat loss",
+      "protected areas",
+      "food web",
+      "ecosystem services"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-cells",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Cells and body organization",
+    "summary": "Cells are the basic units of organisms.",
+    "concepts": [
+      "cell membrane",
+      "cytoplasm",
+      "nucleus",
+      "plant cell",
+      "animal cell",
+      "tissue"
+    ],
+    "notes": "Cells are the basic units of organisms. A membrane separates a cell from its surroundings; cytoplasm contains structures involved in living processes. Many cells contain a nucleus with genetic information. Plant cells typically have cell walls, and photosynthetic tissues contain chloroplasts. Similar specialized cells can form tissues, tissues form organs and organs work together in systems.",
+    "practice": [
+      "Draw and compare typical plant and animal cells.",
+      "Explain how specialized cells support an organ's function."
+    ],
+    "keywords": [
+      "cell membrane",
+      "cytoplasm",
+      "nucleus",
+      "plant cell",
+      "animal cell",
+      "tissue"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-electricity-natural-events",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Electricity, chemical effects and natural events",
+    "summary": "Some liquids conduct because mobile ions carry charge.",
+    "concepts": [
+      "conductivity",
+      "electrolysis",
+      "static charge",
+      "lightning",
+      "earthing"
+    ],
+    "notes": "Some liquids conduct because mobile ions carry charge. Current through suitable solutions may produce chemical changes, as in electroplating. Charges can build up through contact and separation and discharge electrically; lightning is a large natural discharge. Earthing provides appropriate protective pathways in electrical systems. Use low-voltage supervised demonstrations only and follow official lightning safety advice.",
+    "practice": [
+      "Explain why distilled water and salty water conduct differently.",
+      "Describe safe behavior during a thunderstorm."
+    ],
+    "keywords": [
+      "conductivity",
+      "electrolysis",
+      "static charge",
+      "lightning",
+      "earthing"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-force-pressure",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Force, pressure and fluid effects",
+    "summary": "A force can change motion or shape; several forces can act together.",
+    "concepts": [
+      "contact force",
+      "noncontact force",
+      "pressure",
+      "area",
+      "buoyancy"
+    ],
+    "notes": "A force can change motion or shape; several forces can act together. Pressure is force divided by area. For the same 100 N force, an area of 0.02 m² gives 5,000 Pa while 0.01 m² gives 10,000 Pa. Liquid pressure generally increases with depth; buoyant force acts upward on an immersed object.",
+    "practice": [
+      "Calculate pressure from 200 N over 0.04 m².",
+      "Explain why broad straps feel less painful than narrow straps carrying the same load."
+    ],
+    "keywords": [
+      "contact force",
+      "noncontact force",
+      "pressure",
+      "area",
+      "buoyancy"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-friction",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Friction and useful motion",
+    "summary": "Friction opposes relative motion or its tendency between contacting surfaces.",
+    "concepts": [
+      "static friction",
+      "sliding friction",
+      "rolling",
+      "lubrication"
+    ],
+    "notes": "Friction opposes relative motion or its tendency between contacting surfaces. It provides grip for walking and braking but also causes heating and wear. A rough tyre improves grip; lubrication can reduce resistance between certain moving machine parts. Rolling resistance is often less than sliding friction, though actual friction depends on material and conditions.",
+    "practice": [
+      "Explain one benefit and one disadvantage of friction.",
+      "Design a fair comparison of how far a toy rolls over different surfaces."
+    ],
+    "keywords": [
+      "static friction",
+      "sliding friction",
+      "rolling",
+      "lubrication"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-light-optics",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Light, reflection and vision",
+    "summary": "Reflection changes the direction of light at a surface.",
+    "concepts": [
+      "reflection",
+      "multiple reflections",
+      "dispersion",
+      "eye",
+      "optical instruments"
+    ],
+    "notes": "Reflection changes the direction of light at a surface. Multiple reflections can produce repeated images between mirrors. A prism may separate white light into colors because different wavelengths bend by different amounts. The eye focuses light to form an image on the retina, and the brain interprets signals. Never look directly at the Sun or concentrated beams.",
+    "practice": [
+      "Predict reflection of a ray with incidence angle 40°.",
+      "Explain why a prism may produce a band of colors."
+    ],
+    "keywords": [
+      "reflection",
+      "multiple reflections",
+      "dispersion",
+      "eye",
+      "optical instruments"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-materials-fuels",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Metals, synthetic materials and fuels",
+    "summary": "Metals commonly conduct heat and electricity and can be shaped, though exceptions exist.",
+    "concepts": [
+      "metals",
+      "nonmetals",
+      "polymers",
+      "combustion",
+      "fossil fuels",
+      "renewables"
+    ],
+    "notes": "Metals commonly conduct heat and electricity and can be shaped, though exceptions exist. Synthetic polymers are engineered for particular uses but disposal can create pollution. Combustion releases energy through reactions with oxygen; burning fossil fuels emits carbon dioxide and may release other pollutants. Saving energy and shifting to lower-emission sources reduces some impacts.",
+    "practice": [
+      "Compare properties needed for a metal wire and plastic coating.",
+      "Explain two environmental effects of excessive fossil-fuel consumption."
+    ],
+    "keywords": [
+      "metals",
+      "nonmetals",
+      "polymers",
+      "combustion",
+      "fossil fuels",
+      "renewables"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-matter",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Particles, atoms and compounds",
+    "summary": "Matter consists of particles whose arrangement and motion differ between solids, liquids and gases.",
+    "concepts": [
+      "particle model",
+      "elements",
+      "compounds",
+      "mixtures",
+      "chemical change"
+    ],
+    "notes": "Matter consists of particles whose arrangement and motion differ between solids, liquids and gases. An element contains one kind of atom; a compound has elements combined in fixed proportions; a mixture may vary in composition. For example, water is a compound while salt water is a mixture. Chemical reactions rearrange atoms to form new substances.",
+    "practice": [
+      "Classify oxygen, carbon dioxide and air.",
+      "Use a particle diagram to compare solids, liquids and gases."
+    ],
+    "keywords": [
+      "particle model",
+      "elements",
+      "compounds",
+      "mixtures",
+      "chemical change"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-microorganisms",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Microorganisms and health",
+    "summary": "Microorganisms include diverse bacteria, microscopic fungi and protozoa.",
+    "concepts": [
+      "bacteria",
+      "fungi",
+      "protozoa",
+      "viruses",
+      "fermentation",
+      "hygiene"
+    ],
+    "notes": "Microorganisms include diverse bacteria, microscopic fungi and protozoa. Viruses require host cells to reproduce. Some microbes help make fermented foods and recycle nutrients, while others cause disease. Handwashing, safe water, appropriate food storage and vaccination as medically advised help reduce certain infections. Antibiotics act against susceptible bacteria, not viral infections.",
+    "practice": [
+      "Explain one useful role of a microorganism.",
+      "Compare two ways to reduce food spoilage at home."
+    ],
+    "keywords": [
+      "bacteria",
+      "fungi",
+      "protozoa",
+      "viruses",
+      "fermentation",
+      "hygiene"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-reproduction",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Animal reproduction and adolescence",
+    "summary": "Sexual reproduction involves fusion of reproductive cells and produces a zygote; asexual reproduction occurs without that fusion.",
+    "concepts": [
+      "sexual reproduction",
+      "asexual reproduction",
+      "fertilization",
+      "puberty",
+      "hormones"
+    ],
+    "notes": "Sexual reproduction involves fusion of reproductive cells and produces a zygote; asexual reproduction occurs without that fusion. Adolescence involves physical and emotional changes influenced by hormones, and development timing differs among individuals. Respect privacy, seek accurate health information from trusted adults or qualified professionals, and recognize that natural differences are normal.",
+    "practice": [
+      "Compare sexual and asexual reproduction with examples.",
+      "Explain why adolescence changes do not occur at the same age for everyone."
+    ],
+    "keywords": [
+      "sexual reproduction",
+      "asexual reproduction",
+      "fertilization",
+      "puberty",
+      "hormones"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-sound",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Sound and vibration",
+    "summary": "Sound begins with vibration and travels through materials by disturbance of particles.",
+    "concepts": [
+      "vibration",
+      "frequency",
+      "amplitude",
+      "pitch",
+      "loudness",
+      "sound medium"
+    ],
+    "notes": "Sound begins with vibration and travels through materials by disturbance of particles. Higher vibration frequency generally means higher pitch; greater amplitude generally means louder sound under comparable conditions. Sound cannot travel through a vacuum. Avoid loud sound exposure and use safe listening levels because excessive sound can damage hearing.",
+    "practice": [
+      "Compare pitch when plucking shorter and longer lengths of a stretched string.",
+      "Explain why sound cannot travel through empty space."
+    ],
+    "keywords": [
+      "vibration",
+      "frequency",
+      "amplitude",
+      "pitch",
+      "loudness",
+      "sound medium"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-science-space-energy",
+    "grade": 8,
+    "subject": "Science",
+    "title": "Earth, space and energy systems",
+    "summary": "Gravity helps hold planets and satellites in orbits.",
+    "concepts": [
+      "solar system",
+      "gravitation",
+      "stars",
+      "energy conversion",
+      "conservation"
+    ],
+    "notes": "Gravity helps hold planets and satellites in orbits. Stars generate energy internally, whereas planets are seen mainly by reflected light. Energy transforms between forms: a solar panel changes radiant energy into electrical energy, some of which may become light or heat. Track inputs and outputs rather than claiming energy disappears. Observe the sky safely without looking at the Sun.",
+    "practice": [
+      "Describe energy transformations in a solar-powered lamp.",
+      "Compare a planet, star and artificial satellite."
+    ],
+    "keywords": [
+      "solar system",
+      "gravitation",
+      "stars",
+      "energy conversion",
+      "conservation"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-social-studies-agriculture-industries",
+    "grade": 8,
+    "subject": "Social Studies",
+    "title": "Agriculture, industries and economic activity",
+    "summary": "Primary activities obtain resources, secondary activities process materials, and tertiary activities provide services.",
+    "concepts": [
+      "primary activity",
+      "secondary activity",
+      "tertiary activity",
+      "industry location",
+      "trade"
+    ],
+    "notes": "Primary activities obtain resources, secondary activities process materials, and tertiary activities provide services. A cotton supply chain links farming, textile production, distribution and retail. Industry location may depend on labour, transport, energy, markets, capital and resources. Analyze benefits such as employment alongside impacts such as waste or pollution.",
+    "practice": [
+      "Classify a farmer, textile mill and delivery service by economic activity.",
+      "Explain three factors influencing a factory's location."
+    ],
+    "keywords": [
+      "primary activity",
+      "secondary activity",
+      "tertiary activity",
+      "industry location",
+      "trade"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-social-studies-colonial-rule",
+    "grade": 8,
+    "subject": "Social Studies",
+    "title": "Colonial expansion and economic change",
+    "summary": "European trading companies gradually acquired political authority in parts of South Asia, using agreements, conflicts and administrative institutions.",
+    "concepts": [
+      "trade",
+      "colonialism",
+      "revenue systems",
+      "craft production",
+      "resistance"
+    ],
+    "notes": "European trading companies gradually acquired political authority in parts of South Asia, using agreements, conflicts and administrative institutions. Revenue systems affected cultivators and landlords in varied ways. Changes in global manufacturing and trade reshaped some craft livelihoods. Study records from rulers and communities to distinguish intended policies from their lived consequences.",
+    "practice": [
+      "Explain one way revenue policy could affect rural households.",
+      "Compare interests of a colonial trader and a local craft worker."
+    ],
+    "keywords": [
+      "trade",
+      "colonialism",
+      "revenue systems",
+      "craft production",
+      "resistance"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-social-studies-constitution",
+    "grade": 8,
+    "subject": "Social Studies",
+    "title": "Constitution, citizenship and rights",
+    "summary": "A constitution establishes government structure and limits state power through legal rules.",
+    "concepts": [
+      "constitution",
+      "fundamental rights",
+      "duties",
+      "secularism",
+      "rule of law"
+    ],
+    "notes": "A constitution establishes government structure and limits state power through legal rules. Fundamental rights protect important freedoms and equality under constitutional provisions; duties encourage responsible citizenship. Secular governance concerns fair treatment of religious communities and freedom of conscience. The rule of law means public authority is subject to legal standards.",
+    "practice": [
+      "Explain why a constitution is needed in a democracy.",
+      "Distinguish an individual right from a civic responsibility."
+    ],
+    "keywords": [
+      "constitution",
+      "fundamental rights",
+      "duties",
+      "secularism",
+      "rule of law"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-social-studies-democratic-institutions",
+    "grade": 8,
+    "subject": "Social Studies",
+    "title": "Parliament, executive and judiciary",
+    "summary": "Legislatures make laws, executives administer them and courts interpret laws and adjudicate disputes.",
+    "concepts": [
+      "legislature",
+      "executive",
+      "judiciary",
+      "elections",
+      "accountability"
+    ],
+    "notes": "Legislatures make laws, executives administer them and courts interpret laws and adjudicate disputes. India's Parliament includes elected representatives and other members according to the constitutional structure. Independent courts protect legal processes, while elections and legislative scrutiny contribute to accountability. These bodies have distinct but connected responsibilities.",
+    "practice": [
+      "Compare the legislature and judiciary using a practical example.",
+      "Trace how a public issue could be discussed by elected representatives."
+    ],
+    "keywords": [
+      "legislature",
+      "executive",
+      "judiciary",
+      "elections",
+      "accountability"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-social-studies-global-cooperation",
+    "grade": 8,
+    "subject": "Social Studies",
+    "title": "International cooperation and major hazards",
+    "summary": "International organizations provide forums for states to discuss shared challenges, coordinate cooperation and offer assistance.",
+    "concepts": [
+      "United Nations",
+      "diplomacy",
+      "humanitarian assistance",
+      "disaster preparedness"
+    ],
+    "notes": "International organizations provide forums for states to discuss shared challenges, coordinate cooperation and offer assistance. The United Nations was founded in 1945 after the Second World War. Hazards such as floods, storms and industrial accidents can become disasters when exposed communities cannot cope adequately. Preparedness includes reliable warnings, safe infrastructure and plans that support vulnerable people.",
+    "practice": [
+      "Explain one benefit of international cooperation in disaster relief.",
+      "Design a simple school disaster-preparedness checklist using official local guidance."
+    ],
+    "keywords": [
+      "united nations",
+      "diplomacy",
+      "humanitarian assistance",
+      "disaster preparedness"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf"
+    ]
+  },
+  {
+    "id": "g8-social-studies-modern-world",
+    "grade": 8,
+    "subject": "Social Studies",
+    "title": "Modern world transformations",
+    "summary": "Industrialization expanded machine-based production and transformed many patterns of work, trade and settlement.",
+    "concepts": [
+      "industrialization",
+      "nationalism",
+      "urban growth",
+      "political transformation"
+    ],
+    "notes": "Industrialization expanded machine-based production and transformed many patterns of work, trade and settlement. Political ideas about citizenship, sovereignty and national identity shaped movements in different regions. These changes unfolded unevenly and produced both new opportunities and serious inequalities. Compare contemporary accounts and later evidence to assess who benefited and who faced new difficulties.",
+    "practice": [
+      "Explain two reasons industrialization can encourage urban growth.",
+      "Compare the consequences of a new factory for workers, owners and nearby residents."
+    ],
+    "keywords": [
+      "industrialization",
+      "nationalism",
+      "urban growth",
+      "political transformation"
+    ],
+    "sourceRefs": [
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf"
+    ]
+  },
+  {
+    "id": "g8-social-studies-national-movement",
+    "grade": 8,
+    "subject": "Social Studies",
+    "title": "National movement and independence",
+    "summary": "India's freedom movement brought together varied methods and viewpoints, from petitions and constitutional work to mass civil resistance and other forms of struggle.",
+    "concepts": [
+      "nationalism",
+      "mass movements",
+      "constitutional negotiations",
+      "independence",
+      "partition"
+    ],
+    "notes": "India's freedom movement brought together varied methods and viewpoints, from petitions and constitutional work to mass civil resistance and other forms of struggle. Independence in 1947 also involved Partition, displacement and major institutional challenges. Study contributions of different communities and assess primary sources in context rather than assuming a single strategy explains the outcome.",
+    "practice": [
+      "Compare two methods used in the freedom struggle.",
+      "Explain why independence required building new public institutions."
+    ],
+    "keywords": [
+      "nationalism",
+      "mass movements",
+      "constitutional negotiations",
+      "independence",
+      "partition"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-social-studies-population-development",
+    "grade": 8,
+    "subject": "Social Studies",
+    "title": "Population, migration and development",
+    "summary": "Population density is population divided by area.",
+    "concepts": [
+      "population distribution",
+      "density",
+      "migration",
+      "public services",
+      "human development"
+    ],
+    "notes": "Population density is population divided by area. A town of 20,000 occupying 10 km² has average density of 2,000 people per km². Migration may involve education, work, family, insecurity or environmental conditions. Human development includes access to health, education and living opportunities rather than income alone. Averages can hide differences between groups.",
+    "practice": [
+      "Calculate density for 75,000 people in 25 km².",
+      "Explain two possible reasons for rural-to-urban migration."
+    ],
+    "keywords": [
+      "population distribution",
+      "density",
+      "migration",
+      "public services",
+      "human development"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-social-studies-resistance-reform",
+    "grade": 8,
+    "subject": "Social Studies",
+    "title": "Resistance, reform and social change",
+    "summary": "People responded to colonial authority in many ways, including protests, local resistance, petitions and armed uprisings.",
+    "concepts": [
+      "uprisings",
+      "social reform",
+      "education",
+      "public debate",
+      "historical evidence"
+    ],
+    "notes": "People responded to colonial authority in many ways, including protests, local resistance, petitions and armed uprisings. Reform movements challenged certain inequalities and debated education, social customs and access to opportunities. Decisions and experiences varied among regions and communities. Examine different historical accounts rather than reducing complex developments to one leader or event.",
+    "practice": [
+      "Explain why people in different occupations may respond differently to a new policy.",
+      "Describe how education could influence a social reform movement."
+    ],
+    "keywords": [
+      "uprisings",
+      "social reform",
+      "education",
+      "public debate",
+      "historical evidence"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  },
+  {
+    "id": "g8-social-studies-resources",
+    "grade": 8,
+    "subject": "Social Studies",
+    "title": "Resources, land, water and minerals",
+    "summary": "A resource becomes useful when people can access and apply it to a need.",
+    "concepts": [
+      "renewable resources",
+      "nonrenewable resources",
+      "soil",
+      "water",
+      "mineral resources"
+    ],
+    "notes": "A resource becomes useful when people can access and apply it to a need. Renewable resources may replenish if used responsibly; nonrenewable minerals and fossil fuels form over timescales much longer than human use. Water availability varies with rainfall, storage and access. Sustainable management weighs environmental, social and economic consequences.",
+    "practice": [
+      "Explain why freshwater can be scarce even though water cycles naturally.",
+      "Compare impacts and renewability of a mineral resource and forest resource."
+    ],
+    "keywords": [
+      "renewable resources",
+      "nonrenewable resources",
+      "soil",
+      "water",
+      "mineral resources"
+    ],
+    "sourceRefs": [
+      "https://ncert.nic.in/pdf/publication/otherpublications/tilops101.pdf",
+      "https://www.cisce.org/wp-content/uploads/2022/10/UpperPrimary.pdf",
+      "https://www.maa.ac.in/learningoutcomes/LearningOutcomeBooklet_English.pdf"
+    ]
+  }
+]

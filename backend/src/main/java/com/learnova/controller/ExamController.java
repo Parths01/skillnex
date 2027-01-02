@@ -14,6 +14,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -33,8 +34,8 @@ public class ExamController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<Exam>> getAll(Pageable pageable) {
-        return ResponseEntity.ok(examService.getAll(pageable));
+    public ResponseEntity<Page<Exam>> getAll(Pageable pageable, Authentication authentication) {
+        return ResponseEntity.ok(examsFor(authentication, null, pageable));
     }
 
     @PostMapping
@@ -43,47 +44,85 @@ public class ExamController {
         if (request.subjectId() != null) {
             authorizationService.requireSubjectStaff(authentication, request.subjectId());
         }
-        Exam exam = Exam.builder()
-                .subjectId(request.subjectId())
-                .title(request.title())
-                .description(request.description())
-                .durationMinutes(request.durationMinutes())
-                .totalMarks(request.totalMarks())
-                .scheduledAt(request.scheduledAt())
-                .isProctored(request.isProctored())
-                .createdBy(user.getId())
-                .status("active")
-                .build();
-        return ResponseEntity.status(HttpStatus.CREATED).body(examService.create(exam));
+        return ResponseEntity.status(HttpStatus.CREATED).body(examService.createDraft(request, user.getId()));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Exam> update(@PathVariable Long id, @Valid @RequestBody CreateExamRequest request, Authentication authentication) {
+        authorizationService.requireExamStaff(authentication, id);
+        if (request.subjectId() != null) authorizationService.requireSubjectStaff(authentication, request.subjectId());
+        return ResponseEntity.ok(examService.updateDraft(id, request));
+    }
+
+    @PostMapping("/{id}/publish")
+    public ResponseEntity<Exam> publish(@PathVariable Long id, Authentication authentication) {
+        authorizationService.requireExamStaff(authentication, id);
+        return ResponseEntity.ok(examService.publish(id));
+    }
+
+    @PostMapping("/{id}/close")
+    public ResponseEntity<Exam> close(@PathVariable Long id, Authentication authentication) {
+        authorizationService.requireExamStaff(authentication, id);
+        return ResponseEntity.ok(examService.close(id));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Exam> get(@PathVariable Long id) {
-        return examService.getById(id)
-                .map(ResponseEntity::ok)
-                .orElseThrow(ResourceNotFoundException::new);
+    public ResponseEntity<Exam> get(@PathVariable Long id, Authentication authentication) {
+        Exam exam = examService.getById(id).orElseThrow(ResourceNotFoundException::new);
+        requireExamReader(authentication, exam);
+        return ResponseEntity.ok(exam);
     }
 
     @GetMapping("/{id}/questions")
-    public ResponseEntity<Page<Map<String, Object>>> getQuestions(@PathVariable Long id, Pageable pageable) {
-        return ResponseEntity.ok(examService.getQuestionsForExam(id, pageable));
+    public ResponseEntity<Page<Map<String, Object>>> getQuestions(@PathVariable Long id, Pageable pageable, Authentication authentication) {
+        Exam exam = examService.getById(id).orElseThrow(ResourceNotFoundException::new);
+        requireExamReader(authentication, exam);
+        if (hasRole(authentication, "STUDENT")) {
+            examService.requireActiveAttemptForQuestions(id, authorizationService.currentUser(authentication).getId());
+            return ResponseEntity.ok(examService.getQuestionsForExam(id, pageable));
+        }
+        return ResponseEntity.ok(examService.getStaffQuestionsForExam(id, pageable));
     }
 
     @GetMapping("/subject/{subjectId}")
-    public ResponseEntity<Page<Exam>> getBySubject(@PathVariable Long subjectId, Pageable pageable) {
-        return ResponseEntity.ok(examService.getBySubjectId(subjectId, pageable));
+    public ResponseEntity<Page<Exam>> getBySubject(@PathVariable Long subjectId, Pageable pageable, Authentication authentication) {
+        authorizationService.requireSubjectReader(authentication, subjectId);
+        return ResponseEntity.ok(examsFor(authentication, subjectId, pageable));
+    }
+
+    private Page<Exam> examsFor(Authentication auth, Long subjectId, Pageable pageable) {
+        if (hasRole(auth, "ADMIN")) return subjectId == null ? examService.getAll(pageable) : examService.getBySubjectId(subjectId, pageable);
+        Long id = authorizationService.currentUser(auth).getId();
+        if (hasRole(auth, "TEACHER")) return examService.findTeacherVisible(id, subjectId, pageable);
+        if (hasRole(auth, "STUDENT")) return examService.findStudentVisible(id, subjectId, pageable);
+        throw new AccessDeniedException("Exam access denied");
+    }
+
+    private void requireExamReader(Authentication auth, Exam exam) {
+        if (hasRole(auth, "STUDENT")) {
+            if (exam.getStatus() == null || !List.of("active", "scheduled", "completed").contains(exam.getStatus())) throw new ResourceNotFoundException();
+            if (exam.getSubjectId() != null) authorizationService.requireSubjectReader(auth, exam.getSubjectId());
+        } else {
+            authorizationService.requireExamStaff(auth, exam.getId());
+        }
+    }
+
+    private boolean hasRole(Authentication auth, String role) {
+        return auth != null && auth.getAuthorities().stream().anyMatch(a -> ("ROLE_" + role).equals(a.getAuthority()));
     }
 
     @GetMapping("/teacher/{teacherId}/results")
     public ResponseEntity<Page<Map<String, Object>>> getTeacherResults(
             @PathVariable Long teacherId, Authentication authentication, Pageable pageable) {
+        if (!hasRole(authentication, "ADMIN") && !hasRole(authentication, "TEACHER")) throw new AccessDeniedException("Teacher results are staff only");
         authorizationService.requireSelfOrAdmin(authentication, teacherId);
         return ResponseEntity.ok(examService.getTeacherResults(teacherId, pageable));
     }
 
     @PostMapping("/{id}/start")
     public ResponseEntity<ExamAttempt> start(@PathVariable Long id, Authentication authentication) {
-        examService.getById(id).orElseThrow(ResourceNotFoundException::new);
+        Exam exam = examService.getById(id).orElseThrow(ResourceNotFoundException::new);
+        if (exam.getSubjectId() != null) authorizationService.requireSubjectReader(authentication, exam.getSubjectId());
         Long studentId = authorizationService.currentUser(authentication).getId();
         return ResponseEntity.status(HttpStatus.CREATED).body(examService.startAttempt(id, studentId));
     }

@@ -3,10 +3,13 @@ package com.learnova;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import org.springframework.security.test.context.support.WithMockUser;
 
 import java.util.Map;
@@ -25,11 +28,13 @@ public class ExamControllerTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+    @Autowired com.learnova.repository.ExamRepository exams;
+    @Autowired com.learnova.repository.QuestionRepository questions;
 
     @Test
-    @WithMockUser(roles = "STUDENT")
+    @WithMockUser(username = "student1@gmail.com", roles = "STUDENT")
     public void testGetExams() throws Exception {
-        mockMvc.perform(get("/api/exams").param("size", "5000")
+        perform(get("/api/exams").param("size", "5000")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content").isArray())
@@ -42,17 +47,17 @@ public class ExamControllerTest {
     @Test
     @WithMockUser(roles = "ADMIN")
     public void testAdminCannotCreateExamOrQuiz() throws Exception {
-        mockMvc.perform(post("/api/exams"))
+        perform(post("/api/exams"))
                 .andExpect(status().isForbidden());
 
-        mockMvc.perform(post("/api/quizzes"))
+        perform(post("/api/quizzes"))
                 .andExpect(status().isForbidden());
     }
 
     @Test
     @WithMockUser(username = "teacher1@gmail.com", roles = "TEACHER")
     public void testCreateExamValidationFailureUsesConsistentErrorBody() throws Exception {
-        mockMvc.perform(post("/api/exams")
+        perform(post("/api/exams")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
                 .andExpect(status().isBadRequest())
@@ -63,8 +68,9 @@ public class ExamControllerTest {
     @Test
     @WithMockUser(username = "student1@gmail.com", roles = "STUDENT")
     public void testStartAndSubmitExamAttempt() throws Exception {
-        // Start attempt for Exam 1; the authenticated identity determines the student.
-        String startResponse = mockMvc.perform(post("/api/exams/1/start")
+        var fresh = exams.save(com.learnova.model.Exam.builder().title("Integrity test exam").durationMinutes(30).status("active").build());
+        var question = questions.save(com.learnova.model.Question.builder().examId(fresh.getId()).questionText("Test question").optionA("A").optionB("B").correctOption("A").marks(2).build());
+        String startResponse = perform(post("/api/exams/{examId}/start", fresh.getId())
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").exists())
@@ -76,15 +82,32 @@ public class ExamControllerTest {
         Map<?, ?> map = objectMapper.readValue(startResponse, Map.class);
         Long attemptId = Long.valueOf(map.get("id").toString());
 
+        perform(post("/api/exams/{examId}/start", fresh.getId()))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(attemptId))
+                .andExpect(jsonPath("$.remainingSeconds").isNumber());
         // Submit answers
-        Map<String, String> answers = Map.of("1", "A", "2", "A");
+        Map<String, String> answers = Map.of(question.getId().toString(), "A");
 
-        mockMvc.perform(post("/api/exams/attempts/" + attemptId + "/submit")
+        perform(post("/api/exams/attempts/" + attemptId + "/submit")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(answers)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("completed"))
-                .andExpect(jsonPath("$.score").exists())
-                .andExpect(jsonPath("$.percentage").exists());
+                .andExpect(jsonPath("$.score").value(2))
+                .andExpect(jsonPath("$.percentage").value(100));
+        perform(get("/api/exams/attempts/{id}/result", attemptId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.reviewItems[0].studentAnswer").value("A"))
+                .andExpect(jsonPath("$.reviewItems[0].correctAnswer").value("A"));
+        perform(post("/api/exams/{examId}/start", fresh.getId()))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.id").value(attemptId)).andExpect(jsonPath("$.status").value("completed"));
     }
+
+    private final RequestPostProcessor clientAddress = IsolatedMockClient.address();
+
+    private ResultActions perform(MockHttpServletRequestBuilder request) throws Exception {
+        return mockMvc.perform(request.with(clientAddress));
+    }
+
 }

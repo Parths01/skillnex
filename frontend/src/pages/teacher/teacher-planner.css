@@ -1,0 +1,14 @@
+.teacher-planner .planner-class-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.teacher-planner .planner-class-picker select { max-width: 340px; flex: 1 1 180px; }
+.teacher-planner .planner-form { display: grid; gap: 16px; border: 1px solid var(--border); padding: 16px; border-radius: 12px; margin: 12px 0 20px; background: var(--bg-card); }
+.teacher-planner .planner-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.teacher-planner .planner-form label { display: grid; gap: 6px; min-width: 0; }
+.teacher-planner .planner-form button[type=submit] { justify-self: start; }
+.teacher-planner .planner-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border); padding: 16px 0; }
+.teacher-planner .planner-row > div:first-child { min-width: 0; flex: 1; }
+.teacher-planner .planner-row strong, .teacher-planner .planner-row small { display: block; margin-top: 6px; overflow-wrap: anywhere; }
+.teacher-planner .planner-row p { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 10px; }
+.teacher-planner .planner-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.teacher-planner .planner-pagination { margin-top: 18px; justify-content: center; }
+.teacher-planner .planner-error { color: var(--text-main); border-left: 3px solid #c8602d; padding-left: 10px; }
+@media (max-width: 650px) { .teacher-planner .planner-fields { grid-template-columns: 1fr; } .teacher-planner .planner-row { flex-direction: column; } }

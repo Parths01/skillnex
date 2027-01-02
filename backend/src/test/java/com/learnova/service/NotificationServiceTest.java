@@ -89,18 +89,16 @@ class NotificationServiceTest {
     }
 
     @Test
-    void createsWelcomeNotificationForEmptyListsAndProvidesPagedResults() {
+    void returnsEmptyInboxWithoutCreatingNotificationsAndProvidesPagedResults() {
         when(notificationRepository.findByUserIdOrderByCreatedAtDesc(3L)).thenReturn(new ArrayList<>());
-        when(notificationRepository.countByUserId(3L)).thenReturn(0L);
         when(notificationRepository.findByUserIdOrderByCreatedAtDesc(3L, PageRequest.of(0, 10)))
                 .thenReturn(new PageImpl<>(List.of()));
 
         List<Notification> welcome = notificationService.getNotifications(3L);
         notificationService.getNotifications(3L, PageRequest.of(0, 10));
 
-        assertEquals(1, welcome.size());
-        assertEquals("system", welcome.get(0).getType());
-        verify(notificationRepository).save(any(Notification.class));
+        assertEquals(0, welcome.size());
+        verify(notificationRepository, never()).save(any(Notification.class));
         verify(notificationRepository).findByUserIdOrderByCreatedAtDesc(3L, PageRequest.of(0, 10));
     }
 

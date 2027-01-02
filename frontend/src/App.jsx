@@ -19,7 +19,16 @@ const ExamResultPage = lazy(() => import('./pages/ExamResultPage'))
 const SelfDashboard = lazy(() => import('./pages/student-self/SelfDashboard'))
 const MyLearning = lazy(() => import('./pages/student-self/MyLearning'))
 const SelfProgress = lazy(() => import('./pages/student-self/SelfProgress'))
+const StudentProfile = lazy(() => import('./pages/student-self/StudentProfile'))
 const TeacherDashboard = lazy(() => import('./pages/teacher/TeacherDashboard'))
+const TeacherClasses = lazy(() => import('./pages/teacher/TeacherClasses'))
+const TeacherPlanner = lazy(() => import('./pages/teacher/TeacherPlanner'))
+const TeacherMaterials = lazy(() => import('./pages/teacher/TeacherMaterials'))
+const StudentMaterials = lazy(() => import('./pages/student-self/StudentMaterials'))
+const TeacherAssignments = lazy(() => import('./pages/teacher/TeacherAssignments'))
+const StudentAssignments = lazy(() => import('./pages/student-self/StudentAssignments'))
+const ClassAnnouncements = lazy(() => import('./pages/ClassAnnouncements'))
+const AdminClasses = lazy(() => import('./pages/platform-admin/AdminClasses'))
 const QuestionBank = lazy(() => import('./pages/teacher/QuestionBank'))
 const CreateExam = lazy(() => import('./pages/teacher/CreateExam'))
 const StudentAnalytics = lazy(() => import('./pages/teacher/StudentAnalytics'))
@@ -30,6 +39,7 @@ const AuditLogs = lazy(() => import('./pages/platform-admin/AuditLogs'))
 const AIUsage = lazy(() => import('./pages/platform-admin/AIUsage'))
 const SystemMonitor = lazy(() => import('./pages/platform-admin/SystemMonitor'))
 const SubjectsPage = lazy(() => import('./pages/SubjectsPage'))
+const CurriculumLibrary = lazy(() => import('./pages/CurriculumLibrary'))
 const SubjectPage = lazy(() => import('./pages/SubjectPage'))
 const ExamsPage = lazy(() => import('./pages/ExamsPage'))
 const DoubtsPage = lazy(() => import('./pages/DoubtsPage'))
@@ -95,6 +105,11 @@ function RoleDoubts() {
   return <DoubtsPage />
 }
 
+function RoleAssignments() {
+  const { userRole } = useAuth()
+  return userRole === 'teacher' ? <TeacherAssignments /> : <StudentAssignments />
+}
+
 function RoleAssistant() {
   const { userRole } = useAuth()
   if (userRole === 'admin') return <AIUsage />
@@ -128,20 +143,32 @@ export default function App() {
                 
                 {/* Self learner routes */}
                 <Route path="/my-learning"       element={restrictTo(STUDENT_ROLES, <MyLearning />)} />
+                <Route path="/student/materials" element={restrictTo(STUDENT_ROLES, <StudentMaterials />)} />
+                <Route path="/profile" element={restrictTo(STUDENT_ROLES, <StudentProfile />)} />
                 <Route path="/progress"          element={restrictTo(STUDENT_ROLES, <SelfProgress />)} />
 
                 {/* Teacher routes */}
+                <Route path="/planner" element={restrictTo(['teacher'], <TeacherPlanner />)} />
+                <Route path="/teacher/materials" element={restrictTo(['teacher'], <TeacherMaterials />)} />
+                <Route path="/classes" element={restrictTo(['teacher'], <TeacherClasses />)} />
                 <Route path="/question-bank"     element={restrictTo(['teacher'], <QuestionBank />)} />
                 <Route path="/exams/create"      element={restrictTo(['teacher'], <CreateExam />)} />
                 <Route path="/analytics"         element={restrictTo(['teacher'], <StudentAnalytics />)} />
 
                 {/* Platform admin routes */}
+                <Route path="/admin-classes" element={restrictTo(ADMIN_ROLES, <AdminClasses />)} />
                 <Route path="/all-users"         element={restrictTo(ADMIN_ROLES, <AllUsers />)} />
                 <Route path="/audit-logs"        element={restrictTo(ADMIN_ROLES, <AuditLogs />)} />
                 <Route path="/system"            element={restrictTo(ADMIN_ROLES, <SystemMonitor />)} />
                 <Route path="/platform-analytics" element={restrictTo(ADMIN_ROLES, <PlatformDashboard />)} />
 
+                {/* Shared classroom routes */}
+                <Route path="/assignments" element={restrictTo([...STUDENT_ROLES, 'teacher'], <RoleAssignments />)} />
+                <Route path="/announcements" element={restrictTo([...STUDENT_ROLES, 'teacher'], <ClassAnnouncements />)} />
+
                 {/* Shared routes */}
+                <Route path="/curriculum" element={restrictTo(ALL_ROLES, <CurriculumLibrary />)} />
+                <Route path="/curriculum/:chapterId" element={restrictTo(ALL_ROLES, <CurriculumLibrary />)} />
                 <Route path="/subjects"          element={restrictTo(ALL_ROLES, <SubjectsPage />)} />
                 <Route path="/subjects/:id"      element={restrictTo(ALL_ROLES, <SubjectPage />)} />
                 <Route path="/exams"             element={restrictTo([...STUDENT_ROLES, 'teacher'], <ExamsPage />)} />

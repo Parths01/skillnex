@@ -92,8 +92,9 @@ class ExamServiceTest {
             saved.setId(8L);
             return saved;
         });
-        Exam exam = Exam.builder().id(4L).title("Midterm").totalMarks(20).build();
-        when(attemptRepository.findById(8L)).thenReturn(Optional.of(attempt));
+        Exam exam = Exam.builder().id(4L).title("Midterm").totalMarks(20).status("active").durationMinutes(30).build();
+        when(examRepository.findByIdForUpdate(4L)).thenReturn(Optional.of(exam));
+        when(attemptRepository.findByIdForUpdate(8L)).thenReturn(Optional.of(attempt));
         when(questionRepository.findByExamId(4L)).thenReturn(List.of(
                 question(1L, 4L, "A", 2), question(2L, 4L, "B", 3)));
         when(examRepository.findById(4L)).thenReturn(Optional.of(exam));
@@ -118,12 +119,13 @@ class ExamServiceTest {
     @Test
     void returnsEmptyForMissingAttemptsAndReusesCompletedResults() {
         when(attemptRepository.findById(99L)).thenReturn(Optional.empty());
+        when(attemptRepository.findByIdForUpdate(99L)).thenReturn(Optional.empty());
         assertEquals(Optional.empty(), examService.submitAttempt(99L, Map.of()));
         assertEquals(Optional.empty(), examService.getAttemptResult(99L));
 
         ExamAttempt completed = ExamAttempt.builder().id(8L).examId(4L).studentId(3L)
                 .score(2).status("completed").build();
-        when(attemptRepository.findById(8L)).thenReturn(Optional.of(completed));
+        when(attemptRepository.findByIdForUpdate(8L)).thenReturn(Optional.of(completed));
         when(examRepository.findById(4L)).thenReturn(Optional.empty());
         when(questionRepository.findByExamId(4L)).thenReturn(List.of(question(1L, 4L, "A", 2)));
         when(proctoringLogRepository.findByExamAttemptId(8L)).thenReturn(List.of());
@@ -139,16 +141,16 @@ class ExamServiceTest {
     @Test
     void pagesTeacherResultsAndReturnsAnEmptyPageWhenTeacherHasNoExams() {
         PageRequest pageable = PageRequest.of(0, 10);
-        when(examRepository.findByCreatedBy(7L)).thenReturn(List.of());
+        when(examRepository.findTeacherOwnedForResults(7L)).thenReturn(List.of());
         assertTrue(examService.getTeacherResults(7L, pageable).isEmpty());
 
         Exam exam = Exam.builder().id(4L).subjectId(6L).title("Midterm").createdBy(7L).totalMarks(10).build();
         ExamAttempt attempt = ExamAttempt.builder().id(8L).examId(4L).studentId(3L).score(4).status("completed").build();
-        when(examRepository.findByCreatedBy(7L)).thenReturn(List.of(exam));
+        when(examRepository.findTeacherOwnedForResults(7L)).thenReturn(List.of(exam));
         when(subjectRepository.findByTeacherId(7L)).thenReturn(List.of(
                 Subject.builder().id(6L).name("Math").build()));
-        when(attemptRepository.findByExamIdIn(List.of(4L), pageable)).thenReturn(new PageImpl<>(List.of(attempt)));
-        when(questionRepository.findByExamId(4L)).thenReturn(List.of(question(1L, 4L, "A", 5)));
+        when(attemptRepository.findVisibleClosedAttempts(List.of(4L), pageable)).thenReturn(new PageImpl<>(List.of(attempt)));
+        attempt.setReviewJson("[{\"marks\":5}]");
         when(userRepository.findById(3L)).thenReturn(Optional.empty());
 
         Map<String, Object> result = examService.getTeacherResults(7L, pageable).getContent().get(0);
@@ -163,11 +165,57 @@ class ExamServiceTest {
         PageRequest pageable = PageRequest.of(0, 10);
         Exam exam = Exam.builder().id(4L).createdBy(7L).build();
         ExamAttempt attempt = ExamAttempt.builder().id(8L).examId(9L).build();
-        when(examRepository.findByCreatedBy(7L)).thenReturn(List.of(exam));
+        when(examRepository.findTeacherOwnedForResults(7L)).thenReturn(List.of(exam));
         when(subjectRepository.findByTeacherId(7L)).thenReturn(List.of());
-        when(attemptRepository.findByExamIdIn(List.of(4L), pageable)).thenReturn(new PageImpl<>(List.of(attempt)));
+        when(attemptRepository.findVisibleClosedAttempts(List.of(4L), pageable)).thenReturn(new PageImpl<>(List.of(attempt)));
 
         assertThrows(IllegalStateException.class, () -> examService.getTeacherResults(7L, pageable));
+    }
+
+    @Test
+    void blocksFutureExamStarts() {
+        Exam e = Exam.builder().id(4L).status("scheduled")
+                .scheduledAt(java.time.LocalDateTime.now().plusHours(1)).build();
+        when(examRepository.findByIdForUpdate(4L)).thenReturn(Optional.of(e));
+        assertThrows(org.springframework.web.server.ResponseStatusException.class, () -> examService.startAttempt(4L, 3L));
+        verify(attemptRepository, never()).save(any());
+    }
+
+    @Test
+    void resumesExistingAttemptWithoutExtendingDeadline() {
+        Exam e = Exam.builder().id(4L).status("active").durationMinutes(30).build();
+        ExamAttempt a = ExamAttempt.builder().id(8L).examId(4L).studentId(3L)
+                .startedAt(java.time.LocalDateTime.now().minusMinutes(5)).build();
+        a.setDeadlineAt(a.getStartedAt().plusMinutes(30));
+        when(examRepository.findByIdForUpdate(4L)).thenReturn(Optional.of(e));
+        when(attemptRepository.findFirstByExamIdAndStudentIdOrderByIdDesc(4L, 3L)).thenReturn(Optional.of(a));
+        when(attemptRepository.findByIdForUpdate(8L)).thenReturn(Optional.of(a));
+        ExamAttempt result = examService.startAttempt(4L, 3L);
+        assertEquals(8L, result.getId());
+        assertEquals(a.getStartedAt().plusMinutes(30), result.getDeadlineAt());
+        assertTrue(result.getRemainingSeconds() < 25 * 60);
+    }
+
+    @Test
+    void doesNotGradeTerminatedOrExpiredAnswers() {
+        Exam e = Exam.builder().id(4L).status("active").durationMinutes(30).build();
+        ExamAttempt terminated = ExamAttempt.builder().id(8L).examId(4L).studentId(3L).status("terminated").score(0).build();
+        ExamAttempt late = ExamAttempt.builder().id(9L).examId(4L).studentId(3L)
+                .startedAt(java.time.LocalDateTime.now().minusHours(1)).score(0).build();
+        when(attemptRepository.findByIdForUpdate(8L)).thenReturn(Optional.of(terminated));
+        when(attemptRepository.findByIdForUpdate(9L)).thenReturn(Optional.of(late));
+        when(examRepository.findById(4L)).thenReturn(Optional.of(e));
+        when(questionRepository.findByExamId(4L)).thenReturn(List.of(question(1L, 4L, "A", 2)));
+        Map<String, Object> terminatedResult = examService.submitAttempt(8L, Map.of("1", "A")).orElseThrow();
+        Map<String, Object> lateResult = examService.submitAttempt(9L, Map.of("1", "A")).orElseThrow();
+        assertEquals("terminated", terminatedResult.get("status"));
+        assertEquals("expired", lateResult.get("status"));
+        assertEquals(0, terminatedResult.get("score"));
+        assertEquals(0, lateResult.get("score"));
+        assertFalse(terminatedResult.containsKey("review"));
+        assertFalse(lateResult.containsKey("review"));
+        verify(attemptRepository, never()).save(terminated);
+        verify(attemptRepository).save(late);
     }
 
     private Question question(Long id, Long examId, String correctOption, Integer marks) {

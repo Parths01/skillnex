@@ -47,6 +47,14 @@ public class SubjectMaterial {
         this.uploadedBy = uploadedBy;
     }
 
+    public static final String TEXT_NOTE_FILENAME = "Teacher note";
+    public boolean isTextNote() { return TEXT_NOTE_FILENAME.equals(fileName); }
+    public void update(String title, Long topicId, String text) {
+        this.title = title;
+        this.topicId = topicId;
+        if (text != null) this.extractedText = text;
+    }
+
     public Long getId() { return id; }
     public Long getSubjectId() { return subjectId; }
     public Long getTopicId() { return topicId; }

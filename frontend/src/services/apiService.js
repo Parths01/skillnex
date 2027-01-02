@@ -25,7 +25,7 @@ api.interceptors.response.use(
     return res
   },
   (err) => {
-    if (err.response?.status === 401) {
+    if (err.response?.status === 401 && !['/api/auth/login', '/api/auth/register'].includes(err.config?.url)) {
       localStorage.removeItem('skillnex_token')
       localStorage.removeItem('skillnex_user')
       window.location.href = '/login'
@@ -93,7 +93,7 @@ export const markTopicComplete   = (topicId, data) => api.post(`/api/progress/to
 // ─── Classes ───────────────────────────────────────────────
 export const getClasses     = ()         => api.get('/api/classes')
 export const createClass    = (data)      => api.post('/api/classes', data)
-export const enrollStudent  = (classId, data) => api.post(`/api/classes/${classId}/enroll`, data)
+export const enrollStudent  = (classId, data) => api.post('/api/classes/enroll', { ...data, classId })
 export const getClassStudents = (classId) => api.get(`/api/classes/${classId}/students`)
 
 // ─── Proctoring ────────────────────────────────────────────

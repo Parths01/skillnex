@@ -1,0 +1,4600 @@
+[
+  {
+    "id": "g9-mathematics-real-number-families-and-radicals",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Real number families and radicals",
+    "summary": "Concepts and practice covering Natural, rational and irrational numbers, number lines, powers.",
+    "concepts": [
+      "Natural, rational and irrational numbers",
+      "number lines",
+      "powers"
+    ],
+    "notes": "Every rational number can be written p/q with q nonzero. Irrational decimals do not terminate or repeat. Rationalise 3/√2 to obtain 3√2/2. Between distinct rational values a and b, their midpoint (a+b)/2 is rational.",
+    "practice": [
+      "Classify √49, √7 and 0.125.",
+      "Find a rational between 2/3 and 3/4."
+    ],
+    "keywords": [
+      "Real number families and radicals",
+      "Natural, rational and irrational numbers",
+      "number lines",
+      "powers"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-polynomials-and-factorisation",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Polynomials and factorisation",
+    "summary": "Concepts and practice covering Degree, zeros, remainder and factor theorems.",
+    "concepts": [
+      "Degree",
+      "zeros",
+      "remainder and factor theorems"
+    ],
+    "notes": "The degree is the highest exponent with nonzero coefficient. Dividing P(x) by x-a leaves remainder P(a); if this equals zero then x-a is a factor. For P(x)=x²-5x+6, P(2)=0 and P(3)=0, hence P=(x-2)(x-3).",
+    "practice": [
+      "Find the zeros of x²-7x+12.",
+      "Find the remainder of x³+2x-5 divided by x-2."
+    ],
+    "keywords": [
+      "Polynomials and factorisation",
+      "Degree",
+      "zeros",
+      "remainder and factor theorems"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-algebraic-identities",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Algebraic identities",
+    "summary": "Concepts and practice covering Square and cube identities, distributive property, simplifying.",
+    "concepts": [
+      "Square and cube identities",
+      "distributive property",
+      "simplifying"
+    ],
+    "notes": "An identity holds for every allowed value. Expand (a+b)² as a²+2ab+b², not a²+b². Then 103²=(100+3)²=10609. Difference of squares factors as (a-b)(a+b).",
+    "practice": [
+      "Expand (2x-3)².",
+      "Use an identity to calculate 98×102."
+    ],
+    "keywords": [
+      "Algebraic identities",
+      "Square and cube identities",
+      "distributive property",
+      "simplifying"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-linear-equations-in-two-variables",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Linear equations in two variables",
+    "summary": "Concepts and practice covering Graph, solution pair, intercepts.",
+    "concepts": [
+      "Graph",
+      "solution pair",
+      "intercepts"
+    ],
+    "notes": "An equation ax+by=c describes a straight line. For 2x+y=6, choosing x=0 gives y=6 and x=3 gives y=0. Every point on the line satisfies the relation. Two independent intersecting lines have one common solution.",
+    "practice": [
+      "Plot x+y=5 using two points.",
+      "Check whether (2,3) satisfies 3x-y=3."
+    ],
+    "keywords": [
+      "Linear equations in two variables",
+      "Graph",
+      "solution pair",
+      "intercepts"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-sequences-and-arithmetic-growth",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Sequences and arithmetic growth",
+    "summary": "Concepts and practice covering Term, common difference, recurrence.",
+    "concepts": [
+      "Term",
+      "common difference",
+      "recurrence"
+    ],
+    "notes": "A sequence orders values by position. In an arithmetic sequence the difference d is constant: term n equals a+(n-1)d. For 4,7,10,13 the seventh term is 22. A recurrence describes the next term using earlier terms.",
+    "practice": [
+      "Find the tenth term of 8,12,16,...",
+      "Create a recurrence for numbers doubling each step."
+    ],
+    "keywords": [
+      "Sequences and arithmetic growth",
+      "Term",
+      "common difference",
+      "recurrence"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-cartesian-coordinates",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Cartesian coordinates",
+    "summary": "Concepts and practice covering Axes, quadrants, ordered pairs, plotting.",
+    "concepts": [
+      "Axes",
+      "quadrants",
+      "ordered pairs",
+      "plotting"
+    ],
+    "notes": "A point (x,y) locates horizontal and vertical displacement. Negative x and positive y place (-3,2) in quadrant II. Points on the x-axis have y=0. Coordinate diagrams convert relationships into geometric information.",
+    "practice": [
+      "Plot (4,-2) and (-1,3).",
+      "State all possible quadrants of a point with negative y."
+    ],
+    "keywords": [
+      "Cartesian coordinates",
+      "Axes",
+      "quadrants",
+      "ordered pairs",
+      "plotting"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-foundations-of-deductive-geometry",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Foundations of deductive geometry",
+    "summary": "Concepts and practice covering Definitions, axioms, postulates, proof.",
+    "concepts": [
+      "Definitions",
+      "axioms",
+      "postulates",
+      "proof"
+    ],
+    "notes": "An axiom is an accepted starting statement, while a theorem requires reasoning. To prove two angles equal, cite a known relation or establish congruence rather than relying on a diagram's appearance. Distinguish an example from a universal proof.",
+    "practice": [
+      "Explain why one example cannot prove a general theorem.",
+      "Give a counterexample to an incorrect geometric statement."
+    ],
+    "keywords": [
+      "Foundations of deductive geometry",
+      "Definitions",
+      "axioms",
+      "postulates",
+      "proof"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-lines-angles-and-parallelism",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Lines, angles and parallelism",
+    "summary": "Concepts and practice covering Adjacent angles, vertical angles, transversal.",
+    "concepts": [
+      "Adjacent angles",
+      "vertical angles",
+      "transversal"
+    ],
+    "notes": "Adjacent supplementary angles sum to 180°. Vertically opposite angles are equal. If a transversal crosses parallel lines, corresponding and alternate interior angles match. A linear pair with one angle 68° has its other angle 112°.",
+    "practice": [
+      "Find the angle supplementary to 124°.",
+      "Explain why equal alternate interior angles imply parallel lines."
+    ],
+    "keywords": [
+      "Lines, angles and parallelism",
+      "Adjacent angles",
+      "vertical angles",
+      "transversal"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-congruent-triangles-and-inequalities",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Congruent triangles and inequalities",
+    "summary": "Concepts and practice covering SSS, SAS, ASA, RHS, triangle inequality.",
+    "concepts": [
+      "SSS",
+      "SAS",
+      "ASA",
+      "RHS",
+      "triangle inequality"
+    ],
+    "notes": "Congruence preserves all corresponding side lengths and angles. Use the correct ordering of corresponding vertices. A triangle with sides 4,5,10 is impossible because 4+5 is less than 10. Equal sides of an isosceles triangle oppose equal angles.",
+    "practice": [
+      "Can sides 3,5,8 form a triangle?",
+      "Which congruence rule applies if two sides and their included angle agree?"
+    ],
+    "keywords": [
+      "Congruent triangles and inequalities",
+      "SSS",
+      "SAS",
+      "ASA",
+      "RHS",
+      "triangle inequality"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-quadrilaterals-and-midpoint-theorem",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Quadrilaterals and midpoint theorem",
+    "summary": "Concepts and practice covering Parallelogram, diagonals, trapezium, midpoint.",
+    "concepts": [
+      "Parallelogram",
+      "diagonals",
+      "trapezium",
+      "midpoint"
+    ],
+    "notes": "Opposite sides and angles of a parallelogram are equal, and diagonals bisect each other. Joining two side midpoints of a triangle produces a segment parallel to the third side and half its length; for a 14 cm base the segment is 7 cm.",
+    "practice": [
+      "Explain why a rectangle is a parallelogram.",
+      "Find the midpoint segment length for base 22 cm."
+    ],
+    "keywords": [
+      "Quadrilaterals and midpoint theorem",
+      "Parallelogram",
+      "diagonals",
+      "trapezium",
+      "midpoint"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-circle-chords-and-inscribed-angles",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Circle chords and inscribed angles",
+    "summary": "Concepts and practice covering Chord, arc, central angle, cyclic quadrilateral.",
+    "concepts": [
+      "Chord",
+      "arc",
+      "central angle",
+      "cyclic quadrilateral"
+    ],
+    "notes": "A perpendicular drawn from a circle centre to a chord bisects the chord. An angle subtended by an arc at the centre is twice its angle at the circumference. Opposite angles of a cyclic quadrilateral total 180°.",
+    "practice": [
+      "Find an inscribed angle standing on a 100° central arc.",
+      "A cyclic quadrilateral has angle 74°. Find its opposite."
+    ],
+    "keywords": [
+      "Circle chords and inscribed angles",
+      "Chord",
+      "arc",
+      "central angle",
+      "cyclic quadrilateral"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-area-perimeter-and-heron-s-formula",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Area, perimeter and Heron's formula",
+    "summary": "Concepts and practice covering Semiperimeter, triangle, trapezium, circle.",
+    "concepts": [
+      "Semiperimeter",
+      "triangle",
+      "trapezium",
+      "circle"
+    ],
+    "notes": "For a triangle with side lengths a,b,c, let s=(a+b+c)/2. Its area is √[s(s-a)(s-b)(s-c)]. A 3–4–5 triangle has s=6 and area 6 square units. Perimeter measures boundary; area measures surface enclosed.",
+    "practice": [
+      "Find area of a triangle with sides 5,5,6.",
+      "Calculate perimeter and area of a rectangle 9 by 4."
+    ],
+    "keywords": [
+      "Area, perimeter and Heron's formula",
+      "Semiperimeter",
+      "triangle",
+      "trapezium",
+      "circle"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-solid-shapes-and-volume",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Solid shapes and volume",
+    "summary": "Concepts and practice covering Cube, cuboid, cylinder, cone, sphere.",
+    "concepts": [
+      "Cube",
+      "cuboid",
+      "cylinder",
+      "cone",
+      "sphere"
+    ],
+    "notes": "Volume measures space occupied, surface area measures outer covering. A cylinder of radius r and height h has volume πr²h and curved surface 2πrh. If r=2 cm and h=5 cm, volume is 20π cm³. Keep square and cubic units distinct.",
+    "practice": [
+      "Find volume of a cuboid 3×4×5 cm.",
+      "Explain the effect on cylinder volume if radius doubles."
+    ],
+    "keywords": [
+      "Solid shapes and volume",
+      "Cube",
+      "cuboid",
+      "cylinder",
+      "cone",
+      "sphere"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-data-displays-and-central-tendency",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Data displays and central tendency",
+    "summary": "Concepts and practice covering Frequency table, histogram, mean, median, mode.",
+    "concepts": [
+      "Frequency table",
+      "histogram",
+      "mean",
+      "median",
+      "mode"
+    ],
+    "notes": "Mean=total/count, median is middle after sorting, and mode is most frequent. For 2,4,4,7,8, mean is 5, median 4 and mode 4. A histogram displays numerical intervals; frequency density can be used for unequal interval widths.",
+    "practice": [
+      "Find mean and median of 3,5,8,9,10.",
+      "Discuss which measure is less affected by an outlier."
+    ],
+    "keywords": [
+      "Data displays and central tendency",
+      "Frequency table",
+      "histogram",
+      "mean",
+      "median",
+      "mode"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-elementary-probability",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Elementary probability",
+    "summary": "Concepts and practice covering Sample space, experimental frequency, event.",
+    "concepts": [
+      "Sample space",
+      "experimental frequency",
+      "event"
+    ],
+    "notes": "Probability of an event with equally likely outcomes is favourable outcomes divided by all outcomes. Rolling a fair die gives P(even)=3/6=1/2. Experimental probability is observed relative frequency and may differ from theoretical probability.",
+    "practice": [
+      "Find probability of rolling above 4.",
+      "Explain why 10 coin flips need not produce exactly five heads."
+    ],
+    "keywords": [
+      "Elementary probability",
+      "Sample space",
+      "experimental frequency",
+      "event"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-sets-and-venn-diagrams",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Sets and Venn diagrams",
+    "summary": "Concepts and practice covering Union, intersection, complement, subset.",
+    "concepts": [
+      "Union",
+      "intersection",
+      "complement",
+      "subset"
+    ],
+    "notes": "A set collects distinct elements. If A={1,2,3} and B={2,4}, A∩B={2} while A∪B={1,2,3,4}. A complement depends on the chosen universal set. For finite sets, n(A∪B)=n(A)+n(B)-n(A∩B).",
+    "practice": [
+      "Draw a Venn diagram for A={2,4}, B={4,6}.",
+      "Explain why intersection is subtracted once in the counting formula."
+    ],
+    "keywords": [
+      "Sets and Venn diagrams",
+      "Union",
+      "intersection",
+      "complement",
+      "subset"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-mathematics-commercial-arithmetic-and-interest",
+    "grade": 9,
+    "subject": "Mathematics",
+    "title": "Commercial arithmetic and interest",
+    "summary": "Concepts and practice covering Profit, discount, simple interest, compound growth.",
+    "concepts": [
+      "Profit",
+      "discount",
+      "simple interest",
+      "compound growth"
+    ],
+    "notes": "Profit is selling price minus cost price. Simple interest I=PRT/100 when annual rate is a percentage. Discount reduces listed price. A 10% discount on ₹800 produces ₹720, not ₹790. Compound growth applies a percentage to the updated principal.",
+    "practice": [
+      "Calculate simple interest on ₹5000 at 6% for two years.",
+      "Find sale price after a 15% discount on ₹1200."
+    ],
+    "keywords": [
+      "Commercial arithmetic and interest",
+      "Profit",
+      "discount",
+      "simple interest",
+      "compound growth"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/903000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-physical-measurements-and-experimental-reasoning",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Physical measurements and experimental reasoning",
+    "summary": "Concepts and practice covering SI units, least count, uncertainty, pendulum.",
+    "concepts": [
+      "SI units",
+      "least count",
+      "uncertainty",
+      "pendulum"
+    ],
+    "notes": "Measurements need a numerical value and unit. Least count is the smallest readable interval. Repeating measurements can reduce random variation but not a systematic zero error. A pendulum's time period is the time for one complete oscillation.",
+    "practice": [
+      "Find the time period if 20 oscillations take 32 s.",
+      "Why is repeating a measurement useful?"
+    ],
+    "keywords": [
+      "Physical measurements and experimental reasoning",
+      "SI units",
+      "least count",
+      "uncertainty",
+      "pendulum"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-motion-and-motion-graphs",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Motion and motion graphs",
+    "summary": "Concepts and practice covering Distance, displacement, velocity, acceleration.",
+    "concepts": [
+      "Distance",
+      "displacement",
+      "velocity",
+      "acceleration"
+    ],
+    "notes": "Speed is distance/time, velocity uses displacement, and acceleration is change in velocity/time. For constant acceleration use v=u+at. Starting at 3 m/s with acceleration 2 m/s² for 4 s yields 11 m/s. The slope of a position-time graph indicates velocity.",
+    "practice": [
+      "Calculate acceleration from 5 to 15 m/s in 2 seconds.",
+      "Interpret a horizontal position-time line."
+    ],
+    "keywords": [
+      "Motion and motion graphs",
+      "Distance",
+      "displacement",
+      "velocity",
+      "acceleration"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-newton-s-laws-and-momentum",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Newton's laws and momentum",
+    "summary": "Concepts and practice covering Inertia, net force, action-reaction, momentum.",
+    "concepts": [
+      "Inertia",
+      "net force",
+      "action-reaction",
+      "momentum"
+    ],
+    "notes": "Force changes momentum; for constant mass F=ma. A 2 kg object accelerating at 3 m/s² has net force 6 N. Action-reaction forces act on different bodies. Momentum p=mv is conserved in an isolated system.",
+    "practice": [
+      "Find net force on 4 kg accelerating at 2.5 m/s².",
+      "Explain why passengers lean forward when a vehicle slows."
+    ],
+    "keywords": [
+      "Newton's laws and momentum",
+      "Inertia",
+      "net force",
+      "action-reaction",
+      "momentum"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-gravitation-pressure-and-buoyancy",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Gravitation, pressure and buoyancy",
+    "summary": "Concepts and practice covering Weight, universal attraction, density, Archimedes principle.",
+    "concepts": [
+      "Weight",
+      "universal attraction",
+      "density",
+      "Archimedes principle"
+    ],
+    "notes": "Mass measures inertia, weight equals mg. Pressure is force divided by area. Buoyant force equals the weight of displaced fluid; an object floats when buoyancy balances its weight. Higher density than water usually causes an object to sink.",
+    "practice": [
+      "Find weight of 5 kg using g=9.8 m/s².",
+      "Why does a broad snowshoe reduce sinking?"
+    ],
+    "keywords": [
+      "Gravitation, pressure and buoyancy",
+      "Weight",
+      "universal attraction",
+      "density",
+      "Archimedes principle"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-mechanical-work-energy-and-power",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Mechanical work, energy and power",
+    "summary": "Concepts and practice covering Work, kinetic energy, potential energy, conservation.",
+    "concepts": [
+      "Work",
+      "kinetic energy",
+      "potential energy",
+      "conservation"
+    ],
+    "notes": "Work is force times displacement in its direction. Kinetic energy is mv²/2 and gravitational potential energy is mgh. Power is work divided by time; lifting with 100 J in 5 s needs average 20 W. Energy transforms rather than disappearing.",
+    "practice": [
+      "Find kinetic energy of 4 kg travelling at 3 m/s.",
+      "Describe energy changes in a swinging pendulum."
+    ],
+    "keywords": [
+      "Mechanical work, energy and power",
+      "Work",
+      "kinetic energy",
+      "potential energy",
+      "conservation"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-waves-sound-and-hearing",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Waves, sound and hearing",
+    "summary": "Concepts and practice covering Frequency, wavelength, amplitude, wave speed.",
+    "concepts": [
+      "Frequency",
+      "wavelength",
+      "amplitude",
+      "wave speed"
+    ],
+    "notes": "Sound is a mechanical wave, requiring material to propagate. Frequency determines pitch and amplitude relates to loudness. Wave speed v=fλ; sound at 340 m/s with frequency 170 Hz has wavelength 2 m. Echoes arise from reflected sound.",
+    "practice": [
+      "Find wavelength for 500 Hz at 340 m/s.",
+      "Why cannot sound travel through ideal vacuum?"
+    ],
+    "keywords": [
+      "Waves, sound and hearing",
+      "Frequency",
+      "wavelength",
+      "amplitude",
+      "wave speed"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-thermal-energy-and-change-of-state",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Thermal energy and change of state",
+    "summary": "Concepts and practice covering Temperature, conduction, convection, radiation, latent heat.",
+    "concepts": [
+      "Temperature",
+      "conduction",
+      "convection",
+      "radiation",
+      "latent heat"
+    ],
+    "notes": "Temperature describes thermal state while internal energy includes microscopic motion and interactions. Heating can raise temperature or change phase. In melting, supplied energy separates particles without necessarily raising temperature. Conduction transfers energy through contact.",
+    "practice": [
+      "Contrast convection and conduction.",
+      "Explain why a melting ice-water mixture remains near its melting point."
+    ],
+    "keywords": [
+      "Thermal energy and change of state",
+      "Temperature",
+      "conduction",
+      "convection",
+      "radiation",
+      "latent heat"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-matter-mixtures-and-separation",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Matter, mixtures and separation",
+    "summary": "Concepts and practice covering States, solubility, homogeneous mixture, filtration, distillation.",
+    "concepts": [
+      "States",
+      "solubility",
+      "homogeneous mixture",
+      "filtration",
+      "distillation"
+    ],
+    "notes": "A compound has chemically fixed composition, whereas mixture proportions vary. Filter insoluble solids from a liquid, evaporate solvent to recover a solute, or use distillation when recovering the solvent. Choose a method based on physical property differences.",
+    "practice": [
+      "Design a safe separation for sand and salt in water.",
+      "Distinguish a solution and a suspension."
+    ],
+    "keywords": [
+      "Matter, mixtures and separation",
+      "States",
+      "solubility",
+      "homogeneous mixture",
+      "filtration",
+      "distillation"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-atoms-molecules-and-chemical-formulae",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Atoms, molecules and chemical formulae",
+    "summary": "Concepts and practice covering Atomic mass, symbols, valency, molecular mass.",
+    "concepts": [
+      "Atomic mass",
+      "symbols",
+      "valency",
+      "molecular mass"
+    ],
+    "notes": "Atoms are the building blocks of elements; molecules group atoms. Ionic compound formulae balance charges. Calcium ion Ca²⁺ and chloride Cl⁻ give CaCl₂. Relative molecular mass sums constituent atomic masses; H₂O has relative mass 18.",
+    "practice": [
+      "Write the formula of Mg²⁺ and O²⁻.",
+      "Find the relative molecular mass of CO₂."
+    ],
+    "keywords": [
+      "Atoms, molecules and chemical formulae",
+      "Atomic mass",
+      "symbols",
+      "valency",
+      "molecular mass"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-atomic-structure-and-the-periodic-table",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Atomic structure and the periodic table",
+    "summary": "Concepts and practice covering Protons, electrons, neutrons, isotopes, electron shell.",
+    "concepts": [
+      "Protons",
+      "electrons",
+      "neutrons",
+      "isotopes",
+      "electron shell"
+    ],
+    "notes": "Atomic number equals proton count. Mass number combines protons and neutrons. Isotopes share atomic number but differ in neutron count. In a neutral atom the electron count matches proton count. The periodic table orders elements by atomic number.",
+    "practice": [
+      "Find proton and neutron counts for carbon-14.",
+      "Explain why isotopes of an element have similar chemical properties."
+    ],
+    "keywords": [
+      "Atomic structure and the periodic table",
+      "Protons",
+      "electrons",
+      "neutrons",
+      "isotopes",
+      "electron shell"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-chemical-reactions-and-balancing",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Chemical reactions and balancing",
+    "summary": "Concepts and practice covering Conservation of atoms, combination, decomposition, displacement.",
+    "concepts": [
+      "Conservation of atoms",
+      "combination",
+      "decomposition",
+      "displacement"
+    ],
+    "notes": "A balanced equation uses coefficients to conserve each element's atom count. Changing a subscript changes the substance, so never balance with subscripts. For example, 2H₂+O₂→2H₂O preserves four hydrogen and two oxygen atoms. Reaction energy may be released or absorbed.",
+    "practice": [
+      "Balance Fe+O₂→Fe₂O₃.",
+      "Explain the difference between physical and chemical change."
+    ],
+    "keywords": [
+      "Chemical reactions and balancing",
+      "Conservation of atoms",
+      "combination",
+      "decomposition",
+      "displacement"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-water-solutions-and-gases",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Water, solutions and gases",
+    "summary": "Concepts and practice covering Solute, solvent, concentration, gas pressure.",
+    "concepts": [
+      "Solute",
+      "solvent",
+      "concentration",
+      "gas pressure"
+    ],
+    "notes": "Solubility depends on substance and temperature; solutions have uniform composition. Mass percentage is solute mass divided by solution mass times 100. Dissolving 10 g salt in 90 g water gives 10% by mass. Gas pressure comes from particles colliding with surfaces.",
+    "practice": [
+      "Calculate mass percentage for 5 g solute in 45 g solvent.",
+      "Why does a gas occupy the full container?"
+    ],
+    "keywords": [
+      "Water, solutions and gases",
+      "Solute",
+      "solvent",
+      "concentration",
+      "gas pressure"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-cells-and-cellular-organisation",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Cells and cellular organisation",
+    "summary": "Concepts and practice covering Cell membrane, nucleus, organelles, prokaryotes.",
+    "concepts": [
+      "Cell membrane",
+      "nucleus",
+      "organelles",
+      "prokaryotes"
+    ],
+    "notes": "The membrane controls exchanges; nucleus houses most genetic information in eukaryotic cells; mitochondria produce ATP through respiration. Plant cells have a rigid wall and often chloroplasts. Prokaryotes lack a membrane-enclosed nucleus.",
+    "practice": [
+      "Compare plant and animal cells.",
+      "Explain the function of mitochondria."
+    ],
+    "keywords": [
+      "Cells and cellular organisation",
+      "Cell membrane",
+      "nucleus",
+      "organelles",
+      "prokaryotes"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-plant-and-animal-tissues",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Plant and animal tissues",
+    "summary": "Concepts and practice covering Meristem, xylem, phloem, muscle, nervous tissue.",
+    "concepts": [
+      "Meristem",
+      "xylem",
+      "phloem",
+      "muscle",
+      "nervous tissue"
+    ],
+    "notes": "Tissues combine specialised cells for a shared function. Xylem transports water and mineral ions while phloem distributes sugars. Muscular tissue contracts, and nervous tissue coordinates signals. Meristems support plant growth by cell division.",
+    "practice": [
+      "Compare xylem and phloem.",
+      "Identify a tissue adapted for rapid communication."
+    ],
+    "keywords": [
+      "Plant and animal tissues",
+      "Meristem",
+      "xylem",
+      "phloem",
+      "muscle",
+      "nervous tissue"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-flowering-plants-and-reproduction",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Flowering plants and reproduction",
+    "summary": "Concepts and practice covering Flower organs, pollination, fertilisation, seed.",
+    "concepts": [
+      "Flower organs",
+      "pollination",
+      "fertilisation",
+      "seed"
+    ],
+    "notes": "Pollen transfers to a receptive stigma in pollination. A pollen tube carries male gametes to the ovule, enabling fertilisation. The ovule becomes a seed and the ovary commonly develops into fruit. Cross-pollination can increase genetic variation.",
+    "practice": [
+      "Distinguish pollination from fertilisation.",
+      "Explain one adaptation of wind-pollinated flowers."
+    ],
+    "keywords": [
+      "Flowering plants and reproduction",
+      "Flower organs",
+      "pollination",
+      "fertilisation",
+      "seed"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-human-nutrition-and-digestion",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Human nutrition and digestion",
+    "summary": "Concepts and practice covering Carbohydrate, protein, lipid, enzyme, absorption.",
+    "concepts": [
+      "Carbohydrate",
+      "protein",
+      "lipid",
+      "enzyme",
+      "absorption"
+    ],
+    "notes": "Digestion chemically breaks food into smaller absorbable molecules. The small intestine provides a large area through villi. Enzymes speed specific reactions: amylase breaks starch down. Balanced nutrition provides energy, structural materials and micronutrients.",
+    "practice": [
+      "Describe the purpose of villi.",
+      "Explain why fibre is important to the digestive system."
+    ],
+    "keywords": [
+      "Human nutrition and digestion",
+      "Carbohydrate",
+      "protein",
+      "lipid",
+      "enzyme",
+      "absorption"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-human-respiration-circulation-and-movement",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Human respiration, circulation and movement",
+    "summary": "Concepts and practice covering Alveoli, diffusion, blood, skeletal muscle.",
+    "concepts": [
+      "Alveoli",
+      "diffusion",
+      "blood",
+      "skeletal muscle"
+    ],
+    "notes": "In the alveoli oxygen diffuses into blood and carbon dioxide diffuses out. Haemoglobin transports oxygen, arteries carry blood away from the heart, and veins return blood. Muscles pull on bones through tendons and often work in opposing pairs.",
+    "practice": [
+      "Trace oxygen from inhaled air to body cells.",
+      "Distinguish an artery from a vein based on direction."
+    ],
+    "keywords": [
+      "Human respiration, circulation and movement",
+      "Alveoli",
+      "diffusion",
+      "blood",
+      "skeletal muscle"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-biological-diversity-and-microbes",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Biological diversity and microbes",
+    "summary": "Concepts and practice covering Taxonomy, species, bacteria, fungi, protists.",
+    "concepts": [
+      "Taxonomy",
+      "species",
+      "bacteria",
+      "fungi",
+      "protists"
+    ],
+    "notes": "Classification groups organisms by shared features and relationships. Microorganisms can decompose material, ferment foods or cause infection; many are useful. Scientific names use genus and species to reduce naming ambiguity.",
+    "practice": [
+      "Explain one benefit of microbial decomposition.",
+      "Give an example of useful and harmful microbes."
+    ],
+    "keywords": [
+      "Biological diversity and microbes",
+      "Taxonomy",
+      "species",
+      "bacteria",
+      "fungi",
+      "protists"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-health-disease-prevention-and-public-hygiene",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Health, disease prevention and public hygiene",
+    "summary": "Concepts and practice covering Pathogen, immune response, vaccination, sanitation.",
+    "concepts": [
+      "Pathogen",
+      "immune response",
+      "vaccination",
+      "sanitation"
+    ],
+    "notes": "Infectious diseases can spread through air, water, vectors or contact. Safe water, sanitation and handwashing interrupt transmission. Vaccination trains immune recognition. Antibiotics are intended for susceptible bacteria, not viral infections; use only under qualified guidance.",
+    "practice": [
+      "Compare airborne and waterborne transmission.",
+      "Explain how vaccination and hygiene complement each other."
+    ],
+    "keywords": [
+      "Health, disease prevention and public hygiene",
+      "Pathogen",
+      "immune response",
+      "vaccination",
+      "sanitation"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-ecosystems-biodiversity-and-resources",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Ecosystems, biodiversity and resources",
+    "summary": "Concepts and practice covering Food chain, trophic levels, nutrient cycles, conservation.",
+    "concepts": [
+      "Food chain",
+      "trophic levels",
+      "nutrient cycles",
+      "conservation"
+    ],
+    "notes": "Energy moves through producers and consumers while matter cycles. Food webs reveal overlapping feeding relationships. Habitat loss reduces biodiversity; protecting habitat and using resources responsibly supports ecosystem resilience.",
+    "practice": [
+      "Draw a four-stage terrestrial food chain.",
+      "Explain what may happen when a predator disappears."
+    ],
+    "keywords": [
+      "Ecosystems, biodiversity and resources",
+      "Food chain",
+      "trophic levels",
+      "nutrient cycles",
+      "conservation"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-electric-circuits-and-electrical-safety",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Electric circuits and electrical safety",
+    "summary": "Concepts and practice covering Current, voltage, resistance, series and parallel paths.",
+    "concepts": [
+      "Current",
+      "voltage",
+      "resistance",
+      "series and parallel paths"
+    ],
+    "notes": "Electric current is the rate of flow of charge, I=Q/t. Voltage represents the energy transferred per unit charge. Two bulbs in series share one current path; two parallel branches each have the same supply voltage. A 4 Ω resistor across 8 V carries 2 A if its resistance is constant. Never experiment with mains electricity; use low-voltage classroom equipment.",
+    "practice": [
+      "Draw a circuit with a cell, switch and two parallel bulbs.",
+      "A 6 Ω resistor is across 3 V. Calculate its current."
+    ],
+    "keywords": [
+      "Electric circuits and electrical safety",
+      "Current",
+      "voltage",
+      "resistance",
+      "series and parallel paths"
+    ],
+    "sourceRefs": [
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-acids-bases-and-salt-formation",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Acids, bases and salt formation",
+    "summary": "Concepts and practice covering Indicators, neutralisation, pH, salt formation.",
+    "concepts": [
+      "Indicators",
+      "neutralisation",
+      "pH",
+      "salt formation"
+    ],
+    "notes": "A suitable indicator can distinguish acidic and basic water solutions by a colour change. On the pH scale, values below 7 indicate acidity and above 7 basicity in ordinary room-temperature aqueous solutions. A neutralisation reaction between hydrochloric acid and sodium hydroxide produces sodium chloride and water; balanced reactants have a 1:1 mole ratio.",
+    "practice": [
+      "Predict the products of hydrochloric acid with potassium hydroxide.",
+      "Classify aqueous samples of pH 2, 7 and 11."
+    ],
+    "keywords": [
+      "Acids, bases and salt formation",
+      "Indicators",
+      "neutralisation",
+      "pH",
+      "salt formation"
+    ],
+    "sourceRefs": [
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-mirrors-and-reflection",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Mirrors and reflection",
+    "summary": "Concepts and practice covering Angle of incidence, angle of reflection, plane and curved mirrors.",
+    "concepts": [
+      "Angle of incidence",
+      "angle of reflection",
+      "plane and curved mirrors"
+    ],
+    "notes": "At a reflecting surface the incident ray and reflected ray have equal angles measured from the normal, not from the mirror. A plane mirror makes an upright virtual image at an apparent distance behind the mirror equal to the object's distance in front. A concave mirror can focus parallel incoming rays, while a convex mirror spreads them.",
+    "practice": [
+      "Sketch the rays for incidence at 35 degrees from the normal.",
+      "Explain why the apparent image distance in a plane mirror equals the object distance."
+    ],
+    "keywords": [
+      "Mirrors and reflection",
+      "Angle of incidence",
+      "angle of reflection",
+      "plane and curved mirrors"
+    ],
+    "sourceRefs": [
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-carbon-and-useful-materials",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Carbon and useful materials",
+    "summary": "Concepts and practice covering Carbon bonding, material properties, uses, environmental impacts.",
+    "concepts": [
+      "Carbon bonding",
+      "material properties",
+      "uses",
+      "environmental impacts"
+    ],
+    "notes": "Carbon can form four covalent bonds and chains, explaining the huge variety of carbon compounds. Diamond and graphite have different arrangements of carbon atoms, so their properties differ: graphite conducts electricity through mobile electrons, while diamond is notably hard. A packaging material should be evaluated by durability, suitability for its contents, and its disposal or recycling options rather than colour alone.",
+    "practice": [
+      "Compare graphite and diamond using structure and property.",
+      "Suggest a suitable material for a reusable water bottle and justify the properties needed."
+    ],
+    "keywords": [
+      "Carbon and useful materials",
+      "Carbon bonding",
+      "material properties",
+      "uses",
+      "environmental impacts"
+    ],
+    "sourceRefs": [
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-everyday-materials-and-mixtures",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Everyday materials and mixtures",
+    "summary": "Concepts and practice covering Alloys, polymers, fibres, detergents, labels.",
+    "concepts": [
+      "Alloys",
+      "polymers",
+      "fibres",
+      "detergents",
+      "labels"
+    ],
+    "notes": "An alloy combines a metal with one or more elements to change properties, such as making iron more corrosion resistant in stainless steel. Natural and synthetic fibres have different strength and moisture characteristics. A detergent has molecules with water-attracting and oil-attracting regions, allowing oily dirt to disperse in water. Product labels guide safe use.",
+    "practice": [
+      "Compare the properties required for a cooking pot and a raincoat.",
+      "Explain why plain water often fails to remove grease."
+    ],
+    "keywords": [
+      "Everyday materials and mixtures",
+      "Alloys",
+      "polymers",
+      "fibres",
+      "detergents",
+      "labels"
+    ],
+    "sourceRefs": [
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-inheritance-and-variation",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Inheritance and variation",
+    "summary": "Concepts and practice covering DNA, chromosomes, genes, inherited and acquired variation.",
+    "concepts": [
+      "DNA",
+      "chromosomes",
+      "genes",
+      "inherited and acquired variation"
+    ],
+    "notes": "Genes are portions of DNA that influence traits; chromosomes organise DNA in cells. Offspring receive genetic information from parents, but a person's characteristics can also depend on environmental conditions. An acquired skill such as cycling is not inherited as a gene for that skill. Genetic differences in a population are one form of variation.",
+    "practice": [
+      "Distinguish a gene from a chromosome.",
+      "Give two examples of traits or characteristics affected by both genes and environment."
+    ],
+    "keywords": [
+      "Inheritance and variation",
+      "DNA",
+      "chromosomes",
+      "genes",
+      "inherited and acquired variation"
+    ],
+    "sourceRefs": [
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-biotechnology-and-beneficial-microorganisms",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Biotechnology and beneficial microorganisms",
+    "summary": "Concepts and practice covering Fermentation, cultured organisms, biotechnology, safety.",
+    "concepts": [
+      "Fermentation",
+      "cultured organisms",
+      "biotechnology",
+      "safety"
+    ],
+    "notes": "Biotechnology applies living organisms or their components to useful processes. Yeast can convert sugars into carbon dioxide and ethanol during fermentation, which explains why bread dough rises. Selected bacteria can ferment milk. A good controlled comparison keeps temperature and the quantity of sugar fixed unless those variables are being investigated.",
+    "practice": [
+      "Design a classroom comparison of yeast activity at two safe temperatures.",
+      "Explain why control samples matter in a fermentation investigation."
+    ],
+    "keywords": [
+      "Biotechnology and beneficial microorganisms",
+      "Fermentation",
+      "cultured organisms",
+      "biotechnology",
+      "safety"
+    ],
+    "sourceRefs": [
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-science-observing-space-and-telescopes",
+    "grade": 9,
+    "subject": "Science",
+    "title": "Observing space and telescopes",
+    "summary": "Concepts and practice covering Solar system, light collection, telescopes, space observations.",
+    "concepts": [
+      "Solar system",
+      "light collection",
+      "telescopes",
+      "space observations"
+    ],
+    "notes": "A telescope collects radiation from distant objects; a wide aperture collects more light than a narrow aperture of the same kind. Optical telescopes use lenses or mirrors, while radio telescopes detect radio waves. Astronomical distance is often expressed in light-years, the distance light travels in a year, rather than a unit of time. Never look directly at the Sun through a telescope without approved solar equipment.",
+    "practice": [
+      "Distinguish magnification from light gathering.",
+      "Explain why a light-year measures distance, not time."
+    ],
+    "keywords": [
+      "Observing space and telescopes",
+      "Solar system",
+      "light collection",
+      "telescopes",
+      "space observations"
+    ],
+    "sourceRefs": [
+      "https://books.ebalbharati.in/pdfs/903020456.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-constitutional-democracy-and-citizenship",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Constitutional democracy and citizenship",
+    "summary": "Concepts and practice covering Rule of law, rights, duties, elections.",
+    "concepts": [
+      "Rule of law",
+      "rights",
+      "duties",
+      "elections"
+    ],
+    "notes": "A constitution defines government powers and rights. A democracy requires meaningful elections, legal protection and public accountability, not simply majority rule. India adopted its Constitution on 26 November 1949 and it came into force on 26 January 1950.",
+    "practice": [
+      "Explain how a constitution limits government power.",
+      "Compare a citizen's rights and duties."
+    ],
+    "keywords": [
+      "Constitutional democracy and citizenship",
+      "Rule of law",
+      "rights",
+      "duties",
+      "elections"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-elections-and-representative-government",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Elections and representative government",
+    "summary": "Concepts and practice covering Voters, constituencies, Election Commission, accountability.",
+    "concepts": [
+      "Voters",
+      "constituencies",
+      "Election Commission",
+      "accountability"
+    ],
+    "notes": "Voters choose representatives through regular elections. Independent election administration helps maintain fair competition. A direct election selects a representative directly; indirect election uses an electoral body. Citizens evaluate programmes and outcomes rather than relying only on slogans.",
+    "practice": [
+      "Explain the purpose of a secret ballot.",
+      "Distinguish a general election and by-election."
+    ],
+    "keywords": [
+      "Elections and representative government",
+      "Voters",
+      "constituencies",
+      "Election Commission",
+      "accountability"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-state-and-local-governance",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "State and local governance",
+    "summary": "Concepts and practice covering Assembly, executive, municipality, panchayat.",
+    "concepts": [
+      "Assembly",
+      "executive",
+      "municipality",
+      "panchayat"
+    ],
+    "notes": "State legislative assemblies debate and make laws within their jurisdiction. Some states also have a legislative council. Local bodies address community needs such as sanitation, roads and water; their responsibilities and funds depend on legal arrangements.",
+    "practice": [
+      "Distinguish local and state-government responsibilities.",
+      "Describe a service that a municipality can provide."
+    ],
+    "keywords": [
+      "State and local governance",
+      "Assembly",
+      "executive",
+      "municipality",
+      "panchayat"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-ancient-urban-societies-in-south-asia",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Ancient urban societies in South Asia",
+    "summary": "Concepts and practice covering Harappan cities, trade, archaeology, interpretation.",
+    "concepts": [
+      "Harappan cities",
+      "trade",
+      "archaeology",
+      "interpretation"
+    ],
+    "notes": "Archaeological evidence from early cities includes brick construction, seals, drainage and craft objects. These indicate specialised work and trade. Conclusions about governance or belief are less certain when writing has not been securely deciphered.",
+    "practice": [
+      "Explain how drainage reveals urban planning.",
+      "Distinguish archaeological evidence from an inference."
+    ],
+    "keywords": [
+      "Ancient urban societies in South Asia",
+      "Harappan cities",
+      "trade",
+      "archaeology",
+      "interpretation"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-vedic-society-and-ancient-philosophies",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Vedic society and ancient philosophies",
+    "summary": "Concepts and practice covering Early and later Vedic life, Jainism, Buddhism.",
+    "concepts": [
+      "Early and later Vedic life",
+      "Jainism",
+      "Buddhism"
+    ],
+    "notes": "Vedic literature provides evidence about changing social organisation, economy and rituals. Jain and Buddhist traditions developed distinctive practices and ethical responses to contemporary problems. Interpret literary and archaeological sources together rather than assuming society never changed.",
+    "practice": [
+      "Compare one ethical idea of Jain and Buddhist traditions.",
+      "How do sources help distinguish earlier and later society?"
+    ],
+    "keywords": [
+      "Vedic society and ancient philosophies",
+      "Early and later Vedic life",
+      "Jainism",
+      "Buddhism"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-ancient-empires-and-cultural-exchange",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Ancient empires and cultural exchange",
+    "summary": "Concepts and practice covering Mauryan state, Gupta period, inscriptions, trade.",
+    "concepts": [
+      "Mauryan state",
+      "Gupta period",
+      "inscriptions",
+      "trade"
+    ],
+    "notes": "Large empires linked territories using officials, roads and taxation, but conditions varied regionally. Ashokan inscriptions offer evidence of governance and ethical ideals. Later centuries saw intellectual, artistic and commercial achievements across different centres.",
+    "practice": [
+      "Explain what inscriptions can reveal.",
+      "Identify one limitation of relying solely on royal sources."
+    ],
+    "keywords": [
+      "Ancient empires and cultural exchange",
+      "Mauryan state",
+      "Gupta period",
+      "inscriptions",
+      "trade"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-medieval-india-and-historical-change",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Medieval India and historical change",
+    "summary": "Concepts and practice covering Regional kingdoms, Delhi Sultanate, Mughal administration, cultural exchange.",
+    "concepts": [
+      "Regional kingdoms",
+      "Delhi Sultanate",
+      "Mughal administration",
+      "cultural exchange"
+    ],
+    "notes": "Medieval political authority varied between regional rulers and large empires. Revenue systems, trade, architecture and religious movements shaped social change. Avoid treating all regions or communities as identical across centuries.",
+    "practice": [
+      "Compare two types of historical source for medieval India.",
+      "Explain how trade encourages cultural exchange."
+    ],
+    "keywords": [
+      "Medieval India and historical change",
+      "Regional kingdoms",
+      "Delhi Sultanate",
+      "Mughal administration",
+      "cultural exchange"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-revolutions-and-changing-societies",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Revolutions and changing societies",
+    "summary": "Concepts and practice covering French Revolution, rights, citizenship, political change.",
+    "concepts": [
+      "French Revolution",
+      "rights",
+      "citizenship",
+      "political change"
+    ],
+    "notes": "Financial strain, inequality and political debate helped produce the French Revolution of 1789. Claims about rights and citizenship challenged inherited privilege, although equality was implemented unevenly. Revolutions can transform institutions while creating conflict and backlash.",
+    "practice": [
+      "Explain two causes of the French Revolution.",
+      "Discuss why declared rights may differ from lived experience."
+    ],
+    "keywords": [
+      "Revolutions and changing societies",
+      "French Revolution",
+      "rights",
+      "citizenship",
+      "political change"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-industrialisation-socialism-and-modern-europe",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Industrialisation, socialism and modern Europe",
+    "summary": "Concepts and practice covering Industrial labour, social reform, political movements.",
+    "concepts": [
+      "Industrial labour",
+      "social reform",
+      "political movements"
+    ],
+    "notes": "Industrial production changed urban life and work. New political movements debated private ownership, worker rights and public responsibility. The Russian Revolution in 1917 changed government and economic institutions, but subsequent developments were complex.",
+    "practice": [
+      "Explain one impact of factory work on workers.",
+      "Compare reform and revolutionary approaches."
+    ],
+    "keywords": [
+      "Industrialisation, socialism and modern Europe",
+      "Industrial labour",
+      "social reform",
+      "political movements"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-earth-structure-rocks-and-landforms",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Earth structure, rocks and landforms",
+    "summary": "Concepts and practice covering Crust, mantle, igneous rocks, sedimentary rocks, erosion.",
+    "concepts": [
+      "Crust",
+      "mantle",
+      "igneous rocks",
+      "sedimentary rocks",
+      "erosion"
+    ],
+    "notes": "The Earth's outer crust overlies mantle and core. Rocks form through cooling, deposition or alteration by heat and pressure. Weathering breaks rock locally while erosion transports material. Rivers, winds, ice and waves shape landforms over time.",
+    "practice": [
+      "Distinguish weathering from erosion.",
+      "Explain how sedimentary rocks can form."
+    ],
+    "keywords": [
+      "Earth structure, rocks and landforms",
+      "Crust",
+      "mantle",
+      "igneous rocks",
+      "sedimentary rocks",
+      "erosion"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-coordinates-maps-and-geographic-time",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Coordinates, maps and geographic time",
+    "summary": "Concepts and practice covering Latitude, longitude, scale, contour, time zones.",
+    "concepts": [
+      "Latitude",
+      "longitude",
+      "scale",
+      "contour",
+      "time zones"
+    ],
+    "notes": "Latitude measures angular location north or south of the equator; longitude measures east or west from the reference meridian. Scale relates map distance to ground distance. Earth rotates roughly 15° each hour; local solar time changes with longitude.",
+    "practice": [
+      "What distance does 3 cm represent on a 1:50,000 map?",
+      "Explain how close contours indicate a steep slope."
+    ],
+    "keywords": [
+      "Coordinates, maps and geographic time",
+      "Latitude",
+      "longitude",
+      "scale",
+      "contour",
+      "time zones"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-india-s-physical-geography-and-rivers",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "India's physical geography and rivers",
+    "summary": "Concepts and practice covering Mountains, plains, plateaus, drainage basin.",
+    "concepts": [
+      "Mountains",
+      "plains",
+      "plateaus",
+      "drainage basin"
+    ],
+    "notes": "Physical geography links landforms, water and human settlement. The Himalayas influence river systems and climate; peninsular plateaus contain varied relief and river basins. Drainage patterns follow slope and underlying geology.",
+    "practice": [
+      "Compare a mountain and plateau landscape.",
+      "Describe how a drainage basin collects runoff."
+    ],
+    "keywords": [
+      "India's physical geography and rivers",
+      "Mountains",
+      "plains",
+      "plateaus",
+      "drainage basin"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-weather-climate-and-monsoon",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Weather, climate and monsoon",
+    "summary": "Concepts and practice covering Temperature, pressure, rainfall, winds, climatic variation.",
+    "concepts": [
+      "Temperature",
+      "pressure",
+      "rainfall",
+      "winds",
+      "climatic variation"
+    ],
+    "notes": "Weather is short-term atmospheric condition; climate summarises long-term patterns. Seasonal heating differences produce shifts in pressure and winds. The monsoon influences agricultural calendars, water storage and flood risk. Local relief modifies rainfall distribution.",
+    "practice": [
+      "Distinguish weather from climate.",
+      "Explain why windward slopes tend to receive more rain."
+    ],
+    "keywords": [
+      "Weather, climate and monsoon",
+      "Temperature",
+      "pressure",
+      "rainfall",
+      "winds",
+      "climatic variation"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-population-and-settlement",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Population and settlement",
+    "summary": "Concepts and practice covering Density, migration, rural and urban settlement.",
+    "concepts": [
+      "Density",
+      "migration",
+      "rural and urban settlement"
+    ],
+    "notes": "Population density is people per unit area; it is uneven because livelihoods, transport and physical environment differ. Migration can be temporary or permanent and has both origin and destination effects. Urban growth requires services and planning.",
+    "practice": [
+      "Find density for 50,000 people in 100 km².",
+      "Explain one push and one pull factor for migration."
+    ],
+    "keywords": [
+      "Population and settlement",
+      "Density",
+      "migration",
+      "rural and urban settlement"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-livelihoods-poverty-and-food-security",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Livelihoods, poverty and food security",
+    "summary": "Concepts and practice covering Economic activities, labour, income, food access.",
+    "concepts": [
+      "Economic activities",
+      "labour",
+      "income",
+      "food access"
+    ],
+    "notes": "Agriculture, industry and services provide livelihoods. Poverty involves inadequate resources and opportunities, not simply a single income figure. Food security requires availability, affordability and stable access to nutritious food; storage and distribution also matter.",
+    "practice": [
+      "Compare primary, secondary and tertiary activities.",
+      "Explain why sufficient food production may not eliminate hunger."
+    ],
+    "keywords": [
+      "Livelihoods, poverty and food security",
+      "Economic activities",
+      "labour",
+      "income",
+      "food access"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-money-budgeting-and-financial-literacy",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Money, budgeting and financial literacy",
+    "summary": "Concepts and practice covering Income, spending, savings, inflation, interest, financial risks.",
+    "concepts": [
+      "Income",
+      "spending",
+      "savings",
+      "inflation",
+      "interest",
+      "financial risks"
+    ],
+    "notes": "A budget estimates money coming in and going out over a period. Income can be earned through work or other sources, and money not spent can be saved. Inflation describes an overall rise in prices: at 5% inflation a ₹100 basket would cost roughly ₹105 if its prices rose by that rate. Simple interest equals principal × rate × time when the rate is expressed as a decimal per matching period. A tax is a compulsory contribution imposed under law; rules vary by jurisdiction.",
+    "practice": [
+      "A learner receives ₹500 and spends ₹370. Calculate the remaining amount.",
+      "Calculate one year of simple interest on ₹2,000 at 4%."
+    ],
+    "keywords": [
+      "Money, budgeting and financial literacy",
+      "Income",
+      "spending",
+      "savings",
+      "inflation",
+      "interest",
+      "financial risks"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-social-studies-earth-movements-atmosphere-and-water-cycle",
+    "grade": 9,
+    "subject": "Social Studies",
+    "title": "Earth movements, atmosphere and water cycle",
+    "summary": "Concepts and practice covering Rotation, revolution, seasons, atmosphere, evaporation, condensation.",
+    "concepts": [
+      "Rotation",
+      "revolution",
+      "seasons",
+      "atmosphere",
+      "evaporation",
+      "condensation"
+    ],
+    "notes": "Earth rotates on its axis, causing the apparent daily movement of the Sun and the day-night cycle. Its tilted axis and revolution around the Sun vary the angle and duration of sunlight through the year. Atmospheric gases contribute to weather and protect Earth from some harmful radiation. Evaporation moves surface water into the atmosphere; cooling can cause condensation and precipitation, followed by runoff or infiltration.",
+    "practice": [
+      "Explain why the hemispheres usually have opposite seasons.",
+      "Draw a water cycle showing three changes in the location or state of water."
+    ],
+    "keywords": [
+      "Earth movements, atmosphere and water cycle",
+      "Rotation",
+      "revolution",
+      "seasons",
+      "atmosphere",
+      "evaporation",
+      "condensation"
+    ],
+    "sourceRefs": [
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g9-english-reading-for-meaning-and-inference",
+    "grade": 9,
+    "subject": "English",
+    "title": "Reading for meaning and inference",
+    "summary": "Concepts and practice covering Main idea, evidence, vocabulary, inference.",
+    "concepts": [
+      "Main idea",
+      "evidence",
+      "vocabulary",
+      "inference"
+    ],
+    "notes": "First determine what a passage explicitly states, then build an inference from clues. For example, a character arriving with a wet umbrella suggests rain but does not prove it. Use a short quotation or paraphrase from the supplied passage as evidence.",
+    "practice": [
+      "Read a short news paragraph and identify its main idea.",
+      "Write one inference and the evidence supporting it."
+    ],
+    "keywords": [
+      "Reading for meaning and inference",
+      "Main idea",
+      "evidence",
+      "vocabulary",
+      "inference"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/02/2.-English.pdf"
+    ]
+  },
+  {
+    "id": "g9-english-sentence-construction-and-grammar",
+    "grade": 9,
+    "subject": "English",
+    "title": "Sentence construction and grammar",
+    "summary": "Concepts and practice covering Subject-verb agreement, clauses, tense, punctuation.",
+    "concepts": [
+      "Subject-verb agreement",
+      "clauses",
+      "tense",
+      "punctuation"
+    ],
+    "notes": "A complete sentence expresses a thought with a finite verb. Subjects and verbs agree in number. For example, 'The list of books is ready' agrees with singular list, not plural books. Clauses can be joined using conjunctions to show logical relations.",
+    "practice": [
+      "Correct 'The group of players are waiting'.",
+      "Combine two independent clauses using a suitable conjunction."
+    ],
+    "keywords": [
+      "Sentence construction and grammar",
+      "Subject-verb agreement",
+      "clauses",
+      "tense",
+      "punctuation"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/02/2.-English.pdf"
+    ]
+  },
+  {
+    "id": "g9-english-narrative-and-descriptive-writing",
+    "grade": 9,
+    "subject": "English",
+    "title": "Narrative and descriptive writing",
+    "summary": "Concepts and practice covering Plot, viewpoint, setting, sensory detail.",
+    "concepts": [
+      "Plot",
+      "viewpoint",
+      "setting",
+      "sensory detail"
+    ],
+    "notes": "A narrative develops events through a chosen viewpoint, while description creates a clear impression of a place, person or object. Select concrete details, maintain tense consistency and structure scenes around a purpose. Revision should remove unnecessary repetition.",
+    "practice": [
+      "Write a short scene set at a railway station.",
+      "Rewrite a vague description using concrete observations."
+    ],
+    "keywords": [
+      "Narrative and descriptive writing",
+      "Plot",
+      "viewpoint",
+      "setting",
+      "sensory detail"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/02/2.-English.pdf"
+    ]
+  },
+  {
+    "id": "g9-english-formal-and-functional-communication",
+    "grade": 9,
+    "subject": "English",
+    "title": "Formal and functional communication",
+    "summary": "Concepts and practice covering Letter, email, notice, audience, purpose.",
+    "concepts": [
+      "Letter",
+      "email",
+      "notice",
+      "audience",
+      "purpose"
+    ],
+    "notes": "Formal writing identifies purpose early, gives relevant information and closes appropriately. A notice should answer what, where, when and whom. Avoid informal abbreviations and unsupported claims when communicating with an institution.",
+    "practice": [
+      "Draft a notice about a science exhibition.",
+      "Write a short formal request for a library booking."
+    ],
+    "keywords": [
+      "Formal and functional communication",
+      "Letter",
+      "email",
+      "notice",
+      "audience",
+      "purpose"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/02/2.-English.pdf"
+    ]
+  },
+  {
+    "id": "g9-english-literature-interpretation-and-poetic-devices",
+    "grade": 9,
+    "subject": "English",
+    "title": "Literature interpretation and poetic devices",
+    "summary": "Concepts and practice covering Theme, character, metaphor, imagery, tone.",
+    "concepts": [
+      "Theme",
+      "character",
+      "metaphor",
+      "imagery",
+      "tone"
+    ],
+    "notes": "A theme is an underlying idea rather than just a plot summary. Metaphor links unlike things directly, and imagery evokes sensory experience. Support interpretation through specific details from the text supplied by the teacher, while distinguishing narrator and author.",
+    "practice": [
+      "Explain the possible effect of a metaphor in an original poem.",
+      "Describe how setting can influence a character."
+    ],
+    "keywords": [
+      "Literature interpretation and poetic devices",
+      "Theme",
+      "character",
+      "metaphor",
+      "imagery",
+      "tone"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/02/2.-English.pdf"
+    ]
+  },
+  {
+    "id": "g9-hindi-grammar-sentence-construction",
+    "grade": 9,
+    "subject": "Hindi",
+    "title": "व्याकरण और वाक्य रचना",
+    "summary": "इस अध्ययन अध्याय में संज्ञा, सर्वनाम, क्रिया, विशेषण, काल का अभ्यास करें।",
+    "concepts": [
+      "संज्ञा",
+      "सर्वनाम",
+      "क्रिया",
+      "विशेषण",
+      "काल"
+    ],
+    "notes": "वाक्य में कर्ता, क्रिया और अर्थ का उचित संबंध होना चाहिए। उदाहरण: 'बच्चे पुस्तक पढ़ते हैं' में बच्चे कर्ता और पढ़ते हैं क्रिया है। काल तथा वचन के अनुसार क्रिया का रूप बदलता है।",
+    "practice": [
+      "दो वाक्यों में संज्ञा और क्रिया पहचानिए।",
+      "वर्तमान काल के एक वाक्य को भूतकाल में बदलिए।"
+    ],
+    "keywords": [
+      "व्याकरण और वाक्य रचना",
+      "संज्ञा",
+      "सर्वनाम",
+      "क्रिया",
+      "विशेषण",
+      "काल"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g9-hindi-reading-writing",
+    "grade": 9,
+    "subject": "Hindi",
+    "title": "अपठित गद्यांश और अभिव्यक्ति",
+    "summary": "इस अध्ययन अध्याय में मुख्य विचार, निष्कर्ष, शब्दार्थ, अनुच्छेद का अभ्यास करें।",
+    "concepts": [
+      "मुख्य विचार",
+      "निष्कर्ष",
+      "शब्दार्थ",
+      "अनुच्छेद"
+    ],
+    "notes": "गद्यांश को पहले समग्र अर्थ के लिए पढ़ें, फिर प्रश्न के अनुसार प्रमाण खोजें। अनुच्छेद में विषय-वाक्य, सहायक विचार और निष्कर्ष व्यवस्थित रखें। उत्तर संक्षिप्त, स्पष्ट और अपने शब्दों में लिखना उपयोगी है।",
+    "practice": [
+      "किसी परिच्छेद का मुख्य विचार एक वाक्य में लिखिए।",
+      "'पुस्तकालय का महत्व' पर संक्षिप्त अनुच्छेद लिखिए।"
+    ],
+    "keywords": [
+      "अपठित गद्यांश और अभिव्यक्ति",
+      "मुख्य विचार",
+      "निष्कर्ष",
+      "शब्दार्थ",
+      "अनुच्छेद"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g9-marathi-grammar-sentence-construction",
+    "grade": 9,
+    "subject": "Marathi",
+    "title": "मराठी व्याकरण व वाक्यरचना",
+    "summary": "या अभ्यास प्रकरणात नाम, सर्वनाम, विशेषण, क्रियापद, काळ यांचा अभ्यास करा.",
+    "concepts": [
+      "नाम",
+      "सर्वनाम",
+      "विशेषण",
+      "क्रियापद",
+      "काळ"
+    ],
+    "notes": "वाक्यातील शब्द त्यांच्या कार्यानुसार ओळखता येतात. 'विद्यार्थी शांतपणे वाचतो' या वाक्यात विद्यार्थी नाम आणि वाचतो क्रियापद आहे. कर्त्याचे वचन व काळ बदलल्यास क्रियापदाची रचना बदलते.",
+    "practice": [
+      "दोन वाक्यांतील नाम आणि क्रियापद ओळखा.",
+      "वर्तमानकाळातील एक वाक्य भूतकाळात बदला."
+    ],
+    "keywords": [
+      "मराठी व्याकरण व वाक्यरचना",
+      "नाम",
+      "सर्वनाम",
+      "विशेषण",
+      "क्रियापद",
+      "काळ"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Marathi_SecP1_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g9-marathi-reading-writing",
+    "grade": 9,
+    "subject": "Marathi",
+    "title": "आकलन आणि लेखनकौशल्य",
+    "summary": "या अभ्यास प्रकरणात मुख्य आशय, अनुमान, निबंध, पत्र यांचा अभ्यास करा.",
+    "concepts": [
+      "मुख्य आशय",
+      "अनुमान",
+      "निबंध",
+      "पत्र"
+    ],
+    "notes": "परिच्छेदाचा मुख्य आशय शोधताना प्रत्येक वाक्याचा विषयाशी संबंध लक्षात घ्यावा. निबंधात प्रस्तावना, मुद्देसूद विवेचन आणि समारोप असावा. औपचारिक पत्रात उद्देश व आवश्यक माहिती स्पष्ट असावी.",
+    "practice": [
+      "शालेय ग्रंथालयाविषयी एक परिच्छेद लिहा.",
+      "क्रीडा स्पर्धेसाठी परवानगी मागणारे पत्र लिहा."
+    ],
+    "keywords": [
+      "आकलन आणि लेखनकौशल्य",
+      "मुख्य आशय",
+      "अनुमान",
+      "निबंध",
+      "पत्र"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Marathi_SecP1_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g9-computer-science-algorithms-flowcharts-and-computational-thinking",
+    "grade": 9,
+    "subject": "Computer Science",
+    "title": "Algorithms, flowcharts and computational thinking",
+    "summary": "Concepts and practice covering Decomposition, input/output, sequence, decision, repetition.",
+    "concepts": [
+      "Decomposition",
+      "input/output",
+      "sequence",
+      "decision",
+      "repetition"
+    ],
+    "notes": "An algorithm gives finite clear steps to solve a class of problems. A flowchart shows control flow using process and decision symbols. To find the largest of three values, keep a temporary maximum and compare each remaining value.",
+    "practice": [
+      "Design pseudocode for a positive/negative number check.",
+      "Draw a flowchart to calculate the mean of three inputs."
+    ],
+    "keywords": [
+      "Algorithms, flowcharts and computational thinking",
+      "Decomposition",
+      "input/output",
+      "sequence",
+      "decision",
+      "repetition"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/18.-Computer-Applications.pdf",
+      "https://cbseacademic.nic.in/skill-education-curriculum.html"
+    ]
+  },
+  {
+    "id": "g9-computer-science-programming-fundamentals",
+    "grade": 9,
+    "subject": "Computer Science",
+    "title": "Programming fundamentals",
+    "summary": "Concepts and practice covering Variables, data types, operators, conditionals, loops.",
+    "concepts": [
+      "Variables",
+      "data types",
+      "operators",
+      "conditionals",
+      "loops"
+    ],
+    "notes": "A variable stores a value under a name. A conditional chooses one path, while a loop repeats a block. An accumulator adds numbers during iteration. For example, a loop from 1 to 5 updating sum=sum+i produces 15.",
+    "practice": [
+      "Trace a loop accumulating integers 1 through 4.",
+      "Write pseudocode to print all even numbers below 20."
+    ],
+    "keywords": [
+      "Programming fundamentals",
+      "Variables",
+      "data types",
+      "operators",
+      "conditionals",
+      "loops"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/18.-Computer-Applications.pdf",
+      "https://cbseacademic.nic.in/skill-education-curriculum.html"
+    ]
+  },
+  {
+    "id": "g9-computer-science-objects-and-classes",
+    "grade": 9,
+    "subject": "Computer Science",
+    "title": "Objects and classes",
+    "summary": "Concepts and practice covering Class, instance, attributes, methods, encapsulation.",
+    "concepts": [
+      "Class",
+      "instance",
+      "attributes",
+      "methods",
+      "encapsulation"
+    ],
+    "notes": "A class describes common data and behaviour. An object is a particular instance with its own state. A Book class can store a title and expose a method to show that title. Encapsulation keeps internal details controlled through well-defined operations.",
+    "practice": [
+      "Describe the state and behaviour of a digital clock object.",
+      "Distinguish a class and instance using an example."
+    ],
+    "keywords": [
+      "Objects and classes",
+      "Class",
+      "instance",
+      "attributes",
+      "methods",
+      "encapsulation"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/18.-Computer-Applications.pdf",
+      "https://cbseacademic.nic.in/skill-education-curriculum.html"
+    ]
+  },
+  {
+    "id": "g9-computer-science-digital-literacy-and-document-tools",
+    "grade": 9,
+    "subject": "Computer Science",
+    "title": "Digital literacy and document tools",
+    "summary": "Concepts and practice covering File systems, formatting, spreadsheet, presentation, safe data.",
+    "concepts": [
+      "File systems",
+      "formatting",
+      "spreadsheet",
+      "presentation",
+      "safe data"
+    ],
+    "notes": "Files organise information by name, location and type. Spreadsheets calculate with cell references, for example =SUM(A1:A5). A clear presentation uses purposeful headings and accessible contrast. Keep private data out of shared files without consent.",
+    "practice": [
+      "Design a spreadsheet for daily expenses.",
+      "Explain how to make a readable presentation slide."
+    ],
+    "keywords": [
+      "Digital literacy and document tools",
+      "File systems",
+      "formatting",
+      "spreadsheet",
+      "presentation",
+      "safe data"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/18.-Computer-Applications.pdf",
+      "https://cbseacademic.nic.in/skill-education-curriculum.html"
+    ]
+  },
+  {
+    "id": "g9-computer-science-internet-basics-and-digital-safety",
+    "grade": 9,
+    "subject": "Computer Science",
+    "title": "Internet basics and digital safety",
+    "summary": "Concepts and practice covering Network, browser, URL, privacy, phishing.",
+    "concepts": [
+      "Network",
+      "browser",
+      "URL",
+      "privacy",
+      "phishing"
+    ],
+    "notes": "Networks connect devices; HTTP communicates resources and HTTPS encrypts transit. A URL identifies a resource but does not prove the publisher trustworthy. Strong unique passwords and multi-factor authentication reduce account risk. Check permissions before sharing.",
+    "practice": [
+      "Explain why HTTPS alone does not prove a claim is true.",
+      "Describe how to verify a suspicious email without opening its link."
+    ],
+    "keywords": [
+      "Internet basics and digital safety",
+      "Network",
+      "browser",
+      "URL",
+      "privacy",
+      "phishing"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/18.-Computer-Applications.pdf",
+      "https://cbseacademic.nic.in/skill-education-curriculum.html"
+    ]
+  },
+  {
+    "id": "g10-mathematics-prime-factorisation-and-real-numbers",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Prime factorisation and real numbers",
+    "summary": "Concepts and practice covering Fundamental theorem of arithmetic, divisibility, HCF and LCM.",
+    "concepts": [
+      "Fundamental theorem of arithmetic",
+      "divisibility",
+      "HCF and LCM"
+    ],
+    "notes": "Every integer greater than one has a unique prime factorisation up to order. Taking shared factors with smallest powers gives HCF; all factors with largest powers give LCM. For 18=2×3² and 24=2³×3, HCF=6 and LCM=72.",
+    "practice": [
+      "Find HCF and LCM of 36 and 54.",
+      "Explain how prime factorisation helps test divisibility."
+    ],
+    "keywords": [
+      "Prime factorisation and real numbers",
+      "Fundamental theorem of arithmetic",
+      "divisibility",
+      "HCF and LCM"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-polynomial-zeros-and-coefficients",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Polynomial zeros and coefficients",
+    "summary": "Concepts and practice covering Quadratic polynomials, factor theorem, sum and product.",
+    "concepts": [
+      "Quadratic polynomials",
+      "factor theorem",
+      "sum and product"
+    ],
+    "notes": "For ax²+bx+c, zeros α and β satisfy α+β=-b/a and αβ=c/a. Thus zeros 2 and 5 produce x²-7x+10. A polynomial graph crosses or touches the horizontal axis at its real zeros.",
+    "practice": [
+      "Construct a quadratic with roots -3 and 4.",
+      "Find the sum and product of roots of 2x²-3x+1."
+    ],
+    "keywords": [
+      "Polynomial zeros and coefficients",
+      "Quadratic polynomials",
+      "factor theorem",
+      "sum and product"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-systems-of-linear-equations",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Systems of linear equations",
+    "summary": "Concepts and practice covering Substitution, elimination, consistency, intersections.",
+    "concepts": [
+      "Substitution",
+      "elimination",
+      "consistency",
+      "intersections"
+    ],
+    "notes": "A system seeks values satisfying all equations. Add x+y=8 and x-y=2 to obtain 2x=10, so x=5 and y=3. Parallel distinct lines have no common solution; coincident lines share infinitely many.",
+    "practice": [
+      "Solve 2x+y=11 and x-y=1.",
+      "Interpret the graph of two coincident lines."
+    ],
+    "keywords": [
+      "Systems of linear equations",
+      "Substitution",
+      "elimination",
+      "consistency",
+      "intersections"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-quadratic-equations",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Quadratic equations",
+    "summary": "Concepts and practice covering Factorisation, completing square, formula, discriminant.",
+    "concepts": [
+      "Factorisation",
+      "completing square",
+      "formula",
+      "discriminant"
+    ],
+    "notes": "A quadratic ax²+bx+c=0, a≠0, has real roots when b²-4ac is nonnegative. The formula is x=(-b±√(b²-4ac))/(2a). For x²-5x+6=0 the roots are 2 and 3. Always check values against the original conditions.",
+    "practice": [
+      "Solve x²+2x-15=0.",
+      "Determine the nature of roots of x²+x+4=0."
+    ],
+    "keywords": [
+      "Quadratic equations",
+      "Factorisation",
+      "completing square",
+      "formula",
+      "discriminant"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-arithmetic-progressions-and-series",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Arithmetic progressions and series",
+    "summary": "Concepts and practice covering Common difference, nth term, finite sum.",
+    "concepts": [
+      "Common difference",
+      "nth term",
+      "finite sum"
+    ],
+    "notes": "An arithmetic progression has constant difference d. Its nth term is a+(n-1)d and sum of n terms equals n(2a+(n-1)d)/2. For 3,7,11,15,19 the sum is 55. Use the sum for uniform increases such as regular savings.",
+    "practice": [
+      "Find the 20th term of 2,5,8,...",
+      "Find the sum of the first 12 positive even integers."
+    ],
+    "keywords": [
+      "Arithmetic progressions and series",
+      "Common difference",
+      "nth term",
+      "finite sum"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-coordinate-distance-and-section-formula",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Coordinate distance and section formula",
+    "summary": "Concepts and practice covering Distance, midpoint, internal division, coordinate area.",
+    "concepts": [
+      "Distance",
+      "midpoint",
+      "internal division",
+      "coordinate area"
+    ],
+    "notes": "The distance between (x₁,y₁) and (x₂,y₂) is √[(x₂-x₁)²+(y₂-y₁)²]. The points (1,2) and (4,6) are 5 units apart. The midpoint is obtained by averaging each coordinate. Weighted averages describe division in a given ratio.",
+    "practice": [
+      "Find the midpoint of (-2,7) and (4,1).",
+      "Calculate distance between (3,1) and (-1,4)."
+    ],
+    "keywords": [
+      "Coordinate distance and section formula",
+      "Distance",
+      "midpoint",
+      "internal division",
+      "coordinate area"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-similar-triangles-and-geometric-proofs",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Similar triangles and geometric proofs",
+    "summary": "Concepts and practice covering Similarity, proportional sides, Pythagoras, basic proportionality.",
+    "concepts": [
+      "Similarity",
+      "proportional sides",
+      "Pythagoras",
+      "basic proportionality"
+    ],
+    "notes": "Similar triangles have corresponding angles equal and proportional sides. If two triangles have scale factor 3, area ratio is 9. A right triangle obeys a²+b²=c², giving hypotenuse 13 when legs are 5 and 12.",
+    "practice": [
+      "Find the enlarged side when scale factor is 2.5 and initial length 8.",
+      "Prove two triangles similar using equal angles."
+    ],
+    "keywords": [
+      "Similar triangles and geometric proofs",
+      "Similarity",
+      "proportional sides",
+      "Pythagoras",
+      "basic proportionality"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-tangents-chords-and-circle-geometry",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Tangents, chords and circle geometry",
+    "summary": "Concepts and practice covering Tangent, radius, external point, intersecting chords.",
+    "concepts": [
+      "Tangent",
+      "radius",
+      "external point",
+      "intersecting chords"
+    ],
+    "notes": "A tangent is perpendicular to the radius at the point of contact. Tangent segments from the same external point have equal length. If two chords meet inside a circle, the products of their split segment lengths are equal.",
+    "practice": [
+      "One tangent from a point is 9 cm",
+      "find the other.",
+      "Explain why the tangent meets the radius at 90°."
+    ],
+    "keywords": [
+      "Tangents, chords and circle geometry",
+      "Tangent",
+      "radius",
+      "external point",
+      "intersecting chords"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-trigonometric-ratios-and-identities",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Trigonometric ratios and identities",
+    "summary": "Concepts and practice covering Sine, cosine, tangent, standard angles, identities.",
+    "concepts": [
+      "Sine",
+      "cosine",
+      "tangent",
+      "standard angles",
+      "identities"
+    ],
+    "notes": "For an acute angle in a right triangle, sinθ=opposite/hypotenuse, cosθ=adjacent/hypotenuse, and tanθ=opposite/adjacent. Pythagoras implies sin²θ+cos²θ=1. With sides 3,4,5, sinθ=3/5 when opposite side is 3.",
+    "practice": [
+      "Find tanθ if opposite is 8 and adjacent 6.",
+      "Use sin²θ+cos²θ=1 when cosθ=4/5."
+    ],
+    "keywords": [
+      "Trigonometric ratios and identities",
+      "Sine",
+      "cosine",
+      "tangent",
+      "standard angles",
+      "identities"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-heights-distances-and-angles-of-elevation",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Heights, distances and angles of elevation",
+    "summary": "Concepts and practice covering Line of sight, depression, horizontal distance, modelling.",
+    "concepts": [
+      "Line of sight",
+      "depression",
+      "horizontal distance",
+      "modelling"
+    ],
+    "notes": "Draw a right triangle, locate the observer angle and choose a ratio. A tree seen at 45° from 12 m away has height 12 m above the observer's eye level because tan45°=1. Add eye height when measuring the whole tree.",
+    "practice": [
+      "Find a pole's height above eye level from 20 m away at elevation 30°.",
+      "Explain why horizontal distance matters."
+    ],
+    "keywords": [
+      "Heights, distances and angles of elevation",
+      "Line of sight",
+      "depression",
+      "horizontal distance",
+      "modelling"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-circular-sectors-and-composite-areas",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Circular sectors and composite areas",
+    "summary": "Concepts and practice covering Arc length, sector, segment, annulus.",
+    "concepts": [
+      "Arc length",
+      "sector",
+      "segment",
+      "annulus"
+    ],
+    "notes": "A sector taking central angle θ degrees has area θπr²/360 and arc length θ2πr/360. For r=6 and θ=90°, sector area is 9π. A segment area is sector area minus its triangular portion.",
+    "practice": [
+      "Calculate arc length of a 60° sector of radius 9.",
+      "Find area between concentric circles of radii 5 and 3."
+    ],
+    "keywords": [
+      "Circular sectors and composite areas",
+      "Arc length",
+      "sector",
+      "segment",
+      "annulus"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-surface-area-and-volume-of-composite-solids",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Surface area and volume of composite solids",
+    "summary": "Concepts and practice covering Cylinder, cone, frustum, hemisphere, conversion of solids.",
+    "concepts": [
+      "Cylinder",
+      "cone",
+      "frustum",
+      "hemisphere",
+      "conversion of solids"
+    ],
+    "notes": "Break a composite shape into familiar solids and count only externally exposed surfaces. A cone has one third the volume of an equal-base equal-height cylinder. If material is reshaped without loss, volumes before and after match.",
+    "practice": [
+      "Find cone volume for radius 3 cm and height 10 cm.",
+      "Describe which surfaces count for a hemisphere attached to a cylinder."
+    ],
+    "keywords": [
+      "Surface area and volume of composite solids",
+      "Cylinder",
+      "cone",
+      "frustum",
+      "hemisphere",
+      "conversion of solids"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-grouped-data-and-statistical-interpretation",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Grouped data and statistical interpretation",
+    "summary": "Concepts and practice covering Class intervals, cumulative frequency, mean, median, mode.",
+    "concepts": [
+      "Class intervals",
+      "cumulative frequency",
+      "mean",
+      "median",
+      "mode"
+    ],
+    "notes": "For grouped data, estimate mean using Σ(f×midpoint)/Σf. Cumulative frequency tells the total at or below a class. Median class contains the middle observation. Grouping hides individual values, so these calculations are generally estimates.",
+    "practice": [
+      "Calculate estimated mean from intervals 0–10 and 10–20 with frequencies 2 and 6.",
+      "How do outliers affect mean compared with median?"
+    ],
+    "keywords": [
+      "Grouped data and statistical interpretation",
+      "Class intervals",
+      "cumulative frequency",
+      "mean",
+      "median",
+      "mode"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-compound-events-and-probability",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Compound events and probability",
+    "summary": "Concepts and practice covering Complement, sample space, mutually exclusive events.",
+    "concepts": [
+      "Complement",
+      "sample space",
+      "mutually exclusive events"
+    ],
+    "notes": "The complement satisfies P(not A)=1-P(A). For mutually exclusive events, P(A or B)=P(A)+P(B). For two fair coins the four equally likely outcomes are HH, HT, TH, TT, so P(exactly one head)=1/2.",
+    "practice": [
+      "Find probability of at least one head in two coin tosses.",
+      "Find probability of not drawing an ace from a standard 52-card deck."
+    ],
+    "keywords": [
+      "Compound events and probability",
+      "Complement",
+      "sample space",
+      "mutually exclusive events"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-commercial-mathematics-tax-discount-and-savings",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Commercial mathematics: tax, discount and savings",
+    "summary": "Concepts and practice covering GST, discount, simple and compound interest, recurring deposit.",
+    "concepts": [
+      "GST",
+      "discount",
+      "simple and compound interest",
+      "recurring deposit"
+    ],
+    "notes": "If a 12% tax is charged on a ₹500 price, the tax is ₹60 and total ₹560. A discount first reduces taxable price when applied before tax. Compound amounts follow A=P(1+r/100)^n for annual compounding. Read the stated calculation order carefully.",
+    "practice": [
+      "Calculate final cost of ₹1000 with 10% discount then 18% tax.",
+      "Calculate ₹2000 invested for two years at 5% compound interest."
+    ],
+    "keywords": [
+      "Commercial mathematics: tax, discount and savings",
+      "GST",
+      "discount",
+      "simple and compound interest",
+      "recurring deposit"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-mathematics-geometric-constructions-and-loci",
+    "grade": 10,
+    "subject": "Mathematics",
+    "title": "Geometric constructions and loci",
+    "summary": "Concepts and practice covering Bisector, similar construction, locus, tangent construction.",
+    "concepts": [
+      "Bisector",
+      "similar construction",
+      "locus",
+      "tangent construction"
+    ],
+    "notes": "A locus is the set of points satisfying a geometric condition. The perpendicular bisector of a segment contains points equally distant from its ends. Use a compass and straightedge to preserve length and angle relationships rather than guessing from appearance.",
+    "practice": [
+      "Describe construction of a perpendicular bisector.",
+      "Identify the locus of points 4 cm from a fixed point."
+    ],
+    "keywords": [
+      "Geometric constructions and loci",
+      "Bisector",
+      "similar construction",
+      "locus",
+      "tangent construction"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000608.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/1.-Regulations.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-chemical-reactions-equations-and-rates",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Chemical reactions, equations and rates",
+    "summary": "Concepts and practice covering Redox, precipitation, exothermic changes, catalysts.",
+    "concepts": [
+      "Redox",
+      "precipitation",
+      "exothermic changes",
+      "catalysts"
+    ],
+    "notes": "A balanced equation conserves atoms. Oxidation and reduction occur together through electron transfer or equivalent oxygen/hydrogen changes. A catalyst changes reaction rate without permanent consumption. In rusting, iron reacts with oxygen and moisture.",
+    "practice": [
+      "Classify Zn+CuSO₄→ZnSO₄+Cu.",
+      "Explain why finely divided solids may react faster."
+    ],
+    "keywords": [
+      "Chemical reactions, equations and rates",
+      "Redox",
+      "precipitation",
+      "exothermic changes",
+      "catalysts"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-acids-bases-salts-and-ph",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Acids, bases, salts and pH",
+    "summary": "Concepts and practice covering Indicators, hydrogen ions, neutralisation, pH scale.",
+    "concepts": [
+      "Indicators",
+      "hydrogen ions",
+      "neutralisation",
+      "pH scale"
+    ],
+    "notes": "Acidic aqueous solutions have pH below 7 and basic solutions above 7 at ordinary conditions. Neutralisation commonly forms salt and water. The pH scale is logarithmic; pH 3 corresponds to ten times the hydrogen-ion concentration of pH 4.",
+    "practice": [
+      "Predict the indicator colour change for an acid and base.",
+      "Explain neutralisation with one chemical equation."
+    ],
+    "keywords": [
+      "Acids, bases, salts and pH",
+      "Indicators",
+      "hydrogen ions",
+      "neutralisation",
+      "pH scale"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-metals-nonmetals-and-extraction",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Metals, nonmetals and extraction",
+    "summary": "Concepts and practice covering Reactivity, corrosion, ionic compounds, electrolysis.",
+    "concepts": [
+      "Reactivity",
+      "corrosion",
+      "ionic compounds",
+      "electrolysis"
+    ],
+    "notes": "Metals often lose electrons and produce positive ions. The reactivity series helps predict displacement: zinc can displace copper from copper sulfate solution. Extraction methods depend on reactivity. Corrosion can be reduced by barriers and suitable coatings.",
+    "practice": [
+      "Explain why copper cannot displace zinc from zinc sulfate solution.",
+      "Compare ionic and metallic conduction."
+    ],
+    "keywords": [
+      "Metals, nonmetals and extraction",
+      "Reactivity",
+      "corrosion",
+      "ionic compounds",
+      "electrolysis"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-carbon-compounds-and-organic-chemistry",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Carbon compounds and organic chemistry",
+    "summary": "Concepts and practice covering Covalent bonding, functional groups, homologous series, combustion.",
+    "concepts": [
+      "Covalent bonding",
+      "functional groups",
+      "homologous series",
+      "combustion"
+    ],
+    "notes": "Carbon commonly forms four covalent bonds. Hydrocarbons contain carbon and hydrogen; saturated forms contain only single carbon-carbon bonds. Functional groups influence chemical properties, e.g. -OH in alcohols. Isomers share a molecular formula but differ structurally.",
+    "practice": [
+      "Distinguish methane and ethene bonding.",
+      "Identify the functional group in ethanol."
+    ],
+    "keywords": [
+      "Carbon compounds and organic chemistry",
+      "Covalent bonding",
+      "functional groups",
+      "homologous series",
+      "combustion"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-periodic-classification-and-chemical-trends",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Periodic classification and chemical trends",
+    "summary": "Concepts and practice covering Period, group, valence electrons, atomic size.",
+    "concepts": [
+      "Period",
+      "group",
+      "valence electrons",
+      "atomic size"
+    ],
+    "notes": "Elements are arranged by atomic number. Elements in a group often share similar valence-electron patterns and chemical properties. Across a period, increasing effective nuclear attraction often reduces atomic radius. Trends support predictions but have exceptions.",
+    "practice": [
+      "Why do sodium and potassium behave similarly?",
+      "Describe how atomic size typically changes down a group."
+    ],
+    "keywords": [
+      "Periodic classification and chemical trends",
+      "Period",
+      "group",
+      "valence electrons",
+      "atomic size"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-mole-concept-and-reaction-quantities",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Mole concept and reaction quantities",
+    "summary": "Concepts and practice covering Mole, molar mass, Avogadro constant, stoichiometry.",
+    "concepts": [
+      "Mole",
+      "molar mass",
+      "Avogadro constant",
+      "stoichiometry"
+    ],
+    "notes": "A mole counts about 6.022×10²³ elementary entities. Number of moles n=mass/molar mass; 18 g of water is approximately one mole. Balanced equation coefficients compare reaction quantities in moles.",
+    "practice": [
+      "Find moles in 44 g of carbon dioxide.",
+      "Use 2H₂+O₂→2H₂O to compare mole quantities."
+    ],
+    "keywords": [
+      "Mole concept and reaction quantities",
+      "Mole",
+      "molar mass",
+      "Avogadro constant",
+      "stoichiometry"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-electrolysis-and-ionic-chemistry",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Electrolysis and ionic chemistry",
+    "summary": "Concepts and practice covering Electrolyte, electrodes, ions, electroplating.",
+    "concepts": [
+      "Electrolyte",
+      "electrodes",
+      "ions",
+      "electroplating"
+    ],
+    "notes": "An electrolytic cell uses electrical energy to drive a nonspontaneous reaction. Positive ions move toward the cathode and negative ions toward the anode. Reduction occurs at cathode; oxidation at anode. Electroplating deposits a metallic layer onto a conducting surface.",
+    "practice": [
+      "Compare an electrolyte and an electronic conductor.",
+      "Explain why an electroplating object is usually the cathode."
+    ],
+    "keywords": [
+      "Electrolysis and ionic chemistry",
+      "Electrolyte",
+      "electrodes",
+      "ions",
+      "electroplating"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-gravitation-and-orbital-motion",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Gravitation and orbital motion",
+    "summary": "Concepts and practice covering Universal law, acceleration due to gravity, mass and weight, orbit.",
+    "concepts": [
+      "Universal law",
+      "acceleration due to gravity",
+      "mass and weight",
+      "orbit"
+    ],
+    "notes": "Gravitational force between masses is proportional to their product and inversely proportional to the square of their separation. Doubling separation reduces force to one fourth. Orbital motion occurs when an object's inertial motion combines with inward gravitational acceleration.",
+    "practice": [
+      "Compare mass and weight on Earth and Moon.",
+      "How does doubling the separation affect gravitational force?"
+    ],
+    "keywords": [
+      "Gravitation and orbital motion",
+      "Universal law",
+      "acceleration due to gravity",
+      "mass and weight",
+      "orbit"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-heat-capacity-and-calorimetry",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Heat capacity and calorimetry",
+    "summary": "Concepts and practice covering Specific heat, latent heat, heat balance.",
+    "concepts": [
+      "Specific heat",
+      "latent heat",
+      "heat balance"
+    ],
+    "notes": "For temperature change without a phase transition, heat Q=mcΔT. If 0.2 kg water warms by 10 K and c=4200 J/kg K, it absorbs 8400 J. In an insulated mixing system the heat lost by warmer material approximately equals heat gained by cooler material.",
+    "practice": [
+      "Find Q for 0.5 kg water heated by 5 K.",
+      "Explain how latent heat differs from sensible heating."
+    ],
+    "keywords": [
+      "Heat capacity and calorimetry",
+      "Specific heat",
+      "latent heat",
+      "heat balance"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-light-reflection-and-mirrors",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Light reflection and mirrors",
+    "summary": "Concepts and practice covering Reflection law, concave mirror, convex mirror, focal length.",
+    "concepts": [
+      "Reflection law",
+      "concave mirror",
+      "convex mirror",
+      "focal length"
+    ],
+    "notes": "Angle of incidence equals angle of reflection, measured from the normal. Concave mirrors may form real or virtual images depending on object position. Convex mirrors generally provide upright reduced virtual images, useful for viewing a wide area.",
+    "practice": [
+      "Use a ray diagram to describe reflection from a plane mirror.",
+      "Why do rear-view applications often use convex mirrors?"
+    ],
+    "keywords": [
+      "Light reflection and mirrors",
+      "Reflection law",
+      "concave mirror",
+      "convex mirror",
+      "focal length"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-refraction-lenses-and-optical-instruments",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Refraction, lenses and optical instruments",
+    "summary": "Concepts and practice covering Refractive index, Snell's law, convergence, power.",
+    "concepts": [
+      "Refractive index",
+      "Snell's law",
+      "convergence",
+      "power"
+    ],
+    "notes": "Refraction changes light direction at a boundary where speed changes, except when entering along the normal. Refractive index n=c/v. A convex lens converges parallel rays; a concave lens diverges them. Lens power P=1/f with f in metres and P in dioptres.",
+    "practice": [
+      "Find power of a converging lens with focal length 0.5 m.",
+      "Explain why a pencil looks bent in water."
+    ],
+    "keywords": [
+      "Refraction, lenses and optical instruments",
+      "Refractive index",
+      "Snell's law",
+      "convergence",
+      "power"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-eye-vision-and-light-phenomena",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Eye, vision and light phenomena",
+    "summary": "Concepts and practice covering Accommodation, myopia, hypermetropia, dispersion, scattering.",
+    "concepts": [
+      "Accommodation",
+      "myopia",
+      "hypermetropia",
+      "dispersion",
+      "scattering"
+    ],
+    "notes": "Accommodation changes eye-lens focal length. Myopia is typically corrected with a diverging lens and hypermetropia with a converging lens. Dispersion separates white light by wavelength. Atmospheric scattering helps account for the blue sky.",
+    "practice": [
+      "Explain the purpose of accommodation.",
+      "Why does a prism separate colours?"
+    ],
+    "keywords": [
+      "Eye, vision and light phenomena",
+      "Accommodation",
+      "myopia",
+      "hypermetropia",
+      "dispersion",
+      "scattering"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-electric-circuits-and-electrical-energy",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Electric circuits and electrical energy",
+    "summary": "Concepts and practice covering Current, potential difference, Ohm's law, resistance, power.",
+    "concepts": [
+      "Current",
+      "potential difference",
+      "Ohm's law",
+      "resistance",
+      "power"
+    ],
+    "notes": "Current is charge flow per time. Ohm's law V=IR applies when physical conditions remain stable. Series resistances add and parallel alternatives reduce equivalent resistance. A 12 V supply across 4 Ω drives 3 A; electrical power is VI=36 W.",
+    "practice": [
+      "Find current through 6 Ω at 12 V.",
+      "Compare two 4 Ω resistors connected in series and parallel."
+    ],
+    "keywords": [
+      "Electric circuits and electrical energy",
+      "Current",
+      "potential difference",
+      "Ohm's law",
+      "resistance",
+      "power"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-magnetic-effects-of-electricity",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Magnetic effects of electricity",
+    "summary": "Concepts and practice covering Magnetic fields, electromagnet, motor principle, induction.",
+    "concepts": [
+      "Magnetic fields",
+      "electromagnet",
+      "motor principle",
+      "induction"
+    ],
+    "notes": "Current produces a magnetic field. Force on a conducting wire in a magnetic field can produce motion; changing magnetic flux through a conductor can induce an electromotive force. Motors convert electrical energy to mechanical energy; generators perform the reverse conversion.",
+    "practice": [
+      "Explain why a current-carrying coil behaves like a magnet.",
+      "Compare motor and generator functions."
+    ],
+    "keywords": [
+      "Magnetic effects of electricity",
+      "Magnetic fields",
+      "electromagnet",
+      "motor principle",
+      "induction"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-energy-resources-and-sustainable-power",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Energy resources and sustainable power",
+    "summary": "Concepts and practice covering Renewable energy, fossil fuels, efficiency, energy storage.",
+    "concepts": [
+      "Renewable energy",
+      "fossil fuels",
+      "efficiency",
+      "energy storage"
+    ],
+    "notes": "Energy sources differ in environmental impact, availability and reliability. Conversion devices lose useful energy through heating and other transfers; efficiency is useful output divided by input. Solar and wind generation can vary, so storage and grid planning matter.",
+    "practice": [
+      "A machine receives 1000 J and delivers 750 J useful work. Find efficiency.",
+      "Compare one advantage and limitation of wind power."
+    ],
+    "keywords": [
+      "Energy resources and sustainable power",
+      "Renewable energy",
+      "fossil fuels",
+      "efficiency",
+      "energy storage"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-nutrition-transport-respiration-and-excretion",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Nutrition, transport, respiration and excretion",
+    "summary": "Concepts and practice covering Life processes, photosynthesis, circulation, nephron.",
+    "concepts": [
+      "Life processes",
+      "photosynthesis",
+      "circulation",
+      "nephron"
+    ],
+    "notes": "Photosynthesis converts light energy into stored chemical energy; respiration releases usable cellular energy. Blood transports gases and nutrients. Kidneys regulate water and dissolved wastes through nephrons. These processes maintain internal conditions for cells.",
+    "practice": [
+      "Compare photosynthesis and respiration.",
+      "Explain how a nephron contributes to maintaining water balance."
+    ],
+    "keywords": [
+      "Nutrition, transport, respiration and excretion",
+      "Life processes",
+      "photosynthesis",
+      "circulation",
+      "nephron"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-control-coordination-and-hormones",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Control, coordination and hormones",
+    "summary": "Concepts and practice covering Neuron, reflex, brain, endocrine gland, tropism.",
+    "concepts": [
+      "Neuron",
+      "reflex",
+      "brain",
+      "endocrine gland",
+      "tropism"
+    ],
+    "notes": "Nervous responses use electrical signals and chemical transmission; hormones travel through body fluids and regulate target processes. Reflex pathways allow rapid protective responses. Plants respond to directional stimuli through growth changes such as phototropism.",
+    "practice": [
+      "Trace a simple reflex pathway.",
+      "Explain one difference between hormonal and nervous signalling."
+    ],
+    "keywords": [
+      "Control, coordination and hormones",
+      "Neuron",
+      "reflex",
+      "brain",
+      "endocrine gland",
+      "tropism"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-reproduction-and-cell-division",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Reproduction and cell division",
+    "summary": "Concepts and practice covering Asexual reproduction, meiosis, fertilisation, development.",
+    "concepts": [
+      "Asexual reproduction",
+      "meiosis",
+      "fertilisation",
+      "development"
+    ],
+    "notes": "Asexual reproduction produces descendants from one parent, often genetically similar. Sexual reproduction involves gamete formation and fertilisation; meiosis reduces chromosome number. Development changes the fertilised cell into an organism through division and differentiation.",
+    "practice": [
+      "Compare sexual and asexual reproduction.",
+      "Explain why chromosome number is halved during gamete formation."
+    ],
+    "keywords": [
+      "Reproduction and cell division",
+      "Asexual reproduction",
+      "meiosis",
+      "fertilisation",
+      "development"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-heredity-variation-and-evolution",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Heredity, variation and evolution",
+    "summary": "Concepts and practice covering Gene, allele, dominant, genotype, natural selection.",
+    "concepts": [
+      "Gene",
+      "allele",
+      "dominant",
+      "genotype",
+      "natural selection"
+    ],
+    "notes": "Genes carry inherited information; different versions are alleles. In a simplified single-gene cross Aa×Aa, possible genotypes occur in ratio 1 AA:2 Aa:1 aa. Evolution involves changes in inherited characteristics in populations across generations, not individuals adapting genetically by intention.",
+    "practice": [
+      "Draw a Punnett square for Aa×aa.",
+      "Explain how inherited variation can influence survival."
+    ],
+    "keywords": [
+      "Heredity, variation and evolution",
+      "Gene",
+      "allele",
+      "dominant",
+      "genotype",
+      "natural selection"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-animal-classification-and-biodiversity",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Animal classification and biodiversity",
+    "summary": "Concepts and practice covering Vertebrates, invertebrates, adaptations, classification.",
+    "concepts": [
+      "Vertebrates",
+      "invertebrates",
+      "adaptations",
+      "classification"
+    ],
+    "notes": "Classification uses observable and evolutionary characteristics. Vertebrates have a backbone and include fish, amphibians, reptiles, birds and mammals. Many invertebrates possess distinct body plans; diversity supports different ecological functions.",
+    "practice": [
+      "Compare vertebrates and invertebrates with examples.",
+      "Explain how adaptation influences organism survival."
+    ],
+    "keywords": [
+      "Animal classification and biodiversity",
+      "Vertebrates",
+      "invertebrates",
+      "adaptations",
+      "classification"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-environment-pollution-and-food-webs",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Environment, pollution and food webs",
+    "summary": "Concepts and practice covering Biomagnification, carbon cycle, ozone, ecosystem services.",
+    "concepts": [
+      "Biomagnification",
+      "carbon cycle",
+      "ozone",
+      "ecosystem services"
+    ],
+    "notes": "Food webs connect energy pathways. Persistent pollutants can increase in concentration at higher trophic levels through biomagnification. The carbon cycle moves carbon among organisms, atmosphere, water and rocks. Waste reduction and pollution prevention protect ecological processes.",
+    "practice": [
+      "Explain why top predators may contain high pollutant concentrations.",
+      "Distinguish biodegradable and persistent waste."
+    ],
+    "keywords": [
+      "Environment, pollution and food webs",
+      "Biomagnification",
+      "carbon cycle",
+      "ozone",
+      "ecosystem services"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-biotechnology-and-beneficial-microbes",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Biotechnology and beneficial microbes",
+    "summary": "Concepts and practice covering Fermentation, tissue culture, microbial roles, ethics.",
+    "concepts": [
+      "Fermentation",
+      "tissue culture",
+      "microbial roles",
+      "ethics"
+    ],
+    "notes": "Biotechnology applies biological processes to products and services. Yeast and bacteria can transform substrates in fermentation. Tissue culture grows plant material under controlled conditions. Evaluate benefits and limitations, and avoid treating laboratory possibilities as guaranteed outcomes.",
+    "practice": [
+      "Explain how yeast helps dough rise.",
+      "State one benefit and one limitation of plant tissue culture."
+    ],
+    "keywords": [
+      "Biotechnology and beneficial microbes",
+      "Fermentation",
+      "tissue culture",
+      "microbial roles",
+      "ethics"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-space-science-and-satellites",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Space science and satellites",
+    "summary": "Concepts and practice covering Orbit, satellite, remote sensing, communication.",
+    "concepts": [
+      "Orbit",
+      "satellite",
+      "remote sensing",
+      "communication"
+    ],
+    "notes": "Artificial satellites follow orbits governed by gravity and velocity. Remote sensing gathers information about Earth from instruments at a distance; communications satellites relay signals. Satellite observations help map weather, land cover and resources.",
+    "practice": [
+      "Compare natural and artificial satellites.",
+      "Describe one environmental use of satellite imagery."
+    ],
+    "keywords": [
+      "Space science and satellites",
+      "Orbit",
+      "satellite",
+      "remote sensing",
+      "communication"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-science-disaster-preparedness-and-environmental-health",
+    "grade": 10,
+    "subject": "Science",
+    "title": "Disaster preparedness and environmental health",
+    "summary": "Concepts and practice covering Hazard, exposure, vulnerability, early warning, risk reduction.",
+    "concepts": [
+      "Hazard",
+      "exposure",
+      "vulnerability",
+      "early warning",
+      "risk reduction"
+    ],
+    "notes": "A hazard becomes a disaster when exposure and vulnerability create serious harm. Early warnings, safe evacuation planning, accessible communication and resilient infrastructure reduce risk. During actual emergencies, follow local official safety directions.",
+    "practice": [
+      "Distinguish a hazard and a disaster.",
+      "Create an earthquake preparedness checklist for a classroom."
+    ],
+    "keywords": [
+      "Disaster preparedness and environmental health",
+      "Hazard",
+      "exposure",
+      "vulnerability",
+      "early warning",
+      "risk reduction"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/11.-Chemistry.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/12.-Biology.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000265.pdf",
+      "https://books.ebalbharati.in/pdfs/1003000270.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-nationalism-in-europe-and-political-unification",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Nationalism in Europe and political unification",
+    "summary": "Concepts and practice covering Nation, identity, sovereignty, liberalism, unification.",
+    "concepts": [
+      "Nation",
+      "identity",
+      "sovereignty",
+      "liberalism",
+      "unification"
+    ],
+    "notes": "Nineteenth-century nationalism linked political sovereignty with shared collective identity. Unification movements in Italy and Germany combined political organisation, conflict and diplomacy, while multiethnic empires faced tensions. National identity was shaped by institutions, culture and power.",
+    "practice": [
+      "Explain how nationalism differs from loyalty to a dynasty.",
+      "Identify two factors influencing political unification."
+    ],
+    "keywords": [
+      "Nationalism in Europe and political unification",
+      "Nation",
+      "identity",
+      "sovereignty",
+      "liberalism",
+      "unification"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-indian-freedom-movement-and-independence",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Indian freedom movement and independence",
+    "summary": "Concepts and practice covering Colonialism, protest, mass movements, civil disobedience.",
+    "concepts": [
+      "Colonialism",
+      "protest",
+      "mass movements",
+      "civil disobedience"
+    ],
+    "notes": "Colonial rule altered institutions and economy, prompting diverse efforts for political freedom. The national movement combined petitions, public organisation, non-cooperation, civil disobedience and other approaches. Independence and Partition in 1947 involved major institutional change and displacement.",
+    "practice": [
+      "Explain the idea of non-cooperation.",
+      "Compare two approaches used in the freedom movement."
+    ],
+    "keywords": [
+      "Indian freedom movement and independence",
+      "Colonialism",
+      "protest",
+      "mass movements",
+      "civil disobedience"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-industrialisation-trade-and-global-interdependence",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Industrialisation, trade and global interdependence",
+    "summary": "Concepts and practice covering Factories, labour, commodities, colonial economy, networks.",
+    "concepts": [
+      "Factories",
+      "labour",
+      "commodities",
+      "colonial economy",
+      "networks"
+    ],
+    "notes": "Industrial production expanded through changing technology, labour organisation and access to markets. Global connections brought goods, capital and people together but distributed benefits unevenly. Changes in transport and communication affected trade costs and political power.",
+    "practice": [
+      "Explain how railway networks influenced trade.",
+      "Describe one possible effect of industrialisation on domestic producers."
+    ],
+    "keywords": [
+      "Industrialisation, trade and global interdependence",
+      "Factories",
+      "labour",
+      "commodities",
+      "colonial economy",
+      "networks"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-print-media-and-changing-public-life",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Print, media and changing public life",
+    "summary": "Concepts and practice covering Print technology, literacy, public debate, primary sources.",
+    "concepts": [
+      "Print technology",
+      "literacy",
+      "public debate",
+      "primary sources"
+    ],
+    "notes": "Printing expanded access to written communication and encouraged debate, organisation and new reading audiences. Media can influence public opinion, but historians should compare publishers, purposes and audiences. Digitised material still requires source evaluation.",
+    "practice": [
+      "Compare a newspaper and personal letter as historical evidence.",
+      "Explain how literacy affects public debate."
+    ],
+    "keywords": [
+      "Print, media and changing public life",
+      "Print technology",
+      "literacy",
+      "public debate",
+      "primary sources"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-world-wars-and-international-cooperation",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "World wars and international cooperation",
+    "summary": "Concepts and practice covering Causes, alliances, consequences, peace institutions.",
+    "concepts": [
+      "Causes",
+      "alliances",
+      "consequences",
+      "peace institutions"
+    ],
+    "notes": "The World Wars arose from multiple political, economic and territorial conflicts and profoundly affected civilians and institutions. International cooperation after 1945 sought collective peace and development through organisations such as the United Nations. Analyse events in context and avoid single-cause explanations.",
+    "practice": [
+      "Explain why international organisations arose after the wars.",
+      "Identify two long-term social consequences of war."
+    ],
+    "keywords": [
+      "World wars and international cooperation",
+      "Causes",
+      "alliances",
+      "consequences",
+      "peace institutions"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-historical-research-heritage-and-applied-history",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Historical research, heritage and applied history",
+    "summary": "Concepts and practice covering Historiography, archaeology, oral history, museums, tourism.",
+    "concepts": [
+      "Historiography",
+      "archaeology",
+      "oral history",
+      "museums",
+      "tourism"
+    ],
+    "notes": "Historical writing interprets evidence and can change with new sources or questions. Museums preserve and explain objects; oral accounts provide perspectives but require corroboration. Heritage conservation balances preservation, community participation and access.",
+    "practice": [
+      "Compare oral testimony with an archaeological artefact.",
+      "Explain why a heritage site needs conservation planning."
+    ],
+    "keywords": [
+      "Historical research, heritage and applied history",
+      "Historiography",
+      "archaeology",
+      "oral history",
+      "museums",
+      "tourism"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-power-sharing-federalism-and-local-democracy",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Power sharing, federalism and local democracy",
+    "summary": "Concepts and practice covering Levels of government, decentralisation, representation, diversity.",
+    "concepts": [
+      "Levels of government",
+      "decentralisation",
+      "representation",
+      "diversity"
+    ],
+    "notes": "Federalism distributes powers constitutionally between levels of government. Local institutions bring decision-making closer to communities. Power-sharing may reduce conflict and broaden representation, particularly where groups have different interests and identities.",
+    "practice": [
+      "Give one example of a local government responsibility.",
+      "Explain how federalism differs from simple administrative delegation."
+    ],
+    "keywords": [
+      "Power sharing, federalism and local democracy",
+      "Levels of government",
+      "decentralisation",
+      "representation",
+      "diversity"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-political-parties-social-equality-and-democratic-outcomes",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Political parties, social equality and democratic outcomes",
+    "summary": "Concepts and practice covering Representation, party systems, participation, inequality.",
+    "concepts": [
+      "Representation",
+      "party systems",
+      "participation",
+      "inequality"
+    ],
+    "notes": "Political parties aggregate interests, propose policies and form or challenge governments. Democracy can improve accountability and participation, yet outcomes differ with institutions and social conditions. Equality requires attention to barriers affecting gender, caste and other social groups.",
+    "practice": [
+      "Explain two functions of political parties.",
+      "Discuss one way citizens can participate beyond voting."
+    ],
+    "keywords": [
+      "Political parties, social equality and democratic outcomes",
+      "Representation",
+      "party systems",
+      "participation",
+      "inequality"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-legislature-executive-and-judiciary",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Legislature, executive and judiciary",
+    "summary": "Concepts and practice covering Parliament, President, Prime Minister, courts, separation of powers.",
+    "concepts": [
+      "Parliament",
+      "President",
+      "Prime Minister",
+      "courts",
+      "separation of powers"
+    ],
+    "notes": "Parliament debates and makes laws, the executive implements them, and courts interpret law and protect constitutional rights. In a parliamentary system the political executive depends on legislative confidence. Checks among institutions help prevent concentration of power.",
+    "practice": [
+      "Compare executive and legislative functions.",
+      "Explain why judicial independence supports the rule of law."
+    ],
+    "keywords": [
+      "Legislature, executive and judiciary",
+      "Parliament",
+      "President",
+      "Prime Minister",
+      "courts",
+      "separation of powers"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-resources-forests-and-water-management",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Resources, forests and water management",
+    "summary": "Concepts and practice covering Resource planning, soil, renewable resource, conservation.",
+    "concepts": [
+      "Resource planning",
+      "soil",
+      "renewable resource",
+      "conservation"
+    ],
+    "notes": "Resources become useful through knowledge, technology and institutions. Sustainable management considers regeneration, equitable access and environmental effects. Watershed management can reduce soil erosion and improve infiltration. Forest conservation maintains biodiversity and livelihoods.",
+    "practice": [
+      "Compare renewable and nonrenewable resources.",
+      "Explain how ground cover affects runoff and erosion."
+    ],
+    "keywords": [
+      "Resources, forests and water management",
+      "Resource planning",
+      "soil",
+      "renewable resource",
+      "conservation"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-agriculture-and-food-systems",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Agriculture and food systems",
+    "summary": "Concepts and practice covering Crops, climate, irrigation, farming methods, sustainability.",
+    "concepts": [
+      "Crops",
+      "climate",
+      "irrigation",
+      "farming methods",
+      "sustainability"
+    ],
+    "notes": "Agriculture depends on soil, temperature, water, labour and markets. Crop choice varies across climate and seasons. Irrigation can stabilise supply but poorly managed systems may cause water depletion or salinisation. Mixed cropping and soil conservation can support resilience.",
+    "practice": [
+      "Explain why crop distribution varies geographically.",
+      "Compare two benefits and risks of intensive cultivation."
+    ],
+    "keywords": [
+      "Agriculture and food systems",
+      "Crops",
+      "climate",
+      "irrigation",
+      "farming methods",
+      "sustainability"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-minerals-manufacturing-and-transport",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Minerals, manufacturing and transport",
+    "summary": "Concepts and practice covering Raw materials, industry location, rail, road, ports, value addition.",
+    "concepts": [
+      "Raw materials",
+      "industry location",
+      "rail",
+      "road",
+      "ports",
+      "value addition"
+    ],
+    "notes": "Industrial locations reflect raw materials, energy, labour, markets and infrastructure. Transport networks connect producers and consumers and shape regional development. Sustainable industry considers waste, emissions, working conditions and long-term resource use.",
+    "practice": [
+      "Explain why industries often cluster near transport routes.",
+      "Describe the difference between a raw material and a manufactured product."
+    ],
+    "keywords": [
+      "Minerals, manufacturing and transport",
+      "Raw materials",
+      "industry location",
+      "rail",
+      "road",
+      "ports",
+      "value addition"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-comparative-regional-geography",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Comparative regional geography",
+    "summary": "Concepts and practice covering Relief, climate, population, settlement, regional comparison.",
+    "concepts": [
+      "Relief",
+      "climate",
+      "population",
+      "settlement",
+      "regional comparison"
+    ],
+    "notes": "Compare regions using consistent indicators such as relief, rainfall, population density and economic activity. India's and Brazil's varied landforms and climatic zones influence agriculture and settlements. Avoid inferring a whole country's conditions from one locality.",
+    "practice": [
+      "Choose two indicators for comparing regions.",
+      "Explain how relief and climate influence settlement patterns."
+    ],
+    "keywords": [
+      "Comparative regional geography",
+      "Relief",
+      "climate",
+      "population",
+      "settlement",
+      "regional comparison"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-topographic-maps-and-environmental-fieldwork",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Topographic maps and environmental fieldwork",
+    "summary": "Concepts and practice covering Contours, grid references, distance, land use, observation.",
+    "concepts": [
+      "Contours",
+      "grid references",
+      "distance",
+      "land use",
+      "observation"
+    ],
+    "notes": "Topographic maps represent height and features through contours and symbols. Closely spaced contours show steeper slopes; stream direction follows elevation. Fieldwork connects map interpretation with observations and measured evidence. Record source, date and method.",
+    "practice": [
+      "Explain how a valley appears on a contour map.",
+      "Plan a small field survey of local land use."
+    ],
+    "keywords": [
+      "Topographic maps and environmental fieldwork",
+      "Contours",
+      "grid references",
+      "distance",
+      "land use",
+      "observation"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-economic-development-and-sectors",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Economic development and sectors",
+    "summary": "Concepts and practice covering Income, health, education, primary, secondary, tertiary sectors.",
+    "concepts": [
+      "Income",
+      "health",
+      "education",
+      "primary, secondary, tertiary sectors"
+    ],
+    "notes": "Development includes well-being, education, health and opportunity, not only total income. Per capita income averages economic output or income per person and hides distribution. Economic sectors differ by activity; interdependence means services often support farming and industry.",
+    "practice": [
+      "Explain why income alone is an incomplete development indicator.",
+      "Classify farming, automobile manufacturing and teaching by sector."
+    ],
+    "keywords": [
+      "Economic development and sectors",
+      "Income",
+      "health",
+      "education",
+      "primary, secondary, tertiary sectors"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-money-banking-and-credit",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Money, banking and credit",
+    "summary": "Concepts and practice covering Medium of exchange, deposits, interest, formal and informal credit.",
+    "concepts": [
+      "Medium of exchange",
+      "deposits",
+      "interest",
+      "formal and informal credit"
+    ],
+    "notes": "Money reduces the need for barter by serving as a common exchange medium. Banks accept deposits and provide loans under conditions. Borrowers compare interest, repayment schedules and risk; credit can fund production but excessive debt can create hardship.",
+    "practice": [
+      "Explain how money solves the double coincidence of wants.",
+      "Compare formal lending with informal credit."
+    ],
+    "keywords": [
+      "Money, banking and credit",
+      "Medium of exchange",
+      "deposits",
+      "interest",
+      "formal and informal credit"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-social-studies-globalisation-and-consumer-awareness",
+    "grade": 10,
+    "subject": "Social Studies",
+    "title": "Globalisation and consumer awareness",
+    "summary": "Concepts and practice covering Trade, investment, multinational firms, consumer information.",
+    "concepts": [
+      "Trade",
+      "investment",
+      "multinational firms",
+      "consumer information"
+    ],
+    "notes": "Globalisation increases cross-border movement of goods, services, finance and information. Its effects vary across workers, producers and consumers. Consumer awareness includes comparing reliable product information, retaining proof of purchase and using appropriate complaint mechanisms.",
+    "practice": [
+      "Describe one benefit and one risk of global competition.",
+      "Explain why independent product information is useful."
+    ],
+    "keywords": [
+      "Globalisation and consumer awareness",
+      "Trade",
+      "investment",
+      "multinational firms",
+      "consumer information"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-History-Civics.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/03/ICSE-Geography.pdf"
+    ]
+  },
+  {
+    "id": "g10-english-critical-reading-and-synthesis",
+    "grade": 10,
+    "subject": "English",
+    "title": "Critical reading and synthesis",
+    "summary": "Concepts and practice covering Inference, evidence, bias, summarisation, comparison.",
+    "concepts": [
+      "Inference",
+      "evidence",
+      "bias",
+      "summarisation",
+      "comparison"
+    ],
+    "notes": "Critical reading identifies claims and checks the evidence used to support them. Compare multiple sources by purpose, reasoning and omitted information. A good summary retains the central idea without copying long passages or introducing unsupported details.",
+    "practice": [
+      "Compare viewpoints in two short articles on the same issue.",
+      "Summarise an informational paragraph in two sentences."
+    ],
+    "keywords": [
+      "Critical reading and synthesis",
+      "Inference",
+      "evidence",
+      "bias",
+      "summarisation",
+      "comparison"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/02/2.-English.pdf"
+    ]
+  },
+  {
+    "id": "g10-english-advanced-grammar-and-editing",
+    "grade": 10,
+    "subject": "English",
+    "title": "Advanced grammar and editing",
+    "summary": "Concepts and practice covering Reported speech, modal verbs, determiners, agreement, transformation.",
+    "concepts": [
+      "Reported speech",
+      "modal verbs",
+      "determiners",
+      "agreement",
+      "transformation"
+    ],
+    "notes": "Reported speech often changes pronouns, time expressions and sometimes tense depending on context. Modals express ability, possibility or obligation. Editing checks grammar, punctuation and meaning. For example, direct 'I am ready,' becomes 'She said that she was ready' in a past reporting context.",
+    "practice": [
+      "Convert a direct speech sentence into reported speech.",
+      "Correct errors in a short paragraph involving tense and agreement."
+    ],
+    "keywords": [
+      "Advanced grammar and editing",
+      "Reported speech",
+      "modal verbs",
+      "determiners",
+      "agreement",
+      "transformation"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/02/2.-English.pdf"
+    ]
+  },
+  {
+    "id": "g10-english-argument-analytical-paragraphs-and-formal-writing",
+    "grade": 10,
+    "subject": "English",
+    "title": "Argument, analytical paragraphs and formal writing",
+    "summary": "Concepts and practice covering Thesis, logical evidence, counterargument, letter, article.",
+    "concepts": [
+      "Thesis",
+      "logical evidence",
+      "counterargument",
+      "letter",
+      "article"
+    ],
+    "notes": "Construct a clear claim followed by evidence and an explanation linking it to the claim. An analytical paragraph uses data selectively and avoids invented causes. Formal communications use concise subject lines, suitable register and respectful language.",
+    "practice": [
+      "Write an analytical paragraph comparing two fictional survey results.",
+      "Draft a formal letter requesting improvement to a community service."
+    ],
+    "keywords": [
+      "Argument, analytical paragraphs and formal writing",
+      "Thesis",
+      "logical evidence",
+      "counterargument",
+      "letter",
+      "article"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/02/2.-English.pdf"
+    ]
+  },
+  {
+    "id": "g10-english-literary-criticism-and-drama",
+    "grade": 10,
+    "subject": "English",
+    "title": "Literary criticism and drama",
+    "summary": "Concepts and practice covering Conflict, irony, dialogue, symbolism, character change.",
+    "concepts": [
+      "Conflict",
+      "irony",
+      "dialogue",
+      "symbolism",
+      "character change"
+    ],
+    "notes": "Literary analysis explores how form and language produce meaning. Conflict may be internal or external. Dramatic irony occurs when an audience knows something a character does not. Cite only relevant short details from the supplied material, and explain their effects.",
+    "practice": [
+      "Explain how an original scene could use dramatic irony.",
+      "Compare explicit and implicit characterisation."
+    ],
+    "keywords": [
+      "Literary criticism and drama",
+      "Conflict",
+      "irony",
+      "dialogue",
+      "symbolism",
+      "character change"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx",
+      "https://cisce.org/wp-content/uploads/2025/02/2.-English.pdf"
+    ]
+  },
+  {
+    "id": "g10-hindi-advanced-grammar-editing",
+    "grade": 10,
+    "subject": "Hindi",
+    "title": "उन्नत व्याकरण और भाषिक शुद्धता",
+    "summary": "इस अध्ययन अध्याय में समास, संधि, मुहावरा, वाच्य, वाक्य-परिवर्तन का अभ्यास करें।",
+    "concepts": [
+      "समास",
+      "संधि",
+      "मुहावरा",
+      "वाच्य",
+      "वाक्य-परिवर्तन"
+    ],
+    "notes": "समास में दो या अधिक पद मिलकर संक्षिप्त शब्द बनाते हैं, जैसे राजपुत्र अर्थात राजा का पुत्र। वाच्य बदलते समय मूल अर्थ सुरक्षित रखना चाहिए। मुहावरे का अर्थ प्रायः शब्दशः नहीं बल्कि प्रचलित भाव से समझा जाता है।",
+    "practice": [
+      "तीन समस्त पदों का विग्रह कीजिए।",
+      "कर्तृवाच्य के एक वाक्य को कर्मवाच्य में बदलिए।"
+    ],
+    "keywords": [
+      "उन्नत व्याकरण और भाषिक शुद्धता",
+      "समास",
+      "संधि",
+      "मुहावरा",
+      "वाच्य",
+      "वाक्य-परिवर्तन"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g10-hindi-critical-literature-formal-writing",
+    "grade": 10,
+    "subject": "Hindi",
+    "title": "साहित्यिक विवेचन एवं औपचारिक लेखन",
+    "summary": "इस अध्ययन अध्याय में भावार्थ, रस, अलंकार, पत्र, विज्ञापन, अनुच्छेद का अभ्यास करें।",
+    "concepts": [
+      "भावार्थ",
+      "रस",
+      "अलंकार",
+      "पत्र",
+      "विज्ञापन",
+      "अनुच्छेद"
+    ],
+    "notes": "किसी कविता या गद्यांश का भावार्थ लिखते समय उसके केंद्रीय भाव और भाषा के प्रभाव को स्पष्ट करें। औपचारिक पत्र में विषय, संबोधन, तथ्य और विनम्र निवेदन व्यवस्थित रखें। विज्ञापन में आवश्यक विवरण संक्षेप और स्पष्टता से प्रस्तुत करें।",
+    "practice": [
+      "मौलिक दो पंक्तियों में उपमा का प्रयोग कीजिए।",
+      "नगर में स्वच्छता की समस्या पर औपचारिक पत्र लिखिए।"
+    ],
+    "keywords": [
+      "साहित्यिक विवेचन एवं औपचारिक लेखन",
+      "भावार्थ",
+      "रस",
+      "अलंकार",
+      "पत्र",
+      "विज्ञापन",
+      "अनुच्छेद"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g10-marathi-advanced-grammar",
+    "grade": 10,
+    "subject": "Marathi",
+    "title": "प्रगत मराठी व्याकरण",
+    "summary": "या अभ्यास प्रकरणात समास, वाक्यप्रकार, वाक्प्रचार, शब्दसिद्धी, अलंकार यांचा अभ्यास करा.",
+    "concepts": [
+      "समास",
+      "वाक्यप्रकार",
+      "वाक्प्रचार",
+      "शब्दसिद्धी",
+      "अलंकार"
+    ],
+    "notes": "समासामुळे दोन किंवा अधिक शब्दांचा संक्षिप्त शब्द होतो. वाक्यप्रकार ओळखताना आशय व उद्देश लक्षात घ्यावा. वाक्प्रचाराचा अर्थ वापराच्या संदर्भातून समजतो. भाषिक शुद्धतेसाठी योग्य शब्दरूप व विरामचिन्हे वापरावीत.",
+    "practice": [
+      "दोन समस्त शब्दांचा विग्रह करा.",
+      "एका विधानार्थी वाक्याचे प्रश्नार्थी रूप करा."
+    ],
+    "keywords": [
+      "प्रगत मराठी व्याकरण",
+      "समास",
+      "वाक्यप्रकार",
+      "वाक्प्रचार",
+      "शब्दसिद्धी",
+      "अलंकार"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Marathi_SecP1_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g10-marathi-literature-advanced-writing",
+    "grade": 10,
+    "subject": "Marathi",
+    "title": "साहित्य आकलन आणि प्रगत लेखन",
+    "summary": "या अभ्यास प्रकरणात भावार्थ, आशय, निबंध, बातमी, औपचारिक पत्र यांचा अभ्यास करा.",
+    "concepts": [
+      "भावार्थ",
+      "आशय",
+      "निबंध",
+      "बातमी",
+      "औपचारिक पत्र"
+    ],
+    "notes": "साहित्याचा भावार्थ स्वतःच्या शब्दांत मांडताना लेखकाचा मुद्दा, पात्रांची कृती व भाषाशैली यांचे निरीक्षण करावे. बातमीमध्ये महत्त्वाची माहिती आधी द्यावी. निबंधात मुद्द्यांची तार्किक मांडणी करावी.",
+    "practice": [
+      "पर्यावरण संवर्धनावर लघुनिबंध लिहा.",
+      "अभ्यासिकेच्या सुविधेसाठी अर्ज लिहा."
+    ],
+    "keywords": [
+      "साहित्य आकलन आणि प्रगत लेखन",
+      "भावार्थ",
+      "आशय",
+      "निबंध",
+      "बातमी",
+      "औपचारिक पत्र"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Marathi_SecP1_2026-27.pdf",
+      "https://books.ebalbharati.in/ebook.aspx"
+    ]
+  },
+  {
+    "id": "g10-computer-science-object-oriented-programming-and-methods",
+    "grade": 10,
+    "subject": "Computer Science",
+    "title": "Object-oriented programming and methods",
+    "summary": "Concepts and practice covering Class design, constructors, method parameters, return values.",
+    "concepts": [
+      "Class design",
+      "constructors",
+      "method parameters",
+      "return values"
+    ],
+    "notes": "Constructors prepare an object's initial state. Methods receive parameters and optionally return results. Encapsulation limits unrestricted access to data; methods can enforce valid state. Separate computation from input and output to make programs reusable.",
+    "practice": [
+      "Design a Circle class that stores radius and computes area.",
+      "Explain the difference between a parameter and an argument."
+    ],
+    "keywords": [
+      "Object-oriented programming and methods",
+      "Class design",
+      "constructors",
+      "method parameters",
+      "return values"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/18.-Computer-Applications.pdf",
+      "https://cbseacademic.nic.in/skill-education-curriculum.html"
+    ]
+  },
+  {
+    "id": "g10-computer-science-arrays-strings-and-program-tracing",
+    "grade": 10,
+    "subject": "Computer Science",
+    "title": "Arrays, strings and program tracing",
+    "summary": "Concepts and practice covering Index, traversal, search, string methods, error handling.",
+    "concepts": [
+      "Index",
+      "traversal",
+      "search",
+      "string methods",
+      "error handling"
+    ],
+    "notes": "An array keeps multiple values under one reference; many languages use zero-based indexing. A linear search examines sequential elements. Strings represent character sequences and can be compared or transformed using defined operations. Trace loop counters carefully to prevent index errors.",
+    "practice": [
+      "Write pseudocode to find the maximum value in an array.",
+      "Trace a loop counting vowels in the string 'education'."
+    ],
+    "keywords": [
+      "Arrays, strings and program tracing",
+      "Index",
+      "traversal",
+      "search",
+      "string methods",
+      "error handling"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/18.-Computer-Applications.pdf",
+      "https://cbseacademic.nic.in/skill-education-curriculum.html"
+    ]
+  },
+  {
+    "id": "g10-computer-science-web-documents-and-networking",
+    "grade": 10,
+    "subject": "Computer Science",
+    "title": "Web documents and networking",
+    "summary": "Concepts and practice covering HTML structure, links, CSS, browser-server model.",
+    "concepts": [
+      "HTML structure",
+      "links",
+      "CSS",
+      "browser-server model"
+    ],
+    "notes": "HTML describes document structure, CSS controls presentation, and links connect resources. In a web request a client asks a server for a resource; the response includes a status code and content. Use semantic headings and meaningful link labels for accessibility.",
+    "practice": [
+      "Create a simple HTML outline for a study page.",
+      "Explain the difference between HTML and CSS."
+    ],
+    "keywords": [
+      "Web documents and networking",
+      "HTML structure",
+      "links",
+      "CSS",
+      "browser-server model"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/18.-Computer-Applications.pdf",
+      "https://cbseacademic.nic.in/skill-education-curriculum.html"
+    ]
+  },
+  {
+    "id": "g10-computer-science-spreadsheets-databases-and-information-management",
+    "grade": 10,
+    "subject": "Computer Science",
+    "title": "Spreadsheets, databases and information management",
+    "summary": "Concepts and practice covering Cell reference, formula, table, primary key, query.",
+    "concepts": [
+      "Cell reference",
+      "formula",
+      "table",
+      "primary key",
+      "query"
+    ],
+    "notes": "Spreadsheets perform calculations while relational databases store structured records and support queries. A primary key uniquely identifies each record. Filtering returns records matching a condition. Data validation reduces inconsistent input; backups protect against accidental loss.",
+    "practice": [
+      "Design a table for books with an appropriate primary key.",
+      "Describe a query that returns books published after 2020."
+    ],
+    "keywords": [
+      "Spreadsheets, databases and information management",
+      "Cell reference",
+      "formula",
+      "table",
+      "primary key",
+      "query"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/18.-Computer-Applications.pdf",
+      "https://cbseacademic.nic.in/skill-education-curriculum.html"
+    ]
+  },
+  {
+    "id": "g10-computer-science-responsible-ai-and-data-analysis",
+    "grade": 10,
+    "subject": "Computer Science",
+    "title": "Responsible AI and data analysis",
+    "summary": "Concepts and practice covering Dataset, features, classification, quality, bias, privacy.",
+    "concepts": [
+      "Dataset",
+      "features",
+      "classification",
+      "quality",
+      "bias",
+      "privacy"
+    ],
+    "notes": "A classification system learns or applies patterns to assign categories. Training examples and evaluation examples should be kept separate when assessing model performance. Biased or incomplete data can produce unfair errors. Protect sensitive data and verify important automated results.",
+    "practice": [
+      "Explain why a model should be evaluated on unseen examples.",
+      "Describe how missing values could affect a dataset."
+    ],
+    "keywords": [
+      "Responsible AI and data analysis",
+      "Dataset",
+      "features",
+      "classification",
+      "quality",
+      "bias",
+      "privacy"
+    ],
+    "sourceRefs": [
+      "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+      "https://cisce.org/wp-content/uploads/2025/02/18.-Computer-Applications.pdf",
+      "https://cbseacademic.nic.in/skill-education-curriculum.html"
+    ]
+  }
+]
