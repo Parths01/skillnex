@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { ClipboardList, RefreshCw } from 'lucide-react'
 import { useAuth } from '../../context/auth-context'
 import { listAssignments, submitAssignment } from '../../services/assignmentApi'
@@ -6,6 +6,7 @@ import { listAssignments, submitAssignment } from '../../services/assignmentApi'
 const formatDate = value => value ? new Date(value).toLocaleString() : 'Not set'
 
 function HomeworkCard({ item, onSubmitted }) {
+  const responseId = useId()
   const [text, setText] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -30,7 +31,7 @@ function HomeworkCard({ item, onSubmitted }) {
       <div style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', padding: '12px 0' }}>{submission.text}</div>
       {submission.score == null ? <p>Waiting for teacher review.</p> : <><strong>Marks: {submission.score} / {item.maxMarks}</strong><p style={{ whiteSpace: 'pre-wrap' }}>{submission.feedback || 'No additional feedback provided.'}</p></>}
     </section> : late ? <p>Submission deadline passed. New submissions are closed.</p> : <form onSubmit={submit}>
-      <label className="form-group">Your homework response <textarea className="form-input" rows={6} maxLength={12000} required value={text} onChange={e => setText(e.target.value)} /></label>
+      <div className="form-group"><label htmlFor={responseId}>Your homework response</label><textarea id={responseId} className="form-input" rows={6} maxLength={12000} required value={text} onChange={e => setText(e.target.value)} /></div>
       <p style={{ color: 'var(--text-muted)', fontSize: 12 }}>Text only. Your submitted response is final and can be reviewed by your assigned teacher.</p>
       {error && <p role="alert">{error}</p>}
       <button className="btn-primary" type="submit" disabled={saving || !text.trim()}>{saving ? 'Submitting…' : 'Submit homework'}</button>

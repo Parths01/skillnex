@@ -14,6 +14,7 @@ const API_URL = 'http://127.0.0.1:8080'
 // No request is mocked, retried on 429, or given a spoofed client address.
 const WINDOW_MS = 61_000
 const MAX_API_STARTS = 42
+const ACTION_TIMEOUT_MS = 75_000
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms))
 const expect = playwrightExpect.configure({ timeout: WINDOW_MS + 10_000 })
 let starts = []
@@ -41,6 +42,8 @@ function recordRateFailure(response) {
 }
 
 async function paceContext(context) {
+  context.setDefaultTimeout(ACTION_TIMEOUT_MS)
+  context.setDefaultNavigationTimeout(ACTION_TIMEOUT_MS)
   context.on('response', recordRateFailure)
   await context.route(API_URL + '/api/**', async route => {
     await reserveApiSlot()
@@ -103,6 +106,16 @@ async function enrollLearner(request, headers, learner, classId) {
     headers, data: { studentId: learner.id, classId },
   })
   expect(enrollment.status()).toBe(201)
+}
+
+async function chooseOption(select, value) {
+  // Assert the exact accessible native select and the expected authorized
+  // option before selecting; avoid an opaque action wait on a missing label.
+  await expect(select).toBeVisible()
+  await expect(select).toBeEnabled()
+  await expect(select.locator(`option[value="${value}"]`)).toHaveCount(1)
+  await select.selectOption(String(value), { timeout: ACTION_TIMEOUT_MS })
+  await expect(select).toHaveValue(String(value))
 }
 
 async function browserSignIn(page, credentials) {
@@ -192,7 +205,9 @@ test('teacher sees assigned classes and analytics and publishes a reviewed draft
 test('teacher shares approved class material, homework and announcements only with enrolled learners', async ({ page, browser, request, baseURL }) => {
   // The existing dev fixture supplies a teacher and assigned class. Only the
   // two randomized test learners and synthetic academic records are created.
-  test.setTimeout(300_000)
+  // The three real role workflows may span several actual 60-second
+  // rate-limit windows. Every action is independently bounded at 75s.
+  test.setTimeout(420_000)
   const teacherCredentials = { email: 'amit.teacher@skillnex.com', password: seedPassword }
   const { session: teacher, headers: teacherHeaders } = await sessionFor(request, teacherCredentials)
   const { headers: adminHeaders } = await seedAdmin(request)
@@ -272,6 +287,7 @@ test('teacher shares approved class material, homework and announcements only wi
       const { headers: enrolledHeaders } = await sessionFor(request, enrolled.credentials)
       const withdrawn = await apiCall(request, 'get', API_URL + '/api/material-publications/student/' + publication.materialId, { headers: enrolledHeaders })
       expect(withdrawn.status()).toBe(404)
+      console.log('[real-e2e] material publication, enrollment boundary and withdrawal verified')
     })
 
     await test.step('publish homework, receive a response, and return private feedback', async () => {
@@ -280,9 +296,10 @@ test('teacher shares approved class material, homework and announcements only wi
       const feedback = 'Good use of the definition and a valid example.'
       await page.goto('/assignments')
       await expect(page.getByRole('heading', { name: 'Homework assignments' })).toBeVisible()
-      await page.getByRole('button', { name: 'Create homework' }).click()
-      await page.getByLabel('Class', { exact: true }).selectOption(String(subject.classId))
-      await page.getByLabel('Subject', { exact: true }).selectOption(String(subject.id))
+      await page.getByRole('button', { name: 'Create homework', exact: true }).click()
+      await expect(page.getByRole('heading', { name: 'New homework draft', exact: true })).toBeVisible()
+      await chooseOption(page.getByRole('combobox', { name: 'Class', exact: true }), subject.classId)
+      await chooseOption(page.getByRole('combobox', { name: 'Subject', exact: true }), subject.id)
       await page.getByLabel('Title', { exact: true }).fill(title)
       await page.getByLabel('Instructions', { exact: true }).fill('Explain why twelve is an even integer.')
       const nextDay = new Date(Date.now() + 24 * 60 * 60 * 1000)
@@ -299,20 +316,23 @@ test('teacher shares approved class material, homework and announcements only wi
       await expect(studentPage.getByRole('heading', { name: title, exact: true })).toHaveCount(0)
       await teacherCard.getByRole('button', { name: 'Publish homework' }).click()
       await expect(teacherCard.getByText('Published', { exact: true })).toBeVisible()
+      console.log('[real-e2e] homework draft visibility and published state verified')
 
       await studentPage.reload()
       const studentCard = studentPage.getByRole('article').filter({ has: studentPage.getByRole('heading', { name: title, exact: true }) })
-      await studentCard.getByLabel('Your homework response').fill(answer)
+      await expect(studentCard.getByRole('heading', { name: title, exact: true })).toBeVisible()
+      await studentCard.getByRole('textbox', { name: 'Your homework response', exact: true }).fill(answer)
       await studentCard.getByRole('button', { name: 'Submit homework' }).click()
       await expect(studentCard.getByText('Waiting for teacher review.')).toBeVisible()
       await expect(studentCard.getByText(answer, { exact: true })).toBeVisible()
+      console.log('[real-e2e] learner homework submission verified')
 
       await page.reload()
       await teacherCard.getByRole('button', { name: /Review submissions/ }).click()
       const gradeCard = page.getByRole('article').filter({ has: page.getByRole('heading', { name: enrolled.credentials.fullName, exact: true }) })
       await expect(gradeCard.getByText(answer, { exact: true })).toBeVisible()
-      await gradeCard.getByLabel('Marks for ' + enrolled.credentials.fullName).fill('8')
-      await gradeCard.getByLabel('Private feedback').fill(feedback)
+      await gradeCard.getByRole('spinbutton', { name: 'Marks for ' + enrolled.credentials.fullName, exact: true }).fill('8')
+      await gradeCard.getByRole('textbox', { name: 'Private feedback', exact: true }).fill(feedback)
       await gradeCard.getByRole('button', { name: 'Save grade and feedback' }).click()
       await expect(gradeCard.getByText(/8 \/ 10 marks/)).toBeVisible()
       await studentPage.reload()
@@ -322,6 +342,7 @@ test('teacher shares approved class material, homework and announcements only wi
       await expect(outsidePage.getByText('No homework on this page')).toBeVisible()
       await expect(outsidePage.getByText(title, { exact: true })).toHaveCount(0)
       await expect(outsidePage.getByText(feedback, { exact: true })).toHaveCount(0)
+      console.log('[real-e2e] homework marks, private feedback and outsider boundary verified')
     })
 
     await test.step('publish a class deadline announcement and withdraw it', async () => {
@@ -329,13 +350,14 @@ test('teacher shares approved class material, homework and announcements only wi
       const message = 'Revise the definition of even integers before the next class.'
       await page.goto('/announcements')
       await expect(page.getByRole('heading', { name: 'Announcements & deadlines' })).toBeVisible()
-      await page.getByRole('button', { name: 'New announcement' }).click()
-      await page.getByLabel('Class *', { exact: true }).selectOption(String(subject.classId))
+      await page.getByRole('button', { name: 'New announcement', exact: true }).click()
+      await expect(page.getByRole('heading', { name: 'Publish a class announcement', exact: true })).toBeVisible()
+      await chooseOption(page.getByRole('combobox', { name: 'Class *', exact: true }), subject.classId)
       await page.getByLabel('Title *', { exact: true }).fill(title)
       await page.getByLabel('Message *', { exact: true }).fill(message)
       const tomorrowIST = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' })
         .format(new Date(Date.now() + 24 * 60 * 60 * 1000))
-      await page.getByLabel(/Due date \(optional, IST\)/).fill(tomorrowIST)
+      await page.getByLabel('Due date (optional, IST)', { exact: true }).fill(tomorrowIST)
       await page.getByRole('button', { name: 'Publish announcement' }).click()
       await expect(page.getByText('Announcement published in the class feed.')).toBeVisible()
       const announcement = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title, exact: true }) })
@@ -349,6 +371,7 @@ test('teacher shares approved class material, homework and announcements only wi
       await outsidePage.goto('/announcements')
       await expect(outsidePage.getByRole('heading', { name: 'No announcements yet' })).toBeVisible()
       await expect(outsidePage.getByText(title, { exact: true })).toHaveCount(0)
+      console.log('[real-e2e] class announcement deadline and audience verified')
 
       page.once('dialog', dialog => dialog.accept())
       await announcement.getByRole('button', { name: 'Withdraw announcement' }).click()
@@ -358,6 +381,7 @@ test('teacher shares approved class material, homework and announcements only wi
       await expect(studentPage.getByText('Loading class announcements…')).toHaveCount(0)
       await expect(studentPage.getByRole('heading', { name: 'Announcements are unavailable' })).toHaveCount(0)
       await expect(studentPage.getByRole('heading', { name: title, exact: true })).toHaveCount(0)
+      console.log('[real-e2e] class announcement withdrawal verified')
     })
   } finally {
     await studentContext.close()

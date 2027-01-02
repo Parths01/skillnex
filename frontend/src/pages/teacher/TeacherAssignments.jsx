@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { ClipboardList, Plus, RefreshCw, CheckCircle2 } from 'lucide-react'
 import { useAuth } from '../../context/auth-context'
 import { getClasses, getSubjects } from '../../services/apiService'
@@ -17,6 +17,7 @@ function safeError(error, fallback) {
 }
 
 function GradeCard({ item, assignment, onSaved }) {
+  const fieldId = useId()
   const [score, setScore] = useState(item.score == null ? '' : String(item.score))
   const [feedback, setFeedback] = useState(item.feedback || '')
   const [saving, setSaving] = useState(false)
@@ -37,8 +38,8 @@ function GradeCard({ item, assignment, onSaved }) {
     <div style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', padding: '12px 0' }}>{item.text}</div>
     <form onSubmit={grade} style={{ display: 'grid', gap: 10 }}>
       {error && <p role="alert" style={{ color: 'var(--danger)' }}>{error}</p>}
-      <label className="form-group">Marks for {item.studentName || 'student'} <input className="form-input" type="number" min="0" max={assignment.maxMarks} value={score} required onChange={e => setScore(e.target.value)} /></label>
-      <label className="form-group">Private feedback <textarea className="form-input" rows={3} maxLength={2000} value={feedback} onChange={e => setFeedback(e.target.value)} /></label>
+      <div className="form-group"><label htmlFor={fieldId + "-marks"}>Marks for {item.studentName || 'student'}</label><input id={fieldId + "-marks"} className="form-input" type="number" min="0" max={assignment.maxMarks} value={score} required onChange={e => setScore(e.target.value)} /></div>
+      <div className="form-group"><label htmlFor={fieldId + "-feedback"}>Private feedback</label><textarea id={fieldId + "-feedback"} className="form-input" rows={3} maxLength={2000} value={feedback} onChange={e => setFeedback(e.target.value)} /></div>
       <button className="teacher-primary-btn" type="submit" disabled={saving}>{saving ? 'Saving grade…' : item.score == null ? 'Save grade and feedback' : 'Update grade and feedback'}</button>
     </form>
   </article>
@@ -50,6 +51,7 @@ export default function TeacherAssignments() {
 }
 
 function Workspace({ userId }) {
+  const fieldId = useId()
   const [items, setItems] = useState([])
   const [page, setPage] = useState(0)
   const [more, setMore] = useState(false)
@@ -147,12 +149,12 @@ function Workspace({ userId }) {
     {formOpen && <section className="teacher-panel" style={{ marginBottom: 18 }}>
       <div className="teacher-panel-heading"><h2>{editing ? 'Edit homework draft' : 'New homework draft'}</h2></div>
       <form onSubmit={submitForm} style={{ display: 'grid', gap: 12 }}>
-        <label className="form-group">Class <select className="form-input" value={form.classId} required disabled={Boolean(editing)} onChange={e => update('classId', e.target.value)}><option value="">Select class</option>{classOptions.map(cls => <option key={cls.id} value={cls.id}>{cls.name}</option>)}</select></label>
-        <label className="form-group">Subject <select className="form-input" value={form.subjectId} required disabled={Boolean(editing)} onChange={e => update('subjectId', e.target.value)}><option value="">Select subject</option>{subjects.filter(subject => String(subject.classId) === form.classId).map(subject => <option key={subject.id} value={subject.id}>{subject.name}</option>)}</select></label>
-        <label className="form-group">Title <input className="form-input" maxLength={160} required value={form.title} onChange={e => update('title', e.target.value)} /></label>
-        <label className="form-group">Instructions <textarea className="form-input" rows={5} maxLength={8000} required value={form.instructions} onChange={e => update('instructions', e.target.value)} /></label>
-        <label className="form-group">Due date and time (local) <input className="form-input" type="datetime-local" required value={form.dueAt} onChange={e => update('dueAt', e.target.value)} /></label>
-        <label className="form-group">Maximum marks <input className="form-input" type="number" min="1" max="1000" required value={form.maxMarks} onChange={e => update('maxMarks', e.target.value)} /></label>
+        <div className="form-group"><label htmlFor={fieldId + "-class"}>Class</label><select id={fieldId + "-class"} className="form-input" value={form.classId} required disabled={Boolean(editing)} onChange={e => update('classId', e.target.value)}><option value="">Select class</option>{classOptions.map(cls => <option key={cls.id} value={cls.id}>{cls.name}</option>)}</select></div>
+        <div className="form-group"><label htmlFor={fieldId + "-subject"}>Subject</label><select id={fieldId + "-subject"} className="form-input" value={form.subjectId} required disabled={Boolean(editing)} onChange={e => update('subjectId', e.target.value)}><option value="">Select subject</option>{subjects.filter(subject => String(subject.classId) === form.classId).map(subject => <option key={subject.id} value={subject.id}>{subject.name}</option>)}</select></div>
+        <div className="form-group"><label htmlFor={fieldId + "-title"}>Title</label><input id={fieldId + "-title"} className="form-input" maxLength={160} required value={form.title} onChange={e => update('title', e.target.value)} /></div>
+        <div className="form-group"><label htmlFor={fieldId + "-instructions"}>Instructions</label><textarea id={fieldId + "-instructions"} className="form-input" rows={5} maxLength={8000} required value={form.instructions} onChange={e => update('instructions', e.target.value)} /></div>
+        <div className="form-group"><label htmlFor={fieldId + "-due-date"}>Due date and time (local)</label><input id={fieldId + "-due-date"} className="form-input" type="datetime-local" required value={form.dueAt} onChange={e => update('dueAt', e.target.value)} /></div>
+        <div className="form-group"><label htmlFor={fieldId + "-max-marks"}>Maximum marks</label><input id={fieldId + "-max-marks"} className="form-input" type="number" min="1" max="1000" required value={form.maxMarks} onChange={e => update('maxMarks', e.target.value)} /></div>
         <div className="teacher-header-actions"><button type="submit" className="teacher-primary-btn" disabled={busy}>{busy ? 'Saving…' : 'Save draft'}</button><button type="button" className="teacher-outline-btn" disabled={busy} onClick={() => { setFormOpen(false); setActionError('') }}>Cancel</button></div>
       </form>
     </section>}
