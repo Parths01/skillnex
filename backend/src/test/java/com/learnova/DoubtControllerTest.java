@@ -50,7 +50,7 @@ public class DoubtControllerTest {
     @WithMockUser(username = "student@skillnex.com", roles = "STUDENT")
     public void testGetDoubts() throws Exception {
         Long studentId = userRepository.findByEmail("student@skillnex.com").orElseThrow().getId();
-        mockMvc.perform(get("/api/doubts/student/{studentId}", studentId)
+        perform(get("/api/doubts/student/{studentId}", studentId)
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").isArray());
@@ -65,7 +65,7 @@ public class DoubtControllerTest {
                 "subjectName", "Mathematics",
                 "question", "How does the quadratic formula work?"
         );
-        mockMvc.perform(post("/api/doubts").with(user(student.getEmail()).roles("STUDENT"))
+        perform(post("/api/doubts").with(user(student.getEmail()).roles("STUDENT"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(body)))
                 .andExpect(status().isCreated())
@@ -81,9 +81,9 @@ public class DoubtControllerTest {
         ExamAttempt attempt = ExamAttempt.builder().examId(exam.getId()).studentId(student.getId()).status("in_progress").build();
         attempt.setDeadlineAt(LocalDateTime.now().plusMinutes(20));
         attempts.saveAndFlush(attempt);
-        Map<String, Object> body = Map.of("studentId", student.getId(), "subjectId", 1,
+        Map<String, Object> body = Map.of("studentId", student.getId(),
                 "subjectName", "Mathematics", "question", "How does the quadratic formula work?");
-        mockMvc.perform(post("/api/doubts").with(user(student.getEmail()).roles("STUDENT"))
+        perform(post("/api/doubts").with(user(student.getEmail()).roles("STUDENT"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(body)))
                 .andExpect(status().isForbidden())
@@ -110,16 +110,16 @@ public class DoubtControllerTest {
         enrollments.saveAndFlush(com.learnova.model.Enrollment.builder().studentId(learner.getId()).classId(classroom.getId()).build());
         var allowed = doubts.saveAndFlush(com.learnova.model.Doubt.builder().studentId(learner.getId()).subjectId(subject.getId()).question("Explain BFS").build());
         var blocked = doubts.saveAndFlush(com.learnova.model.Doubt.builder().studentId(outsider.getId()).subjectId(subject.getId()).question("Private unrelated question").build());
-        mockMvc.perform(get("/api/doubts").with(user(teacher.getEmail()).roles("TEACHER")))
+        perform(get("/api/doubts").with(user(teacher.getEmail()).roles("TEACHER")))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1)).andExpect(jsonPath("$[0].id").value(allowed.getId()));
-        mockMvc.perform(get("/api/doubts/{id}", blocked.getId()).with(user(teacher.getEmail()).roles("TEACHER")))
+        perform(get("/api/doubts/{id}", blocked.getId()).with(user(teacher.getEmail()).roles("TEACHER")))
                 .andExpect(status().isForbidden());
-        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/ai-solve", blocked.getId()).with(user(teacher.getEmail()).roles("TEACHER")))
+        perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/ai-solve", blocked.getId()).with(user(teacher.getEmail()).roles("TEACHER")))
                 .andExpect(status().isForbidden());
         var put = org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/answer", blocked.getId());
-        mockMvc.perform(put.with(user(teacher.getEmail()).roles("TEACHER")).contentType(MediaType.APPLICATION_JSON).content("{\"teacherAnswer\":\"BFS visits layers.\"}"))
+        perform(put.with(user(teacher.getEmail()).roles("TEACHER")).contentType(MediaType.APPLICATION_JSON).content("{\"teacherAnswer\":\"BFS visits layers.\"}"))
                 .andExpect(status().isForbidden());
-        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/answer", allowed.getId())
+        perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/answer", allowed.getId())
                 .with(user(teacher.getEmail()).roles("TEACHER")).contentType(MediaType.APPLICATION_JSON).content("{\"teacherAnswer\":\"BFS visits layers.\"}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.teacherAnswer").value("BFS visits layers."));
         assertTrue(notifications.findByUserIdOrderByCreatedAtDesc(learner.getId()).stream().anyMatch(n -> "doubt".equals(n.getType())));
@@ -128,18 +128,21 @@ public class DoubtControllerTest {
         var active = ExamAttempt.builder().examId(exam.getId()).studentId(learner.getId()).status("in_progress").build();
         active.setDeadlineAt(LocalDateTime.now().plusMinutes(15));
         attempts.saveAndFlush(active);
-        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/ai-solve", allowed.getId()).with(user(teacher.getEmail()).roles("TEACHER")))
+        perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/ai-solve", allowed.getId()).with(user(teacher.getEmail()).roles("TEACHER")))
                 .andExpect(status().isForbidden());
-        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/answer", allowed.getId()).with(user(teacher.getEmail()).roles("TEACHER"))
+        perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/doubts/{id}/answer", allowed.getId()).with(user(teacher.getEmail()).roles("TEACHER"))
                 .contentType(MediaType.APPLICATION_JSON).content("{\"teacherAnswer\":\"Do not replace during assessment.\"}")).andExpect(status().isForbidden());
-        mockMvc.perform(post("/api/doubts").with(user(outsider.getEmail()).roles("STUDENT")).contentType(MediaType.APPLICATION_JSON)
+        perform(post("/api/doubts").with(user(outsider.getEmail()).roles("STUDENT")).contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(Map.of("question", "Explain BFS", "subjectId", subject.getId())))).andExpect(status().isForbidden());
     }
 
     @Test
     @WithMockUser(username = "student@skillnex.com", roles = "STUDENT")
     public void testStudentsCannotReadAllDoubts() throws Exception {
-        mockMvc.perform(get("/api/doubts"))
+        perform(get("/api/doubts"))
                 .andExpect(status().isForbidden());
+    }
+    private org.springframework.test.web.servlet.ResultActions perform(org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder request) throws Exception {
+        return mockMvc.perform(request.with(IsolatedMockClient.address()));
     }
 }

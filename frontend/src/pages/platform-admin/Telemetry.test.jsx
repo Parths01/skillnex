@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest'
-import { cleanup, render, screen, fireEvent } from '@testing-library/react'
+import { cleanup, render, screen, fireEvent, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MemoryRouter } from 'react-router-dom'
 import api from '../../services/apiService'
@@ -35,7 +35,7 @@ describe('admin telemetry', () => {
   })
   it('checks only admin health and does not infer API provider availability', async () => {
     render(<SystemMonitor/>)
-    expect(await screen.findByText('3 ms')).toBeInTheDocument()
+    expect(await within(screen.getByText('Database', {exact:true}).closest('.monitor-service-row')).findByText('3 ms')).toBeInTheDocument()
     expect(screen.getByText('Not configured')).toBeInTheDocument()
     expect(api.get).toHaveBeenCalledWith('/api/admin/health')
   })
