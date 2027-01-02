@@ -6,25 +6,25 @@ const features = [
   {
     icon: Brain,
     title: 'AI Study Assistant',
-    desc: 'Chat with Skillnex AI — your personal tutor available 24/7 to explain concepts and answer doubts step by step.',
+    desc: 'Ask study questions and request explanations when the AI service is configured.',
     color: '#4F46E5',
   },
   {
     icon: BookOpen,
     title: 'AI-Generated Notes',
-    desc: 'Generate summaries, key points, examples, or full explanations for supported topics using AI.',
+    desc: 'Create summaries, examples, and explanations for supported topics when AI generation is enabled.',
     color: '#0EA5E9',
   },
   {
     icon: Shield,
-    title: 'AI Proctored Exams',
-    desc: 'Take fair exams monitored by face detection and tab-switch tracking, ensuring academic integrity.',
+    title: 'Monitored Assessments',
+    desc: 'Take timed assessments that can record browser tab-switch and window-focus warnings when monitoring is enabled.',
     color: '#14B8A6',
   },
   {
     icon: Zap,
-    title: 'Instant Doubt Solving',
-    desc: 'Submit any question — AI provides clear, step-by-step answers, and teachers can add detailed follow-ups.',
+    title: 'Doubt Solver',
+    desc: 'Submit your study questions, request AI-supported explanations when available, and receive teacher follow-ups.',
     color: '#F59E0B',
   },
 ]
@@ -59,15 +59,15 @@ export default function LandingPage() {
         <div className="hero-content">
           <div className="hero-badge">
             <Star size={14} />
-            <span>AI-Powered Learning Platform</span>
+            <span>Learning workspace</span>
           </div>
           <h1 className="hero-title">
-            Learn Smarter with
-            <span className="gradient-text"> AI by Your Side</span>
+            Learn smarter,
+            <span className="gradient-text"> one topic at a time</span>
           </h1>
           <p className="hero-subtitle">
-            Skillnex combines intelligent note generation, personalized study assistance,
-            and AI-proctored exams — all in one clean learning platform for students and teachers.
+            Organize subjects, track progress, and practice assessments in a workspace for students and teachers.
+            AI-assisted study tools are available when the AI service is configured.
           </p>
           <div className="hero-cta">
             <Link to="/signup" className="btn-primary btn-lg">
@@ -83,7 +83,7 @@ export default function LandingPage() {
       {/* Features */}
       <section className="features-section">
         <h2 className="section-title">Everything You Need to Excel</h2>
-        <p className="section-subtitle">AI-powered tools designed to make learning efficient, engaging, and personalized.</p>
+        <p className="section-subtitle">Study tools for exploring topics, practicing assessments, and asking questions.</p>
         <div className="features-grid">
           {features.map(feature => {
             const FeatureIcon = feature.icon
@@ -115,7 +115,7 @@ export default function LandingPage() {
           <BookOpen size={20} />
           <span>Skillnex</span>
         </div>
-        <p>© 2026 Skillnex · AI Learning Platform</p>
+        <p>© 2026 Skillnex · Learning workspace</p>
       </footer>
     </div>
   )
