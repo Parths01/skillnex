@@ -52,6 +52,14 @@ class CheckOsvSeverityTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("1 unapproved Critical", result.stderr)
 
+    def test_clean_scanner_output_passes(self) -> None:
+        result = self.run_check("Scanning dir .\n\nNo issues found\n", scanner_status=0)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_clean_message_with_failure_status_fails_closed(self) -> None:
+        result = self.run_check("No issues found\n", scanner_status=1)
+        self.assertEqual(result.returncode, 1)
+
     def test_scanner_errors_still_fail(self) -> None:
         result = self.run_check("scanner failed", scanner_status=2)
 

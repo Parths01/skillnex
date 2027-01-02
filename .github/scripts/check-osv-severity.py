@@ -37,7 +37,10 @@ def main() -> int:
 
     summary = SUMMARY.search(report)
     if summary is None:
-        if scanner_status == 0 and re.search(r"\bno vulnerabilities\b", report, re.IGNORECASE):
+        if scanner_status == 0 and re.search(
+            r"^\s*(?:no vulnerabilities(?: found)?|no issues found)\.?\s*$",
+            report, re.IGNORECASE | re.MULTILINE,
+        ):
             print("OSV-Scanner found no vulnerabilities.")
             return 0
         print("Could not read the OSV-Scanner severity summary; failing closed.", file=sys.stderr)
