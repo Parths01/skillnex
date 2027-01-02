@@ -58,6 +58,8 @@ The student Profile page saves School (grades 1–10), Junior College (grades 11
 
 The backend indexes curated curriculum records and uses bounded, lexical relevance retrieval to ground AI study explanations and doubt answers in real chapter material, with chapter citations. It does not require a vector database or paid embedding service. If Gemini is unavailable, a policy-approved relevant curated excerpt can be displayed as a clearly labeled local retrieval result. Study-only restrictions, adult access and active-exam safeguards still apply. See [corpus and coverage documentation](docs/curriculum/README.md) and [project policy](AGENTS.md).
 
+**Saved study answers:** Safe, successfully generated public curriculum explanations may be reused for normalized exact or confidently equivalent questions with compatible education level and chapter context. Cached results are labeled and include genuine chapter citations; no fresh Gemini call is needed on a hit. The PostgreSQL cache expires after 30 days and holds up to 5,000 entries, never stores raw private prompts or user identities, and still enforces exam and academic policy checks.
+
 ## ✨ Key Features
 
 ### 1. 📚 Smart Learning & Curriculum Browser

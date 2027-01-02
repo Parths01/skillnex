@@ -25,6 +25,7 @@ class AIAssistantServiceTest {
     @Mock private GeminiService geminiService;
     @Mock private CurriculumService curriculum;
     @Mock private EducationProfileService education;
+    @Mock private AcademicResponseCache cache;
     @Mock private SubjectRepository subjectRepository;
     @Mock private TopicRepository topicRepository;
     @InjectMocks private AIAssistantService assistantService;
@@ -125,6 +126,39 @@ class AIAssistantServiceTest {
         verify(geminiService).chatWithHistory(anyString(), argThat(messages ->
                 messages.getFirst().get("content").contains("postgraduate — Computer Applications, year 2")
                 && messages.getFirst().get("content").contains("grades 1–12 only")), eq(false));
+    }
+
+    @Test
+    void cacheHitReturnsCitedStudyAnswerWithoutCallingGemini() {
+        CurriculumService.Chapter chapter = new CurriculumService.Chapter("g6-fractions", 6, "Mathematics", "Fractions",
+                "Fractions represent parts.", List.of("numerator"), "Use a numerator and denominator.", List.of(), List.of());
+        var chapters = List.of(chapter);
+        var key = new AcademicResponseCache.Key("scope", "exact", "semantic", true);
+        when(curriculum.retrieve("Explain fractions", null, null, null)).thenReturn(chapters);
+        when(cache.prepare("Explain fractions", null, null, null, null, false, false, false, chapters))
+                .thenReturn(Optional.of(key));
+        when(cache.lookup(key)).thenReturn(Optional.of("Fractions represent parts of a whole."));
+        var response = assistantService.chat(new ChatRequest("Explain fractions", null, null), "student");
+        assertEquals("cached study answer", response.getSourceMode());
+        assertEquals(chapter.citation(), response.getSources().getFirst());
+        assertEquals("Fractions represent parts of a whole.", response.getReply());
+        verifyNoInteractions(geminiService);
+        verify(cache, never()).remember(any(), anyString());
+    }
+
+    @Test
+    void aPolicyRefusalAfterCacheMissDoesNotStoreAnAnswer() {
+        CurriculumService.Chapter chapter = new CurriculumService.Chapter("g6-fractions", 6, "Mathematics", "Fractions",
+                "Fractions represent parts.", List.of("numerator"), "Use a numerator and denominator.", List.of(), List.of());
+        var chapters = List.of(chapter);
+        var key = new AcademicResponseCache.Key("scope", "exact", "semantic", true);
+        when(curriculum.retrieve("Explain fractions", null, null, null)).thenReturn(chapters);
+        when(curriculum.context(chapters)).thenReturn("Authentic curriculum text");
+        when(cache.prepare("Explain fractions", null, null, null, null, false, false, false, chapters)).thenReturn(Optional.of(key));
+        when(cache.lookup(key)).thenReturn(Optional.empty());
+        when(geminiService.chatWithHistory(anyString(), anyList(), eq(false))).thenThrow(new AcademicAiPolicyException());
+        assertThrows(AcademicAiPolicyException.class, () -> assistantService.chat(new ChatRequest("Explain fractions", null, null), "student"));
+        verify(cache, never()).remember(any(), anyString());
     }
 
     @Test

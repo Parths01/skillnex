@@ -62,6 +62,30 @@ describe('Unified study library', () => {
     await waitFor(() => expect(api.get).toHaveBeenCalledWith('/api/curriculum', { params: { grade: 7, page: 0, size: 48 } }))
   })
 
+  it('renders the intercepted paginated list for the saved Grade 10 profile and keeps total count across pages', async () => {
+    api.get.mockImplementation(async (url, config) => {
+      if (url === '/api/auth/me/education') return { data: { educationLevel: 'SCHOOL', grade: 10 } }
+      if (url === '/api/curriculum/filters') return { data: { subjects: ['Mathematics', 'Science'] } }
+      const page = config.params.page
+      return {
+        data: [{ id: page === 0 ? 'trigonometry-10' : 'biology-10', grade: 10, subject: page === 0 ? 'Mathematics' : 'Science', title: page === 0 ? 'Trigonometry' : 'Life Processes', concepts: ['Foundations'] }],
+        page: { number: page, size: 48, totalElements: 57, totalPages: 2, first: page === 0, last: page === 1 },
+      }
+    })
+    renderLibrary()
+    expect(await screen.findByRole('heading', { name: 'Trigonometry' }, { timeout: 5000 })).toBeInTheDocument()
+    expect(screen.getByLabelText('Grade')).toHaveValue('10')
+    expect(screen.getByText('57 results')).toBeInTheDocument()
+    expect(screen.getByText('Page 1 of 2')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    expect(await screen.findByRole('heading', { name: 'Life Processes' }, { timeout: 5000 })).toBeInTheDocument()
+    expect(api.get).toHaveBeenCalledWith('/api/curriculum', { params: { grade: 10, page: 1, size: 48 } })
+    expect(screen.getByText('57 results')).toBeInTheDocument()
+    expect(screen.getByText('Page 2 of 2')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled()
+  })
+
   it('shows a recoverable error rather than invented study content', async () => {
     api.get.mockRejectedValue(new Error('Unavailable'))
     renderLibrary()

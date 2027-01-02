@@ -9,7 +9,7 @@ import { useState, useRef, useEffect } from 'react'
 import { sendChat } from '../services/apiService'
 import { useAuth } from '../context/auth-context'
 import toast from 'react-hot-toast'
-import { Send, Bot, User, Loader, BookOpen } from 'lucide-react'
+import { Send, Bot, User, Loader, BookOpen, BookmarkCheck } from 'lucide-react'
 
 export default function AssistantPage() {
   const [params] = useSearchParams()
@@ -104,7 +104,10 @@ function AssistantWorkspace({ curriculumId }) {
               <div className="msg-content">
                 <div className="msg-bubble">{renderContent(msg.content)}</div>
                 {msg.role === 'assistant' && msg.sourceMode && (
-                  <div className="assistant-source-badge"><BookOpen size={11} />{msg.sourceMode.includes('curriculum') || msg.sourceMode.includes('context') ? 'Curriculum context + study AI' : 'Study AI'}</div>
+                  <div className="assistant-source-badge" title={msg.sourceMode === 'cached study answer' ? 'Reused a matching saved study explanation.' : undefined}>
+                    {msg.sourceMode === 'cached study answer' ? <BookmarkCheck size={13} /> : <BookOpen size={11} />}
+                    {msg.sourceMode === 'cached study answer' ? 'Saved study answer' : msg.sourceMode.includes('curriculum') || msg.sourceMode.includes('context') ? 'Curriculum context + study AI' : 'Study AI'}
+                  </div>
                 )}
                 {msg.role === 'assistant' && <CurriculumSources sources={msg.sources} />}
               </div>

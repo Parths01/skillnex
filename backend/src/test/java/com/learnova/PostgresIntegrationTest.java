@@ -75,7 +75,7 @@ class PostgresIntegrationTest {
                 "SELECT COUNT(*) FROM information_schema.tables "
                         + "WHERE table_schema = current_schema() AND table_name = 'users'",
                 Integer.class);
-        assertThat(appliedMigrations).isEqualTo(6);
+        assertThat(appliedMigrations).isEqualTo(7);
         assertThat(usersTableCount).isEqualTo(1);
 
         User teacher = userRepository.save(User.builder()

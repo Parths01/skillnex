@@ -104,8 +104,14 @@ function LibraryIndex() {
     if (subject) params.subject = subject
     if (query) params.q = query
     api.get('/api/curriculum', { params })
-      .then(({ data }) => {
-        if (active) { setResults(data); setError(false) }
+      .then(({ data, page: metadata }) => {
+        // The API client unwraps Spring's paginated content into data and
+        // retains pagination metadata on the response itself.
+        const normalized = Array.isArray(data)
+          ? { ...metadata, content: data }
+          : data
+        if (!Array.isArray(normalized?.content)) throw new Error('Invalid curriculum response')
+        if (active) { setResults(normalized); setError(false) }
       })
       .catch(() => { if (active) setError(true) })
       .finally(() => { if (active) setLoading(false) })

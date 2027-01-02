@@ -39,6 +39,7 @@ describe('Assistant message rendering', () => {
     await waitFor(() => expect(sendChat).toHaveBeenCalledWith(expect.objectContaining({ curriculumId: 'fraction-intro', grade: 4, message: 'Explain fractions' })))
     expect(await screen.findByRole('link', { name: 'Fractions' })).toHaveAttribute('href', '/curriculum/fraction-intro')
     expect(screen.getByText('Curriculum context + study AI')).toBeInTheDocument()
+    expect(screen.queryByText('Saved study answer')).not.toBeInTheDocument()
   })
 
   it('shows the persisted education context without sending course profile fields to the AI endpoint', async () => {
@@ -60,4 +61,19 @@ describe('Assistant message rendering', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
     expect(await screen.findByText(/Please rephrase the request as a study question/i)).toBeInTheDocument()
   })
+  it('only labels a response saved when the API confirms its cached source mode, retaining chapter citations', async () => {
+    Element.prototype.scrollIntoView = vi.fn()
+    sendChat.mockResolvedValueOnce({ data: {
+      reply: 'Recursion is a function calling itself with a base case.',
+      sourceMode: 'cached study answer',
+      sources: [{ id: 'recursion-intro', title: 'Recursion', grade: 12, subject: 'Computer Science' }],
+    } })
+    render(<MemoryRouter><AssistantPage /></MemoryRouter>)
+    expect(screen.queryByText('Saved study answer')).not.toBeInTheDocument()
+    fireEvent.change(screen.getByPlaceholderText('Ask an academic study question…'), { target: { value: 'Explain recursion' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
+    expect(await screen.findByText('Saved study answer')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Recursion' })).toHaveAttribute('href', '/curriculum/recursion-intro')
+  })
+
 })

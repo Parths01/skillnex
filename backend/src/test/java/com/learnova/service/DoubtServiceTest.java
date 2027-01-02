@@ -27,6 +27,7 @@ class DoubtServiceTest {
     private GeminiService geminiService;
     @Mock private CurriculumService curriculum;
     @Mock private EducationProfileService education;
+    @Mock private AcademicResponseCache cache;
     @InjectMocks
     private DoubtService doubtService;
 
@@ -55,6 +56,24 @@ class DoubtServiceTest {
         doubtService.submitDoubt(new DoubtRequest(3L, 4L, "How do I factor?", null, "Mathematics"));
         verify(curriculum).retrieve("How do I factor?", 12, "Mathematics", null);
         verify(geminiService).chat(org.mockito.ArgumentMatchers.contains("junior college Grade 12"));
+    }
+
+    @Test
+    void cachedDoubtAnswerIsLabeledCitedAndAvoidsGemini() {
+        var chapter = new CurriculumService.Chapter("g6-fractions", 6, "Mathematics", "Fractions",
+                "Parts of a whole.", java.util.List.of("numerator"), "Use a numerator and denominator.", java.util.List.of(), java.util.List.of());
+        var chapters = java.util.List.of(chapter);
+        var key = new AcademicResponseCache.Key("scope", "exact", "semantic", true);
+        when(curriculum.retrieve("Explain fractions", null, "Mathematics", null)).thenReturn(chapters);
+        when(cache.prepare("Explain fractions", null, "Mathematics", null, null, false, false, false, chapters))
+                .thenReturn(java.util.Optional.of(key));
+        when(cache.lookup(key)).thenReturn(java.util.Optional.of("Fractions represent parts of a whole."));
+        when(curriculum.sourceLines(chapters)).thenReturn("\n\nStudy sources: Fractions [g6-fractions]");
+        when(doubtRepository.save(any(Doubt.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        Doubt response = doubtService.submitDoubt(new DoubtRequest(3L, 4L, "Explain fractions", null, "Mathematics"));
+        org.junit.jupiter.api.Assertions.assertTrue(response.getAiAnswer().startsWith("Cached study answer"));
+        org.junit.jupiter.api.Assertions.assertTrue(response.getAiAnswer().contains("Fractions [g6-fractions]"));
+        org.mockito.Mockito.verifyNoInteractions(geminiService);
     }
 
     @Test
