@@ -114,7 +114,7 @@ public class SubjectControllerTest {
                 .andExpect(status().isConflict());
         perform(delete("/api/subjects/{id}/materials/{mid}",subject.getId(),materialId).with(user(TEACHER).roles("TEACHER")))
                 .andExpect(status().isNoContent());
-        perform(multipart("/api/subjects/{id}/materials",subject.getId())
+        mockMvc.perform(multipart("/api/subjects/{id}/materials",subject.getId()).with(IsolatedMockClient.address())
                 .file(new MockMultipartFile("file","fake.pdf","application/pdf","Not a PDF".getBytes()))
                 .param("title","Invalid PDF").with(user(TEACHER).roles("TEACHER")))
                 .andExpect(status().isBadRequest());
