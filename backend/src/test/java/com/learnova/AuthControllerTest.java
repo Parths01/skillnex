@@ -25,11 +25,12 @@ public class AuthControllerTest {
 
     @Test
     public void testRegisterNewUser() throws Exception {
-        Map<String, String> body = Map.of(
+        Map<String, Object> body = Map.of(
                 "email", "test.user." + System.currentTimeMillis() + "@skillnex.com",
                 "password", "Password123!",
                 "fullName", "Test Student",
-                "role", "student"
+                "role", "student",
+                "ageConfirmed", true
         );
 
         mockMvc.perform(post("/api/auth/register")
@@ -42,12 +43,31 @@ public class AuthControllerTest {
     }
 
     @Test
+    public void rejectsUncheckedOrMissingAdultAgeConfirmation() throws Exception {
+        Map<String, Object> body = new java.util.HashMap<>(Map.of(
+                "email", "adult-check@example.test", "password", "Password123!",
+                "fullName", "Test Student", "role", "student"));
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(body)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.ageConfirmed").exists());
+        body.put("ageConfirmed", false);
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(body)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.ageConfirmed").exists());
+    }
+
+    @Test
     public void testPublicRegistrationCannotAssignPrivilegedRole() throws Exception {
-        Map<String, String> body = Map.of(
+        Map<String, Object> body = Map.of(
                 "email", "privileged.user." + System.currentTimeMillis() + "@skillnex.com",
                 "password", "Password123!",
                 "fullName", "Unexpected Admin",
-                "role", "admin"
+                "role", "admin",
+                "ageConfirmed", true
         );
 
         mockMvc.perform(post("/api/auth/register")
@@ -133,11 +153,12 @@ public class AuthControllerTest {
     @Test
     public void testDuplicateRegistrationReturnsConflict() throws Exception {
         String email = "duplicate." + System.currentTimeMillis() + "@skillnex.com";
-        Map<String, String> body = Map.of(
+        Map<String, Object> body = Map.of(
                 "email", email,
                 "password", "Password123!",
                 "fullName", "Duplicate Test",
-                "role", "student"
+                "role", "student",
+                "ageConfirmed", true
         );
         String content = objectMapper.writeValueAsString(body);
 

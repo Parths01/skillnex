@@ -12,7 +12,7 @@ public class GeminiApiConfig {
     @Value("${gemini.api.key}")
     private String apiKey;
 
-    @Value("${gemini.model:gemini-2.5-flash}")
+    @Value("${gemini.model:gemini-helium}")
     private String model;
 
     public String getApiKey() { return apiKey; }

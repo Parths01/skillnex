@@ -1,3 +1,4 @@
+import AiPrivacyNotice from '../../components/ui/AiPrivacyNotice'
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/auth-context'
@@ -67,8 +68,8 @@ export default function CreateExam() {
       setGeneratedQuestions(parsed)
       if (!form.title) setForm(current => ({ ...current, title: `AI Exam: ${selectedTopics.map(topic => topic.title).join(', ')}`, description: `AI-generated assessment covering ${selectedTopics.map(topic => topic.title).join(', ')}.` }))
       toast.success('AI exam questions generated')
-    } catch {
-      toast.error('Could not generate readable AI questions')
+    } catch (error) {
+      toast.error([400, 403].includes(error.response?.status) ? 'Use academic assessment-generation instructions without personal details or live exam answer requests.' : 'Could not generate readable AI questions')
     } finally {
       setGenerating(false)
     }
@@ -101,12 +102,13 @@ export default function CreateExam() {
       <div className="page-header">
         <div>
           <h1 className="page-title"><ClipboardList size={24} /> Create Exam</h1>
-          <p className="page-subtitle">Design a fair assessment with AI-assisted monitoring and your academic judgment.</p>
+          <p className="page-subtitle">Design assessments with optional browser-focus monitoring and AI-assisted question suggestions.</p>
         </div>
       </div>
 
       <section className="teacher-panel exam-ai-builder">
         <div className="teacher-panel-heading"><div><h2><Wand2 size={17} /> Build exam with AI</h2><p>Select topics, generate questions, review them, then publish the exam.</p></div></div>
+        <AiPrivacyNotice />
         <div className="ai-question-controls">
           <div className="ai-topic-picker"><span>Topics</span><div className="ai-topic-options">{topics.map(topic => <label key={topic.id} className="ai-topic-option"><input type="checkbox" checked={selectedTopics.some(item => item.id === topic.id)} onChange={() => setSelectedTopics(current => current.some(item => item.id === topic.id) ? current.filter(item => item.id !== topic.id) : [...current, topic])} />{topic.title}</label>)}</div></div>
           <label><span>Difficulty</span><select value={difficulty} onChange={e => setDifficulty(e.target.value)}><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option><option value="mixed">Mixed</option></select></label>

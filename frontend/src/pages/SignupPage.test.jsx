@@ -54,13 +54,27 @@ describe('SignupPage', () => {
     expect(signUp).not.toHaveBeenCalled()
   })
 
+  it('requires an explicit unchecked-by-default adulthood confirmation', () => {
+    const signUp = vi.fn()
+    renderSignup(signUp)
+    fillSignup('password8')
+    const confirmation = screen.getByRole('checkbox', { name: /18 years of age or older/i })
+    expect(confirmation).not.toBeChecked()
+    expect(confirmation).toBeRequired()
+    expect(screen.getByLabelText('AI privacy notice')).toHaveTextContent(/human reviewers may process/i)
+    fireEvent.submit(screen.getByRole('button', { name: /create account/i }).closest('form'))
+    expect(toast.error).toHaveBeenCalledWith('Please confirm you are at least 18 years old.')
+    expect(signUp).not.toHaveBeenCalled()
+  })
+
   it('registers a valid account and navigates to the dashboard', async () => {
     const signUp = vi.fn().mockResolvedValue({ error: null })
     renderSignup(signUp)
     fillSignup('password8')
+    fireEvent.click(screen.getByRole('checkbox', { name: /18 years of age or older/i }))
     fireEvent.submit(screen.getByRole('button', { name: /create account/i }).closest('form'))
 
-    expect(signUp).toHaveBeenCalledWith('new@example.com', 'password8', 'New Student', 'student')
+    expect(signUp).toHaveBeenCalledWith('new@example.com', 'password8', 'New Student', 'student', true)
     expect(await screen.findByText('Dashboard ready')).toBeInTheDocument()
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Welcome to Skillnex!'))
   })

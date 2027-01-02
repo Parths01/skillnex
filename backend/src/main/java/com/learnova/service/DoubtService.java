@@ -19,7 +19,12 @@ public class DoubtService {
     }
 
     public Doubt submitDoubt(DoubtRequest request) {
-        String aiAnswer = solveWithAI(request.getQuestion(), request.getSubjectName());
+        String aiAnswer;
+        try {
+            aiAnswer = solveWithAI(request.getQuestion(), request.getSubjectName());
+        } catch (com.learnova.exception.AcademicAiUnavailableException unavailable) {
+            aiAnswer = null; // A genuine permitted doubt can still be queued for teacher review.
+        }
 
         Doubt doubt = Doubt.builder()
             .studentId(request.getStudentId())
@@ -68,6 +73,8 @@ public class DoubtService {
     }
 
     private String solveWithAI(String question, String subjectName) {
+        AcademicAiPolicy.requireText(question, 4000);
+        if (subjectName != null && !subjectName.isBlank()) AcademicAiPolicy.requireText(subjectName, 120);
         String prompt = String.format(
             "A student has a doubt in %s: \"%s\". " +
             "Provide a clear, step-by-step explanation suitable for a student. " +

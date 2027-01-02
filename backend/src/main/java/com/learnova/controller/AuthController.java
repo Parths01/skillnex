@@ -38,7 +38,7 @@ public class AuthController {
 
     /**
      * POST /api/auth/register
-     * Body: { email, password, fullName, role }
+     * Body: { email, password, fullName, role, ageConfirmed }
      */
     @PostMapping("/register")
     public ResponseEntity<?> register(@Valid @RequestBody AuthRegisterRequest request) {

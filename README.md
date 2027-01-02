@@ -1,12 +1,12 @@
 # 🎓 Skillnex – AI-Powered Learning & Proctored Examination Platform
 
 [![React](https://img.shields.io/badge/Frontend-React%20%7C%20Vite-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
-[![Spring Boot](https://img.shields.io/badge/Backend-Spring%20Boot%203.5-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Spring Boot](https://img.shields.io/badge/Backend-Spring%20Boot%204.0-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL%20%2F%20H2-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini%202.0%20Flash-8E75B2?logo=google&logoColor=white)](https://ai.google.dev/)
+[![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini%20API-8E75B2?logo=google&logoColor=white)](https://ai.google.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**Skillnex** is an intelligent, full-stack EdTech and digital assessment platform that unites personalized AI-driven study workflows, automated curriculum management, interactive 24/7 doubt resolution, and an online examination engine with anti-cheating proctoring.
+**Skillnex** is an intelligent, full-stack EdTech and digital assessment platform that unites personalized AI-driven study workflows, automated curriculum management, study-focused academic support, and a timed assessment engine with browser-event warnings. Skillnex is for users aged 18+. See [Skillnex Project Policy and Agent Instructions](AGENTS.md).
 
 ---
 
@@ -42,11 +42,11 @@ Modern educational environments and online learning platforms face critical chal
 
 **Skillnex** delivers a unified, intelligent college-level learning platform for students, teachers, and administrators:
 
-* 🤖 **AI Study Workspace (Gemini 2.5 Flash):** Generates curriculum-aligned structured notes (comprehensive explanations, summaries, key takeaways, and practice examples) on demand with customizable grade-level context.
-* 💬 **24/7 Interactive Doubt Solver:** An AI tutor capable of dissecting multi-step academic questions instantly, with optional teacher review and escalation.
-* 🛡️ **Intelligent Proctored Exams:** An online test engine featuring real-time violation logging (fullscreen exit detection, tab switches, and webcam anomaly tracking) with automated grading and instant result analytics.
+* 🤖 **AI Study Workspace (Gemini Helium):** Generates curriculum-aligned structured notes (comprehensive explanations, summaries, key takeaways, and practice examples) on demand with customizable grade-level context.
+* 💬 **Academic Doubt Solver:** A study-focused assistant for academic questions, subject to provider availability, with teacher review and escalation.
+* 🛡️ **Timed Assessments:** An exam engine with server-enforced deadlines, browser focus/tab warnings, automated grading and persisted result review.
 * 🏛️ **College Learning Management:** A single-college workspace for administrators, teachers, classes, curriculum, assessments, and students.
-* 🎨 **Modern EdTech Design System:** Smooth glassmorphic UI with responsive dual Light and Dark modes designed for low glare during night study.
+* 🎨 **Modern EdTech Design System:** Forest-green and cream Studio UI with responsive dual Light and Dark modes designed for low glare during night study.
 
 ---
 
@@ -58,13 +58,13 @@ Modern educational environments and online learning platforms face critical chal
 * Topic-level quizzes to reinforce comprehension before advancing.
 
 ### 2. ⚡ AI Study Note Generation
-* Generates rich markdown study material using **Google Gemini 2.5 Flash**.
+* Generates rich markdown study material using **Google Gemini Helium**.
 * Supports multiple generation modes: `Comprehensive Explanation`, `Quick Summary`, `Key Bullet Points`, and `Practice Examples`.
 * Grade-tailored outputs ensuring age-appropriate depth and readability.
 
 ### 3. 📝 Assessment & Proctoring Engine
 * Timed exam execution with dynamic question palette and instantaneous response saving.
-* **Live Anti-Cheating Logs:** Tracks fullscreen escapes, browser tab changes, and camera anomalies directly to `proctoring_logs`.
+* **Live Anti-Cheating Logs:** Records actual browser focus/tab events directly to `proctoring_logs`.
 * Automatic score calculation, performance breakdown, correct answer review, and pass/fail certification.
 
 ### 4. 🙋 AI Doubt Assistant
@@ -82,13 +82,13 @@ Modern educational environments and online learning platforms face critical chal
 ```mermaid
 flowchart TD
     subgraph Client["Frontend Client (React + Vite)"]
-        UI["Modern Glassmorphic UI\n(Dual Light/Dark Mode)"]
+        UI["Studio learning UI\n(Dual Light/Dark Mode)"]
         State["Auth Context & Theme Provider"]
         Axios["API Client (JWT Bearer Token)"]
         UI --> State --> Axios
     end
 
-    subgraph Backend["Spring Boot 3.5 Backend Service"]
+    subgraph Backend["Spring Boot 4.0 Backend Service"]
         Sec["Spring Security & JWT Filter"]
         Ctrl["REST API Controllers\n(Auth, Subjects, Exams, AI, Admin)"]
         Svc["Service Layer\n(Business Logic & Validation)"]
@@ -98,7 +98,7 @@ flowchart TD
     end
 
     subgraph External["External Integrations"]
-        Gemini["Google Gemini AI API\n(gemini-2.5-flash)"]
+        Gemini["Google Gemini AI API\n(gemini-helium)"]
         DB[(PostgreSQL / H2 Database\nFlyway-managed schema)]
     end
 
@@ -118,7 +118,7 @@ sequenceDiagram
     actor Student as Student / Teacher
     participant UI as React UI (Workspace)
     participant API as Spring Boot (AI Controller)
-    participant AI as Gemini 2.5 Flash
+    participant AI as Gemini Helium
     participant DB as Database (ai_notes)
 
     Student->>UI: Select Topic & Click "Generate Notes"
@@ -127,7 +127,7 @@ sequenceDiagram
     AI-->>API: Streamed / Formatted Markdown Content
     API->>DB: INSERT into ai_notes (topic_id, content, generated_by)
     API-->>UI: Return Note Response
-    UI-->>Student: Render Formatted Glassmorphic Study Notes
+    UI-->>Student: Render Formatted Study Notes
 ```
 
 ### 2. Proctored Exam & Violation Tracking Workflow
@@ -164,12 +164,12 @@ sequenceDiagram
 | Layer | Technology | Description |
 |---|---|---|
 | **Frontend Framework** | **React 18 / 19** with **Vite** | Modern, lightning-fast Single Page Application (SPA) |
-| **Styling & Design** | **Vanilla CSS + Glassmorphism** | Indigo/Sky/Teal SaaS design system, responsive Light/Dark modes, minimal geometric dot grid |
+| **Styling & Design** | **Vanilla CSS + Studio design** | Forest green and cream design system, responsive Light/Dark modes, minimal geometric dot grid |
 | **Icons & Feedback** | **Lucide React** & **React Hot Toast** | Crisp vector iconography and reactive user notifications |
-| **Backend Framework** | **Spring Boot 3.5.16** (Java 25 LTS) | High-performance enterprise REST API backend |
+| **Backend Framework** | **Spring Boot 4.0.11** (Java 25 LTS) | High-performance enterprise REST API backend |
 | **Security & Auth** | **Spring Security** + **JWT (JJWT)** | Stateless authentication with Bearer Token role enforcement |
 | **Database & ORM** | **PostgreSQL / H2** | Spring Data JPA, Hibernate ORM, and Flyway migrations |
-| **Artificial Intelligence** | **Google Gemini 2.5 Flash API** | Fast curriculum note synthesis and academic doubt answering |
+| **Artificial Intelligence** | **Google Gemini Helium API** | Fast curriculum note synthesis and academic doubt answering |
 | **Build Tools** | **Maven** (Backend) & **npm / Vite** (Frontend) | Standardized build and packaging systems |
 
 ---
@@ -189,7 +189,7 @@ The production schema is defined by the versioned Flyway migrations in [`backend
 ├── 8. exams               (Formal scheduled / proctored examinations)
 ├── 9. questions           (Multiple-choice quiz items with answer keys)
 ├── 10. exam_attempts      (Student submissions, scored results, and timings)
-├── 11. proctoring_logs    (Cheating violation records: tab switch, face detection)
+├── 11. proctoring_logs    (Browser focus and tab warning records)
 ├── 12. doubts             (Student questions, AI step-by-step answers, teacher answers)
 ├── 13. notifications      (System alerts, exam notices, and reminders)
 ├── 14. progress_tracking  (Student course completion metrics & analytics)
@@ -425,7 +425,7 @@ To start the services manually, follow these steps.
 | `JWT_SECRET` | *(required)* | Secret for signing JWT tokens; generate a unique secret for each environment |
 | `JWT_EXPIRATION` | `86400000` *(24 hours)* | Token expiration in milliseconds |
 | `GEMINI_API_KEY` | *(empty)* | Google Gemini API key; AI features require a valid key |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model variant |
+| `GEMINI_MODEL` | `gemini-helium` | Gemini model variant |
 | `CORS_ALLOWED_ORIGINS` | Localhost origins | Comma-separated allowed browser origins; set the production frontend origin |
 | `VITE_API_BASE_URL` | `http://localhost:8080` | Frontend API base URL, embedded at build time |
 
@@ -491,7 +491,7 @@ Production schema changes must be delivered as new Flyway migrations; Hibernate 
 
 ```
 Skillnex/
-├── backend/                             # Spring Boot 3.5 Java Backend
+├── backend/                             # Spring Boot 4.0 Java Backend
 │   ├── src/main/java/com/learnova/
 │   │   ├── config/                      # Security & CORS configuration
 │   │   ├── controller/                  # REST Controllers (Auth, AI, Exam, Subject, Admin)
@@ -513,7 +513,7 @@ Skillnex/
 │   │   ├── pages/                       # Landing, Dashboard, Subject, Exams, Doubts, Admin
 │   │   ├── services/                    # Axios API service integrations
 │   │   ├── App.jsx                      # Route definitions
-│   │   ├── index.css                    # Glassmorphism & EdTech Design Tokens
+│   │   ├── index.css                    # Studio & EdTech Design Tokens
 │   │   └── main.jsx                     # Application bootstrap
 │   ├── package.json                     # Frontend dependencies & scripts
 │   └── vite.config.js                   # Vite configuration & proxy

@@ -96,7 +96,7 @@ class PostgresIntegrationTest {
                         "fullName", "Integration Student",
                         "email", "student-integration@example.test",
                         "password", "student-password-123",
-                        "role", "student"),
+                        "role", "student", "ageConfirmed", true),
                 Map.class);
         assertThat(signup.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         String studentToken = login("student-integration@example.test", "student-password-123");

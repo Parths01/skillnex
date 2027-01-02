@@ -38,11 +38,13 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-2.5-flash
+        value: gemini-helium
       - key: BOOTSTRAP_ADMIN_EMAIL
         sync: false
       - key: BOOTSTRAP_ADMIN_PASSWORD
         sync: false
+      - key: BOOTSTRAP_ADMIN_AGE_CONFIRMED
+        value: "true"
       - key: CORS_ALLOWED_ORIGINS
         value: https://skillnex-free.onrender.com
   - type: web

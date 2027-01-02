@@ -18,14 +18,17 @@ public class ProductionAdminInitializer implements CommandLineRunner {
     private final PasswordEncoder passwords;
     private final String email;
     private final String password;
+    private final boolean ageConfirmed;
 
     public ProductionAdminInitializer(UserRepository users, PasswordEncoder passwords,
             @Value("${bootstrap.admin.email:}") String email,
-            @Value("${bootstrap.admin.password:}") String password) {
+            @Value("${bootstrap.admin.password:}") String password,
+            @Value("${bootstrap.admin.age-confirmed:false}") boolean ageConfirmed) {
         this.users = users;
         this.passwords = passwords;
         this.email = email;
         this.password = password;
+        this.ageConfirmed = ageConfirmed;
     }
 
     @Override
@@ -41,6 +44,9 @@ public class ProductionAdminInitializer implements CommandLineRunner {
                 throw new IllegalStateException("Bootstrap account exists but is not an administrator");
             }
             return; // Never reset or elevate an existing account.
+        }
+        if (!ageConfirmed) {
+            throw new IllegalStateException("Confirm the administrator is 18 or older with BOOTSTRAP_ADMIN_AGE_CONFIRMED=true");
         }
         if (!users.findByRole("admin").isEmpty()) {
             throw new IllegalStateException("Remove bootstrap credentials after initial administrator provisioning");

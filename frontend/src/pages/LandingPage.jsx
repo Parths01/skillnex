@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
 import { BookOpen, Brain, Shield, Zap, Star, ArrowRight, GraduationCap, Sun, Moon } from 'lucide-react'
 import { useTheme } from '../context/theme-context'
+import AiPrivacyNotice from '../components/ui/AiPrivacyNotice'
 
 const features = [
   {
     icon: Brain,
     title: 'AI Study Assistant',
-    desc: 'Ask study questions and request explanations when the AI service is configured.',
+    desc: 'Ask academic questions and request study explanations when AI is configured.',
     color: '#4F46E5',
   },
   {
@@ -59,7 +60,7 @@ export default function LandingPage() {
         <div className="hero-content">
           <div className="hero-badge">
             <Star size={14} />
-            <span>Learning workspace</span>
+            <span>Learning workspace for adults 18+</span>
           </div>
           <h1 className="hero-title">
             Learn smarter,
@@ -67,7 +68,7 @@ export default function LandingPage() {
           </h1>
           <p className="hero-subtitle">
             Organize subjects, track progress, and practice assessments in a workspace for students and teachers.
-            AI-assisted study tools are available when the AI service is configured.
+            Study-only AI tools are available when the AI service is configured.
           </p>
           <div className="hero-cta">
             <Link to="/signup" className="btn-primary btn-lg">
@@ -79,6 +80,8 @@ export default function LandingPage() {
           </div>
         </div>
       </header>
+
+      <div className="landing-privacy"><AiPrivacyNotice /></div>
 
       {/* Features */}
       <section className="features-section">

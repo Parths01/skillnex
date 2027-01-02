@@ -27,9 +27,10 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(readStoredUser)
   const loading = false
 
-  const signUp = async (email, password, fullName, role) => {
+  const signUp = async (email, password, fullName, role, ageConfirmed) => {
+    if (ageConfirmed !== true) return { data: null, error: { message: "Please confirm you are at least 18 years old." } }
     try {
-      const { data } = await api.post('/api/auth/register', { email, password, fullName, role })
+      const { data } = await api.post('/api/auth/register', { email, password, fullName, role, ageConfirmed })
       const normalized = { ...data, id: data.id || data.userId, role: normalizeRole(data.role) }
       localStorage.setItem('skillnex_token', normalized.token)
       localStorage.setItem('skillnex_user', JSON.stringify(normalized))

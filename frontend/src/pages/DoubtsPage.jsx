@@ -1,3 +1,4 @@
+import AiPrivacyNotice from '../components/ui/AiPrivacyNotice'
 import { useCallback, useState, useEffect } from 'react'
 import { submitDoubt, getMyDoubts } from '../services/apiService'
 import { useAuth } from '../context/auth-context'
@@ -42,8 +43,8 @@ export default function DoubtsPage() {
       setPastDoubts(prev => [data, ...prev])
       setQuestion('')
       toast.success('Doubt submitted! AI answered.')
-    } catch {
-      toast.error('Failed to submit doubt')
+    } catch (error) {
+      toast.error([400, 403].includes(error.response?.status) ? 'Please submit an academic study question without personal details or active exam answers.' : 'Failed to submit doubt')
     } finally {
       setSubmitting(false)
     }
@@ -55,13 +56,14 @@ export default function DoubtsPage() {
         <div>
           <h1 className="page-title">
             <HelpCircle size={26} />
-            Instant AI Doubt Solver
+            Academic Doubt Solver
           </h1>
-          <p className="page-subtitle">Submit your question and get a step-by-step AI explanation in seconds.</p>
+          <p className="page-subtitle">Submit an academic question for a study-focused explanation or teacher follow-up.</p>
         </div>
       </div>
 
       <div className="doubt-form-card">
+        <AiPrivacyNotice />
         <form onSubmit={handleSubmit}>
           <div className="form-group" style={{ marginBottom: '1rem' }}>
             <label>Subject (optional)</label>

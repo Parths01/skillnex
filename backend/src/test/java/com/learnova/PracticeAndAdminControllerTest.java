@@ -53,17 +53,28 @@ class PracticeAndAdminControllerTest {
     void adminCanCreateTeacherWithHashedPassword() throws Exception {
         var email = "teacher-regression@example.test";
         mvc.perform(post("/api/users").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"email\":\"" + email + "\",\"fullName\":\"Test Teacher\",\"password\":\"StrongPassword123!\",\"role\":\"teacher\"}"))
+                        .content("{\"email\":\"" + email + "\",\"fullName\":\"Test Teacher\",\"password\":\"StrongPassword123!\",\"role\":\"teacher\",\"ageConfirmed\":true}"))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.role").value("teacher"))
                 .andExpect(jsonPath("$.passwordHash").doesNotExist());
         assertTrue(encoder.matches("StrongPassword123!", users.findByEmail(email).orElseThrow().getPasswordHash()));
     }
 
     @Test
+    @WithMockUser(roles = "ADMIN")
+    void administratorCannotProvisionUserWithoutAdultConfirmation() throws Exception {
+        var email = "age-blocked@example.test";
+        mvc.perform(post("/api/users").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"" + email + "\",\"fullName\":\"Blocked\",\"password\":\"StrongPassword123!\",\"role\":\"teacher\",\"ageConfirmed\":false}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.ageConfirmed").exists());
+        assertTrue(users.findByEmail(email).isEmpty());
+    }
+
+    @Test
     @WithMockUser(roles = "STUDENT")
     void publicUserCannotProvisionPrivilegedAccount() throws Exception {
         mvc.perform(post("/api/users").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"email\":\"blocked@example.test\",\"fullName\":\"Blocked\",\"password\":\"StrongPassword123!\",\"role\":\"admin\"}"))
+                        .content("{\"email\":\"blocked@example.test\",\"fullName\":\"Blocked\",\"password\":\"StrongPassword123!\",\"role\":\"admin\",\"ageConfirmed\":true}"))
                 .andExpect(status().isForbidden());
     }
 

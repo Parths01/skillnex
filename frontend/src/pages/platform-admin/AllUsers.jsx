@@ -17,7 +17,7 @@ export default function AllUsers() {
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [creating, setCreating] = useState(false)
-  const [form, setForm] = useState({ fullName: '', email: '', password: '', role: 'teacher' })
+  const [form, setForm] = useState({ fullName: '', email: '', password: '', role: 'teacher', ageConfirmed: false })
 
   useEffect(() => {
     api.get('/api/users')
@@ -28,11 +28,15 @@ export default function AllUsers() {
 
   const handleCreate = async (event) => {
     event.preventDefault()
+    if (!form.ageConfirmed) {
+      toast.error('Confirm that this person is at least 18 years old.')
+      return
+    }
     setCreating(true)
     try {
       const { data } = await api.post('/api/users', form)
       setUsers(current => [data, ...current])
-      setForm({ fullName: '', email: '', password: '', role: 'teacher' })
+      setForm({ fullName: '', email: '', password: '', role: 'teacher', ageConfirmed: false })
       setShowForm(false)
       toast.success('Account created')
     } catch (error) {
@@ -72,7 +76,7 @@ export default function AllUsers() {
           <h1 className="page-title">All Users</h1>
           <p className="page-subtitle">Manage the people and access levels across your learning platform.</p>
         </div>
-        <button className="btn-primary users-add-btn" onClick={() => setShowForm(value => !value)}><UserPlus size={16} /> {showForm ? 'Cancel' : 'Add user'}</button>
+        <button className="btn-primary users-add-btn" onClick={() => { setForm(current => ({ ...current, ageConfirmed: false })); setShowForm(value => !value) }}><UserPlus size={16} /> {showForm ? 'Cancel' : 'Add user'}</button>
       </div>
 
       {showForm && <section className="users-directory-panel" style={{ padding: '1.25rem', marginBottom: '1rem' }}>
@@ -82,6 +86,10 @@ export default function AllUsers() {
           <label>Email<input className="form-input" type="email" required value={form.email} onChange={e => setForm({...form, email:e.target.value})} /></label>
           <label>Initial password<input className="form-input" type="password" required minLength={8} maxLength={72} autoComplete="new-password" value={form.password} onChange={e => setForm({...form, password:e.target.value})} /></label>
           <label>Role<select className="form-input" value={form.role} onChange={e => setForm({...form, role:e.target.value})}>{ROLES.slice(1).map(role => <option key={role} value={role}>{role}</option>)}</select></label>
+          <label className="adult-confirmation">
+            <input type="checkbox" required checked={form.ageConfirmed} onChange={e => setForm(f => ({ ...f, ageConfirmed: e.target.checked }))} />
+            <span>I confirm this person is 18 years of age or older.</span>
+          </label>
           <button className="btn-primary" disabled={creating}>{creating ? 'Creating…' : 'Create account'}</button>
         </form>
       </section>}

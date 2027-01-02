@@ -1,3 +1,4 @@
+import AiPrivacyNotice from '../../components/ui/AiPrivacyNotice'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/auth-context'
@@ -161,6 +162,7 @@ export default function TeacherDoubts() {
               </div>
             )}
 
+            <AiPrivacyNotice />
             <button className="teacher-outline-btn teacher-doubt-ai-btn" onClick={handleSolveWithAI} disabled={solvingWithAI}>
               <Sparkles size={15} /> {solvingWithAI ? 'Solving with AI…' : selected.aiAnswer ? 'Regenerate AI answer' : 'Solve with AI'}
             </button>

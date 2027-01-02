@@ -1,3 +1,4 @@
+import AiPrivacyNotice from '../../components/ui/AiPrivacyNotice'
 import { useEffect, useState } from 'react'
 import { useAuth } from '../../context/auth-context'
 import { getSubjects, getTopics, getPracticeQuestions, practiceQuestions } from '../../services/apiService'
@@ -74,8 +75,8 @@ export default function QuestionBank() {
         toast.error('AI returned an unreadable format. Please generate again.')
       }
       toast.success('AI suggestions generated')
-    } catch {
-      toast.error('Could not generate AI questions')
+    } catch (error) {
+      toast.error([400, 403].includes(error.response?.status) ? 'Use academic practice-question instructions without personal details or active exam answers.' : 'Could not generate AI questions')
     } finally {
       setSuggestionsLoading(false)
     }
@@ -149,8 +150,9 @@ export default function QuestionBank() {
               <h2><Sparkles size={17} /> AI suggested questions</h2>
               <p>Generate independent practice questions for students to solve on their own.</p>
             </div>
-            <span className="teacher-live"><span /> AI ready</span>
+            <span className="teacher-live"><span /> Study-only AI</span>
           </div>
+          <AiPrivacyNotice />
           <div className="ai-question-controls">
             <div className="ai-topic-picker">
               <span>Topics</span>

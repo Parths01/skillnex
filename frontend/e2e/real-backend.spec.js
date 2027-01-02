@@ -7,6 +7,7 @@ test('student logs in, completes a seeded exam, and reloads the saved result', a
     password: randomBytes(18).toString('base64url'),
     fullName: 'Playwright E2E Student',
     role: 'student',
+    ageConfirmed: true,
   }
   const registration = await request.post('http://127.0.0.1:8080/api/auth/register', {
     data: credentials,

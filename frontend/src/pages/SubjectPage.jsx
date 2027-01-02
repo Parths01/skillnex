@@ -1,3 +1,4 @@
+import AiPrivacyNotice from '../components/ui/AiPrivacyNotice'
 import { useState, useEffect } from 'react'
 import { useParams, useSearchParams, Link } from 'react-router-dom'
 import api, { getSubject, getTopics, getQuizzes, getPracticeQuestions, generateNotes, simplifyNotes, expandNotes, summarizeNotes, markTopicComplete, getProgressOverview, getSubjectMaterials, getSubjectMaterialContent, uploadSubjectMaterial } from '../services/apiService'
@@ -220,6 +221,7 @@ export default function SubjectPage() {
               <p>Upload a PDF for this subject or the selected topic. Students will get answers grounded in this material.</p>
             </div>
           </div>
+          <AiPrivacyNotice />
           <form className="teacher-knowledge-form" onSubmit={handleMaterialUpload}>
             <label>
               <span>Material title</span>
@@ -303,6 +305,7 @@ export default function SubjectPage() {
       <div className="topic-main">
         {selectedTopic && (
           <>
+            <AiPrivacyNotice />
             <div className="notes-toolbar">
               <div>
                 <h2>{selectedTopic.title}</h2>

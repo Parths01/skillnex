@@ -14,6 +14,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.contains;
 import static org.mockito.Mockito.verify;
@@ -82,26 +83,18 @@ class AINotesServiceTest {
     }
 
     @Test
-    void fallsBackToStructuredQuestionsWhenAiDoesNotReturnJsonArray() throws Exception {
+    void rejectsInvalidQuestionResponsesWithoutInventingFallbackQuestions() {
         when(geminiService.chat(any(String.class))).thenReturn("not JSON");
-
-        AINotesResponse response = aiNotesService.generatePracticeQuestions(
-                "Fractions", "Grade 8", 4, "medium", "Include examples");
-
-        var questions = objectMapper.readTree(response.getContent());
-        assertEquals("practice_questions", response.getNoteType());
-        assertEquals(4, questions.size());
-        assertEquals("A", questions.get(0).get("correctOption").asText());
+        assertThrows(com.learnova.exception.AcademicAiUnavailableException.class, () -> aiNotesService.generatePracticeQuestions(
+                "Fractions", "Grade 8", 4, "medium", "Include examples"));
         verify(geminiService).chat(contains("Teacher instructions: Include examples"));
     }
 
     @Test
     void preservesValidJsonArrayFromAi() {
-        when(geminiService.chat(any(String.class))).thenReturn("[{\"questionText\":\"Q\"}]");
-
-        AINotesResponse response = aiNotesService.generatePracticeQuestions(
-                "Fractions", "Grade 8", 1, "easy", null);
-
-        assertEquals("[{\"questionText\":\"Q\"}]", response.getContent());
+        String valid = "[{\"questionText\":\"Q\",\"optionA\":\"A\",\"optionB\":\"B\",\"optionC\":\"C\",\"optionD\":\"D\",\"correctOption\":\"A\",\"marks\":1}]";
+        when(geminiService.chat(any(String.class))).thenReturn(valid);
+        AINotesResponse response = aiNotesService.generatePracticeQuestions("Fractions", "Grade 8", 1, "easy", null);
+        assertEquals(valid, response.getContent());
     }
 }
